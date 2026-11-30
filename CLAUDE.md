@@ -35,7 +35,7 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 ## 5. Record real dashboard demos (secure login: pending setup)
 
 - For HelloWokil demos, show real product features using a demo account and dummy data.
-- HelloWokil uses ID and password. Once secure login is configured, use Playwright to open the dashboard, verify the feature and record the actual clicks and results. Capture screenshots yourself where useful.
+- HelloWokil uses Email and password. Login page: https://app.hellowokil.com/login. Once secure login is configured, use Playwright to open the dashboard, verify the feature and record the actual clicks and results. Capture screenshots yourself where useful.
 - Start capture after login and use demo data.
 - Keep passwords, session cookies, API keys and private client information out of chat, GitHub, logs and footage.
 - If a feature shows an error, report exactly what happened and pause before scripting a successful result.
@@ -59,5 +59,5 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 
 | Item | Status |
 | --- | --- |
-| Secure HelloWokil dashboard login (ID and password) | Pending setup. Not configured yet. Don't log in to or record the dashboard until it is. |
+| Secure HelloWokil dashboard login (Email and password) | Pending setup. Not configured yet. Don't log in to or record the dashboard until it is. |
 | ElevenLabs (Nepali narration) | Pending setup. Not connected; voice and cost not approved yet. Don't generate audio until they are. |
