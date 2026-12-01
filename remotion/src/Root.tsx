@@ -4,6 +4,7 @@ import { VerticalTest } from "./VerticalTest";
 import { BrowserMockupPreview } from "./BrowserMockupPreview";
 import { ReelCloseUpPreview } from "./ReelCloseUpPreview";
 import { Reel1Opening } from "./Reel1Opening";
+import { LOGO_STING_FRAMES, LogoSting } from "./logo/LogoSting";
 import {
   MootCourtReel,
   calculateMootCourtMetadata,
@@ -42,6 +43,33 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="LogoSting"
+        component={LogoSting}
+        durationInFrames={LOGO_STING_FRAMES}
+        fps={30}
+        width={1080}
+        height={1080}
+        defaultProps={{ background: true, sound: true }}
+      />
+      <Composition
+        id="LogoStingVertical"
+        component={LogoSting}
+        durationInFrames={LOGO_STING_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ background: true, sound: true }}
+      />
+      <Composition
+        id="LogoStingAlpha"
+        component={LogoSting}
+        durationInFrames={LOGO_STING_FRAMES}
+        fps={30}
+        width={1080}
+        height={1080}
+        defaultProps={{ background: false, sound: false }}
       />
       <Composition
         id="MootCourtReel"

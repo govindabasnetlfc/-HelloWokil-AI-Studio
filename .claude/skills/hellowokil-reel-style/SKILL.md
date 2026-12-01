@@ -43,6 +43,10 @@ What the reference does, to adapt for vertical 1080×1920:
 - **Logo on every video.** `remotion/public/brand/hello-wokil-logo.png` (official PNG, transparent),
   top-right, about 44 px from the top and right edges, about 95 px wide (the owner found 190 px
   too big and asked for half), soft shadow, visible for the whole video.
+- **Logo sting.** The owner wants the logo to arrive with its motion in every post: use
+  `remotion/src/logo/LogoSting.tsx` (lawyer typing, pop-ups "नजिर खोज / Search / Draft / Case" merge
+  into H and W, lawyer fits into the W, "HelloWokil" types on, shine). Ask where to place it
+  (opening or end card) if the owner hasn't said.
 - **Brand.** Colours and fonts in `remotion/src/brand.ts` (ink navy, brass, seal red, paper;
   Noto Serif/Sans Devanagari from `remotion/public/fonts`).
 - **Sound.** Voice first. Short, clean SFX under the voice: whoosh on scene changes, soft click

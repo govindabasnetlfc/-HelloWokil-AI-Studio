@@ -34,3 +34,18 @@ saves each result as its own PNG and records the exact position of phrases to hi
 Sound effects: `bash scripts/make-sfx.sh` makes `public/sfx/*.wav` with ffmpeg (no downloads).
 Reels place them with `components/SfxTrack.tsx`. To check them on their own, render with
 `--props='{"muteVoice":true}' --codec=wav`.
+
+## Logo sting (6 s)
+
+`src/logo/LogoSting.tsx` animates the official logo from its own layers
+(`public/brand/logo-layers/`, made by `python3 scripts/split-logo.py public/brand/hello-wokil-logo.png public/brand/logo-layers`;
+stacked, the layers rebuild the logo pixel for pixel). Renders:
+
+```bash
+npx remotion render LogoSting ../exports/logo-sting.mp4 --codec=h264
+npx remotion render LogoStingVertical ../exports/logo-sting-vertical.mp4 --codec=h264
+npx remotion render LogoSting ../exports/logo-sting.gif --codec=gif --every-nth-frame=2 --scale=0.5 --muted
+npx remotion render LogoStingAlpha ../exports/logo-sting-alpha.webm --codec=vp9 --pixel-format=yuva420p --image-format=png --muted
+```
+
+(Add `--browser-executable=<installed chrome-headless-shell>` in this cloud environment, as `render-reel.mjs` does.)
