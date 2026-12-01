@@ -2,10 +2,12 @@ import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, us
 import { colors, easeInOut, easeOut, fonts, glass, heroGradient, useBrandFonts } from "../brand";
 import { SfxTrack, type SfxCue } from "../components/SfxTrack";
 import layers from "../../public/brand/logo-layers/layers.json";
+import { OfficeBack, OfficeFront } from "./OfficeScene";
 
 // HelloWokil logo sting (6 s at 30 fps). Built only from the official logo, split into
 // layers by scripts/split-logo.py (stacked, they rebuild the logo pixel for pixel).
-//   0–46   the lawyer types at the laptop; "नजिर खोज", "Search", "Draft", "Case" pop up
+//   0–46   the lawyer works at his desk in a law office (OfficeScene); "नजिर खोज",
+//          "Search", "Draft", "Case" pop up from the laptop; then the office clears away
 //   46–62  the pop-ups merge into a glowing orb
 //   46–68  meanwhile the lawyer glides over his slot in the W
 //   60–106 the orb bursts: H swings in, the red swoosh draws, the W stroke drops,
@@ -98,6 +100,7 @@ export const LogoMark: React.FC<{ frame: number }> = ({ frame: f }) => {
           opacity: glow * lawyerIn,
         }}
       />
+      <OfficeBack frame={f} />
       <Img
         src={layer("H")}
         style={{
@@ -131,6 +134,7 @@ export const LogoMark: React.FC<{ frame: number }> = ({ frame: f }) => {
           scale: s,
         }}
       />
+      <OfficeFront frame={f} />
       <Img
         src={layer("text")}
         style={{ position: "absolute", inset: 0, width: LOGO_W, clipPath: `inset(0 ${LOGO_W - reveal}px 0 0)` }}
