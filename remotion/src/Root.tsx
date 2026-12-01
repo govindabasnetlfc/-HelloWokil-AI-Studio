@@ -3,6 +3,7 @@ import { MyComposition } from "./Composition";
 import { VerticalTest } from "./VerticalTest";
 import { BrowserMockupPreview } from "./BrowserMockupPreview";
 import { ReelCloseUpPreview } from "./ReelCloseUpPreview";
+import { Reel1Opening } from "./Reel1Opening";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -27,6 +28,14 @@ export const RemotionRoot: React.FC = () => {
       <Still
         id="ReelCloseUpPreview"
         component={ReelCloseUpPreview}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Reel1Opening"
+        component={Reel1Opening}
+        durationInFrames={150}
+        fps={30}
         width={1080}
         height={1920}
       />
