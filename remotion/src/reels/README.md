@@ -1,0 +1,30 @@
+# Reels
+
+Each reel lives in `src/reels/<slug>/` with:
+
+- `narration.json`: the exact narration script, the ElevenLabs voice and model, the cues
+  (phrase + occurrence) that scenes start on, and the captions.
+- The composition (for example `MootCourtReel.tsx`), registered in `src/Root.tsx` under the
+  `composition` id named in `narration.json`.
+
+Scene timing comes from `narration-timing.ts`: ElevenLabs character timestamps when matching
+audio exists in `public/narration/<slug>/`, otherwise an estimate. Changing the script, voice
+or settings makes the saved audio stale; the reel then falls back to estimated timing and no audio.
+
+## Commands (run in `remotion/`)
+
+```bash
+npm run narration -- <slug> status          # characters, plan, credits, cached audio (free)
+npm run narration -- <slug> generate --yes  # paid: one ElevenLabs request -> audio + timestamps
+npm run render:reel -- <slug>               # 1080x1920, 30 fps, H.264 MP4 in ../exports/
+```
+
+`generate` reuses saved audio when nothing changed, and refuses on the ElevenLabs Free plan
+(no commercial licence) unless `--allow-free-plan` is passed for an internal test.
+Without audio, `render:reel` writes `../exports/<slug>-reel.silent-preview.mp4`.
+
+The ElevenLabs key is never stored in this project: the cloud environment's network proxy adds it
+to requests to api.elevenlabs.io. Elsewhere, set `ELEVENLABS_API_KEY` in the shell.
+
+Real HelloWokil footage: `scripts/capture-homepage-typing.cjs <word> <outDir>` captures the
+signed-out homepage on a phone while typing into the search box (never submitted).

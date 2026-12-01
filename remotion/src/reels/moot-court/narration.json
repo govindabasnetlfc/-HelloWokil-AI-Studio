@@ -1,0 +1,54 @@
+{
+  "slug": "moot-court",
+  "composition": "MootCourtReel",
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261201,
+    "settings": null
+  },
+  "text": "तपाईंको तर्कलाई फैसलाको कुन प्रकरणले आधार दिन्छ?\n\nमूट कोर्टमा यो प्रश्न आयो। तपाईंसँग फैसलाको नाम छ, तर त्यो लाइन कहाँ छ?\n\nतयारी गर्दा पहिले आफ्नो तर्क एक वाक्यमा लेख्नुहोस्। मानौँ, बहस अंशबण्डाबारे छ। अब हेलो वकिलको नजिर खोजमा ‘अंशबण्डा’ टाइप गर्नुहोस्।\n\nफैसला पढ्दा आफ्नो तर्कसँग मिल्ने प्रकरण भेट्नुभयो भने दुई कुरा टिप्नुहोस्। प्रकरण नम्बर। अनि आफ्नै शब्दमा, त्यो प्रकरणले तपाईंको तर्कलाई कसरी आधार दिन्छ।\n\nअर्को अभ्यासमा साथीलाई त्यही प्रश्न सोध्न लगाउनुहोस्। “कुन प्रकरण?” यसपालि आफ्नो नोट हेरेर जवाफ दिनुहोस्।",
+  "cues": {
+    "question": { "phrase": "तपाईंको तर्कलाई फैसलाको कुन प्रकरणले आधार दिन्छ?", "occurrence": 1 },
+    "kunPrakaranle": { "phrase": "कुन प्रकरणले", "occurrence": 1 },
+    "moot": { "phrase": "मूट कोर्टमा यो प्रश्न आयो।", "occurrence": 1 },
+    "caseName": { "phrase": "तपाईंसँग फैसलाको नाम छ,", "occurrence": 1 },
+    "whereLine": { "phrase": "तर त्यो लाइन कहाँ छ?", "occurrence": 1 },
+    "prep": { "phrase": "तयारी गर्दा पहिले", "occurrence": 1 },
+    "myArgument": { "phrase": "आफ्नो तर्क एक वाक्यमा", "occurrence": 1 },
+    "oneSentence": { "phrase": "एक वाक्यमा", "occurrence": 1 },
+    "demo": { "phrase": "अब हेलो वकिलको", "occurrence": 1 },
+    "search": { "phrase": "नजिर खोजमा", "occurrence": 1 },
+    "typeWord": { "phrase": "‘अंशबण्डा’", "occurrence": 1 },
+    "readJudgment": { "phrase": "फैसला पढ्दा", "occurrence": 1 },
+    "twoThings": { "phrase": "दुई कुरा टिप्नुहोस्।", "occurrence": 1 },
+    "fieldNumber": { "phrase": "प्रकरण नम्बर।", "occurrence": 1 },
+    "fieldOwnWords": { "phrase": "आफ्नै शब्दमा,", "occurrence": 1 },
+    "nextPractice": { "phrase": "अर्को अभ्यासमा", "occurrence": 1 },
+    "finalQuestion": { "phrase": "“कुन प्रकरण?”", "occurrence": 1 },
+    "lookAtNote": { "phrase": "आफ्नो नोट हेरेर", "occurrence": 1 },
+    "answer": { "phrase": "जवाफ दिनुहोस्।", "occurrence": 1 }
+  },
+  "captions": [
+    { "say": "मूट कोर्टमा यो प्रश्न आयो।" },
+    { "say": "तपाईंसँग फैसलाको नाम छ," },
+    { "say": "तर त्यो लाइन कहाँ छ?" },
+    { "say": "तयारी गर्दा पहिले आफ्नो तर्क एक वाक्यमा लेख्नुहोस्।" },
+    { "say": "मानौँ, बहस अंशबण्डाबारे छ।" },
+    { "say": "अब हेलो वकिलको नजिर खोजमा", "show": "अब HelloWokil को नजिर खोजमा" },
+    { "say": "‘अंशबण्डा’ टाइप गर्नुहोस्।" },
+    { "say": "फैसला पढ्दा आफ्नो तर्कसँग मिल्ने प्रकरण भेट्नुभयो भने" },
+    { "say": "दुई कुरा टिप्नुहोस्।" },
+    { "say": "अनि आफ्नै शब्दमा, त्यो प्रकरणले तपाईंको तर्कलाई कसरी आधार दिन्छ।" },
+    { "say": "अर्को अभ्यासमा साथीलाई त्यही प्रश्न सोध्न लगाउनुहोस्।" },
+    { "say": "यसपालि आफ्नो नोट हेरेर जवाफ दिनुहोस्।" }
+  ],
+  "captionsNotShown": [
+    "तपाईंको तर्कलाई फैसलाको कुन प्रकरणले आधार दिन्छ? (shown as the opening typography)",
+    "प्रकरण नम्बर। (shown as the first note field)",
+    "“कुन प्रकरण?” (shown as the ending typography)"
+  ]
+}

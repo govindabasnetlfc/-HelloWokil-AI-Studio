@@ -4,6 +4,10 @@ import { VerticalTest } from "./VerticalTest";
 import { BrowserMockupPreview } from "./BrowserMockupPreview";
 import { ReelCloseUpPreview } from "./ReelCloseUpPreview";
 import { Reel1Opening } from "./Reel1Opening";
+import {
+  MootCourtReel,
+  calculateMootCourtMetadata,
+} from "./reels/moot-court/MootCourtReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -38,6 +42,24 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="MootCourtReel"
+        component={MootCourtReel}
+        durationInFrames={1100}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateMootCourtMetadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
       />
     </>
   );

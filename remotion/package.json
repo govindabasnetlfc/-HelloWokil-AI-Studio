@@ -26,7 +26,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "narration": "NODE_USE_ENV_PROXY=1 node --disable-warning=UNDICI-EHPA scripts/narration.mjs",
+    "render:reel": "node scripts/render-reel.mjs"
   },
   "allowScripts": {
     "esbuild": false

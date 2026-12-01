@@ -1,0 +1,76 @@
+{
+  "url": "https://hellowokil.com/",
+  "capturedAt": "2026-12-01T07:23:03.348Z",
+  "viewport": "390x844 CSS px, deviceScaleFactor 3, mobile, reduced motion",
+  "word": "अंशबण्डा",
+  "submitted": false,
+  "frames": [
+    {
+      "file": "01-empty.png",
+      "scrollY": 0,
+      "value": "",
+      "focused": true
+    },
+    {
+      "file": "02-typed.png",
+      "scrollY": 0,
+      "value": "अ",
+      "focused": true
+    },
+    {
+      "file": "03-typed.png",
+      "scrollY": 0,
+      "value": "अं",
+      "focused": true
+    },
+    {
+      "file": "04-typed.png",
+      "scrollY": 0,
+      "value": "अंश",
+      "focused": true
+    },
+    {
+      "file": "05-typed.png",
+      "scrollY": 0,
+      "value": "अंशब",
+      "focused": true
+    },
+    {
+      "file": "06-typed.png",
+      "scrollY": 0,
+      "value": "अंशबण",
+      "focused": true
+    },
+    {
+      "file": "07-typed.png",
+      "scrollY": 0,
+      "value": "अंशबण्",
+      "focused": true
+    },
+    {
+      "file": "08-typed.png",
+      "scrollY": 0,
+      "value": "अंशबण्ड",
+      "focused": true
+    },
+    {
+      "file": "09-typed.png",
+      "scrollY": 0,
+      "value": "अंशबण्डा",
+      "focused": true
+    }
+  ],
+  "requestsDuringTyping": [],
+  "notes": [
+    "00-loaded was pixel-identical to public/hellowokil-home-mobile.png, so it is not kept.",
+    "99-after-1.5s (1.5 s after the last keystroke, still not submitted) was identical to 09-typed: no results or new UI appeared, and no requests were sent while typing.",
+    "Only rows 1875..2531 of each 1170x2532 screenshot changed (CSS y 625..844). Each kept frame is that strip: 1170x657 px, to be placed at y 1875 px (page y 1250 at 780 px width) over hellowokil-home-mobile.png."
+  ],
+  "crop": {
+    "x": 0,
+    "y": 1875,
+    "width": 1170,
+    "height": 657,
+    "sourceSize": "1170x2532"
+  }
+}
