@@ -55,6 +55,15 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 - Deliver the review video, cover, caption and hashtags, with sources for legal posts.
 - Wait for my approval before publishing.
 
+## 8. Reel style (my preferences)
+
+- Every reel should feel like an interactive product launch, at the level of my reference screen recording, and better than my competitors (@merocase.official, @kanoonisathi). Similar energy, never a copy.
+- Glass (frosted) cards, kinetic typography timed to each spoken word, type-on effects, and exact highlights of the facts and legal basis in real text.
+- Real HelloWokil UI and real search results only. Never invent results or UI.
+- Put the official logo (remotion/public/brand/hello-wokil-logo.png) at the top-right of every video.
+- Clean sound effects under the voice; no meme sounds.
+- Full details and workflow: the project skill `.claude/skills/hellowokil-reel-style/SKILL.md`.
+
 ## Setup status
 
 | Item | Status |

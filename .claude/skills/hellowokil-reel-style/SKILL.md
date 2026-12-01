@@ -1,0 +1,71 @@
+---
+name: hellowokil-reel-style
+description: House style and workflow for every HelloWokil reel or post (moot court, legal awareness, product demo). Use when planning, designing, animating, voicing, adding sound to, or rendering a HelloWokil video.
+---
+
+# HelloWokil reel style
+
+The owner's standing preferences. Follow them on every reel, together with CLAUDE.md
+(simple Nepali, one step at a time, approvals before paid audio and before publishing).
+
+## The feel
+
+Make each reel feel like a polished, interactive product launch, at the level of the owner's
+reference screen recording (`reference/owner-reference-sheet.png`, one frame every 2 s of a
+56 s SaaS promo). Match its energy and craft, never copy it one to one. Aim to beat the
+competitors listed below.
+
+What the reference does, to adapt for vertical 1080×1920:
+
+- Hook on a dark background with big kinetic type, word by word, one key word in a colour pill.
+- A type-on line with a blinking caret ("But which video actuall▌").
+- Glass (frosted) notification cards floating over footage or UI.
+- Real product screens with smooth camera moves: push-ins, pans, slight 3D tilt, cursor taps.
+- Text beside or over the UI that names what is shown, with the key phrase in a pill.
+- A glow-ring transition between sections.
+- Data chips joined by arrows with small percentage badges.
+- End card: logo, one-line tagline, CTA pill.
+
+## Rules for HelloWokil
+
+- **Real UI only.** Capture hellowokil.com with Playwright: `remotion/scripts/capture-homepage-search.cjs`
+  and `capture-homepage-typing.cjs`. Never invent results, dashboards, case names or citations.
+  If a feature errors, report it and pause (CLAUDE.md).
+- **Glass effect.** Frosted cards: backdrop blur 18–28 px, white 8–14 % fill, 1 px light border,
+  soft shadow, 24–32 px radius. Use them to lift real result text, not to fake UI.
+- **Kinetic typography synced to the voice.** Every word or phrase appears on its ElevenLabs
+  timestamp. Animate whole words or phrases; never split Devanagari letters or conjuncts.
+  Key lines can type on with a caret. Hold text long enough to read.
+- **Highlight facts and the legal basis exactly.** Highlight only words that are in the real
+  result text or the approved script (for example "आधारमा", "मान्न नमिल्ने"), with a marker
+  sweep timed to the spoken word. Flag any legal statement not checked against an official
+  Nepalese source.
+- **Logo on every video.** `remotion/public/brand/hello-wokil-logo.png` (official PNG, transparent),
+  top-right, about 48 px from the top and right edges, 170–200 px wide, soft shadow, visible
+  for the whole video.
+- **Brand.** Colours and fonts in `remotion/src/brand.ts` (ink navy, brass, seal red, paper;
+  Noto Serif/Sans Devanagari from `remotion/public/fonts`).
+- **Sound.** Voice first. Short, clean SFX under the voice: whoosh on scene changes, soft click
+  on taps, light ticks on type-on, gentle pop on highlights, a soft chime on the result reveal.
+  No meme sounds. Optional very low music bed, ducked under the voice.
+- **Format.** 1080×1920, 30 fps, H.264 MP4; about 30–45 s; hook in the first 1.5 s; captions at
+  most two lines and never over the UI being shown.
+
+## Competitors to beat
+
+- Instagram: @merocase.official
+- Instagram reel: instagram.com/reel/DgNkbAFgR8-
+- TikTok: @kanoonisathi
+
+These links could not be opened from the cloud session (network rules and login walls). To study
+them, ask the owner to upload the videos, as they did with the reference recording.
+
+## Workflow (in `remotion/`)
+
+```bash
+npm run narration -- <slug> status
+npm run narration -- <slug> generate --yes --allow-free-plan   # only after voice + credit approval
+npm run render:reel -- <slug>
+```
+
+See `remotion/src/reels/README.md` for the reel folder layout and timing.
