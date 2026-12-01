@@ -8,10 +8,10 @@ export const LogoBadge: React.FC = () => (
       src={staticFile("brand/hello-wokil-logo.png")}
       style={{
         position: "absolute",
-        top: 48,
-        right: 48,
-        width: 190,
-        filter: "drop-shadow(0 6px 14px rgba(4, 10, 24, 0.55))",
+        top: 44,
+        right: 44,
+        width: 95, // owner asked for half of the earlier 190 px
+        filter: "drop-shadow(0 4px 10px rgba(4, 10, 24, 0.55))",
       }}
     />
   </AbsoluteFill>
