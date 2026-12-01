@@ -40,7 +40,7 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 - Keep passwords, session cookies, API keys and private client information out of chat, GitHub, logs and footage.
 - If a feature shows an error, report exactly what happened and pause before scripting a successful result.
 
-## 6. Generate Nepali narration and edit to the voice (ElevenLabs: connected; voice and cost approval pending)
+## 6. Generate Nepali narration and edit to the voice (ElevenLabs: connected, Free plan)
 
 - Match visuals and subtitles to the supplied narration.
 - Once ElevenLabs is connected and I approve the voice and cost, generate Nepali narration automatically from the approved script.
@@ -60,4 +60,4 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 | Item | Status |
 | --- | --- |
 | Secure HelloWokil dashboard login (Email and password) | Pending setup. Not configured yet. Don't log in to or record the dashboard until it is. |
-| ElevenLabs (Nepali narration) | Connected. The API key ("HelloWokil Studio") is saved as a network secret for api.elevenlabs.io on the HelloWokil-AI-Studio cloud environment; it is never in code, environment variables, logs or chat. Voice and cost not approved yet. Don't generate audio until they are. |
+| ElevenLabs (Nepali narration) | Connected, Free plan. The API key ("HelloWokil Studio") is saved as a network secret for api.elevenlabs.io on the HelloWokil-AI-Studio cloud environment; it is never in code, environment variables, logs or chat. Approved final voice: Ram – Clear + eleven_v4, but the Free plan cannot use library voices via the API (needs a paid plan, which also covers commercial use). For the moot-court draft I approved the premade Brian voice on the Free plan. Ask me to approve the voice and credits before each new generation. |

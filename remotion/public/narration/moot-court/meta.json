@@ -1,0 +1,18 @@
+{
+  "key": "10c48ccbc3fb19713a20c4040b0a927898cba20f8efd64178e30636ca0fbdf5e",
+  "audioFile": "audio.mp3",
+  "durationSec": 42.527347,
+  "voice": {
+    "name": "Brian - Deep, Resonant and Comforting",
+    "voiceId": "nPczCjzI2devNBz1zQrb",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261201,
+    "settings": null
+  },
+  "characters": 516,
+  "requestId": "5LkNu7otyItVFytp482w",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-01T07:46:28.102Z"
+}
