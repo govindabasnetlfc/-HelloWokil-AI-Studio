@@ -71,6 +71,11 @@ npm run render:reel -- <slug>
 Building blocks already in the project: `components/LogoBadge.tsx` (top-right logo),
 `components/KaraokeCaptions.tsx` (glass captions, words type on with the voice),
 `components/SfxTrack.tsx` + `scripts/make-sfx.sh` (sound), `brand.ts` (`glass` style),
-and the moot-court reel's `ResultsScene.tsx` (real result cards with exact highlights).
+and the moot-court reel's `ResultsScene.tsx` (real result cards with exact highlights),
+`components/TypeOn.tsx` (akshara-by-akshara typing with a caret; Intl.Segmenter keeps conjuncts whole)
+and `Accents.tsx` (`FlowStrip` numbered step chips with arrows, glass `EndCard` with logo + URL).
+
+Demo values in notes must be real and sourced: for moot-court, "प्रकरण नं. ६" comes from the
+official headnote at nkp.gov.np/full_detail/409 (ने.का.प. २०७०, नि.नं. ८९६४); mark demo notes "उदाहरण".
 
 See `remotion/src/reels/README.md` for the reel folder layout and timing.

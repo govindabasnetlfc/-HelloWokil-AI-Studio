@@ -113,7 +113,7 @@ export const EndingQuestion: React.FC<{ cues: CueFrames }> = ({ cues }) => {
 
   return (
     <AbsoluteFill style={{ opacity: enter }}>
-      <Line y={interpolate(up, [0, 1], [BIG_Y, 420])} style={{ scale: interpolate(enter, [0, 1], [0.92, 1]) }}>
+      <Line y={interpolate(up, [0, 1], [BIG_Y, 380])} style={{ scale: interpolate(enter, [0, 1], [0.92, 1]) }}>
         <BigPhrase
           text="कुन प्रकरण?"
           size={interpolate(up, [0, 1], [BIG_SIZE, 96])}

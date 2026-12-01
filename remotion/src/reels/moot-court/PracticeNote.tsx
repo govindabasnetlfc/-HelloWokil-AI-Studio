@@ -1,6 +1,8 @@
 import { AbsoluteFill, interpolate, interpolateColors, useCurrentFrame } from "remotion";
 import { colors, easeInOut, easeOut, fonts } from "../../brand";
+import { TypeOn } from "../../components/TypeOn";
 import type { CueFrames } from "../narration-timing";
+import narrationJson from "./narration.json";
 
 const progress = (frame: number, start: number, duration: number, easing = easeOut) =>
   interpolate(frame, [start, start + duration], [0, 1], {
@@ -50,17 +52,20 @@ const Scribble: React.FC<{ progress: number }> = ({ progress: p }) => {
   );
 };
 
-const Field: React.FC<{ label: string; highlight: number; cursor?: boolean }> = ({ label, highlight, cursor }) => (
-  <div
-    style={{
-      position: "relative",
-      display: "flex",
-      alignItems: "flex-end",
-      height: "100%",
-      padding: "0 20px 26px",
-      boxSizing: "border-box",
-    }}
-  >
+// Demo values for the two fields, from the official judgment (see narration.json demoNote):
+// ने.का.प. २०७०, नि.नं. ८९६४, headnote "(प्रकरण नं.६)" on nkp.gov.np/full_detail/409.
+const DEMO = narrationJson.demoNote;
+
+type FieldProps = {
+  label: string;
+  highlight: number;
+  cursor?: boolean;
+  inline?: React.ReactNode; // written on the line after the label
+  below?: React.ReactNode; // written under the label, full width
+};
+
+const Field: React.FC<FieldProps> = ({ label, highlight, cursor, inline, below }) => (
+  <div style={{ position: "relative", height: "100%", padding: "0 20px", boxSizing: "border-box" }}>
     <div
       style={{
         position: "absolute",
@@ -72,22 +77,60 @@ const Field: React.FC<{ label: string; highlight: number; cursor?: boolean }> = 
         backgroundColor: colors.highlight,
       }}
     />
-    <span style={{ ...LABEL, position: "relative" }}>{label}</span>
     <div
       style={{
         position: "relative",
-        flex: 1,
-        marginLeft: 22,
-        marginBottom: 12,
-        minWidth: 160,
-        height: 0,
-        borderBottom: `${interpolate(highlight, [0, 1], [3, 5])}px solid ${interpolateColors(highlight, [0, 1], [colors.ink700, colors.brassInk])}`,
+        display: "flex",
+        alignItems: "flex-end",
+        height: below ? 96 : "100%",
+        paddingBottom: below ? 12 : 26,
+        boxSizing: "border-box",
       }}
     >
-      {cursor ? (
-        <div style={{ position: "absolute", left: 6, bottom: 8, width: 5, height: 58, borderRadius: 2, backgroundColor: colors.heading }} />
-      ) : null}
+      <span style={{ ...LABEL, position: "relative" }}>{label}</span>
+      <div
+        style={{
+          position: "relative",
+          flex: 1,
+          marginLeft: 22,
+          marginBottom: 12,
+          minWidth: 160,
+          height: 0,
+          borderBottom: `${interpolate(highlight, [0, 1], [3, 5])}px solid ${interpolateColors(highlight, [0, 1], [colors.ink700, colors.brassInk])}`,
+        }}
+      >
+        {cursor ? (
+          <div style={{ position: "absolute", left: 6, bottom: 8, width: 5, height: 58, borderRadius: 2, backgroundColor: colors.heading }} />
+        ) : null}
+        {inline ? <div style={{ position: "absolute", left: 10, bottom: 6, whiteSpace: "nowrap" }}>{inline}</div> : null}
+      </div>
     </div>
+    {below ? <div style={{ position: "relative", padding: "4px 6px 0" }}>{below}</div> : null}
+  </div>
+);
+
+const VALUE: React.CSSProperties = { fontFamily: fonts.sans, fontWeight: 700, fontSize: 52, color: colors.seal, lineHeight: 1 };
+const CITE: React.CSSProperties = { fontFamily: fonts.sans, fontWeight: 600, fontSize: 30, color: colors.muted, marginLeft: 16 };
+const RELATION: React.CSSProperties = { fontFamily: fonts.sans, fontWeight: 600, fontSize: 38, lineHeight: 1.45, color: colors.ink800 };
+
+const DemoTag: React.FC<{ show: number }> = ({ show }) => (
+  <div
+    style={{
+      position: "absolute",
+      top: 18,
+      right: 22,
+      padding: "4px 18px 8px",
+      borderRadius: 999,
+      backgroundColor: colors.brass,
+      color: colors.ink950,
+      fontFamily: fonts.sans,
+      fontWeight: 700,
+      fontSize: 28,
+      opacity: show,
+      scale: interpolate(show, [0, 1], [0.8, 1]),
+    }}
+  >
+    उदाहरण
   </div>
 );
 
@@ -130,6 +173,20 @@ const Card: React.FC<{ top: number; style?: React.CSSProperties; children: React
   </div>
 );
 
+const FIELD2_HEIGHT = 236;
+
+// When each demo value is typed, from the narration.
+export const demoTyping = (c: CueFrames) => {
+  const numberAt = Math.round((c.fieldNumber.start + c.fieldNumber.end) / 2); // on "नम्बर"
+  return {
+    numberAt,
+    citeStart: numberAt + 4,
+    citeEnd: c.fieldOwnWords.start - 4,
+    relStart: c.ownWordsSentence.start + 6,
+    relEnd: c.ownWordsSentence.end,
+  };
+};
+
 // Scenes 2, 3 and 5: the student's note.
 export const StoryNote: React.FC<{ cues: CueFrames }> = ({ cues }) => {
   const f = useCurrentFrame();
@@ -141,6 +198,8 @@ export const StoryNote: React.FC<{ cues: CueFrames }> = ({ cues }) => {
   const field2 = progress(f, cues.fieldOwnWords.start - 2, 14);
   const exit = progress(f, cues.finalQuestion.start - 2, 8, easeInOut);
   const back = f >= cues.twoThings.start ? progress(f, cues.twoThings.start, 10) : 1;
+  const t = demoTyping(cues);
+  const tag = progress(f, t.numberAt - 6, 10);
 
   // Camera drifts toward the empty paragraph field on "तर त्यो लाइन कहाँ छ?".
   const cam = progress(f, cues.whereLine.start - 2, 16, easeInOut) * (1 - progress(f, cues.prep.start - 2, 14, easeInOut));
@@ -154,10 +213,11 @@ export const StoryNote: React.FC<{ cues: CueFrames }> = ({ cues }) => {
         translate: `0px ${(1 - enter) * 140 + exit * 40 + cam * 70}px`,
         scale: (1 + 0.12 * cam) * interpolate(back, [0, 1], [1.03, 1]),
         // Centre of the empty "प्रकरण नं." line while the "मेरो तर्क" row is still closed.
-        transformOrigin: "700px 654px",
+        transformOrigin: "700px 634px",
       }}
     >
-      <Card top={420}>
+      <Card top={400}>
+        <DemoTag show={tag} />
         <Row height={112} open={1} dim={field1}>
           <div style={{ display: "flex", alignItems: "flex-end", height: "100%", padding: "0 20px 24px" }}>
             <span style={LABEL}>फैसलाको नाम</span>
@@ -182,17 +242,32 @@ export const StoryNote: React.FC<{ cues: CueFrames }> = ({ cues }) => {
           </div>
         </Row>
         <Row height={120} open={1}>
-          <Field label="प्रकरण नं." highlight={field1} cursor={cursorOn} />
+          <Field
+            label="प्रकरण नं."
+            highlight={field1}
+            cursor={cursorOn}
+            inline={
+              <>
+                <TypeOn text={DEMO.paragraph} frame={f} start={t.numberAt} end={t.numberAt} caretColor={colors.seal} style={VALUE} />
+                <TypeOn text={`(${DEMO.citation})`} frame={f} start={t.citeStart} end={t.citeEnd} caretColor={colors.muted} style={CITE} />
+              </>
+            }
+          />
         </Row>
-        <Row height={120} open={field2} rule={false}>
-          <Field label="मेरो तर्कसँग सम्बन्ध" highlight={field2} />
+        <Row height={FIELD2_HEIGHT} open={field2} rule={false}>
+          <Field
+            label="मेरो तर्कसँग सम्बन्ध"
+            highlight={field2}
+            below={<TypeOn text={DEMO.relation} frame={f} start={t.relStart} end={t.relEnd} caretColor={colors.ink800} style={RELATION} />}
+          />
         </Row>
       </Card>
     </AbsoluteFill>
   );
 };
 
-// Ending: the same note, showing only the two fields to copy.
+// Ending: the same note with the two filled demo fields (the student answers from it).
+export const FIELDS_NOTE_TOP = 510;
 export const FieldsNote: React.FC<{ cues: CueFrames }> = ({ cues }) => {
   const f = useCurrentFrame();
   const enter = progress(f, cues.lookAtNote.start + 2, 16);
@@ -204,12 +279,22 @@ export const FieldsNote: React.FC<{ cues: CueFrames }> = ({ cues }) => {
         scale: interpolate(enter, [0, 1], [0.96, 1]),
       }}
     >
-      <Card top={590}>
+      <Card top={FIELDS_NOTE_TOP}>
+        <DemoTag show={1} />
         <Row height={120} open={1}>
-          <Field label="प्रकरण नं." highlight={1} />
+          <Field
+            label="प्रकरण नं."
+            highlight={1}
+            inline={
+              <>
+                <span style={VALUE}>{DEMO.paragraph}</span>
+                <span style={CITE}>({DEMO.citation})</span>
+              </>
+            }
+          />
         </Row>
-        <Row height={120} open={1} rule={false}>
-          <Field label="मेरो तर्कसँग सम्बन्ध" highlight={1} />
+        <Row height={FIELD2_HEIGHT} open={1} rule={false}>
+          <Field label="मेरो तर्कसँग सम्बन्ध" highlight={1} below={<span style={RELATION}>{DEMO.relation}</span>} />
         </Row>
       </Card>
     </AbsoluteFill>

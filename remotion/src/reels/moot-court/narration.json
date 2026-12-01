@@ -97,6 +97,10 @@
       "phrase": "प्रकरण नम्बर।",
       "occurrence": 1
     },
+    "ownWordsSentence": {
+      "phrase": "अनि आफ्नै शब्दमा, त्यो प्रकरणले तपाईंको तर्कलाई कसरी आधार दिन्छ।",
+      "occurrence": 1
+    },
     "fieldOwnWords": {
       "phrase": "आफ्नै शब्दमा,",
       "occurrence": 1
@@ -161,5 +165,12 @@
     "तपाईंको तर्कलाई फैसलाको कुन प्रकरणले आधार दिन्छ? (shown as the opening typography)",
     "प्रकरण नम्बर। (shown as the first note field)",
     "“कुन प्रकरण?” (shown as the ending typography)"
-  ]
+  ],
+  "demoNote": {
+    "source": "https://nkp.gov.np/full_detail/409 (ने.का.प. २०७०, नि.नं. ८९६४, अंश दर्ता), headnote ends '(प्रकरण नं.६)'. Checked 2026-12-01.",
+    "paragraph": "६",
+    "citation": "ने.का.प. २०७०, नि.नं. ८९६४",
+    "relation": "जग्गा घटीबढी भएकै कारणले मात्र अंशबण्डा रीतपूर्वक भएन भन्न मिल्दैन।",
+    "relationNote": "Plain-words paraphrase of the official headnote: 'जग्गा घटीबढी भएको भन्ने कारणले मात्र रीतपूर्वकको अंशबण्डा भएको छैन भन्न मिल्ने अवस्थाको विद्यमानता नदेखिने'."
+  }
 }
