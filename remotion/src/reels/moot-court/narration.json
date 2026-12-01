@@ -25,7 +25,8 @@
   "cues": {
     "question": {
       "phrase": "तपाईंको तर्कलाई फैसलाको कुन प्रकरणले आधार दिन्छ?",
-      "occurrence": 1
+      "occurrence": 1,
+      "words": true
     },
     "kunPrakaranle": {
       "phrase": "कुन प्रकरणले",
@@ -55,6 +56,10 @@
       "phrase": "एक वाक्यमा",
       "occurrence": 1
     },
+    "example": {
+      "phrase": "अंशबण्डाबारे",
+      "occurrence": 1
+    },
     "demo": {
       "phrase": "अब हेलो वकिलको",
       "occurrence": 1
@@ -65,10 +70,23 @@
     },
     "typeWord": {
       "phrase": "‘अंशबण्डा’",
+      "occurrence": 1,
+      "chars": true
+    },
+    "typeCommand": {
+      "phrase": "टाइप गर्नुहोस्।",
       "occurrence": 1
     },
     "readJudgment": {
       "phrase": "फैसला पढ्दा",
+      "occurrence": 1
+    },
+    "matching": {
+      "phrase": "आफ्नो तर्कसँग मिल्ने",
+      "occurrence": 1
+    },
+    "found": {
+      "phrase": "प्रकरण भेट्नुभयो भने",
       "occurrence": 1
     },
     "twoThings": {

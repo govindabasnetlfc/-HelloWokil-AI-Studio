@@ -140,7 +140,7 @@ export const StoryNote: React.FC<{ cues: CueFrames }> = ({ cues }) => {
   const field1 = progress(f, cues.fieldNumber.start - 2, 12);
   const field2 = progress(f, cues.fieldOwnWords.start - 2, 14);
   const exit = progress(f, cues.finalQuestion.start - 2, 8, easeInOut);
-  const back = f >= cues.readJudgment.start ? progress(f, cues.readJudgment.start, 10) : 1;
+  const back = f >= cues.twoThings.start ? progress(f, cues.twoThings.start, 10) : 1;
 
   // Camera drifts toward the empty paragraph field on "तर त्यो लाइन कहाँ छ?".
   const cam = progress(f, cues.whereLine.start - 2, 16, easeInOut) * (1 - progress(f, cues.prep.start - 2, 14, easeInOut));

@@ -68,4 +68,9 @@ npm run narration -- <slug> generate --yes --allow-free-plan   # only after voic
 npm run render:reel -- <slug>
 ```
 
+Building blocks already in the project: `components/LogoBadge.tsx` (top-right logo),
+`components/KaraokeCaptions.tsx` (glass captions, words type on with the voice),
+`components/SfxTrack.tsx` + `scripts/make-sfx.sh` (sound), `brand.ts` (`glass` style),
+and the moot-court reel's `ResultsScene.tsx` (real result cards with exact highlights).
+
 See `remotion/src/reels/README.md` for the reel folder layout and timing.

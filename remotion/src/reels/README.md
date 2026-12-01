@@ -28,3 +28,9 @@ to requests to api.elevenlabs.io. Elsewhere, set `ELEVENLABS_API_KEY` in the she
 
 Real HelloWokil footage: `scripts/capture-homepage-typing.cjs <word> <outDir>` captures the
 signed-out homepage on a phone while typing into the search box (never submitted).
+`scripts/capture-homepage-search.cjs <word> <outDir> [phrase ...]` runs a real signed-out search,
+saves each result as its own PNG and records the exact position of phrases to highlight.
+
+Sound effects: `bash scripts/make-sfx.sh` makes `public/sfx/*.wav` with ffmpeg (no downloads).
+Reels place them with `components/SfxTrack.tsx`. To check them on their own, render with
+`--props='{"muteVoice":true}' --codec=wav`.

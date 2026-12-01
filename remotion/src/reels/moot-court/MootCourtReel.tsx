@@ -1,12 +1,16 @@
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, type CalculateMetadataFunction } from "remotion";
-import { colors, easeOut, heroGradient, useBrandFonts } from "../../brand";
-import { PhraseCaptions } from "../../components/PhraseCaptions";
-import { loadNarrationTiming, type NarrationSpec, type ResolvedTiming } from "../narration-timing";
-import { HomepageDemo } from "./HomepageDemo";
+import { AbsoluteFill, staticFile, useCurrentFrame, type CalculateMetadataFunction } from "remotion";
+import { heroGradient, useBrandFonts } from "../../brand";
+import { KaraokeCaptions } from "../../components/KaraokeCaptions";
+import { LogoBadge } from "../../components/LogoBadge";
+import { SfxTrack, type SfxCue } from "../../components/SfxTrack";
+import { loadNarrationTiming, type CueFrames, type NarrationSpec, type ResolvedTiming } from "../narration-timing";
+import { EndCard, ExampleChip, GlowRing } from "./Accents";
+import { demoMoments, HomepageDemo } from "./HomepageDemo";
 import narrationJson from "./narration.json";
 import { FieldsNote, StoryNote } from "./PracticeNote";
 import { EndingQuestion, OpeningQuestion } from "./QuestionTypography";
+import { ResultsScene, resultsMoments } from "./ResultsScene";
 
 // Moot court reel (1080x1920, 30 fps). All scene timing comes from the narration:
 // ElevenLabs timestamps when public/narration/moot-court/ has matching audio,
@@ -14,57 +18,76 @@ import { EndingQuestion, OpeningQuestion } from "./QuestionTypography";
 const narration = narrationJson as NarrationSpec;
 const END_HOLD_SEC = 2;
 
-export type MootCourtProps = { timing: ResolvedTiming };
+// muteVoice: for checking the sound effects on their own (not used in normal renders).
+export type MootCourtProps = { timing: ResolvedTiming; muteVoice?: boolean };
 
-export const calculateMootCourtMetadata: CalculateMetadataFunction<MootCourtProps> = async () => {
+export const calculateMootCourtMetadata: CalculateMetadataFunction<MootCourtProps> = async ({ props }) => {
   const fps = 30;
   const t = await loadNarrationTiming(narration, fps, staticFile);
   console.log(`[MootCourtReel] ${t.note}`);
   const end = Math.max(t.speechEndSec, t.audioDurationSec) + END_HOLD_SEC;
-  return { fps, durationInFrames: Math.ceil(end * fps), props: { timing: t } };
+  return { fps, durationInFrames: Math.ceil(end * fps), props: { ...props, timing: t } };
 };
 
-const EndLogo: React.FC<{ start: number }> = ({ start }) => {
-  const f = useCurrentFrame();
-  const p = interpolate(f, [start, start + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: easeOut });
-  return (
-    <AbsoluteFill style={{ alignItems: "center" }}>
-      <div
-        style={{
-          position: "absolute",
-          top: 1060,
-          padding: "22px 36px",
-          borderRadius: 24,
-          backgroundColor: colors.cardWarm,
-          boxShadow: "0 28px 60px -24px rgba(4,10,24,.6)",
-          opacity: p,
-          translate: `0px ${(1 - p) * 30}px`,
-        }}
-      >
-        <Img name="HelloWokil logo" src={staticFile("brand/hello-wokil.png")} style={{ display: "block", width: 330 }} />
-      </div>
-    </AbsoluteFill>
-  );
+// Sound effects under the voice (levels: voice averages about -23 dB; these peak far below it).
+const sfxFor = (c: CueFrames): SfxCue[] => {
+  const { focusAt, keys, submitAt } = demoMoments(c);
+  const { basisAt, factAt } = resultsMoments(c);
+  const w = c.whereLine.start;
+  return [
+    { at: c.kunPrakaranle.start - 1, sfx: "pop", volume: 0.22 },
+    { at: c.caseName.start - 4, sfx: "whoosh", volume: 0.35 },
+    { at: w + 4, sfx: "tick", volume: 0.16 },
+    { at: w + 21, sfx: "tick", volume: 0.16 },
+    { at: c.myArgument.start - 2, sfx: "pop", volume: 0.14 },
+    { at: c.oneSentence.start + 2, sfx: "scribble", volume: 0.2 },
+    { at: c.example.start - 1, sfx: "pop", volume: 0.18 },
+    { at: c.demo.start - 2, sfx: "whoosh", volume: 0.4 },
+    { at: c.search.start - 3, sfx: "swoosh", volume: 0.3 },
+    { at: focusAt, sfx: "click", volume: 0.22 },
+    ...keys.map((k) => ({ at: k, sfx: "tick" as const, volume: 0.14 })),
+    { at: submitAt, sfx: "click", volume: 0.25 },
+    { at: submitAt + 4, sfx: "chime", volume: 0.15 },
+    { at: submitAt + 6, sfx: "swoosh", volume: 0.2 },
+    { at: submitAt + 12, sfx: "swoosh", volume: 0.18 },
+    { at: submitAt + 18, sfx: "swoosh", volume: 0.16 },
+    { at: basisAt, sfx: "pop", volume: 0.2 },
+    { at: factAt, sfx: "pop", volume: 0.2 },
+    { at: c.twoThings.start - 4, sfx: "whoosh", volume: 0.32 },
+    { at: c.fieldNumber.start - 2, sfx: "pop", volume: 0.16 },
+    { at: c.fieldOwnWords.start - 2, sfx: "pop", volume: 0.16 },
+    { at: c.finalQuestion.start - 2, sfx: "whoosh", volume: 0.3 },
+    { at: c.lookAtNote.start + 2, sfx: "swoosh", volume: 0.25 },
+    { at: c.answer.end + 4, sfx: "chime", volume: 0.14 },
+  ];
 };
 
-export const MootCourtReel: React.FC<MootCourtProps> = ({ timing }) => {
+export const MootCourtReel: React.FC<MootCourtProps> = ({ timing, muteVoice }) => {
   useBrandFonts();
   const f = useCurrentFrame();
   const c = timing.cues;
+  const { submitAt } = demoMoments(c);
 
-  const inStory = (f >= c.caseName.start - 2 && f < c.demo.start) || (f >= c.readJudgment.start && f < c.finalQuestion.start + 8);
-  const inDemo = f >= c.demo.start && f < c.readJudgment.start;
+  const inStory = (f >= c.caseName.start - 2 && f < c.demo.start) || (f >= c.twoThings.start - 4 && f < c.finalQuestion.start + 8);
+  const inDemo = f >= c.demo.start && f < c.twoThings.start;
+  const inResults = f >= submitAt && f < c.twoThings.start + 4;
 
   return (
     <AbsoluteFill style={{ background: heroGradient }}>
-      {timing.audio ? <Audio name="Narration" src={timing.audio} /> : null}
+      {timing.audio && !muteVoice ? <Audio name="Narration" src={timing.audio} /> : null}
+      <SfxTrack cues={sfxFor(c)} />
       {f < c.caseName.start + 12 ? <OpeningQuestion cues={c} /> : null}
       {inStory ? <StoryNote cues={c} /> : null}
+      {f >= c.example.start - 2 && f < c.demo.start ? <ExampleChip at={c.example.start} until={c.demo.start} /> : null}
       {inDemo ? <HomepageDemo cues={c} /> : null}
+      {inResults ? <ResultsScene cues={c} /> : null}
       {f >= c.finalQuestion.start - 2 ? <EndingQuestion cues={c} /> : null}
       {f >= c.lookAtNote.start ? <FieldsNote cues={c} /> : null}
-      {f >= c.answer.end + 4 ? <EndLogo start={c.answer.end + 4} /> : null}
-      <PhraseCaptions captions={timing.captions} />
+      {f >= c.answer.end + 4 ? <EndCard at={c.answer.end + 4} /> : null}
+      <GlowRing at={c.demo.start} />
+      <GlowRing at={c.finalQuestion.start - 2} />
+      <KaraokeCaptions captions={timing.captions} />
+      <LogoBadge />
     </AbsoluteFill>
   );
 };

@@ -56,18 +56,40 @@ const BigPhrase: React.FC<{ text: string; size: number; weight: number; color: s
   </span>
 );
 
+// A word that is faintly visible from the start and lights up when it is spoken.
+const LitWord: React.FC<{ text: string; at: number; frame: number; always?: boolean }> = ({ text, at, frame, always }) => {
+  const lit = always ? 1 : progress(frame, at - 1, 6);
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        opacity: 0.24 + 0.76 * lit,
+        translate: `0px ${(1 - lit) * 8}px`,
+        filter: `blur(${(1 - lit) * 1.5}px)`,
+      }}
+    >
+      {text}
+    </span>
+  );
+};
+
 export const OpeningQuestion: React.FC<{ cues: CueFrames }> = ({ cues }) => {
   const frame = useCurrentFrame();
   const grow = progress(frame, cues.kunPrakaranle.start - 2, 12);
   const underline = progress(frame, cues.kunPrakaranle.start + 8, 14);
   const exit = progress(frame, cues.caseName.start - 2, 10, easeInOut);
+  // Words of the spoken question: तपाईंको तर्कलाई फैसलाको | कुन प्रकरणले | आधार दिन्छ?
+  const w = cues.question.words ?? [];
+  const word = (i: number, always = false) => (
+    <LitWord text={w[i]?.text ?? ""} at={w[i]?.start ?? 0} frame={frame} always={always} />
+  );
 
   return (
     <AbsoluteFill style={{ opacity: 1 - exit, translate: `0px ${-50 * exit}px` }}>
       <Line y={interpolate(grow, [0, 1], [630, 556])} style={{ fontSize: 64, fontWeight: 600, color: colors.onInk }}>
-        तपाईंको तर्कलाई फैसलाको
+        {word(0, true)} {word(1, true)} {word(2)}
       </Line>
-      <Line y={interpolate(grow, [0, 1], [720, BIG_Y])}>
+      <Line y={interpolate(grow, [0, 1], [720, BIG_Y])} style={{ opacity: 0.24 + 0.76 * grow }}>
         <BigPhrase
           text="कुन प्रकरणले"
           size={interpolate(grow, [0, 1], [64, BIG_SIZE])}
@@ -77,7 +99,7 @@ export const OpeningQuestion: React.FC<{ cues: CueFrames }> = ({ cues }) => {
         />
       </Line>
       <Line y={interpolate(grow, [0, 1], [810, 984])} style={{ fontSize: 64, fontWeight: 600, color: colors.onInk }}>
-        आधार दिन्छ?
+        {word(5)} {word(6)}
       </Line>
     </AbsoluteFill>
   );

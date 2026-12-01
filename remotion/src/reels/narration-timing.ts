@@ -1,5 +1,3 @@
-import type { Caption } from "@remotion/captions";
-
 // Shared narration timing for reels.
 //
 // A reel's narration.json holds the exact script, the ElevenLabs voice/model and
@@ -13,7 +11,8 @@ export type Alignment = {
   character_end_times_seconds: number[];
 };
 
-export type PhraseRef = { phrase: string; occurrence?: number };
+// words: also time each word of the phrase. chars: also time each character (code point).
+export type PhraseRef = { phrase: string; occurrence?: number; words?: boolean; chars?: boolean };
 
 export type NarrationSpec = {
   slug: string;
@@ -32,13 +31,24 @@ export type NarrationSpec = {
   captions: { say: string; show?: string; occurrence?: number }[];
 };
 
-export type CueFrames = Record<string, { start: number; end: number }>;
+export type TimedWord = { text: string; start: number; end: number }; // frames
+export type Cue = { start: number; end: number; words?: TimedWord[]; chars?: number[] }; // frames
+export type CueFrames = Record<string, Cue>;
+
+// One caption page (at most two lines). words is null when the shown text differs from
+// what is said (for example "HelloWokil" shown for spoken "हेलो वकिल").
+export type TimedCaption = {
+  text: string;
+  startMs: number;
+  endMs: number;
+  words: { text: string; startMs: number; endMs: number }[] | null;
+};
 
 export type ResolvedTiming = {
   source: "audio" | "estimate";
   audio: string | null;
   cues: CueFrames;
-  captions: Caption[];
+  captions: TimedCaption[];
   speechEndSec: number;
 };
 
@@ -85,9 +95,8 @@ export const estimateAlignment = (text: string): Alignment => {
   };
 };
 
-// Seconds for a phrase, matched on the full phrase and its occurrence so that
-// repeated words ("अंशबण्डा", "कुन प्रकरण") land on the right spoken instance.
-export const phraseTime = (a: Alignment, ref: PhraseRef) => {
+// Index helpers over the alignment's joined text.
+const indexAlignment = (a: Alignment) => {
   const joined = a.characters.join("");
   const offsets: number[] = [];
   let o = 0;
@@ -96,10 +105,23 @@ export const phraseTime = (a: Alignment, ref: PhraseRef) => {
     o += c.length;
   }
   const entryAt = (strIndex: number) => {
-    let k = 0;
-    while (k + 1 < offsets.length && offsets[k + 1] <= strIndex) k++;
-    return k;
+    let lo = 0;
+    let hi = offsets.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (offsets[mid] <= strIndex) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo;
   };
+  const span = (from: number, length: number) => ({
+    start: a.character_start_times_seconds[entryAt(from)],
+    end: a.character_end_times_seconds[entryAt(from + length - 1)],
+  });
+  return { joined, entryAt, span };
+};
+
+const findPhrase = (joined: string, ref: PhraseRef) => {
   let idx = -1;
   for (let i = 0; i < (ref.occurrence ?? 1); i++) {
     idx = joined.indexOf(ref.phrase, idx + 1);
@@ -107,12 +129,41 @@ export const phraseTime = (a: Alignment, ref: PhraseRef) => {
       throw new Error(`Narration phrase not found: "${ref.phrase}" (occurrence ${ref.occurrence ?? 1})`);
     }
   }
-  const first = entryAt(idx);
-  const last = entryAt(idx + ref.phrase.length - 1);
-  return {
-    start: a.character_start_times_seconds[first],
-    end: a.character_end_times_seconds[last],
-  };
+  return idx;
+};
+
+// Seconds for a phrase, matched on the full phrase and its occurrence so that
+// repeated words ("अंशबण्डा", "कुन प्रकरण") land on the right spoken instance.
+export const phraseTime = (a: Alignment, ref: PhraseRef) => {
+  const { joined, span } = indexAlignment(a);
+  return span(findPhrase(joined, ref), ref.phrase.length);
+};
+
+// Each space-separated word of the phrase, in seconds.
+const phraseWords = (a: Alignment, ref: PhraseRef) => {
+  const { joined, span } = indexAlignment(a);
+  const at = findPhrase(joined, ref);
+  const out: { text: string; start: number; end: number }[] = [];
+  let pos = 0;
+  for (const w of ref.phrase.split(/\s+/).filter(Boolean)) {
+    const i = ref.phrase.indexOf(w, pos);
+    out.push({ text: w, ...span(at + i, w.length) });
+    pos = i + w.length;
+  }
+  return out;
+};
+
+// Start time of each code point of the phrase, in seconds.
+const phraseChars = (a: Alignment, ref: PhraseRef) => {
+  const { joined, span } = indexAlignment(a);
+  const at = findPhrase(joined, ref);
+  const out: number[] = [];
+  let i = 0;
+  for (const ch of Array.from(ref.phrase)) {
+    out.push(span(at + i, ch.length).start);
+    i += ch.length;
+  }
+  return out;
 };
 
 export const resolveTiming = (
@@ -122,25 +173,30 @@ export const resolveTiming = (
   source: "audio" | "estimate",
   audio: string | null,
 ): ResolvedTiming => {
+  const f = (s: number) => Math.round(s * fps);
   const cues: CueFrames = {};
   for (const [id, ref] of Object.entries(n.cues)) {
     const t = phraseTime(a, ref);
-    cues[id] = { start: Math.round(t.start * fps), end: Math.round(t.end * fps) };
+    const cue: Cue = { start: f(t.start), end: f(t.end) };
+    if (ref.words) cue.words = phraseWords(a, ref).map((w) => ({ text: w.text, start: f(w.start), end: f(w.end) }));
+    if (ref.chars) cue.chars = phraseChars(a, ref).map(f);
+    cues[id] = cue;
   }
-  const spans = n.captions.map((c) => ({
-    text: c.show ?? c.say,
-    ...phraseTime(a, { phrase: c.say, occurrence: c.occurrence }),
-  }));
-  const captions: Caption[] = spans.map((s, i) => {
+
+  const spans = n.captions.map((c) => {
+    const ref = { phrase: c.say, occurrence: c.occurrence };
+    return { text: c.show ?? c.say, ...phraseTime(a, ref), words: c.show ? null : phraseWords(a, ref) };
+  });
+  const ms = (s: number) => Math.round(s * 1000);
+  const captions: TimedCaption[] = spans.map((s, i) => {
     const next = spans[i + 1];
     // Hold a little after the phrase ends, but never into the next caption.
     const end = Math.min(s.end + 0.35, next ? next.start - 0.05 : s.end + 0.6);
     return {
       text: s.text,
-      startMs: Math.round(s.start * 1000),
-      endMs: Math.round(Math.max(end, s.end) * 1000),
-      timestampMs: Math.round(s.start * 1000),
-      confidence: null,
+      startMs: ms(s.start),
+      endMs: ms(Math.max(end, s.end)),
+      words: s.words ? s.words.map((w) => ({ text: w.text, startMs: ms(w.start), endMs: ms(w.end) })) : null,
     };
   });
   const speechEndSec = Math.max(...a.character_end_times_seconds);

@@ -1,3 +1,4 @@
+import type React from "react";
 import { useEffect, useState } from "react";
 import { Easing, staticFile, useDelayRender } from "remotion";
 
@@ -29,6 +30,15 @@ export const heroGradient =
 export const fonts = {
   serif: '"Noto Serif Devanagari", serif',
   sans: '"Noto Sans Devanagari", sans-serif',
+};
+
+// Frosted glass (see the hellowokil-reel-style skill).
+export const glass: React.CSSProperties = {
+  backgroundColor: "rgba(255, 255, 255, 0.10)",
+  backdropFilter: "blur(22px) saturate(140%)",
+  border: "1px solid rgba(255, 255, 255, 0.22)",
+  boxShadow: "0 24px 60px -20px rgba(4, 10, 24, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18)",
+  borderRadius: 28,
 };
 
 export const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
