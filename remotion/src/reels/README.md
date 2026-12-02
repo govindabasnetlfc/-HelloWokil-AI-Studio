@@ -22,6 +22,9 @@ npm run render:reel -- <slug>               # 1080x1920, 30 fps, H.264 MP4 in ..
 Optional `pauses` in `narration.json` (`[{ "after": "<phrase>", "gapSec": 0.7 }]`) add silence after a
 phrase, inside the real gap in the voice; the ElevenLabs audio is kept as `audio-raw.mp3`, the voice is never
 sped up, and later timestamps shift with it. Changing only the pauses re-applies them for free.
+`post` tightens pacing the same way: `{ "maxGapSec": 0.26, "holds": [{ "after": "<question>", "sec": 0.5 }], "tempo": 1.08 }`
+shortens long silences, keeps a set beat after chosen phrases, and (only if asked for a faster read and the
+model ignores `voice.settings.speed`) speeds the voice up with ffmpeg rubberband, pitch kept.
 
 `generate` reuses saved audio when nothing changed, and refuses on the ElevenLabs Free plan
 (no commercial licence) unless `--allow-free-plan` is passed for an internal test.
@@ -56,10 +59,10 @@ npx remotion render LogoStingAlpha ../exports/logo-sting-alpha.webm --codec=vp9 
 
 ## Constitution reel (`constitution-rights`)
 
-`ConstitutionReel.tsx`: "प्रत्येक व्यक्ति" vs "प्रत्येक नागरिक" (Articles 20(1) and 27). The official PDF pages
+`ConstitutionReel.tsx`: "प्रत्येक व्यक्ति" vs "प्रत्येक नागरिक" (examples from Articles 29(1) and 27, then 20(1) and 27). The official PDF pages
 and the measured word boxes for the highlights are in `public/reels/constitution-rights/source/`
 (`source.json`). Cover still without captions:
 
 ```bash
-npx remotion still ConstitutionReel ../exports/constitution-rights-cover.png --frame=180 --props='{"cover":true}'
+npx remotion still ConstitutionReel ../exports/constitution-rights-cover.png --frame=200 --props='{"cover":true}'
 ```
