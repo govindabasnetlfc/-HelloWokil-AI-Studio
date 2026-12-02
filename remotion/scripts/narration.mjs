@@ -62,13 +62,22 @@ const checkPhrases = () => {
   for (const [id, c] of Object.entries(n.cues)) if (!find(c.phrase, c.occurrence)) missing.push(`cue ${id}: ${c.phrase}`);
   for (const c of n.captions) if (!find(c.say, c.occurrence)) missing.push(`caption: ${c.say}`);
   for (const p of n.pauses ?? []) if (!find(p.after, p.occurrence)) missing.push(`pause after: ${p.after}`);
+  for (const h of n.post?.holds ?? []) if (!find(h.after, h.occurrence)) missing.push(`hold after: ${h.after}`);
   return missing;
 };
 
+// Post-processing of the saved ElevenLabs audio (no new request, the voice is never sped up here):
+//   "pauses": [{ after, occurrence?, gapSec }]  add gapSec of silence after a phrase.
+//   "post": { maxGapSec, holds: [{ after, occurrence?, sec }] }  shorten every silence longer than
+//      maxGapSec to maxGapSec (tighter pacing), except the silence right after each "holds" phrase,
+//      which is set to exactly `sec` (for example a short beat after a question).
+//      Optional "tempo" (e.g. 1.08) then speeds the whole voice up with ffmpeg rubberband, which keeps
+//      the pitch; use it only when the owner asks for a faster read and the model ignores `speed`.
 const pauses = n.pauses ?? [];
-const pausesKey = pauses.length ? JSON.stringify(pauses.map((p) => [p.after, p.occurrence ?? 1, p.gapSec])) : null;
-const rawAudio = pauses.length ? "audio-raw.mp3" : "audio.mp3";
-const rawAlignment = pauses.length ? "alignment-raw.json" : "alignment.json";
+const post = n.post ?? null;
+const pausesKey = pauses.length || post ? JSON.stringify([pauses.map((p) => [p.after, p.occurrence ?? 1, p.gapSec]), post]) : null;
+const rawAudio = pausesKey ? "audio-raw.mp3" : "audio.mp3";
+const rawAlignment = pausesKey ? "alignment-raw.json" : "alignment.json";
 
 const cached = () => {
   try {
@@ -81,61 +90,124 @@ const cached = () => {
 const probeDuration = (file) =>
   Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString().trim());
 
-// Adds the pauses to audio-raw.mp3 / alignment-raw.json -> audio.mp3 / alignment.json.
+// Silent stretches of a file (ffmpeg silencedetect prints them to stderr).
+const silencesOf = (file) => {
+  const sd = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-af", "silencedetect=noise=-40dB:d=0.08", "-f", "null", "-"], { encoding: "utf8" });
+  const gaps = [];
+  for (const m of sd.stderr.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)) gaps.push([Number(m[1]), Number(m[2])]);
+  return gaps;
+};
+
+// audio-raw.mp3 / alignment-raw.json -> audio.mp3 / alignment.json with the pauses and post edits.
 const applyPauses = (meta) => {
   const rawFile = path.join(outDir, meta.rawAudioFile);
   const raw = JSON.parse(fs.readFileSync(path.join(outDir, "alignment-raw.json"), "utf8"));
   const chars = raw.alignment.characters;
   const text = chars.join("");
-  // ffmpeg prints silencedetect to stderr.
-  const sd = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", rawFile, "-af", "silencedetect=noise=-40dB:d=0.08", "-f", "null", "-"], { encoding: "utf8" });
-  const gaps = [];
-  for (const m of sd.stderr.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)) gaps.push([Number(m[1]), Number(m[2])]);
+  const duration = probeDuration(rawFile);
+  const gaps = silencesOf(rawFile);
 
-  const points = pauses.map((p) => {
+  // The real silence after a phrase: [end of its last character, start of the next word].
+  const after = (phrase, occurrence = 1) => {
     let i = -1;
-    for (let k = 0; k < (p.occurrence ?? 1); k++) { i = text.indexOf(p.after, i + 1); if (i < 0) throw new Error(`Pause phrase not in the audio alignment: ${p.after}`); }
-    const last = i + p.after.length - 1;
+    for (let k = 0; k < occurrence; k++) { i = text.indexOf(phrase, i + 1); if (i < 0) throw new Error(`Phrase not in the audio alignment: ${phrase}`); }
+    const last = i + phrase.length - 1;
     let next = last + 1;
     while (next < chars.length && /\s/.test(chars[next])) next++;
     const end = raw.alignment.character_end_times_seconds[last];
     const nextStart = next < chars.length ? raw.alignment.character_start_times_seconds[next] : end;
-    // The real silence overlapping [end - 0.25, nextStart + 0.25]; fall back to the timestamp midpoint.
     const g = gaps.find(([a, b]) => b > end - 0.25 && a < nextStart + 0.25);
-    const at = g ? (Math.max(g[0], end - 0.25) + Math.min(g[1], nextStart + 0.25)) / 2 : (end + nextStart) / 2;
-    return { after: p.after, occurrence: p.occurrence ?? 1, gapSec: p.gapSec, atSec: Number(at.toFixed(3)), naturalGapSec: Number((nextStart - end).toFixed(3)) };
-  }).sort((a, b) => a.atSec - b.atSec);
+    return { end, nextStart, gap: g ?? null };
+  };
 
-  // ffmpeg: cut the raw audio at each point and put silence in between (no speed change).
-  const parts = [];
+  // edits: { at, insert } adds silence at `at`; { from, to } removes that stretch of silence.
+  const edits = [];
+  const log = [];
+  for (const p of pauses) {
+    const { end, nextStart, gap } = after(p.after, p.occurrence);
+    const at = gap ? (Math.max(gap[0], end - 0.25) + Math.min(gap[1], nextStart + 0.25)) / 2 : (end + nextStart) / 2;
+    edits.push({ at, insert: p.gapSec });
+    log.push(`Pause: +${p.gapSec}s after "${p.after}"`);
+  }
+  if (post) {
+    const held = new Map();
+    for (const h of post.holds ?? []) {
+      const { gap } = after(h.after, h.occurrence);
+      if (gap) held.set(gap, h);
+      else log.push(`Hold: no silence found after "${h.after}"`);
+    }
+    for (const g of gaps) {
+      const [a, b] = g;
+      if (a <= 0.01 || b >= duration - 0.01) continue; // leading / trailing silence
+      const len = b - a;
+      const h = held.get(g);
+      const target = h ? h.sec : post.maxGapSec;
+      if (h && len < target) edits.push({ at: (a + b) / 2, insert: target - len });
+      else if (len > target) edits.push({ from: a + target / 2, to: b - target / 2 });
+      if (h) log.push(`Hold: ${len.toFixed(2)}s -> ${target}s after "${h.after}"`);
+    }
+  }
+  edits.sort((x, y) => (x.at ?? x.from) - (y.at ?? y.from));
+
+  // ffmpeg: keep the speech, drop the cut silences, add the inserted ones.
   const filters = [];
-  let prev = 0;
-  points.forEach((pt, k) => {
-    filters.push(`[0:a]atrim=start=${prev}:end=${pt.atSec},asetpts=PTS-STARTPTS[a${k}]`);
-    filters.push(`aevalsrc=0:c=mono:s=44100:d=${pt.gapSec}[s${k}]`);
-    parts.push(`[a${k}]`, `[s${k}]`);
-    prev = pt.atSec;
-  });
-  filters.push(`[0:a]atrim=start=${prev},asetpts=PTS-STARTPTS[a${points.length}]`);
-  parts.push(`[a${points.length}]`);
-  filters.push(`${parts.join("")}concat=n=${parts.length}:v=0:a=1,aformat=sample_rates=44100:channel_layouts=mono[out]`);
+  const parts = [];
+  let pos = 0;
+  let k = 0;
+  const keep = (to) => {
+    if (to - pos > 0.0005) {
+      filters.push(`[0:a]atrim=start=${pos.toFixed(4)}:end=${to.toFixed(4)},asetpts=PTS-STARTPTS[a${k}]`);
+      parts.push(`[a${k++}]`);
+    }
+  };
+  for (const e of edits) {
+    if (e.insert != null) {
+      keep(e.at);
+      pos = e.at;
+      filters.push(`aevalsrc=0:c=mono:s=44100:d=${e.insert.toFixed(4)}[a${k}]`);
+      parts.push(`[a${k++}]`);
+    } else {
+      keep(e.from);
+      pos = e.to;
+    }
+  }
+  filters.push(`[0:a]atrim=start=${pos.toFixed(4)},asetpts=PTS-STARTPTS[a${k}]`);
+  parts.push(`[a${k++}]`);
+  const tempo = post?.tempo ?? 1;
+  const stretch = tempo !== 1 ? `,rubberband=tempo=${tempo}:pitchq=quality` : "";
+  filters.push(`${parts.join("")}concat=n=${parts.length}:v=0:a=1${stretch},aformat=sample_rates=44100:channel_layouts=mono[out]`);
   const outFile = path.join(outDir, "audio.mp3");
-  execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", rawFile, "-filter_complex", filters.join(";"), "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", outFile]);
+  const script = path.join(outDir, ".filter.txt");
+  fs.writeFileSync(script, filters.join(";\n"));
+  try {
+    execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", rawFile, "-filter_complex_script", script, "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", outFile]);
+  } finally {
+    fs.rmSync(script, { force: true });
+  }
 
-  const shift = (al) => {
-    if (!al) return al;
-    const moved = (t) => t + points.filter((pt) => t >= pt.atSec).reduce((s, pt) => s + pt.gapSec, 0);
-    return {
+  const moved = (t) => {
+    let d = 0;
+    for (const e of edits) {
+      if (e.insert != null) { if (t >= e.at) d += e.insert; }
+      else if (t >= e.to) d -= e.to - e.from;
+      else if (t > e.from) d -= t - e.from;
+    }
+    return (t + d) / tempo;
+  };
+  const shift = (al) =>
+    al && {
       ...al,
       character_start_times_seconds: al.character_start_times_seconds.map(moved),
       character_end_times_seconds: al.character_end_times_seconds.map(moved),
     };
-  };
   fs.writeFileSync(path.join(outDir, "alignment.json"), JSON.stringify({ alignment: shift(raw.alignment), normalized_alignment: shift(raw.normalized_alignment) }, null, 1));
-  const next = { ...meta, audioFile: "audio.mp3", durationSec: probeDuration(outFile), pausesKey, pauses: points };
+  const removed = edits.filter((e) => e.insert == null).reduce((s, e) => s + e.to - e.from, 0);
+  const added = edits.filter((e) => e.insert != null).reduce((s, e) => s + e.insert, 0);
+  const next = { ...meta, audioFile: "audio.mp3", durationSec: probeDuration(outFile), pausesKey, edits: { removedSec: Number(removed.toFixed(2)), addedSec: Number(added.toFixed(2)), count: edits.length } };
   fs.writeFileSync(path.join(outDir, "meta.json"), JSON.stringify(next, null, 2));
-  for (const pt of points) console.log(`Pause: +${pt.gapSec}s at ${pt.atSec}s after "${pt.after}" (natural gap ${pt.naturalGapSec}s)`);
-  console.log(`Saved public/narration/${n.slug}/audio.mp3 with pauses (${next.durationSec.toFixed(2)} s).`);
+  for (const l of log) console.log(l);
+  console.log(`Silence: -${removed.toFixed(2)}s removed, +${added.toFixed(2)}s added (raw ${duration.toFixed(2)}s)${tempo !== 1 ? `, tempo x${tempo} (pitch kept)` : ""}.`);
+  console.log(`Saved public/narration/${n.slug}/audio.mp3 (${next.durationSec.toFixed(2)} s).`);
   return next;
 };
 
@@ -187,8 +259,13 @@ const main = async () => {
     model_id: v.modelId,
     ...(v.languageCode ? { language_code: v.languageCode } : {}),
     ...(v.seed != null ? { seed: v.seed } : {}),
-    ...(v.settings ? { voice_settings: v.settings } : {}),
   };
+  if (v.settings) {
+    // Start from the voice's own saved settings so only the given fields (e.g. speed) change.
+    const base = await (await api(`/voices/${v.voiceId}/settings`)).json();
+    body.voice_settings = { ...base, ...v.settings };
+    console.log(`Voice settings: ${JSON.stringify(body.voice_settings)}`);
+  }
   console.log("Generating audio and timestamps in one request…");
   const res = await api(`/text-to-speech/${v.voiceId}/with-timestamps?output_format=${v.outputFormat}`, {
     method: "POST",
