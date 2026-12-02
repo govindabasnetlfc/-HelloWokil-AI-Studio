@@ -1,0 +1,27 @@
+{
+  "document": "नेपालको संविधान (unicode, भाद्र २०८१)",
+  "publisher": "नेपाल कानून आयोग",
+  "page": "https://lawcommission.gov.np/content/13437/nepal-s-constitution/",
+  "pdf": "https://giwmscdnone.gov.np/media/pdf_upload/नेपालको स_ंविधान unicode भाद्र २०८१_mtbuyjt.pdf",
+  "checkedOn": "2026-12-02",
+  "render": "pdftoppm -r 300 -gray (PDF pages 10 and 14), 2480 x 3508 px; boxes below are in these pixels",
+  "pages": {
+    "p10": {
+      "file": "constitution-p10.png",
+      "pdfPage": 10,
+      "article": "धारा २०(१)",
+      "text": "२०. न्याय सम्बन्धी हकः (१) कुनै पनि व्यक्तिलाई पक्राउ भएको कारण सहितको सूचना नदिई थुनामा राखिने छैन ।",
+      "articleLines": { "top": 2391, "bottom": 2561 },
+      "highlight": { "text": "कुनै पनि व्यक्तिलाई", "words": [[988, 1167], [1195, 1396]], "top": 2391, "bottom": 2464 }
+    },
+    "p14": {
+      "file": "constitution-p14.png",
+      "pdfPage": 14,
+      "article": "धारा २७",
+      "text": "२७. सूचनाको हकः प्रत्येक नागरिकलाई आफ्नो वा सार्वजनिक सरोकारको कुनै पनि विषयको सूचना माग्ने र पाउने हक हुनेछ । तर कानून बमोजिम गोप्य राख्नु पर्ने सूचनाको जानकारी दिन कसैलाई बाध्य पारिने छैन ।",
+      "articleLines": { "top": 1039, "bottom": 1393 },
+      "highlight": { "text": "प्रत्येक नागरिकलाई", "words": [[747, 874], [895, 1132]], "top": 1039, "bottom": 1112 }
+    }
+  },
+  "textColumn": { "left": 324, "right": 2183 }
+}

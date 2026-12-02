@@ -1,0 +1,204 @@
+{
+  "slug": "constitution-rights",
+  "composition": "ConstitutionReel",
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261202,
+    "settings": null
+  },
+  "text": "हामी संविधान पढ्दा ‘प्रत्येक व्यक्ति’ र ‘प्रत्येक नागरिक’ देख्छौँ। दुवैको अर्थ उस्तै होला भनेर अगाडि बढ्छौँ। तर एउटा उदाहरण हेरौँ।\n\nएक जना नेपाली र एक जना विदेशी पर्यटक नेपालमा पक्राउ परे। पक्राउको कारण कसलाई बताउनुपर्छ? दुवैलाई। धारा बीसले पक्राउ परेको व्यक्तिलाई यो हक दिन्छ।\n\nअब तिनै दुई जनाले वडासँग सोधे, “यो सडक बनाउन कति खर्च भयो?” धारा सत्ताइसले सार्वजनिक चासोको सूचना माग्ने हक कसलाई दिन्छ? नेपाली नागरिकलाई। यहाँ लेखिएको छ, ‘प्रत्येक नागरिकलाई’।\n\nफरक यही हो। ‘व्यक्ति’ भन्दा विदेशी पनि पर्छन्। ‘नागरिक’ भन्दा त्यो हक नेपाली नागरिकलाई दिइएको बुझिन्छ।\n\nयस्तै कानुनी कुरा बुझ्न HelloWokil फलो गर्नुस्।",
+  "pauses": [
+    {
+      "after": "पक्राउको कारण कसलाई बताउनुपर्छ?",
+      "occurrence": 1,
+      "gapSec": 0.7,
+      "why": "let viewers guess before 'दुवैलाई'"
+    },
+    {
+      "after": "पक्राउ परेको व्यक्तिलाई यो हक दिन्छ।",
+      "occurrence": 1,
+      "gapSec": 0.8,
+      "why": "reading time on Article 20(1)"
+    },
+    {
+      "after": "माग्ने हक कसलाई दिन्छ?",
+      "occurrence": 1,
+      "gapSec": 0.7,
+      "why": "hold the answer before 'नेपाली नागरिकलाई'"
+    },
+    {
+      "after": "यहाँ लेखिएको छ, ‘प्रत्येक नागरिकलाई’।",
+      "occurrence": 1,
+      "gapSec": 0.8,
+      "why": "reading time on Article 27 after the highlight"
+    }
+  ],
+  "cues": {
+    "hook": {
+      "phrase": "हामी संविधान पढ्दा",
+      "occurrence": 1,
+      "words": true
+    },
+    "hookPerson": {
+      "phrase": "‘प्रत्येक व्यक्ति’",
+      "occurrence": 1
+    },
+    "hookCitizen": {
+      "phrase": "‘प्रत्येक नागरिक’",
+      "occurrence": 1
+    },
+    "sameMeaning": {
+      "phrase": "दुवैको अर्थ उस्तै होला भनेर अगाडि बढ्छौँ।",
+      "occurrence": 1,
+      "words": true
+    },
+    "example": {
+      "phrase": "तर एउटा उदाहरण हेरौँ।",
+      "occurrence": 1,
+      "words": true
+    },
+    "nepali": {
+      "phrase": "एक जना नेपाली",
+      "occurrence": 1
+    },
+    "tourist": {
+      "phrase": "एक जना विदेशी पर्यटक",
+      "occurrence": 1
+    },
+    "arrested": {
+      "phrase": "नेपालमा पक्राउ परे।",
+      "occurrence": 1,
+      "words": true
+    },
+    "askWho": {
+      "phrase": "पक्राउको कारण कसलाई बताउनुपर्छ?",
+      "occurrence": 1,
+      "words": true
+    },
+    "both": {
+      "phrase": "दुवैलाई।",
+      "occurrence": 1
+    },
+    "dhara20": {
+      "phrase": "धारा बीसले",
+      "occurrence": 1
+    },
+    "arrestedPerson": {
+      "phrase": "पक्राउ परेको व्यक्तिलाई",
+      "occurrence": 1,
+      "words": true
+    },
+    "rightGiven20": {
+      "phrase": "यो हक दिन्छ।",
+      "occurrence": 1
+    },
+    "ward": {
+      "phrase": "अब तिनै दुई जनाले वडासँग सोधे,",
+      "occurrence": 1,
+      "words": true
+    },
+    "roadQ": {
+      "phrase": "“यो सडक बनाउन कति खर्च भयो?”",
+      "occurrence": 1,
+      "words": true
+    },
+    "dhara27": {
+      "phrase": "धारा सत्ताइसले",
+      "occurrence": 1
+    },
+    "askWho27": {
+      "phrase": "माग्ने हक कसलाई दिन्छ?",
+      "occurrence": 1,
+      "words": true
+    },
+    "citizenAnswer": {
+      "phrase": "नेपाली नागरिकलाई।",
+      "occurrence": 1
+    },
+    "writtenHere": {
+      "phrase": "यहाँ लेखिएको छ,",
+      "occurrence": 1
+    },
+    "quoteCitizen": {
+      "phrase": "‘प्रत्येक नागरिकलाई’",
+      "occurrence": 1,
+      "words": true
+    },
+    "difference": {
+      "phrase": "फरक यही हो।",
+      "occurrence": 1
+    },
+    "personMeans": {
+      "phrase": "‘व्यक्ति’ भन्दा विदेशी पनि पर्छन्।",
+      "occurrence": 1
+    },
+    "citizenMeans": {
+      "phrase": "‘नागरिक’ भन्दा त्यो हक नेपाली नागरिकलाई दिइएको बुझिन्छ।",
+      "occurrence": 1
+    },
+    "cta": {
+      "phrase": "यस्तै कानुनी कुरा बुझ्न HelloWokil फलो गर्नुस्।",
+      "occurrence": 1,
+      "words": true
+    }
+  },
+  "captions": [
+    {
+      "say": "हामी संविधान पढ्दा ‘प्रत्येक व्यक्ति’ र ‘प्रत्येक नागरिक’ देख्छौँ।"
+    },
+    {
+      "say": "दुवैको अर्थ उस्तै होला भनेर अगाडि बढ्छौँ।"
+    },
+    {
+      "say": "तर एउटा उदाहरण हेरौँ।"
+    },
+    {
+      "say": "एक जना नेपाली र एक जना विदेशी पर्यटक नेपालमा पक्राउ परे।"
+    },
+    {
+      "say": "पक्राउको कारण कसलाई बताउनुपर्छ?"
+    },
+    {
+      "say": "दुवैलाई।"
+    },
+    {
+      "say": "धारा बीसले पक्राउ परेको व्यक्तिलाई यो हक दिन्छ।",
+      "show": "धारा २०(१) ले पक्राउ परेको व्यक्तिलाई यो हक दिन्छ।"
+    },
+    {
+      "say": "अब तिनै दुई जनाले वडासँग सोधे,"
+    },
+    {
+      "say": "“यो सडक बनाउन कति खर्च भयो?”"
+    },
+    {
+      "say": "धारा सत्ताइसले सार्वजनिक चासोको सूचना माग्ने हक कसलाई दिन्छ?",
+      "show": "धारा २७ ले सार्वजनिक चासोको सूचना माग्ने हक कसलाई दिन्छ?"
+    },
+    {
+      "say": "नेपाली नागरिकलाई।"
+    },
+    {
+      "say": "यहाँ लेखिएको छ, ‘प्रत्येक नागरिकलाई’।"
+    },
+    {
+      "say": "फरक यही हो।"
+    },
+    {
+      "say": "‘व्यक्ति’ भन्दा विदेशी पनि पर्छन्।"
+    },
+    {
+      "say": "‘नागरिक’ भन्दा त्यो हक नेपाली नागरिकलाई दिइएको बुझिन्छ।"
+    }
+  ],
+  "sources": {
+    "constitution": "नेपालको संविधान (unicode, भाद्र २०८१), नेपाल कानून आयोग: https://lawcommission.gov.np/content/13437/nepal-s-constitution/ (PDF on giwmscdnone.gov.np). Checked 2026-12-02 against the rendered official PDF pages 10 and 14.",
+    "article20_1": "२०. न्याय सम्बन्धी हकः (१) कुनै पनि व्यक्तिलाई पक्राउ भएको कारण सहितको सूचना नदिई थुनामा राखिने छैन ।",
+    "article27": "२७. सूचनाको हकः प्रत्येक नागरिकलाई आफ्नो वा सार्वजनिक सरोकारको कुनै पनि विषयको सूचना माग्ने र पाउने हक हुनेछ । तर कानून बमोजिम गोप्य राख्नु पर्ने सूचनाको जानकारी दिन कसैलाई बाध्य पारिने छैन ।",
+    "note": "The narration says 'सार्वजनिक चासोको'; the official text says 'सार्वजनिक सरोकारको'. The screen shows the official text."
+  }
+}

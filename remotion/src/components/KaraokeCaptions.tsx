@@ -3,14 +3,20 @@ import { colors, fonts, glass } from "../brand";
 import type { TimedCaption } from "../reels/narration-timing";
 
 // Glass captions (at most two lines). Each word types on at its spoken timestamp,
-// the word being spoken is brass, and a caret follows the newest word.
+// the word being spoken is brass (unless accentCurrent is false, for reels that keep a single
+// highlight on screen), and a caret follows the newest word.
 // Whole words only: Devanagari letters are never split.
-export const KaraokeCaptions: React.FC<{ captions: TimedCaption[]; bottom?: number }> = ({ captions, bottom = 200 }) => {
+export const KaraokeCaptions: React.FC<{ captions: TimedCaption[]; bottom?: number; accentCurrent?: boolean; hidden?: boolean }> = ({
+  captions,
+  bottom = 200,
+  accentCurrent = true,
+  hidden = false,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
   const current = captions.find((c) => ms >= c.startMs && ms < c.endMs);
-  if (!current) return null;
+  if (!current || hidden) return null;
 
   const toF = (t: number) => (t / 1000) * fps;
   const start = toF(current.startMs);
@@ -55,7 +61,7 @@ export const KaraokeCaptions: React.FC<{ captions: TimedCaption[]; bottom?: numb
                       display: "inline-block",
                       opacity: shown,
                       translate: `0px ${interpolate(shown, [0, 1], [8, 0])}px`,
-                      color: isCurrent ? colors.brass : colors.onInk,
+                      color: isCurrent && accentCurrent ? colors.brass : colors.onInk,
                       position: "relative",
                     }}
                   >

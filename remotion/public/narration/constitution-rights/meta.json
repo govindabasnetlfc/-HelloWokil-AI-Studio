@@ -1,0 +1,50 @@
+{
+  "key": "d1f5f988399469e477342884a0c507ddf6649f3ba55dd0de0e6c902755a5cb53",
+  "audioFile": "audio.mp3",
+  "rawAudioFile": "audio-raw.mp3",
+  "durationSec": 47.046531,
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261202,
+    "settings": null
+  },
+  "characters": 608,
+  "requestId": "5cDSW9aU835kZ4fTOgPE",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-02T10:06:11.877Z",
+  "pausesKey": "[[\"पक्राउको कारण कसलाई बताउनुपर्छ?\",1,0.7],[\"पक्राउ परेको व्यक्तिलाई यो हक दिन्छ।\",1,0.8],[\"माग्ने हक कसलाई दिन्छ?\",1,0.7],[\"यहाँ लेखिएको छ, ‘प्रत्येक नागरिकलाई’।\",1,0.8]]",
+  "pauses": [
+    {
+      "after": "पक्राउको कारण कसलाई बताउनुपर्छ?",
+      "occurrence": 1,
+      "gapSec": 0.7,
+      "atSec": 15.56,
+      "naturalGapSec": 0.08
+    },
+    {
+      "after": "पक्राउ परेको व्यक्तिलाई यो हक दिन्छ।",
+      "occurrence": 1,
+      "gapSec": 0.8,
+      "atSec": 20.064,
+      "naturalGapSec": 0.08
+    },
+    {
+      "after": "माग्ने हक कसलाई दिन्छ?",
+      "occurrence": 1,
+      "gapSec": 0.7,
+      "atSec": 29.328,
+      "naturalGapSec": 0.08
+    },
+    {
+      "after": "यहाँ लेखिएको छ, ‘प्रत्येक नागरिकलाई’।",
+      "occurrence": 1,
+      "gapSec": 0.8,
+      "atSec": 33.641,
+      "naturalGapSec": 0.04
+    }
+  ]
+}

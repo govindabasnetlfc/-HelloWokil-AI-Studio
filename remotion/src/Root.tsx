@@ -9,6 +9,10 @@ import {
   MootCourtReel,
   calculateMootCourtMetadata,
 } from "./reels/moot-court/MootCourtReel";
+import {
+  ConstitutionReel,
+  calculateConstitutionMetadata,
+} from "./reels/constitution-rights/ConstitutionReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -79,6 +83,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateMootCourtMetadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
+      />
+      <Composition
+        id="ConstitutionReel"
+        component={ConstitutionReel}
+        durationInFrames={1500}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateConstitutionMetadata}
         defaultProps={{
           timing: {
             source: "estimate",
