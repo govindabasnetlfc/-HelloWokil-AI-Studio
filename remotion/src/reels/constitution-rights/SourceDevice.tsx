@@ -8,7 +8,11 @@ import { DEVICE, HOME, HOME_OFFSET, PDF_LEFT, PDF_SCALE, SCREEN, source } from "
 // The PDF is a 300 dpi render of the official file; highlights sit on the measured
 // boxes of the real words (source.json), never on retyped text.
 type Rect = { x: number; y: number; w: number; h: number };
-const FULL: Rect = { x: DEVICE.x, y: DEVICE.y, w: DEVICE.w, h: DEVICE.h };
+
+// A highlight on measured words of the page: `to` is the page x the marker has reached
+// (null = not started), `dim` fades it back when the next one leads, `underline` 0..1.
+export type Box = { words: number[][]; top: number; bottom: number };
+export type Mark = { box: Box; to: number | null; dim?: number; underline?: number };
 
 export type DeviceProps = {
   reveal: number; // 0..1, clip grows from `from` to the full device
@@ -19,8 +23,9 @@ export type DeviceProps = {
   tap: number; // ripple 0..1 (0 = none)
   page: "p10" | "p14";
   scrollTop: number; // page px at the top of the screen
-  highlightTo: number | null; // page x the highlight has reached
-  underline: number; // 0..1
+  marks: Mark[];
+  article?: string; // header pill, defaults to the page's article
+  h?: number; // device height (default DEVICE.h)
 };
 
 const lerpRect = (a: Rect, b: Rect, t: number): Rect => ({
@@ -37,14 +42,14 @@ const Lock: React.FC = () => (
   </svg>
 );
 
-export const SourceDevice: React.FC<DeviceProps> = ({ reveal, from, exit, mode, focused, tap, page, scrollTop, highlightTo, underline }) => {
+export const SourceDevice: React.FC<DeviceProps> = ({ reveal, from, exit, mode, focused, tap, page, scrollTop, marks, article, h = DEVICE.h }) => {
   if (reveal <= 0 || exit >= 1) return null;
+  const FULL: Rect = { x: DEVICE.x, y: DEVICE.y, w: DEVICE.w, h };
+  const screenH = h - DEVICE.header;
   const pg = source.pages[page];
   const s = PDF_SCALE;
   const r = lerpRect(from, FULL, reveal);
   const inset = `inset(${r.y - FULL.y}px ${FULL.x + FULL.w - (r.x + r.w)}px ${FULL.y + FULL.h - (r.y + r.h)}px ${r.x - FULL.x}px round ${interpolate(reveal, [0, 1], [30, 44])}px)`;
-  const hl = pg.highlight;
-  const x0 = hl.words[0][0];
   const toScreenX = (x: number) => (x - PDF_LEFT) * s;
   const toScreenY = (y: number) => (y - scrollTop) * s;
   const field = { cx: (HOME.field.x0 + HOME.field.x1) / 2, cy: (HOME.field.y0 + HOME.field.y1) / 2 };
@@ -123,13 +128,13 @@ export const SourceDevice: React.FC<DeviceProps> = ({ reveal, from, exit, mode, 
               fontSize: 40,
             }}
           >
-            {pg.article}
+            {article ?? pg.article}
           </div>
         </div>
       </div>
 
       {/* Screen */}
-      <div style={{ position: "absolute", left: 0, top: DEVICE.header, width: SCREEN.w, height: SCREEN.h, overflow: "hidden", backgroundColor: "#5a6172" }}>
+      <div style={{ position: "absolute", left: 0, top: DEVICE.header, width: SCREEN.w, height: screenH, overflow: "hidden", backgroundColor: "#5a6172" }}>
         {/* Real HelloWokil homepage (signed out), bottom of the first phone screen. */}
         {mode < 1 ? (
           <div style={{ position: "absolute", inset: 0, opacity: 1 - mode, translate: `${-mode * 35}% 0px` }}>
@@ -169,34 +174,42 @@ export const SourceDevice: React.FC<DeviceProps> = ({ reveal, from, exit, mode, 
               src={staticFile(`reels/constitution-rights/source/${pg.file}`)}
               style={{ position: "absolute", left: -PDF_LEFT * s, top: -scrollTop * s, width: 2480 * s, height: 3508 * s }}
             />
-            {highlightTo !== null && highlightTo > x0 ? (
-              <div
-                style={{
-                  position: "absolute",
-                  left: toScreenX(x0 - 12),
-                  top: toScreenY(hl.top - 30),
-                  width: (highlightTo - x0 + 24) * s,
-                  height: (hl.bottom - hl.top + 46) * s,
-                  borderRadius: 8,
-                  backgroundColor: "#f3c94f",
-                  mixBlendMode: "multiply",
-                  opacity: 0.9,
-                }}
-              />
-            ) : null}
-            {underline > 0 ? (
-              <div
-                style={{
-                  position: "absolute",
-                  left: toScreenX(x0 - 8),
-                  top: toScreenY(hl.bottom + 18),
-                  width: (hl.words[hl.words.length - 1][1] - x0 + 16) * s * underline,
-                  height: 7,
-                  borderRadius: 4,
-                  backgroundColor: colors.brassInk,
-                }}
-              />
-            ) : null}
+            {marks.map((mk, i) => {
+              const x0 = mk.box.words[0][0];
+              const x1 = mk.box.words[mk.box.words.length - 1][1];
+              return (
+                <div key={i}>
+                  {mk.to !== null && mk.to > x0 ? (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: toScreenX(x0 - 12),
+                        top: toScreenY(mk.box.top - 30),
+                        width: (mk.to - x0 + 24) * s,
+                        height: (mk.box.bottom - mk.box.top + 46) * s,
+                        borderRadius: 8,
+                        backgroundColor: "#f3c94f",
+                        mixBlendMode: "multiply",
+                        opacity: 0.9 * (1 - (mk.dim ?? 0) * 0.6),
+                      }}
+                    />
+                  ) : null}
+                  {(mk.underline ?? 0) > 0 ? (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: toScreenX(x0 - 8),
+                        top: toScreenY(mk.box.bottom + 18),
+                        width: (x1 - x0 + 16) * s * (mk.underline ?? 0),
+                        height: 7,
+                        borderRadius: 4,
+                        backgroundColor: colors.brassInk,
+                      }}
+                    />
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         ) : null}
       </div>

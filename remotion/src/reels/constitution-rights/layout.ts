@@ -44,48 +44,68 @@ export const rampIO = (f: number, a: number, b: number) => ramp(f, a, b, easeInO
 export const pop = (f: number, at: number, fps = FPS) =>
   spring({ frame: f - at, fps, config: { damping: 14, stiffness: 170, mass: 0.7 } });
 
-// Scene moments, all from the narration's word timestamps.
+// Scene moments, all from the narration's word timestamps (v2 script, no spoken CTA).
 export const moments = (c: CueFrames) => {
   const d20 = c.dhara20.start;
+  const one = c.oneWord.words!;
+  const person = c.personDef.words!;
+  const citizen = c.citizenDef.words!;
   const ask = c.askWho.words!;
   const ask27 = c.askWho27.words!;
   const arrested = c.arrestedPerson.words!;
-  const quote = c.quoteCitizen.words!;
-  const outroAt = c.cta.start - 3;
+  const also = c.alsoTourist.words!;
+  const because = c.because.words!;
+  const examplesIn = one[one.length - 1].start + 9; // during "छुट्याउँछ।"
   return {
-    exampleAt: c.example.words ? c.example.words[1].start : c.example.start + 13,
-    hookOutAt: c.example.start + 10,
+    // Hook
+    neqAt: one[10].start, // "शब्दले": व्यक्ति ≠ नागरिक
+    hookOutAt: examplesIn,
+    // Examples on PDF page 14: Article 29(1) "प्रत्येक व्यक्तिलाई", then Article 27 "प्रत्येक नागरिकलाई".
+    examplesIn,
+    hl29: [person[0].start, person[1].start, person[1].start + 10] as const,
+    exNepaliAt: person[3].start,
+    exForeignAt: person[5].start,
+    exBothAt: person[6].start, // "दुवै"
+    switch27At: citizen[0].start,
+    hl27a: [citizen[0].start, citizen[1].start, citizen[1].start + 10] as const,
+    exCitizenAt: citizen[4].start, // "नागरिक"
+    examplesOut: c.example.start - 6,
+    // Arrest example
+    exampleAt: c.example.start,
     citizenAt: c.nepali.start,
     touristAt: c.tourist.start,
-    cuffAt: c.arrested.words ? c.arrested.words[1].start : c.arrested.start + 14,
+    cuffAt: c.arrested.words ? c.arrested.words[1].start : c.arrested.start + 12,
     reasonCardAt: c.askWho.start,
     askAt: ask[2].start, // "कसलाई"
     bothAt: c.both.start,
-    // Article 20(1): match-cut, tap, switch to the official PDF, scroll, highlight.
+    // Article 20(1): match-cut, tap, switch to the official PDF, short scroll, highlight.
     d20,
     morphEnd: d20 + 10,
     tapAt: d20 + 11,
     switchAt: d20 + 15,
     switchEnd: d20 + 23,
-    scroll20: [d20 + 17, Math.max(d20 + 28, arrested[0].start)] as const,
+    scroll20: [d20 + 17, d20 + 34] as const,
     hl20: [arrested[0].start, arrested[2].start, arrested[2].start + 12] as const, // कुनै पनि | व्यक्तिलाई
-    deviceOutAt: c.ward.start,
+    deviceOutAt: c.alsoTourist.start,
+    // "यो हक विदेशी पर्यटकलाई पनि छ": the people come back, the tourist lights up.
+    peopleBackAt: c.alsoTourist.start,
+    touristLitAt: also[2].start, // "विदेशी"
     // Article 27 scene.
-    peopleBackAt: c.ward.start,
-    wardAt: c.ward.words ? c.ward.words[4].start : c.ward.start + 40,
+    wardIn: c.ward.start,
+    wardAt: c.ward.words ? c.ward.words[4].start : c.ward.start + 36,
     bubbleAt: c.roadQ.start,
     roadWords: c.roadQ.words,
     card27At: c.dhara27.start,
-    ask27At: ask27[2].start,
+    ask27At: ask27[4].start, // "कसलाई"
     citizenAnswerAt: c.citizenAnswer.start,
-    underlineAt: c.writtenHere.start,
-    zoom27: [c.writtenHere.start + 6, c.writtenHere.start + 18] as const,
-    scroll27: [c.writtenHere.start + 12, Math.min(quote[0].start - 2, c.writtenHere.start + 30)] as const,
-    hl27: [quote[0].start, quote[1].start, quote[1].start + 12] as const, // प्रत्येक | नागरिकलाई
+    underlineAt: c.because.start,
+    zoom27: [c.because.start + 6, c.because.start + 18] as const,
+    scroll27: [c.because.start + 12, Math.min(because[2].start - 1, c.because.start + 28)] as const,
+    hl27: [because[2].start, because[3].start, because[3].start + 12] as const, // प्रत्येक | नागरिकलाई
     recapAt: c.difference.start,
     personAt: c.personMeans.start,
     citizenMeansAt: c.citizenMeans.start,
-    outroAt,
+    outroAt: c.citizenMeans.end + 8,
   };
 };
 export type Moments = ReturnType<typeof moments>;

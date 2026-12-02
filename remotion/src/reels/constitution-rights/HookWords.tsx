@@ -133,10 +133,13 @@ export const HookWords: React.FC<{ c: CueFrames; m: Moments }> = ({ c, m }) => {
             fontSize: 84,
             color: colors.brass,
             opacity: ramp(f, same[2].start - 2, same[2].start + 4),
-            scale: String(interpolate(pop(f, same[2].start), [0, 1], [0.6, 1])),
+            scale: String(
+              interpolate(pop(f, same[2].start), [0, 1], [0.6, 1]) + (f >= m.neqAt ? interpolate(f - m.neqAt, [0, 4, 10], [0, 0.35, 0], clamp) : 0),
+            ),
           }}
         >
-          =
+          {/* "यही एक शब्दले छुट्याउँछ": the voice says the words differ, so = becomes ≠ here. */}
+          {f >= m.neqAt ? "≠" : "="}
         </span>
         <Chip appear={pop(f, same[0].start + 4)}>नागरिक</Chip>
         <span
@@ -145,7 +148,7 @@ export const HookWords: React.FC<{ c: CueFrames; m: Moments }> = ({ c, m }) => {
             fontWeight: 700,
             fontSize: 84,
             color: colors.brass,
-            opacity: ramp(f, same[3].start - 2, same[3].start + 4),
+            opacity: ramp(f, same[3].start - 2, same[3].start + 4) * (1 - ramp(f, m.neqAt - 2, m.neqAt + 4)),
             scale: String(interpolate(pop(f, same[3].start), [0, 1], [0.6, 1])),
           }}
         >
