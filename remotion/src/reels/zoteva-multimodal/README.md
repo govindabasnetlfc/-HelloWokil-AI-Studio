@@ -35,3 +35,9 @@ In this cloud environment add `--browser-executable=$(ls -d /opt/pw-browsers/chr
 To change a beat, change its word in `timeline.ts`; all motion that hangs off it moves with it.
 For a new voiceover: run ElevenLabs forced alignment on the new MP3 + script into
 `alignment.raw.json`, then `node scripts/zoteva-words.mjs` (check the OVERRIDES for numbers).
+
+Cover (no captions):
+
+```bash
+npx remotion still ZotevaMultimodal ../exports/zoteva-multimodal-post5-cover.png --frame=495 --props='{"hideCaptions":true}'
+```

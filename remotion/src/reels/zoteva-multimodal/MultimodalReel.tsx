@@ -177,7 +177,7 @@ const Headings: React.FC<{ t: number }> = ({ t }) => {
 
       {/* 3: example */}
       {t > T.jastai && t < T.pahile + 0.4 ? (
-        <div style={{ opacity: out(T.q[0] - 0.4, T.q[0]) }}>
+        <div style={{ opacity: out(T.q[0] - 0.5, T.q[0] - 0.2) }}>
           <Centered y={196}>
             <Mask p={prog(t, T.jastai, T.jastai + 0.45)}>
               <div style={{ ...H, fontSize: 44, fontWeight: 500, color: Z.muted }}>जस्तै,</div>
@@ -193,7 +193,7 @@ const Headings: React.FC<{ t: number }> = ({ t }) => {
         </div>
       ) : null}
       {t > T.q[0] - 0.3 && t < T.pahile + 0.5 ? (
-        <div style={{ opacity: prog(t, T.q[0] - 0.3, T.q[0] + 0.1) * out(T.pahile, T.pahile + 0.4) }}>
+        <div style={{ opacity: prog(t, T.q[0] - 0.15, T.q[0] + 0.2) * out(T.pahile, T.pahile + 0.4) }}>
           <Centered y={250}>
             <div style={{ ...H, fontSize: 64, fontWeight: 700 }}>
               एउटा <span style={{ color: Z.violet }}>प्रश्न</span>
@@ -873,7 +873,7 @@ const SFX: [number, SfxName, number][] = [
   [T.follow + 0.45, "click", 0.45],
 ];
 
-export const MultimodalReel: React.FC<{ muteVoice?: boolean }> = ({ muteVoice = false }) => {
+export const MultimodalReel: React.FC<{ muteVoice?: boolean; hideCaptions?: boolean }> = ({ muteVoice = false, hideCaptions = false }) => {
   useZotevaFonts();
   useBrandFonts();
   const frame = useCurrentFrame();
@@ -907,7 +907,7 @@ export const MultimodalReel: React.FC<{ muteVoice?: boolean }> = ({ muteVoice = 
         <Finale t={t} />
       </AbsoluteFill>
 
-      <Captions t={t} />
+      {hideCaptions ? null : <Captions t={t} />}
       <div style={{ position: "absolute", top: 50, right: 38 }}>
         <ZotevaLogo id="corner" width={92} />
       </div>
