@@ -2,7 +2,9 @@ import { Audio } from "@remotion/media";
 import { Sequence, staticFile } from "remotion";
 
 // Sound effects from public/sfx (made by scripts/make-sfx.sh), mixed under the voice.
-export type SfxName = "whoosh" | "swoosh" | "click" | "tick" | "pop" | "chime" | "scribble";
+export type SfxName =
+  | "whoosh" | "swoosh" | "click" | "tick" | "pop" | "chime" | "scribble"
+  | "upload" | "send" | "snap" | "scan" | "sparkle"; // last five: scripts/make-sfx-extra.sh
 export type SfxCue = { at: number; sfx: SfxName; volume: number };
 
 export const SfxTrack: React.FC<{ cues: SfxCue[] }> = ({ cues }) => (
