@@ -1,10 +1,11 @@
 import type React from "react";
-import { MENU, MENU_FONT, NAME_W, NAME_X, PHOTO, PRICE_RIGHT, PRICE_W, ROW_Y } from "./menu";
+import { MENU_FONT, type MenuItem, NAME_W, NAME_X, PHOTO, PRICE_RIGHT, PRICE_W, ROW_Y } from "./menu";
 import { Z, zFont, zSerif } from "./zoteva-brand";
 
 // An illustrated "photo" of a café menu card on a wooden table. Drawn at 600 x 520 and scaled by
 // the caller. zoom/focus push the camera into the photo; scan/boxes show text recognition.
 export const MenuPhoto: React.FC<{
+  items: MenuItem[];
   zoom?: number;
   focus?: [number, number];
   scan?: number | null; // local y of the scan line, or null
@@ -12,7 +13,7 @@ export const MenuPhoto: React.FC<{
   boxes?: number[]; // 0..1 per row: recognised text boxes
   dimRows?: number; // 0..1 fades the printed text after it was lifted out
   radius?: number;
-}> = ({ zoom = 1, focus = [300, 330], scan = null, scanOpacity = 1, boxes = [0, 0, 0], dimRows = 0, radius = 22 }) => {
+}> = ({ items, zoom = 1, focus = [300, 330], scan = null, scanOpacity = 1, boxes = [0, 0, 0], dimRows = 0, radius = 22 }) => {
   return (
     <div style={{ position: "absolute", width: PHOTO.w, height: PHOTO.h, borderRadius: radius, overflow: "hidden", background: "#4a3123" }}>
       <div style={{ position: "absolute", inset: 0, transformOrigin: `${focus[0]}px ${focus[1]}px`, transform: `scale(${zoom})` }}>
@@ -35,7 +36,7 @@ export const MenuPhoto: React.FC<{
         <div style={{ position: "absolute", left: 34, width: 500, top: 160, textAlign: "center", fontFamily: zSerif, fontSize: 22, letterSpacing: 6, color: "#8a6a4c" }}>
           TEA · COFFEE
         </div>
-        {MENU.map((m, i) => (
+        {items.map((m, i) => (
           <div key={m.name} style={{ opacity: 1 - dimRows * 0.55 }}>
             <div style={{ position: "absolute", left: NAME_X, top: ROW_Y[i] - 28, width: NAME_W[i], height: 56, lineHeight: "56px", fontFamily: zFont, fontWeight: 600, fontSize: MENU_FONT, color: "#2a1d14", whiteSpace: "nowrap" }}>
               {m.name}
@@ -47,7 +48,7 @@ export const MenuPhoto: React.FC<{
           </div>
         ))}
         {/* recognised text boxes */}
-        {MENU.map((m, i) =>
+        {items.map((m, i) =>
           boxes[i] > 0 ? (
             <div key={`b${m.name}`} style={{ opacity: boxes[i] }}>
               {[

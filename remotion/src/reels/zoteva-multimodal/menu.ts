@@ -1,8 +1,14 @@
 // One illustrative café menu, used in every scene so the numbers always stay the same.
-export const MENU = [
-  { name: "Black tea", price: "रु. १२०", value: 120, digits: "१२०" },
-  { name: "Milk tea", price: "रु. १५०", value: 150, digits: "१५०" },
-  { name: "Coffee", price: "रु. २००", value: 200, digits: "२००" },
+export type MenuItem = { name: string; price: string; value: number };
+export const MENU_NE: MenuItem[] = [
+  { name: "Black tea", price: "रु. १२०", value: 120 },
+  { name: "Milk tea", price: "रु. १५०", value: 150 },
+  { name: "Coffee", price: "रु. २००", value: 200 },
+];
+export const MENU_EN: MenuItem[] = [
+  { name: "Black tea", price: "Rs. 120", value: 120 },
+  { name: "Milk tea", price: "Rs. 150", value: 150 },
+  { name: "Coffee", price: "Rs. 200", value: 200 },
 ];
 export const CHEAPEST = 0;
 

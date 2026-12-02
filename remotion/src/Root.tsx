@@ -9,8 +9,7 @@ import {
   MootCourtReel,
   calculateMootCourtMetadata,
 } from "./reels/moot-court/MootCourtReel";
-import { MultimodalReel } from "./reels/zoteva-multimodal/MultimodalReel";
-import { DURATION_FRAMES as ZOTEVA_MULTIMODAL_FRAMES } from "./reels/zoteva-multimodal/timeline";
+import { MultimodalReelEN, MultimodalReelNE, ZOTEVA_EN_FRAMES, ZOTEVA_NE_FRAMES } from "./reels/zoteva-multimodal";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -93,12 +92,21 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="ZotevaMultimodal"
-        component={MultimodalReel}
-        durationInFrames={ZOTEVA_MULTIMODAL_FRAMES}
+        component={MultimodalReelNE}
+        durationInFrames={ZOTEVA_NE_FRAMES}
         fps={30}
         width={1080}
         height={1920}
-        defaultProps={{ muteVoice: false }}
+        defaultProps={{ muteVoice: false, hideCaptions: false }}
+      />
+      <Composition
+        id="ZotevaMultimodalEN"
+        component={MultimodalReelEN}
+        durationInFrames={ZOTEVA_EN_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ muteVoice: false, hideCaptions: false }}
       />
     </>
   );

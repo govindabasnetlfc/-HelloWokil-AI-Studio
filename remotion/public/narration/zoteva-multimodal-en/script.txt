@@ -1,0 +1,11 @@
+You upload a photo to AI. How does it read what’s in the photo and use it to answer your question?
+
+That’s multimodal AI. It can work with different kinds of input, like text, images, and audio.
+
+Say you upload a photo of a menu and ask, “What’s the cheapest item?”
+
+First, the AI reads the names and prices in the photo. That’s text recognition. OCR, short for optical character recognition, is one way to do it.
+
+Then it matches each price to its item and compares the numbers. If the prices are 120, 150, and 200 rupees, it picks the item that costs 120.
+
+Follow Zoteva AI to learn how AI works through simple examples like this.
