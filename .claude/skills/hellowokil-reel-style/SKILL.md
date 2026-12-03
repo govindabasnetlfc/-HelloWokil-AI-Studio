@@ -30,6 +30,7 @@ What the reference does, to adapt for vertical 1080×1920:
 
 - **Real UI only.** Capture hellowokil.com with Playwright: `remotion/scripts/capture-homepage-search.cjs`
   and `capture-homepage-typing.cjs`. Never invent results, dashboards, case names or citations.
+  For the signed-in app, use `remotion/scripts/hellowokil-app.cjs` (see CLAUDE.md section 5).
   If a feature errors, report it and pause (CLAUDE.md).
 - **Glass effect.** Frosted cards: backdrop blur 18–28 px, white 8–14 % fill, 1 px light border,
   soft shadow, 24–32 px radius. Use them to lift real result text, not to fake UI.

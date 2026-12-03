@@ -32,11 +32,24 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 - Clearly distinguish current law, proposed changes and court interpretations.
 - Use the established forest green, ivory and antique gold editorial style.
 
-## 5. Record real dashboard demos (secure login: pending setup)
+## 5. Record real dashboard demos (secure login: set up with a short-lived token)
 
 - For HelloWokil demos, show real product features using a demo account and dummy data.
-- HelloWokil uses Email and password. Login page: https://app.hellowokil.com/login. Once secure login is configured, use Playwright to open the dashboard, verify the feature and record the actual clicks and results. Capture screenshots yourself where useful.
+- HelloWokil uses Email and password. Login page: https://app.hellowokil.com/login. Use Playwright to open the dashboard, verify the feature and record the actual clicks and results. Capture screenshots yourself where useful.
+- How the login works here: the demo account's login token is a network secret for app.hellowokil.com on the HelloWokil-AI-Studio cloud environment. Use `remotion/scripts/hellowokil-app.cjs` (`openApp()`): the page only holds the placeholder `proxy-injected`, and the proxy puts the real token in the Authorization header. Never type, print or store the token or password.
+- The token expires within about an hour. Before each capture, run `node remotion/scripts/hellowokil-app.cjs check`. 200 means signed in. 401 means it expired: ask me for a fresh one, one step at a time:
+  1. On my Mac, in Chrome, log in at app.hellowokil.com with the demo account.
+  2. Press Cmd+Option+J to open the Console.
+  3. Type `copy(localStorage.token)` and press Return. Nothing appears; the token is copied.
+  4. You open the secure form (request_credential, host app.hellowokil.com) and I paste it there, never in chat.
+  5. Record right after that.
+- Never click logout in the app (it may cancel the token).
 - Start capture after login and use demo data.
+- The menu shows the account holder's name and role, and the आज page shows case names and numbers. Keep them out of footage unless I confirm they are demo data.
+- Where things are (phone view 390×844):
+  - The ☰ button "मेनु" → कानून (`/laws`). It has the tabs संविधान, ऐन, नियमावली, राजपत्र and अदालत सूचना र फाराम.
+  - संविधान (`/laws/constitution`) shows "नेपालको संविधान · प्रचलित पाठ · स्रोत: नेपाल कानून आयोग", with the buttons PDF, नीति AI and थप.
+  - Its search box "यस ऐनभित्र: दफा नं. वा शब्द": typing "२०" suggests "धारा २० न्याय सम्बन्धी हक", and Enter sets `#dafa-20`. Only भाग १ is expanded at first. Check how the article then appears before scripting the clicks.
 - Keep passwords, session cookies, API keys and private client information out of chat, GitHub, logs and footage.
 - If a feature shows an error, report exactly what happened and pause before scripting a successful result.
 
@@ -68,5 +81,17 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 
 | Item | Status |
 | --- | --- |
-| Secure HelloWokil dashboard login (Email and password) | Pending setup. Not configured yet. Don't log in to or record the dashboard until it is. |
+| Secure HelloWokil dashboard login (Email and password) | Set up on 2026-12-03 with the demo account's login token, saved as a network secret for app.hellowokil.com on the HelloWokil-AI-Studio cloud environment (never in code, environment variables, logs or chat). The token is short-lived: it worked at first and returned 401 about 40 minutes later. Run the check in section 5 before each capture and ask me for a fresh token when it fails. |
 | ElevenLabs (Nepali narration) | Connected, Starter plan (key "HelloWokil Studio Starter", saved as a network secret for api.elevenlabs.io on the HelloWokil-AI-Studio cloud environment; never in code, environment variables, logs or chat). Approved final voice: Ram – Clear + eleven_v4 (works through the API; used for the constitution reel). The moot-court draft used the premade Brian voice on the old Free account. Ask me to approve the voice and credits before each new generation. |
+
+## Working in several chats
+
+- Each chat works on its own branch. At the start, merge the latest work from `claude/intelligent-wozniak-mt37eu` (the repository's main branch), then read this file.
+- Push when a piece of work is done, so other chats can merge it.
+- Two chats should not change the same files at the same time (for example, one chat on the constitution reel, another on a HelloWokil demo).
+
+## Current work (update this when it changes)
+
+- Constitution reel v2 (`remotion/src/reels/constitution-rights/`, export `exports/constitution-rights-reel.mp4`) is rendered with the official Law Commission PDF in the source scenes. It is waiting for my review; don't publish.
+- Next: record the real app path कानून → संविधान → "यस ऐनभित्र" search → धारा २० (कुनै पनि व्यक्तिलाई), २७ (प्रत्येक नागरिकलाई) and २९(१) (प्रत्येक व्यक्तिलाई). Then replace the PDF source scenes with that footage, keep highlights on the real words, re-render and send it for my review.
+- Open items from earlier, never answered: where the logo sting goes, and whether to keep a logo memory file.
