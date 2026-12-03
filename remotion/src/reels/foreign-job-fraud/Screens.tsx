@@ -61,6 +61,12 @@ const Compose: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
 
 type Layer = { at: number; el: React.ReactNode; slide?: boolean };
 
+const amountSweep = (f: number, m: Moments, rects: { w: number }[]) => {
+  const first = rects[0].w / rects.reduce((a, r) => a + r.w, 0);
+  const a = m.amount;
+  return interpolate(f, [Math.max(m.lawBodyAt + 1, a[0].start), a[3].end, a[5].start, a[7].end], [0, first, first, 1], clamp);
+};
+
 export const AppScreen: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   const link = shots["app-answer-link"];
   const law = shots["law-43"];
@@ -94,9 +100,10 @@ export const AppScreen: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
           cam={lawCam}
           marks={[
             { rects: law.marks.promise, p: ramp(f, m.lawBodyAt, m.lawBodyAt + 5), dim: 1 },
-            { rects: law.marks.amount, p: ramp(f, m.lawBodyAt + 2, m.amount[6].end), dim: dimAfter(m.prisonAt) },
-            { rects: law.marks.prison, p: ramp(f, m.prison[0].start, m.prison[2].end), dim: dimAfter(m.halfAt) },
-            { rects: law.marks.half, p: ramp(f, m.half[0].start, m.half[5].end) },
+            // "लिएको रकम र सोको" while "लिएको रकम मात्र होइन" is said, then "पचास प्रतिशतले … हर्जाना"
+            { rects: law.marks.amount, p: amountSweep(f, m, law.marks.amount), dim: dimAfter(m.prisonAt) },
+            { rects: law.marks.prison, p: ramp(f, m.prison[1].start, m.prison[3].end), dim: dimAfter(m.halfAt) },
+            { rects: law.marks.half, p: ramp(f, m.half[1].start, m.half[6].end) },
           ]}
         />
       ),

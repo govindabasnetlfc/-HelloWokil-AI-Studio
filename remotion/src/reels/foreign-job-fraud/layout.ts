@@ -8,8 +8,7 @@ import shotsJson from "../../../public/reels/foreign-job-fraud/shots.json";
 // captions above the lower Reels UI (box bottom at 1560), nothing important right of 1000
 // in the lower half (the Reels like/comment/share column).
 export const FPS = 30;
-export const CUT = 24; // one news headline cut
-export const OPEN = 3 * CUT; // three headline cuts before the voice starts
+export const OPEN = 4; // the first headline is on screen a beat before the voice starts
 export const END_HOLD = 80; // final flow and share CTA stay on screen after the last word
 export const CAPTION_BOTTOM = 360;
 
@@ -37,29 +36,56 @@ export const moments = (C: CueFrames) => {
   const w = (k: string) => C[k].words!;
   const dafa = w("dafa43");
   const tapAt = dafa[2].start; // "लागू": tap on the cited दफा ४३ link
+  const appAt = C.lawQ.start; // "अब कानुन के भन्छ?": open HelloWokil and ask Niti AI
+  const answerAt = C.dafa43.start - 3;
   return {
-    chatAt: C.chatMsg.start,
-    sentAt: w("sent")[1].start, // "पठाउनुभयो"
-    callAt: C.noAnswer.start,
-    noAnswerAt: w("noAnswer")[2].start, // "उठेन"
+    // three Nepali headlines, each read by the voice
+    t1: w("t1"),
+    t2: w("t2"),
+    t3: w("t3"),
+    cut2: C.t2.start - 3,
+    cut3: C.t3.start - 3,
+    manyAt: C.many.start,
+    many: w("many"),
+    // fictional sample chat and call
+    chatAt: C.sent.start,
+    sent: w("sent"),
+    sentAt: w("sent")[6].start, // "पठाउनुभयो"
+    callAt: C.phoneOff.start,
+    phoneOff: w("phoneOff"),
+    offAt: w("phoneOff")[3].start, // "बन्द"
     whereAt: C.where.start,
+    where: w("where"),
+    // evidence
+    ifAt: C.ifYou.start,
+    ifYou: w("ifYou"),
+    proofAt: w("ifYou")[6].start, // "प्रमाण"
+    guardAt: w("ifYou")[7].start, // "जोगाउनुहोस्"
     evidenceAt: C.evidence.start,
+    ev: w("evidence"),
     receiptAt: w("evidence")[0].start, // "बैंकको"
     chatEvAt: w("evidence")[2].start, // "च्याट"
     adAt: w("evidence")[4].start, // "जागिरको"
     safeAt: w("evidence")[6].start, // "सुरक्षित"
+    // complaint portal
     dofeAt: C.complain.start,
-    deptAt: w("complain")[2].start, // "वैदेशिक"
-    deptEnd: w("complain")[4].end, // "विभागमा"
-    ujuriAt: w("complain")[5].start, // "उजुरी"
+    complain: w("complain"),
+    deptAt: w("complain")[3].start, // "वैदेशिक"
+    deptEnd: w("complain")[5].end, // "विभागमा"
+    ujuriAt: w("complain")[6].start, // "उजुरी"
     onlineAt: C.online.start,
+    online: w("online"),
     registerAt: w("online")[2].start, // "दर्ता"
-    appAt: C.falsePromise.start,
-    typeStart: C.falsePromise.start + 4,
-    typeEnd: C.falsePromise.start + 38,
-    sendAt: C.falsePromise.start + 41,
-    foundAt: C.falsePromise.start + 58,
-    answerAt: C.dafa43.start - 3,
+    // HelloWokil: Niti AI search, the cited section, the Act text
+    lawQ: w("lawQ"),
+    appAt,
+    typeStart: appAt + 8,
+    typeEnd: appAt + 56,
+    sendAt: appAt + 60,
+    foundAt: answerAt - 24,
+    fp: w("falsePromise"),
+    answerAt,
+    dafa,
     linkAt: dafa[0].start,
     linkEnd: dafa[1].end,
     tapAt,

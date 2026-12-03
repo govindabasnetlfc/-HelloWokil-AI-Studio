@@ -1,6 +1,5 @@
 import { interpolate } from "remotion";
 import { colors, fonts } from "../../brand";
-import type { TimedWord } from "../narration-timing";
 import { DEV, pop, ramp } from "./layout";
 
 // Fictional sample chat and call (clearly labelled): the agent's message, the money sent,
@@ -61,12 +60,14 @@ const PhoneIcon: React.FC<{ size: number; down?: boolean }> = ({ size, down }) =
 export const ChatCall: React.FC<{
   f: number;
   chatAt: number;
-  msgWords: TimedWord[];
+  msg: { text: string; at: number }[]; // the agent's message, word by word
   sentAt: number;
   callAt: number;
   noAnswerAt: number;
   exitAt: number;
-}> = ({ f, chatAt, msgWords, sentAt, callAt, noAnswerAt, exitAt }) => {
+  dayLabel: string;
+  missedLabel: string;
+}> = ({ f, chatAt, msg, sentAt, callAt, noAnswerAt, exitAt, dayLabel, missedLabel }) => {
   const appear = ramp(f, chatAt, chatAt + 6);
   const exit = ramp(f, exitAt - 2, exitAt + 9);
   if (f < chatAt || exit >= 1) return null;
@@ -131,11 +132,11 @@ export const ChatCall: React.FC<{
           color: colors.ink900,
         }}
       >
-        {msgWords.map((w, i) => {
-          const s = ramp(f, w.start - 1, w.start + 3);
+        {msg.map((w, i) => {
+          const s = ramp(f, w.at - 1, w.at + 3);
           return (
             <span key={i} style={{ opacity: s, marginRight: "0.26em", display: "inline-block", translate: `0px ${(1 - s) * 10}px` }}>
-              {w.text.replace(/[‘’]/g, "")}
+              {w.text}
             </span>
           );
         })}
@@ -226,7 +227,7 @@ export const ChatCall: React.FC<{
                 fontSize: 30,
               }}
             >
-              भोलिपल्ट
+              {dayLabel}
             </span>
             <Label dark />
           </div>
@@ -267,7 +268,7 @@ export const ChatCall: React.FC<{
               color: missed > 0.5 ? "#ff6b7d" : colors.onInk2,
             }}
           >
-            {missed > 0.5 ? "जवाफ आएन" : `कल गर्दै${dots}`}
+            {missed > 0.5 ? missedLabel : `कल गर्दै${dots}`}
           </div>
           <div
             style={{

@@ -1,8 +1,8 @@
 {
-  "key": "ffe6b366e8acb977c94c8cfd5350fda5d6a8ac567e8dc62079955487c911ceb6",
+  "key": "aafcc3a28c7e114d93f94a0d936d1e24587cbd5cc6532128434e6342e1bb31b7",
   "audioFile": "audio.mp3",
   "rawAudioFile": "audio-raw.mp3",
-  "durationSec": 34.429388,
+  "durationSec": 54.047347,
   "voice": {
     "name": "Ram - Clear",
     "voiceId": "y0MwmNFdzDdYeB1EYYkk",
@@ -14,14 +14,14 @@
       "speed": 1.1
     }
   },
-  "characters": 483,
-  "requestId": "YXlBtBvpfkagaEh4TiCL",
+  "characters": 757,
+  "requestId": "rQd0Ewjgc8iF1Xl3Jqns",
   "characterCostHeader": null,
-  "createdAt": "2026-12-03T08:22:03.488Z",
-  "pausesKey": "[[],{\"maxGapSec\":0.3,\"tempo\":1,\"holds\":[{\"after\":\"भोलिपल्टदेखि फोन उठेन।\",\"sec\":0.55}]}]",
+  "createdAt": "2026-12-03T16:53:34.348Z",
+  "pausesKey": "[[],{\"maxGapSec\":0.3,\"tempo\":1,\"holds\":[{\"after\":\"वैदेशिक रोजगारीमा ठगी गर्ने चार पक्राउ।\",\"sec\":0.2},{\"after\":\"ठगीका सैंतालीस आरोपित विभागको सम्पर्कमा।\",\"sec\":0.2},{\"after\":\"ठगी रोक्न किन चाहियो विशेष कार्यदल?\",\"sec\":0.4},{\"after\":\"अहिले एजेन्टको फोन बन्द छ।\",\"sec\":0.5},{\"after\":\"अब कहाँ उजुरी गर्ने?\",\"sec\":0.4},{\"after\":\"अब कानुन के भन्छ?\",\"sec\":0.45},{\"after\":\"त्यसको पचास प्रतिशत हर्जाना पनि भराउने व्यवस्था छ।\",\"sec\":0.4},{\"after\":\"त्यसमाथि कैद र जरिवाना पनि हुन सक्छ।\",\"sec\":0.4},{\"after\":\"सजाय आधा हुने व्यवस्था छ।\",\"sec\":0.45}]}]",
   "edits": {
-    "removedSec": 1.24,
-    "addedSec": 0.12,
-    "count": 10
+    "removedSec": 2.22,
+    "addedSec": 0.06,
+    "count": 16
   }
 }

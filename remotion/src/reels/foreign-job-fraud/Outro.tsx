@@ -66,13 +66,16 @@ export const Outro: React.FC<{ f: number; at: number; share: TimedWord[] }> = ({
       <KineticLine
         f={f}
         top={250}
-        size={88}
+        size={80}
         words={[
           { text: "विदेश", at: share[0].start },
           { text: "जाने", at: share[1].start },
           { text: "तयारीमा", at: share[2].start },
-          { text: "भएकालाई", at: share[3].start },
-          { text: "पठाउनुहोस्।", at: share[7].start, accent: "gold" },
+          { text: "भएको", at: share[3].start },
+          { text: "कसैलाई", at: share[4].start },
+          { text: "यो", at: share[5].start },
+          { text: "भिडियो", at: share[6].start },
+          { text: "पठाइदिनुहोस्।", at: share[7].start, accent: "gold" },
         ]}
       />
       {/* centre: share */}

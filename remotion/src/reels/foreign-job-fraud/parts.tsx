@@ -9,7 +9,9 @@ export const MARKER = "#f6d34a";
 
 // ---- A real page capture inside a screen, with a camera (top-left CSS px + zoom) ----
 export type Cam = { x?: number; y: number; zoom: number };
-export type MarkDraw = { rects: Rect[]; p: number; dim?: number };
+// inset: trim top and bottom (fraction of box height). look "box": a gold frame instead of the
+// yellow marker, for words printed on a dark background (the marker turns them muddy there).
+export type MarkDraw = { rects: Rect[]; p: number; dim?: number; inset?: number; look?: "fill" | "box" };
 export const lerpCam = (a: Cam, b: Cam, t: number): Cam => ({
   x: (a.x ?? 0) + ((b.x ?? 0) - (a.x ?? 0)) * t,
   y: a.y + (b.y - a.y) * t,
@@ -26,19 +28,26 @@ const Marks: React.FC<{ marks: MarkDraw[]; s: number; cx: number; cy: number }> 
         const vis = Math.max(0, Math.min(r.w, left));
         left -= r.w;
         if (vis <= 0) return null;
+        const inset = m.inset ?? 0;
         return (
           <div
             key={`${i}-${j}`}
             style={{
               position: "absolute",
               left: (r.x - cx - 2) * s,
-              top: (r.y - cy + 1) * s,
+              top: (r.y + r.h * inset - cy + 1) * s,
               width: (vis + 4) * s,
-              height: (r.h - 1) * s,
+              height: (r.h * (1 - 2 * inset) - 1) * s,
               borderRadius: 3 * s,
-              backgroundColor: MARKER,
-              mixBlendMode: "multiply",
-              opacity: 0.9 * (1 - (m.dim ?? 0) * 0.6),
+              ...(m.look === "box"
+                ? {
+                    backgroundColor: "rgba(246,211,74,.14)",
+                    border: `${1.3 * s}px solid ${MARKER}`,
+                    boxShadow: `0 0 ${6 * s}px rgba(246,211,74,.55)`,
+                    boxSizing: "border-box" as const,
+                    opacity: 1 - (m.dim ?? 0) * 0.6,
+                  }
+                : { backgroundColor: MARKER, mixBlendMode: "multiply" as const, opacity: 0.9 * (1 - (m.dim ?? 0) * 0.6) }),
             }}
           />
         );
