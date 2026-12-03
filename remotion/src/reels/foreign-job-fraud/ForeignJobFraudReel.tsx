@@ -282,7 +282,7 @@ export const ForeignJobFraudReel: React.FC<ForeignJobFraudProps> = ({ timing, co
             inAt={m.onlineAt - 2}
             top={290}
             size={96}
-            exitAt={m.appAt - 2}
+            exitAt={m.appAt - 7}
             words={[
               { text: "अनलाइनबाट", at: on[0].start, accent: "gold" },
               { text: "पनि", at: on[1].start },
