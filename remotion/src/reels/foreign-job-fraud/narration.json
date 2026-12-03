@@ -1,0 +1,164 @@
+{
+  "slug": "foreign-job-fraud",
+  "composition": "ForeignJobFraudReel",
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261204,
+    "settings": {
+      "speed": 1.1
+    }
+  },
+  "text": "‘भिसा आयो, पैसा पठाउनुस्।’\n\nपैसा पठाउनुभयो। भोलिपल्टदेखि फोन उठेन। अब कहाँ जाने?\n\nबैंकको रसिद, च्याट र जागिरको विज्ञापन सुरक्षित राख्नुहोस्। ती प्रमाणसहित वैदेशिक रोजगार विभागमा उजुरी दिनुहोस्। अनलाइनबाट पनि दर्ता गर्न सकिन्छ।\n\nझूटो आश्वासन दिएर पैसा लिएको कसूरमा दफा त्रिचालीस लागू भए, लिएको रकम र त्यसको पचास प्रतिशत हर्जाना भराउने व्यवस्था छ। कैद र जरिवाना पनि हुन सक्छ। विदेश पठाउन नसकेको अवस्थामा सजाय आधा हुने व्यवस्था छ।\n\nविदेश जाने तयारीमा भएको कसैलाई यो भिडियो पठाइदिनुहोस्।",
+  "post": {
+    "maxGapSec": 0.3,
+    "tempo": 1.0,
+    "holds": [
+      {
+        "after": "भोलिपल्टदेखि फोन उठेन।",
+        "sec": 0.55
+      }
+    ]
+  },
+  "cues": {
+    "chatMsg": {
+      "phrase": "‘भिसा आयो, पैसा पठाउनुस्।’",
+      "occurrence": 1,
+      "words": true
+    },
+    "sent": {
+      "phrase": "पैसा पठाउनुभयो।",
+      "occurrence": 1,
+      "words": true
+    },
+    "noAnswer": {
+      "phrase": "भोलिपल्टदेखि फोन उठेन।",
+      "occurrence": 1,
+      "words": true
+    },
+    "where": {
+      "phrase": "अब कहाँ जाने?",
+      "occurrence": 1,
+      "words": true
+    },
+    "evidence": {
+      "phrase": "बैंकको रसिद, च्याट र जागिरको विज्ञापन सुरक्षित राख्नुहोस्।",
+      "occurrence": 1,
+      "words": true
+    },
+    "complain": {
+      "phrase": "ती प्रमाणसहित वैदेशिक रोजगार विभागमा उजुरी दिनुहोस्।",
+      "occurrence": 1,
+      "words": true
+    },
+    "online": {
+      "phrase": "अनलाइनबाट पनि दर्ता गर्न सकिन्छ।",
+      "occurrence": 1,
+      "words": true
+    },
+    "falsePromise": {
+      "phrase": "झूटो आश्वासन दिएर पैसा लिएको कसूरमा",
+      "occurrence": 1,
+      "words": true
+    },
+    "dafa43": {
+      "phrase": "दफा त्रिचालीस लागू भए,",
+      "occurrence": 1,
+      "words": true
+    },
+    "amount": {
+      "phrase": "लिएको रकम र त्यसको पचास प्रतिशत हर्जाना भराउने व्यवस्था छ।",
+      "occurrence": 1,
+      "words": true
+    },
+    "prison": {
+      "phrase": "कैद र जरिवाना पनि हुन सक्छ।",
+      "occurrence": 1,
+      "words": true
+    },
+    "half": {
+      "phrase": "विदेश पठाउन नसकेको अवस्थामा सजाय आधा हुने व्यवस्था छ।",
+      "occurrence": 1,
+      "words": true
+    },
+    "share": {
+      "phrase": "विदेश जाने तयारीमा भएको कसैलाई यो भिडियो पठाइदिनुहोस्।",
+      "occurrence": 1,
+      "words": true
+    }
+  },
+  "captions": [
+    {
+      "say": "‘भिसा आयो, पैसा पठाउनुस्।’"
+    },
+    {
+      "say": "पैसा पठाउनुभयो।"
+    },
+    {
+      "say": "भोलिपल्टदेखि फोन उठेन।"
+    },
+    {
+      "say": "अब कहाँ जाने?"
+    },
+    {
+      "say": "बैंकको रसिद, च्याट र जागिरको विज्ञापन"
+    },
+    {
+      "say": "सुरक्षित राख्नुहोस्।"
+    },
+    {
+      "say": "ती प्रमाणसहित वैदेशिक रोजगार विभागमा"
+    },
+    {
+      "say": "उजुरी दिनुहोस्।"
+    },
+    {
+      "say": "अनलाइनबाट पनि दर्ता गर्न सकिन्छ।"
+    },
+    {
+      "say": "झूटो आश्वासन दिएर पैसा लिएको कसूरमा"
+    },
+    {
+      "say": "दफा त्रिचालीस लागू भए,",
+      "show": "दफा ४३ लागू भए,"
+    },
+    {
+      "say": "लिएको रकम र त्यसको पचास प्रतिशत",
+      "show": "लिएको रकम र त्यसको ५० प्रतिशत"
+    },
+    {
+      "say": "हर्जाना भराउने व्यवस्था छ।"
+    },
+    {
+      "say": "कैद र जरिवाना पनि हुन सक्छ।"
+    },
+    {
+      "say": "विदेश पठाउन नसकेको अवस्थामा"
+    },
+    {
+      "say": "सजाय आधा हुने व्यवस्था छ।"
+    },
+    {
+      "say": "विदेश जाने तयारीमा भएको कसैलाई"
+    },
+    {
+      "say": "यो भिडियो पठाइदिनुहोस्।"
+    }
+  ],
+  "sources": {
+    "act": "वैदेशिक रोजगार ऐन, २०६४ (Foreign Employment Act and Rules, 2076 compilation), Foreign Employment Board: https://feb.gov.np/extra_upload/5dbaa3ee9e294_Foreign%20Employment%20%20Act%20and%20Rules%2C%202076.pdf (PDF page 23). Text is in the Preeti font; read with a Preeti-to-Unicode conversion on 2026-12-03.",
+    "section43": "४३. इजाजतपत्र नलिई वैदेशिक रोजगार व्यवसाय सञ्चालन गरेमा हुने सजायः कसैले दफा १० विपरीत इजाजतपत्र नलिई वैदेशिक रोजगार व्यवसाय सञ्चालन गरेमा वा कसैलाई वैदेशिक रोजगारमा लगाई दिन्छु भनी झुट्टो आश्वासन दिई वा प्रलोभन देखाई वैदेशिक रोजगारीमा लगाई दिने उद्देश्यले कुनै रकम लिएमा वा विदेश पठाएमा त्यसरी लिएको रकम र सोको पचास प्रतिशतले हुने रकम हर्जाना बापत असूल गरी त्यस्तो व्यक्तिलाई विदेश जान र आउन लागेको खर्च समेत भराई निजलाई तीन लाख रुपैयाँदेखि पाँच लाख रुपैयाँसम्म जरिबाना र तीन वर्षदेखि सात वर्षसम्म कैद हुनेछ । विदेश पठाइ नसकेको भए सो सजायको आधा सजाय हुनेछ ।",
+    "section21ka": "२१क. उजुरी दिन सकिनेः (१) यस ऐन बमोजिम उजुरी गर्न सकिने विषयमा हुलाक वा विद्युतीय माध्यमबाट समेत उजुरी गर्न सकिनेछ र त्यसरी प्राप्त भएको उजुरी विभाग वा कार्यालयले दर्ता गरी कारबाही गर्नु पर्नेछ । (२) ... सम्बन्धित जिल्लास्थित प्रमुख जिल्ला अधिकारी समक्ष समेत उजुरी दिन सकिनेछ ।",
+    "section44_note": "If the agent is a licensed recruiting agency (इजाजतपत्रवाला), Section 44 may apply instead: amount + 50%, Rs 3–5 lakh fine, 3–7 years, licence cancelled; it has no 'half if not sent' clause.",
+    "section60": "६०. दफा ४३, ४४, ४५, ४६ र ४७ अन्तर्गतका कसूरमा एक वर्षको उजुरी हदम्याद लागू हुँदैन।",
+    "amendments": "The two 2081 omnibus ordinances on lawcommission.gov.np (content 13505, 13506) do not amend this Act. The Law Commission's own page for the Act could not be found from its search.",
+    "complaintPortal": "https://ujuri.dofe.gov.np/ (वैदेशिक रोजगार विभाग · उजुरी तथा मुद्दा व्यवस्थापन प्रणाली), captured 2026-12-03",
+    "newsA": "Khabarhub, 26 November 2026: Four arrested for defrauding people with false foreign employment promises. https://english.khabarhub.com/2026/26/577155/",
+    "newsB": "Ratopati, November 26, 2026: 47 Accused in Foreign Employment Fraud Appear Before Department After Bank Accounts Threatened. https://english.ratopati.com/story/88425/47-accused-in-contact-with-department-after-threat-to-freeze-bank-accounts",
+    "newsC": "Onlinekhabar, November 28, 2026: Government prepares special task force to curb foreign employment fraud. https://english.onlinekhabar.com/govt-special-task-force-foreign-employment-fraud.html",
+    "note": "Owner's script, locked. Numbers are spelled out only in the spoken text (दफा त्रिचालीस, पचास प्रतिशत); captions show ४३ and ५०."
+  }
+}

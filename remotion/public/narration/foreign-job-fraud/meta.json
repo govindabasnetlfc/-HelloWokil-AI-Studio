@@ -1,0 +1,27 @@
+{
+  "key": "ffe6b366e8acb977c94c8cfd5350fda5d6a8ac567e8dc62079955487c911ceb6",
+  "audioFile": "audio.mp3",
+  "rawAudioFile": "audio-raw.mp3",
+  "durationSec": 34.429388,
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261204,
+    "settings": {
+      "speed": 1.1
+    }
+  },
+  "characters": 483,
+  "requestId": "YXlBtBvpfkagaEh4TiCL",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-03T08:22:03.488Z",
+  "pausesKey": "[[],{\"maxGapSec\":0.3,\"tempo\":1,\"holds\":[{\"after\":\"भोलिपल्टदेखि फोन उठेन।\",\"sec\":0.55}]}]",
+  "edits": {
+    "removedSec": 1.24,
+    "addedSec": 0.12,
+    "count": 10
+  }
+}

@@ -13,6 +13,10 @@ import {
   ConstitutionReel,
   calculateConstitutionMetadata,
 } from "./reels/constitution-rights/ConstitutionReel";
+import {
+  ForeignJobFraudReel,
+  calculateForeignJobFraudMetadata,
+} from "./reels/foreign-job-fraud/ForeignJobFraudReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -101,6 +105,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateConstitutionMetadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
+      />
+      <Composition
+        id="ForeignJobFraudReel"
+        component={ForeignJobFraudReel}
+        durationInFrames={1190}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateForeignJobFraudMetadata}
         defaultProps={{
           timing: {
             source: "estimate",

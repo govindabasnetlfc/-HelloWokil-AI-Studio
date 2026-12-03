@@ -20,6 +20,13 @@ mk pop 0.18 "(0.85*sin(2*PI*(720*t-1700*t*t))+0.15*sin(2*PI*(1440*t-3400*t*t)))*
 # Soft two-note chime for the result reveal.
 mk chime 1.4 "(0.45*sin(2*PI*1318.5*t)*exp(-t*3.5)+0.3*sin(2*PI*1975.5*t)*exp(-t*4.5)+0.12*sin(2*PI*2637*t)*exp(-t*6))*min(1,t*200)" "highpass=f=300"
 
+# Short crisp impact for news-headline cuts: a low thump with a snap on top.
+mk hit 0.5 "(0.9*sin(2*PI*(95*t-120*t*t))*exp(-t*14)+0.45*(random(2)*2-1)*exp(-t*70)+0.35*sin(2*PI*2400*t)*exp(-t*160))*min(1,t*900)" "lowpass=f=7000,highpass=f=40"
+# Restrained phone ring (two short bursts of the 440+480 Hz ring tone).
+mk ring 1.25 "0.32*(sin(2*PI*440*t)+sin(2*PI*480*t))*(min(1,t*60)*lt(t,0.42)+min(1,(t-0.62)*60)*gte(t,0.62)*lt(t,1.04))*(1-0.25*sin(2*PI*20*t))" "highpass=f=200,lowpass=f=3500,afade=t=out:st=1.0:d=0.2"
+# Call ended: two low falling beeps.
+mk callend 0.5 "0.45*(sin(2*PI*620*t)*lt(t,0.16)+sin(2*PI*470*t)*gte(t,0.22)*lt(t,0.42))*min(1,t*300)" "highpass=f=150,afade=t=out:st=0.4:d=0.1"
+
 # Whoosh for scene changes: filtered pink noise with a smooth swell.
 ffmpeg -v error -y -f lavfi -i "anoisesrc=c=pink:d=0.7:a=0.9:r=48000" \
   -af "bandpass=f=1300:width_type=o:w=2.2,volume='pow(sin(PI*t/0.7),2)':eval=frame,alimiter=limit=0.5:level=disabled,$FMT" "$OUT/whoosh.wav"
