@@ -2,19 +2,22 @@
 //   ne: public/narration/zoteva-multimodal/alignment.raw.json    -> src/reels/zoteva-multimodal/words.json
 //   en: public/narration/zoteva-multimodal-en/alignment.raw.json -> src/reels/zoteva-multimodal/words-en.json
 //   automation: public/narration/zoteva-automation/alignment.raw.json -> src/reels/zoteva-automation/words.json
+//   automation-en: public/narration/zoteva-automation-en/stt.raw.json -> src/reels/zoteva-automation/words-en.json
+//     (no script was supplied for this voice, so its words and times come from ElevenLabs speech-to-text)
 // In the Nepali voice the aligner squeezed the spoken numbers ("एक सय बीस" ...); OVERRIDES put them
 // back on the audio, measured from the waveform's syllable gaps.
-// Usage (from remotion/): node scripts/zoteva-words.mjs [ne|en|automation]
+// Usage (from remotion/): node scripts/zoteva-words.mjs [ne|en|automation|automation-en]
 import fs from "node:fs";
 const lang = process.argv[2] ?? "ne";
-const { dir, out } = {
+const { dir, out, stt } = {
   ne: { dir: "zoteva-multimodal", out: "zoteva-multimodal/words.json" },
   en: { dir: "zoteva-multimodal-en", out: "zoteva-multimodal/words-en.json" },
   automation: { dir: "zoteva-automation", out: "zoteva-automation/words.json" },
+  "automation-en": { dir: "zoteva-automation-en", out: "zoteva-automation/words-en.json", stt: true },
 }[lang];
-const raw = JSON.parse(fs.readFileSync(`public/narration/${dir}/alignment.raw.json`, "utf8"));
+const raw = JSON.parse(fs.readFileSync(`public/narration/${dir}/${stt ? "stt" : "alignment"}.raw.json`, "utf8"));
 const words = raw.words
-  .filter((w) => w.text.trim() !== "")
+  .filter((w) => w.text.trim() !== "" && (!stt || w.type === "word"))
   .map((w) => ({ text: w.text.trim(), start: w.start, end: w.end }));
 const OVERRIDES = {
   // index: [start, end] in seconds

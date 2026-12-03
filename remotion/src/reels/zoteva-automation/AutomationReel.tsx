@@ -7,28 +7,28 @@ import { graphemes } from "../../components/TypeOn";
 import { Icon, type IconName } from "../zoteva-multimodal/icons";
 import { easeInOut, mix, pop, prog, track, useZotevaFonts, Z, zFont } from "../zoteva-multimodal/zoteva-brand";
 import { ZotevaLogo } from "../zoteva-multimodal/ZotevaLogo";
-import { AUDIO, DEMO, DURATION_FRAMES, FPS, T, WORDS } from "./timeline";
+import { FPS, type AutoLang } from "./timeline";
 import { abs, bump, Captions, card, env, Heading, lin, Marker, Pointer, Ripple, typed, W } from "./ui";
 
 // Zoteva AI Post #6 "AI Automation Engineer": 1080 x 1920, 30 fps, timed to the supplied voiceover.
 // Scenes: hook (interview question) -> role -> n8n form to Google Sheets -> API -> AI draft + approve -> portfolio -> roadmap CTA.
-// Every motion hangs off a spoken word in timeline.ts.
+// makeAutomationReel(lang) builds one language version (timeline.ts = Nepali, timeline-en.ts = English);
+// every motion hangs off a spoken word in that file.
 
-const w = (i: number) => WORDS[i].start;
+export const makeAutomationReel = (L: AutoLang) => {
+const { T, demo: DEMO, text: TX } = L;
 const GREEN = Z.green;
 const ink = (o: number) => `rgba(19,23,45,${o})`;
 
 // ============ 1. HOOK: the interview question ============
-const QLINE1: [string, number][] = [["“AI", T.qAI], ["use", T.qUse], ["गरेर", T.qGarera]];
-const QLINE2: [string, number][] = [["के", T.qKe], ["बनाउनुभएको", T.qBana], ["छ?”", T.qChha]];
 
 const HookScene: React.FC<{ t: number }> = ({ t }) => {
   if (t > T.nepal + 0.5) return null;
   const inP = pop(t, 0, 0.6, 0.06);
   const out = prog(t, T.nepal - 0.15, T.nepal + 0.35, easeInOut);
-  const push = 1 + 0.03 * prog(t, T.qKe, T.qKe + 0.7);
+  const push = 1 + 0.03 * prog(t, T.qEmph, T.qEmph + 0.7);
   const live = bump(t, T.interview, 0.45);
-  const glow = prog(t, T.qKe, T.qKe + 0.6);
+  const glow = prog(t, T.qEmph, T.qEmph + 0.6);
   const ans = pop(t, T.tapai, 0.5, 0.1);
   const q = pop(t, T.dekhau, 0.5, 0.25);
   return (
@@ -62,7 +62,7 @@ const HookScene: React.FC<{ t: number }> = ({ t }) => {
         </div>
         {/* the question: ghosted from frame 0, lights up word by word with the voice */}
         <div style={{ marginTop: 40, fontSize: 64, fontWeight: 700, display: "flex", gap: 18, lineHeight: 1.3 }}>
-          {QLINE1.map(([txt, at]) => {
+          {L.qLine1.map(([txt, at]) => {
             const p = prog(t, at - 0.03, at + 0.25);
             return (
               <span key={txt} style={{ color: ink(0.14 + 0.86 * p), transform: `translateY(${(1 - p) * 6}px)`, display: "inline-block" }}>{txt}</span>
@@ -70,8 +70,8 @@ const HookScene: React.FC<{ t: number }> = ({ t }) => {
           })}
         </div>
         <div style={{ position: "relative", marginTop: 8, fontSize: 88, fontWeight: 800, display: "flex", gap: 20, lineHeight: 1.32, letterSpacing: -0.5 }}>
-          <Marker p={prog(t, T.qKe + 0.15, T.qChha + 0.35)} color="rgba(79,62,179,.16)" />
-          {QLINE2.map(([txt, at]) => {
+          <Marker p={prog(t, T.qEmph + 0.15, T.qEnd)} color="rgba(79,62,179,.16)" />
+          {L.qLine2.map(([txt, at]) => {
             const p = prog(t, at - 0.03, at + 0.22);
             const sc = t > at ? 1 + 0.16 * (1 - pop(t, at, 0.45, 0.35)) : 1;
             return (
@@ -86,7 +86,7 @@ const HookScene: React.FC<{ t: number }> = ({ t }) => {
       {/* your answer: an empty slot, then a short pause before the role reveal */}
       {ans > 0 ? (
         <div style={{ ...abs(250, 1140), width: 740, opacity: Math.min(1, ans * 1.5), transform: `translateY(${(1 - ans) * 40}px)` }}>
-          <div style={{ fontFamily: zFont, fontSize: 30, fontWeight: 600, color: Z.muted, textAlign: "right", marginBottom: 14 }}>तपाईंको जवाफ</div>
+          <div style={{ fontFamily: zFont, fontSize: 30, fontWeight: 600, color: Z.muted, textAlign: "right", marginBottom: 14 }}>{TX.answer}</div>
           <div
             style={{
               display: "flex", alignItems: "center", gap: 24, padding: "30px 36px", borderRadius: 32,
@@ -216,12 +216,12 @@ const RoleScene: React.FC<{ t: number }> = ({ t }) => {
               <div style={{ position: "relative", height: 96 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 16, height: 96, padding: "0 34px", borderRadius: 99, ...card, opacity: prog(t, T.repeat, T.repeat + 0.3) * (1 - auto), transform: `translateY(${(1 - prog(t, T.repeat, T.repeat + 0.35)) * 30}px)`, fontSize: 36, fontWeight: 600, whiteSpace: "nowrap" }}>
                   <div style={{ transform: `rotate(${(t - T.repeat) * 220}deg)`, display: "flex" }}><Icon name="repeat" size={44} color={Z.violet} /></div>
-                  बारम्बार गर्नुपर्ने काम
+                  {TX.repeat}
                   <span style={{ color: Z.violet, fontWeight: 800, minWidth: 90 }}>×{counter}</span>
                 </div>
                 {auto > 0 ? (
                   <div style={{ position: "absolute", left: "50%", top: 0, transform: `translateX(-50%) scale(${pop(t, T.automate, 0.45, 0.2)})`, display: "flex", alignItems: "center", gap: 18, height: 96, padding: "0 20px 0 34px", borderRadius: 99, background: `linear-gradient(135deg, #6450D0, ${Z.violetDeep})`, color: "#fff", fontFamily: zFont, fontSize: 40, fontWeight: 700, whiteSpace: "nowrap", boxShadow: "0 20px 40px -18px rgba(79,62,179,.8)" }}>
-                    <Icon name="bolt" size={42} color="#fff" stroke={2} /> automate
+                    <Icon name="bolt" size={42} color="#fff" stroke={2} /> {TX.automate}
                     <div style={{ width: 96, height: 56, borderRadius: 99, background: "rgba(255,255,255,.28)", position: "relative" }}>
                       <div style={{ position: "absolute", top: 6, left: mix(6, 46, prog(t, T.automate + 0.2, T.automate + 0.45)), width: 44, height: 44, borderRadius: 99, background: "#fff" }} />
                     </div>
@@ -240,16 +240,16 @@ const RoleScene: React.FC<{ t: number }> = ({ t }) => {
 const FORM = { w: 900, h: 720 };
 const FORM_KEYS: [number, CardState][] = [
   [T.start + 0.05, { cx: 540, cy: 960, s: 0.9, op: 0 }],
-  [T.kahabata + 0.25, { cx: 540, cy: 940, s: 1, op: 1 }],
-  [T.submit + 0.45, { cx: 540, cy: 940, s: 1, op: 1 }],
-  [T.data + 0.15, { cx: 540, cy: 690, s: 0.62, op: 1 }],
+  [T.formIn, { cx: 540, cy: 940, s: 1, op: 1 }],
+  [T.formShrink, { cx: 540, cy: 940, s: 1, op: 1 }],
+  [T.formShrinkEnd, { cx: 540, cy: 690, s: 0.62, op: 1 }],
   [T.tyaspachi, { cx: 540, cy: 690, s: 0.62, op: 1 }],
   [T.tyaspachi + 0.6, { cx: 215, cy: 990, s: 0.32, op: 0 }],
 ];
 const SHEET = { w: 900, h: 410 };
 const SHEET_KEYS: [number, CardState][] = [
-  [T.submit + 0.4, { cx: 540, cy: 1290, s: 0.95, op: 0 }],
-  [T.data + 0.1, { cx: 540, cy: 1235, s: 1, op: 1 }],
+  [T.formShrink - 0.05, { cx: 540, cy: 1290, s: 0.95, op: 0 }],
+  [T.formShrinkEnd - 0.05, { cx: 540, cy: 1235, s: 1, op: 1 }],
   [T.tyaspachi, { cx: 540, cy: 1235, s: 1, op: 1 }],
   [T.tyaspachi + 0.6, { cx: 865, cy: 990, s: 0.32, op: 0 }],
 ];
@@ -258,8 +258,8 @@ const toScreen = (st: CardState, size: { w: number; h: number }, lx: number, ly:
   y: st.cy + (ly - size.h / 2) * st.s,
 });
 const FIELD = [
-  { label: "नाम", y: 190, value: DEMO.name, a: T.form + 0.3, b: T.kasaile },
-  { label: "Question", y: 370, value: DEMO.question, a: T.kasaile + 0.05, b: T.submit - 0.2 },
+  { label: TX.name, y: 190, value: DEMO.name, a: T.nameA, b: T.nameB },
+  { label: "Question", y: 370, value: DEMO.question, a: T.qA, b: T.qB },
 ];
 const SUBMIT_Y = 565;
 const ROW_Y = (i: number) => 172 + i * 72; // sheet rows (card-local top)
@@ -318,7 +318,7 @@ const FormCard: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const SheetCard: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T.submit + 0.35 || t > T.tyaspachi + 0.7) return null;
+  if (t < T.formShrink - 0.1 || t > T.tyaspachi + 0.7) return null;
   const st = track(t, SHEET_KEYS);
   const slot = prog(t, LAND[0] - 0.3, LAND[0]);
   const flash = bump(t, T.sheets, 0.7);
@@ -333,7 +333,7 @@ const SheetCard: React.FC<{ t: number }> = ({ t }) => {
       </div>
       <div style={{ ...abs(0, 100), width: SHEET.w, height: 64, display: "flex", alignItems: "center", fontSize: 26, fontWeight: 700, color: Z.muted, background: "#F7F7FB", borderBottom: `2px solid ${Z.line}` }}>
         <div style={{ width: 80, textAlign: "center" }} />
-        <div style={{ position: "absolute", left: COL_X[0] }}>नाम</div>
+        <div style={{ position: "absolute", left: COL_X[0] }}>{TX.name}</div>
         <div style={{ position: "absolute", left: COL_X[1] }}>Question</div>
       </div>
       {rows.map((r, i) => {
@@ -389,11 +389,11 @@ const DataChips: React.FC<{ t: number }> = ({ t }) => (
 
 // Pointer that presses Submit.
 const SubmitPointer: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T.kasaile + 0.2 || t > T.submit + 0.8) return null;
+  if (t < T.pointer || t > T.submit + 0.8) return null;
   const st = track(t, FORM_KEYS);
   const target = toScreen(st, FORM, 600, SUBMIT_Y + 60);
-  const p = prog(t, T.kasaile + 0.25, T.submit - 0.05, easeInOut);
-  return <Pointer x={mix(target.x + 260, target.x, p)} y={mix(target.y + 260, target.y, p)} press={bump(t, T.submit, 0.25)} op={prog(t, T.kasaile + 0.2, T.kasaile + 0.4) * (1 - prog(t, T.submit + 0.4, T.submit + 0.7))} />;
+  const p = prog(t, T.pointer + 0.05, T.submit - 0.05, easeInOut);
+  return <Pointer x={mix(target.x + 260, target.x, p)} y={mix(target.y + 260, target.y, p)} press={bump(t, T.submit, 0.25)} op={prog(t, T.pointer, T.pointer + 0.2) * (1 - prog(t, T.submit + 0.4, T.submit + 0.7))} />;
 };
 
 // ============ 4. API ============
@@ -402,8 +402,8 @@ const APP_TILE = [
   { x: 865, icon: "sheet" as IconName, label: "Google Sheets", sub: "App 2", color: GREEN, at: T.app2 },
 ];
 const API_Y = 990;
-const REQ = { a: T.packet, mid: T.packet + 0.32, hold: T.exchange, b: T.exchange + 0.4 };
-const RES = { a: T.exchange + 0.5, b: T.exchange + 1.15 };
+const REQ = { a: T.packet, mid: T.packetMid, hold: T.exchange, b: T.reqEnd };
+const RES = { a: T.resA, b: T.resB };
 
 const ApiScene: React.FC<{ t: number }> = ({ t }) => {
   if (t < T.tyaspachi + 0.1 || t > T.ab + 0.7) return null;
@@ -485,8 +485,8 @@ const stripPoint = (t: number, x: number) => {
 };
 const CHAT = { x: 90, y: 690, w: 900, h: 440 };
 const DRAFT = { x: 90, y: 1160, w: 900, h: 340 };
-const DRAFT_TYPE = { a: T.draftAI + 0.35, b: T.review - 0.15 };
-const REVIEW = { a: T.reviewDraft, b: T.tapaile };
+const DRAFT_TYPE = { a: T.draftA, b: T.draftB };
+const REVIEW = { a: T.sweepA, b: T.sweepB };
 const SENT_LOCAL_Y = 250; // reply bubble in the chat card
 const FLY_SEND = { a: T.send + 0.02, b: T.send + 0.5 };
 const AI_WRAP_KEYS: [number, { s: number; y: number }][] = [
@@ -607,9 +607,15 @@ const DraftCard: React.FC<{ t: number }> = ({ t }) => {
         <span style={{ position: "relative", backgroundImage: "linear-gradient(rgba(79,62,179,.16), rgba(79,62,179,.16))", backgroundRepeat: "no-repeat", backgroundSize: `${sweep * 100}% 100%`, borderRadius: 6 }}>{text}</span>
         {typing ? <span style={{ display: "inline-block", width: 3, height: 42, marginLeft: 3, verticalAlign: "middle", background: Z.violet }} /> : null}
       </div>
+      {t < DRAFT_TYPE.a ? (
+        <div style={{ ...abs(32, 120), width: 600, opacity: 0.7 }}>
+          <div style={{ height: 20, width: "86%", borderRadius: 10, background: Z.violetLine, opacity: 0.5 + 0.3 * Math.sin(t * 6) }} />
+          <div style={{ height: 20, width: "58%", borderRadius: 10, background: Z.violetLine, marginTop: 16, opacity: 0.5 + 0.3 * Math.sin(t * 6 + 1) }} />
+        </div>
+      ) : null}
       {t > FLY_SEND.b ? (
         <div style={{ ...abs(32, 112), display: "flex", alignItems: "center", gap: 10, fontSize: 32, fontWeight: 600, color: GREEN, opacity: prog(t, FLY_SEND.b, FLY_SEND.b + 0.3) }}>
-          <Icon name="send" size={34} color={GREEN} /> Customer लाई पठाइयो
+          <Icon name="send" size={34} color={GREEN} /> {TX.sent}
         </div>
       ) : null}
       {btn > 0 ? (
@@ -641,11 +647,11 @@ const SendFlight: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const ApprovePointer: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T.tapaile - 0.2 || t > T.approve + 0.9) return null;
+  if (t < T.approvePointer - 0.2 || t > T.approve + 0.9) return null;
   const tx = DRAFT.x + DRAFT.w - 32 - 140;
   const ty = DRAFT.y + DRAFT.h - 32 - 42;
-  const p = prog(t, T.tapaile - 0.15, T.approve - 0.05, easeInOut);
-  return <Pointer x={mix(tx + 230, tx, p)} y={mix(ty + 200, ty, p)} press={bump(t, T.approve, 0.25)} op={prog(t, T.tapaile - 0.2, T.tapaile) * (1 - prog(t, T.approve + 0.5, T.approve + 0.8))} />;
+  const p = prog(t, T.approvePointer - 0.15, T.approve - 0.05, easeInOut);
+  return <Pointer x={mix(tx + 230, tx, p)} y={mix(ty + 200, ty, p)} press={bump(t, T.approve, 0.25)} op={prog(t, T.approvePointer - 0.2, T.approvePointer) * (1 - prog(t, T.approve + 0.5, T.approve + 0.8))} />;
 };
 
 // Scene 5 content, which shrinks into the demo window in scene 6.
@@ -720,7 +726,7 @@ const DemoBackdrop: React.FC<{ t: number }> = ({ t }) => {
   const out = win.out;
   const cardP = pop(t, T.yahi + 0.3, 0.55, 0.12);
   const title = (at: number) => prog(t, at - 0.04, at + 0.32);
-  const done = pop(t, T.hunSakchha, 0.45, 0.3);
+  const done = pop(t, T.done, 0.45, 0.3);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: 1 - exit, transform: `translateY(${-60 * exit}px)` }}>
       {/* project card behind the thumbnail */}
@@ -750,10 +756,10 @@ const DemoBackdrop: React.FC<{ t: number }> = ({ t }) => {
 
 // ============ 7. roadmap + CTA ============
 const ROAD = [
-  { label: "n8n", sub: "Form → Google Sheets", icon: "repeat" as IconName, at: T.road1 + 0.05 },
-  { label: "API Basics", sub: "Apps बीच data", icon: "braces" as IconName, at: T.order },
-  { label: "AI Workflow", sub: "Draft → Approve → Send", icon: "spark" as IconName, at: T.road3 },
-  { label: "Portfolio Project", sub: "Demo record", icon: "folder" as IconName, at: T.road4 },
+  { label: "n8n", sub: TX.roadSubs[0], icon: "repeat" as IconName, at: T.road[0] },
+  { label: "API Basics", sub: TX.roadSubs[1], icon: "braces" as IconName, at: T.road[1] },
+  { label: "AI Workflow", sub: TX.roadSubs[2], icon: "spark" as IconName, at: T.road[2] },
+  { label: "Portfolio Project", sub: TX.roadSubs[3], icon: "folder" as IconName, at: T.road[3] },
 ];
 const ROAD_Y = (i: number) => 575 + i * 150;
 
@@ -777,7 +783,10 @@ const Roadmap: React.FC<{ t: number }> = ({ t }) => {
       </svg>
       {ROAD.map((r, i) => {
         const p = pop(t, r.at, 0.5, 0.15);
-        const now = t > r.at && (i === 3 || t < ROAD[i + 1].at);
+        // the newest step is highlighted, unless the voice points back at one (roadFocus)
+        const focus = [...T.roadFocus].reverse().find(([at]) => t >= at);
+        const latest = ROAD.reduce((m, r2, j) => (t > r2.at ? j : m), -1);
+        const now = i === (focus ? focus[1] : latest);
         return (
           <div key={i} style={{ opacity: Math.min(1, p * 1.5) }}>
             <div style={{ ...abs(170 - 40, ROAD_Y(i) - 40), width: 80, height: 80, borderRadius: 99, background: p > 0 ? Z.violet : "#fff", color: "#fff", fontFamily: zFont, fontSize: 38, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${p})`, boxShadow: now ? "0 0 0 12px rgba(79,62,179,.16)" : "none" }}>{i + 1}</div>
@@ -797,7 +806,7 @@ const CommentCta: React.FC<{ t: number }> = ({ t }) => {
   if (t < T.pura - 0.1) return null;
   const inP = prog(t, T.pura, T.pura + 0.45);
   const word = "ROADMAP";
-  const shown = graphemes(word).slice(0, Math.floor(prog(t, T.comment + 0.05, T.comment + 0.5, lin) * word.length)).join("");
+  const shown = graphemes(word).slice(0, Math.floor(prog(t, T.typeRoadmap, T.typeRoadmap + 0.45, lin) * word.length)).join("");
   const send = bump(t, T.commentWord, 0.25);
   const pill = pop(t, T.comment, 0.55, 0.2);
   const ring = prog(t, T.comment + 0.1, T.comment + 1.0, lin);
@@ -810,7 +819,7 @@ const CommentCta: React.FC<{ t: number }> = ({ t }) => {
         </div>
         <div style={{ flex: 1, fontSize: 40, fontWeight: shown ? 800 : 500, color: shown ? Z.ink : Z.faint, letterSpacing: shown ? 1 : 0 }}>
           {shown || "Add a comment…"}
-          {t > T.comment && t < T.commentWord + 0.3 ? <span style={{ display: "inline-block", width: 3, height: 44, marginLeft: 4, verticalAlign: "middle", background: Z.violet }} /> : null}
+          {t > T.typeRoadmap - 0.05 && t < T.commentWord + 0.3 ? <span style={{ display: "inline-block", width: 3, height: 44, marginLeft: 4, verticalAlign: "middle", background: Z.violet }} /> : null}
         </div>
         <div style={{ width: 92, height: 92, borderRadius: 99, background: shown ? Z.violet : Z.violetSoft, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${1 - 0.12 * send})` }}>
           <Icon name="send" size={44} color={shown ? "#fff" : Z.violet} stroke={2} />
@@ -833,24 +842,9 @@ const CommentCta: React.FC<{ t: number }> = ({ t }) => {
 // ============ headings (one at a time, each word on its spoken time) ============
 const Headings: React.FC<{ t: number }> = ({ t }) => (
   <>
-    <Heading t={t} from={0} to={T.tar} size={64} big={[{ text: "आजकल", at: w(0) }, { text: "धेरै", at: w(1) }, { text: "जना", at: w(2) }, { text: "AI", at: w(3), hl: true }, { text: "सिक्दै", at: w(5) }, { text: "छन्", at: w(6) }]} />
-    <Heading t={t} from={T.tar} to={T.tapai} size={74} small={[{ text: "आजकल धेरै जना AI सिक्दै छन्", at: T.tar - 0.2 }]} big={[{ text: "तर", at: w(7) }, { text: "भोलि", at: w(8) }, { text: "interview", at: w(9), hl: true }, { text: "मा,", at: w(10) }]} />
-    <Heading t={t} from={T.tapai} to={T.nepal} size={76} big={[{ text: "तपाईं", at: w(20) }, { text: "के", at: w(21) }, { text: "देखाउनुहुन्छ?", at: w(22), hl: true }]} />
-    <Heading t={t} from={T.nepal} to={T.roleUp} size={66} big={[{ text: "नेपालमै", at: w(23) }, { text: "देखिएको", at: w(24) }, { text: "एउटा", at: w(25) }, { text: "role", at: w(26), hl: true }]} />
-    <Heading t={t} from={T.start} to={T.n8n} size={80} big={[{ text: "सुरु", at: w(43) }, { text: "कहाँबाट", at: w(44), hl: true }, { text: "गर्ने?", at: w(45) }]} />
-    <Heading t={t} from={T.n8n} to={T.data} size={80} small={[{ text: "Step 1", at: T.n8n }]} big={[{ text: "n8n", at: w(46), hl: true }, { text: "मा", at: w(49) }, { text: "एउटा", at: w(50) }, { text: "form", at: w(51), hl: true }]} />
-    <Heading t={t} from={T.data} to={T.tyaspachi} size={66} big={[{ text: "data", at: w(57) }, { text: "आफैँ", at: w(58) }, { text: "Google Sheets", at: w(59), hl: true }, { text: "मा", at: w(61) }]} />
-    <Heading t={t} from={T.tyaspachi} to={T.packet} size={84} small={[{ text: "Step 2", at: w(64) }]} big={[{ text: "API", at: w(65), hl: true }, { text: "को", at: w(68) }, { text: "basics", at: w(69) }]} />
-    <Heading t={t} from={T.packet} to={T.ab} size={70} big={[{ text: "data", at: w(77) }, { text: "कसरी", at: w(78) }, { text: "exchange", at: w(79), hl: true }, { text: "गर्छ?", at: w(80) }]} />
-    <Heading t={t} from={T.ab} to={T.customer} size={84} small={[{ text: "Step 3 · अब त्यही workflow मा", at: w(83) }]} big={[{ text: "AI", at: w(87), hl: true }, { text: "जोड्नुहोस्", at: w(89) }]} />
-    <Heading t={t} from={T.customer} to={T.draftAI} size={68} big={[{ text: "Customer", at: w(90), hl: true }, { text: "ले", at: w(91) }, { text: "question", at: w(92) }, { text: "पठाउँदा", at: w(93) }]} />
-    <Heading t={t} from={T.draftAI} to={T.review} size={72} big={[{ text: "AI", at: w(94) }, { text: "ले", at: w(95) }, { text: "reply", at: w(96) }, { text: "को", at: w(97) }, { text: "draft", at: w(98), hl: true }]} />
-    <Heading t={t} from={T.review} to={T.send} size={64} small={[{ text: "त्यो", at: w(100) }, { text: "draft", at: w(101) }, { text: "हेरेर", at: w(102) }]} big={[{ text: "तपाईंले", at: w(103) }, { text: "approve", at: w(104), hl: true }, { text: "गरेपछि", at: w(105) }, { text: "मात्रै", at: w(106) }]} />
-    <Heading t={t} from={T.send} to={T.demo} size={80} small={[{ text: "approve गरेपछि मात्रै", at: T.send - 0.2 }]} big={[{ text: "reply", at: w(107), hl: true }, { text: "पठाउने", at: w(108) }]} />
-    <Heading t={t} from={T.demo} to={T.yahi} size={78} small={[{ text: "Step 4 ·", at: w(110) }, { text: "यसको", at: w(110) }, { text: "छोटो", at: w(111) }]} big={[{ text: "demo", at: w(112), hl: true }, { text: "record", at: w(113) }, { text: "गर्नुहोस्", at: w(114) }]} />
-    <Heading t={t} from={T.yahi} to={T.road1} size={64} small={[{ text: "यही", at: w(115) }, { text: "तपाईंको", at: w(116) }]} big={[{ text: "पहिलो", at: w(117) }, { text: "portfolio project", at: w(118), hl: true }]} />
-    <Heading t={t} from={T.road1} to={T.pura} size={76} small={[{ text: "कहाँबाट", at: w(122) }, { text: "सिक्ने,", at: w(123) }]} big={[{ text: "कुन", at: w(124) }, { text: "order", at: w(125), hl: true }, { text: "मा", at: w(126) }, { text: "सिक्ने?", at: w(127) }]} />
-    <Heading t={t} from={T.pura} to={99} size={76} big={[{ text: "पूरा", at: w(133) }, { text: "roadmap", at: w(134), hl: true }, { text: "चाहिन्छ?", at: w(135) }]} />
+    {L.headings.map((h, k) => (
+      <Heading key={k} t={t} {...h} />
+    ))}
   </>
 );
 
@@ -864,7 +858,7 @@ const typingTicks = (text: string, a: number, b: number, every = 3) => {
 const SFX: [number, SfxName, number][] = [
   [0.02, "swoosh", 0.18],
   [T.interview, "tick", 0.22],
-  [T.qKe, "pop", 0.3],
+  [T.qEmph, "pop", 0.3],
   [T.tapai, "swoosh", 0.18],
   [T.nepal - 0.1, "whoosh", 0.26],
   [T.roleAI, "pop", 0.26],
@@ -899,7 +893,7 @@ const SFX: [number, SfxName, number][] = [
   [T.demo, "whoosh", 0.26],
   [T.record, "tick", 0.24],
   [T.yahi + 0.1, "swoosh", 0.22],
-  [T.hunSakchha, "sparkle", 0.26],
+  [T.done, "sparkle", 0.26],
   [T.road1 - 0.15, "whoosh", 0.22],
   ...ROAD.map((r) => [r.at, "pop", 0.26] as [number, SfxName, number]),
   [T.pura, "swoosh", 0.22],
@@ -908,7 +902,7 @@ const SFX: [number, SfxName, number][] = [
   [T.commentWord + 0.15, "sparkle", 0.3],
 ];
 
-export const AutomationReel: React.FC<{ muteVoice?: boolean; hideCaptions?: boolean }> = ({ muteVoice = false, hideCaptions = false }) => {
+const AutomationReel: React.FC<{ muteVoice?: boolean; hideCaptions?: boolean }> = ({ muteVoice = false, hideCaptions = false }) => {
   useZotevaFonts();
   useBrandFonts();
   const frame = useCurrentFrame();
@@ -936,16 +930,19 @@ export const AutomationReel: React.FC<{ muteVoice?: boolean; hideCaptions?: bool
         <CommentCta t={t} />
         <Headings t={t} />
       </AbsoluteFill>
-      {hideCaptions ? null : <Captions t={t} />}
+      {hideCaptions ? null : <Captions t={t} L={L} />}
       <div style={{ position: "absolute", top: 50, right: 38 }}>
         <ZotevaLogo id="corner" width={92} />
       </div>
-      {muteVoice ? null : <Audio src={staticFile(AUDIO)} />}
+      {muteVoice ? null : <Audio src={staticFile(L.audio)} />}
       <Audio
         src={staticFile("sfx/bed-soft.wav")}
-        volume={(f) => 0.34 * interpolate(f, [0, 20, DURATION_FRAMES - 40, DURATION_FRAMES - 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={(f) => 0.34 * interpolate(f, [0, 20, L.durationFrames - 40, L.durationFrames - 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
       <SfxTrack cues={sfx} />
     </AbsoluteFill>
   );
+};
+
+return AutomationReel;
 };

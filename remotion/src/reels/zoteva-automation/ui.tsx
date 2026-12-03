@@ -1,7 +1,7 @@
 import type React from "react";
 import { graphemes } from "../../components/TypeOn";
 import { easeInOut, prog, Z, zFont } from "../zoteva-multimodal/zoteva-brand";
-import { CAPTION_PAGES, CAPTION_SPELLING, WORDS } from "./timeline";
+import type { AutoLang, Seg } from "./timeline";
 
 // Small building blocks for the Zoteva reels (time `t` in seconds).
 export const W = 1080;
@@ -40,7 +40,6 @@ export const Marker: React.FC<{ p: number; color?: string }> = ({ p, color = "rg
   <div style={{ position: "absolute", left: "-2%", bottom: "0.04em", height: "0.22em", width: `${104 * p}%`, borderRadius: 8, background: color }} />
 );
 
-export type Seg = { text: string; at: number; hl?: boolean };
 
 // One line of words, each revealed on its spoken time; `hl` words are violet with a marker.
 export const Words: React.FC<{ t: number; segs: Seg[]; gap?: number; marker?: boolean }> = ({ t, segs, gap = 18, marker = true }) => (
@@ -89,7 +88,8 @@ export const Ripple: React.FC<{ cx: number; cy: number; p: number; size?: number
   ) : null;
 
 // Captions: one or two lines above the footer; the spoken word turns violet.
-export const Captions: React.FC<{ t: number }> = ({ t }) => {
+export const Captions: React.FC<{ t: number; L: AutoLang }> = ({ t, L }) => {
+  const { words: WORDS, captionPages: CAPTION_PAGES, captionSpelling: CAPTION_SPELLING } = L;
   const pages = CAPTION_PAGES.map(([a, b], k) => {
     const next = CAPTION_PAGES[k + 1];
     const start = WORDS[a].start - 0.12;

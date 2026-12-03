@@ -9,7 +9,7 @@ import {
   MootCourtReel,
   calculateMootCourtMetadata,
 } from "./reels/moot-court/MootCourtReel";
-import { AutomationReel, ZOTEVA_AUTOMATION_FRAMES } from "./reels/zoteva-automation";
+import { AutomationReelEN, AutomationReelNE, ZOTEVA_AUTOMATION_EN_FRAMES, ZOTEVA_AUTOMATION_NE_FRAMES } from "./reels/zoteva-automation";
 import { MultimodalReelEN, MultimodalReelNE, ZOTEVA_EN_FRAMES, ZOTEVA_NE_FRAMES } from "./reels/zoteva-multimodal";
 
 export const RemotionRoot: React.FC = () => {
@@ -111,8 +111,17 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="ZotevaAutomation"
-        component={AutomationReel}
-        durationInFrames={ZOTEVA_AUTOMATION_FRAMES}
+        component={AutomationReelNE}
+        durationInFrames={ZOTEVA_AUTOMATION_NE_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ muteVoice: false, hideCaptions: false }}
+      />
+      <Composition
+        id="ZotevaAutomationEN"
+        component={AutomationReelEN}
+        durationInFrames={ZOTEVA_AUTOMATION_EN_FRAMES}
         fps={30}
         width={1080}
         height={1920}

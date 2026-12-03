@@ -1,0 +1,532 @@
+[
+ {
+  "text": "Everyone's",
+  "start": 0.1,
+  "end": 0.54
+ },
+ {
+  "text": "learning",
+  "start": 0.6,
+  "end": 0.84
+ },
+ {
+  "text": "AI",
+  "start": 0.98,
+  "end": 1.28
+ },
+ {
+  "text": "these",
+  "start": 1.36,
+  "end": 1.52
+ },
+ {
+  "text": "days,",
+  "start": 1.58,
+  "end": 1.92
+ },
+ {
+  "text": "but",
+  "start": 2.3,
+  "end": 2.56
+ },
+ {
+  "text": "if",
+  "start": 2.62,
+  "end": 2.7
+ },
+ {
+  "text": "an",
+  "start": 2.74,
+  "end": 2.82
+ },
+ {
+  "text": "interviewer",
+  "start": 2.86,
+  "end": 3.32
+ },
+ {
+  "text": "asks,",
+  "start": 3.44,
+  "end": 3.76
+ },
+ {
+  "text": "\"What",
+  "start": 4.04,
+  "end": 4.18
+ },
+ {
+  "text": "have",
+  "start": 4.24,
+  "end": 4.36
+ },
+ {
+  "text": "you",
+  "start": 4.4,
+  "end": 4.48
+ },
+ {
+  "text": "built",
+  "start": 4.56,
+  "end": 4.76
+ },
+ {
+  "text": "with",
+  "start": 4.82,
+  "end": 4.94
+ },
+ {
+  "text": "AI?\"",
+  "start": 5.04,
+  "end": 5.34
+ },
+ {
+  "text": "what",
+  "start": 5.8,
+  "end": 5.9
+ },
+ {
+  "text": "would",
+  "start": 5.92,
+  "end": 6.04
+ },
+ {
+  "text": "you",
+  "start": 6.08,
+  "end": 6.16
+ },
+ {
+  "text": "show",
+  "start": 6.2,
+  "end": 6.36
+ },
+ {
+  "text": "them?",
+  "start": 6.42,
+  "end": 6.6
+ },
+ {
+  "text": "One",
+  "start": 7.22,
+  "end": 7.34
+ },
+ {
+  "text": "role",
+  "start": 7.42,
+  "end": 7.58
+ },
+ {
+  "text": "you'll",
+  "start": 7.62,
+  "end": 7.76
+ },
+ {
+  "text": "see",
+  "start": 7.84,
+  "end": 7.94
+ },
+ {
+  "text": "in",
+  "start": 7.98,
+  "end": 8.039
+ },
+ {
+  "text": "Nepal",
+  "start": 8.08,
+  "end": 8.52
+ },
+ {
+  "text": "is",
+  "start": 8.68,
+  "end": 8.92
+ },
+ {
+  "text": "AI",
+  "start": 9.04,
+  "end": 9.32
+ },
+ {
+  "text": "automation",
+  "start": 9.44,
+  "end": 9.96
+ },
+ {
+  "text": "engineer.",
+  "start": 10.02,
+  "end": 10.44
+ },
+ {
+  "text": "The",
+  "start": 10.86,
+  "end": 10.94
+ },
+ {
+  "text": "job",
+  "start": 11,
+  "end": 11.22
+ },
+ {
+  "text": "is",
+  "start": 11.28,
+  "end": 11.36
+ },
+ {
+  "text": "to",
+  "start": 11.4,
+  "end": 11.48
+ },
+ {
+  "text": "connect",
+  "start": 11.52,
+  "end": 11.8
+ },
+ {
+  "text": "apps",
+  "start": 11.98,
+  "end": 12.28
+ },
+ {
+  "text": "so",
+  "start": 12.38,
+  "end": 12.56
+ },
+ {
+  "text": "repetitive",
+  "start": 12.64,
+  "end": 13.08
+ },
+ {
+  "text": "tasks",
+  "start": 13.18,
+  "end": 13.54
+ },
+ {
+  "text": "happen",
+  "start": 13.6,
+  "end": 13.9
+ },
+ {
+  "text": "automatically.",
+  "start": 13.96,
+  "end": 14.62
+ },
+ {
+  "text": "Start",
+  "start": 15.16,
+  "end": 15.4
+ },
+ {
+  "text": "with",
+  "start": 15.44,
+  "end": 15.64
+ },
+ {
+  "text": "n8n.",
+  "start": 15.72,
+  "end": 16.16
+ },
+ {
+  "text": "Build",
+  "start": 16.58,
+  "end": 16.74
+ },
+ {
+  "text": "a",
+  "start": 16.8,
+  "end": 16.86
+ },
+ {
+  "text": "workflow",
+  "start": 16.9,
+  "end": 17.34
+ },
+ {
+  "text": "that",
+  "start": 17.38,
+  "end": 17.52
+ },
+ {
+  "text": "sends",
+  "start": 17.58,
+  "end": 17.86
+ },
+ {
+  "text": "form",
+  "start": 17.92,
+  "end": 18.12
+ },
+ {
+  "text": "responses",
+  "start": 18.14,
+  "end": 18.72
+ },
+ {
+  "text": "to",
+  "start": 18.76,
+  "end": 18.84
+ },
+ {
+  "text": "Google",
+  "start": 18.88,
+  "end": 19.1
+ },
+ {
+  "text": "Sheets.",
+  "start": 19.18,
+  "end": 19.56
+ },
+ {
+  "text": "Then",
+  "start": 19.98,
+  "end": 20.38
+ },
+ {
+  "text": "learn",
+  "start": 20.46,
+  "end": 20.64
+ },
+ {
+  "text": "how",
+  "start": 20.7,
+  "end": 20.88
+ },
+ {
+  "text": "APIs",
+  "start": 20.96,
+  "end": 21.5
+ },
+ {
+  "text": "let",
+  "start": 21.56,
+  "end": 21.74
+ },
+ {
+  "text": "apps",
+  "start": 21.82,
+  "end": 22.02
+ },
+ {
+  "text": "exchange",
+  "start": 22.08,
+  "end": 22.5
+ },
+ {
+  "text": "data.",
+  "start": 22.6,
+  "end": 22.94
+ },
+ {
+  "text": "Next,",
+  "start": 23.42,
+  "end": 23.72
+ },
+ {
+  "text": "add",
+  "start": 24.06,
+  "end": 24.26
+ },
+ {
+  "text": "AI",
+  "start": 24.36,
+  "end": 24.68
+ },
+ {
+  "text": "to",
+  "start": 24.72,
+  "end": 24.82
+ },
+ {
+  "text": "draft",
+  "start": 24.88,
+  "end": 25.14
+ },
+ {
+  "text": "a",
+  "start": 25.18,
+  "end": 25.22
+ },
+ {
+  "text": "reply",
+  "start": 25.26,
+  "end": 25.72
+ },
+ {
+  "text": "when",
+  "start": 25.76,
+  "end": 25.86
+ },
+ {
+  "text": "a",
+  "start": 25.88,
+  "end": 25.96
+ },
+ {
+  "text": "customer",
+  "start": 26.02,
+  "end": 26.4
+ },
+ {
+  "text": "sends",
+  "start": 26.48,
+  "end": 26.66
+ },
+ {
+  "text": "a",
+  "start": 26.7,
+  "end": 26.74
+ },
+ {
+  "text": "question.",
+  "start": 26.8,
+  "end": 27.24
+ },
+ {
+  "text": "Record",
+  "start": 27.7,
+  "end": 27.98
+ },
+ {
+  "text": "a",
+  "start": 28.04,
+  "end": 28.1
+ },
+ {
+  "text": "short",
+  "start": 28.16,
+  "end": 28.42
+ },
+ {
+  "text": "demo",
+  "start": 28.46,
+  "end": 28.7
+ },
+ {
+  "text": "of",
+  "start": 28.76,
+  "end": 28.84
+ },
+ {
+  "text": "it",
+  "start": 28.88,
+  "end": 28.96
+ },
+ {
+  "text": "working.",
+  "start": 29.02,
+  "end": 29.38
+ },
+ {
+  "text": "That",
+  "start": 29.74,
+  "end": 29.86
+ },
+ {
+  "text": "can",
+  "start": 29.88,
+  "end": 30
+ },
+ {
+  "text": "be",
+  "start": 30.04,
+  "end": 30.1
+ },
+ {
+  "text": "your",
+  "start": 30.14,
+  "end": 30.26
+ },
+ {
+  "text": "first",
+  "start": 30.32,
+  "end": 30.54
+ },
+ {
+  "text": "portfolio",
+  "start": 30.6,
+  "end": 31.08
+ },
+ {
+  "text": "project.",
+  "start": 31.16,
+  "end": 31.6
+ },
+ {
+  "text": "Want",
+  "start": 32.06,
+  "end": 32.2
+ },
+ {
+  "text": "the",
+  "start": 32.24,
+  "end": 32.36
+ },
+ {
+  "text": "full",
+  "start": 32.439,
+  "end": 32.6
+ },
+ {
+  "text": "learning",
+  "start": 32.659,
+  "end": 32.92
+ },
+ {
+  "text": "path,",
+  "start": 32.98,
+  "end": 33.28
+ },
+ {
+  "text": "including",
+  "start": 33.44,
+  "end": 33.82
+ },
+ {
+  "text": "where",
+  "start": 33.88,
+  "end": 34.02
+ },
+ {
+  "text": "to",
+  "start": 34.04,
+  "end": 34.14
+ },
+ {
+  "text": "start",
+  "start": 34.22,
+  "end": 34.5
+ },
+ {
+  "text": "and",
+  "start": 34.54,
+  "end": 34.66
+ },
+ {
+  "text": "what",
+  "start": 34.7,
+  "end": 34.82
+ },
+ {
+  "text": "to",
+  "start": 34.86,
+  "end": 34.94
+ },
+ {
+  "text": "build",
+  "start": 34.96,
+  "end": 35.14
+ },
+ {
+  "text": "next?",
+  "start": 35.2,
+  "end": 35.54
+ },
+ {
+  "text": "Comment",
+  "start": 35.88,
+  "end": 36.16
+ },
+ {
+  "text": "\"roadmap.\"",
+  "start": 36.32,
+  "end": 36.84
+ }
+]
