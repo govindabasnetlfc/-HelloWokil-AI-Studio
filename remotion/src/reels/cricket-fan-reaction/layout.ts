@@ -63,7 +63,11 @@ export const moments = (C: CueFrames) => {
   const won = W_(C, "c03");
   return {
     c01, c02, won, c04, c05, c06, c07, c08, c09, c10, c11, c13, c14, c15, c16, c17, c18,
-    tapAt: 8, // thumb taps the score card open (click)
+    // v2 opening: the real photo of Italy's win is on screen from frame 0 ("इटालीले…")
+    debutAt: c01[3].start - 4, // "पहिलो official ODI": the article's ODI-debut line
+    debutMark: [c01[4].start, c01[7].end] as const,
+    openOut: c02[0].start - 6, // "अनि हामीलाई…": the card goes back into his phone
+    tapAt: c02[0].start + 2, // thumb taps the score card open (click)
     headAt: C.kirtipur.start - 4, // "हाम्रै कीर्तिपुरमा": the headline takes the middle
     scoreAt: c02[4].start, // "एक सय सन्ताउन्न" = १५७
     alloutEnd: c02[8].end,

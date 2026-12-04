@@ -7,7 +7,7 @@ import { clamp, colors, ramp, rampIO, rampOut, shots, type Moments, type Rect } 
 
 const CARD_W = 960;
 
-const Mark: React.FC<{ r: Rect; s: number; p: number; look: "fill" | "box" }> = ({ r, s, p, look }) =>
+export const Mark: React.FC<{ r: Rect; s: number; p: number; look: "fill" | "box" }> = ({ r, s, p, look }) =>
   p <= 0 ? null : (
     <div
       style={{
@@ -24,7 +24,7 @@ const Mark: React.FC<{ r: Rect; s: number; p: number; look: "fill" | "box" }> = 
     />
   );
 
-const UrlBar: React.FC<{ url: string; label: string; dark?: boolean }> = ({ url, label, dark }) => (
+export const UrlBar: React.FC<{ url: string; label: string; dark?: boolean }> = ({ url, label, dark }) => (
   <div
     style={{
       height: 64,

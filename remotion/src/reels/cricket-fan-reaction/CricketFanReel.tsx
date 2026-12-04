@@ -6,6 +6,7 @@ import { loadNarrationTiming, type NarrationSpec, type ResolvedTiming } from "..
 import { Captions, timedPages, type CaptionPage } from "./Captions";
 import { DressingRoom } from "./Dressing";
 import { Evidence } from "./Evidence";
+import { OpeningCard, QuoteCard, quotes } from "./Press";
 import { FanBody, Hands, Phone, SCREEN, type FanPose } from "./Fan";
 import { FPS, OPEN, clamp, colors, lerp, moments, ramp, rampIO, shiftCues, type Moments } from "./layout";
 import narrationJson from "./narration.json";
@@ -139,7 +140,8 @@ export const CricketFanReel: React.FC<CricketFanProps> = ({ timing, cover }) => 
     const ty = lerp(-300 - 30 * drift, 840 - 1.5 * 470, face);
     cam = { s, tx: 540 - 540 * s, ty };
   }
-  const evDim = Math.max(ramp(f, m.headAt - 2, m.headAt + 8) * (1 - ramp(f, m.backAt - 2, m.backAt + 8)), 0);
+  const openDim = 1 - ramp(f, m.openOut, m.openOut + 10); // behind the opening photo card
+  const evDim = Math.max(openDim, ramp(f, m.headAt - 2, m.headAt + 8) * (1 - ramp(f, m.backAt - 2, m.backAt + 8)), 0);
   const fanOpacity = s4 ? ramp(f, m.chatAt - 4, m.chatAt + 2) : 1 - ramp(d, 0.86, 0.99);
 
   // ---- pitch layer: during the push-in it sits exactly on the phone's ground ----
@@ -178,6 +180,7 @@ export const CricketFanReel: React.FC<CricketFanProps> = ({ timing, cover }) => 
       ) : null}
 
       {/* proof cards over the fan */}
+      <OpeningCard f={f} m={m} />
       <Evidence f={f} m={m} />
 
       {/* the pitch, reached through the phone */}
@@ -199,6 +202,9 @@ export const CricketFanReel: React.FC<CricketFanProps> = ({ timing, cover }) => 
 
       {/* batting order, then the dressing room and the bench */}
       <DressingRoom f={f} m={m} endAt={m.chatAt} />
+      {quotes(m).map((q, i) => (
+        <QuoteCard key={i} f={f} q={q} />
+      ))}
 
       {cover ? null : <Captions f={f} pages={pages} hide={(cue, fr) => cue === "c11" && fr >= m.chanceAt - 2} />}
       <LogoBadge top={150} right={64} />
