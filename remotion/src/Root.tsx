@@ -17,6 +17,10 @@ import {
   ForeignJobFraudReel,
   calculateForeignJobFraudMetadata,
 } from "./reels/foreign-job-fraud/ForeignJobFraudReel";
+import {
+  CricketFanReel,
+  calculateCricketFanMetadata,
+} from "./reels/cricket-fan-reaction/CricketFanReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -123,6 +127,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateForeignJobFraudMetadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
+      />
+      <Composition
+        id="CricketFanReel"
+        component={CricketFanReel}
+        durationInFrames={1450}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateCricketFanMetadata}
         defaultProps={{
           timing: {
             source: "estimate",

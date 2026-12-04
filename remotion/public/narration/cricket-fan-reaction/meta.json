@@ -1,0 +1,29 @@
+{
+  "key": "27a1fe98b5d62efcff00ad5b67ae99f9cd5e7465f372c5369d8cedd37f91cf4d",
+  "audioFile": "audio.mp3",
+  "rawAudioFile": "audio-raw.mp3",
+  "durationSec": 47.595102,
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261206,
+    "settings": {
+      "speed": 1.04,
+      "stability": 0.42,
+      "style": 0.2
+    }
+  },
+  "characters": 732,
+  "requestId": "9BUAnTsB8uurqWljUsKi",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-04T09:08:47.927Z",
+  "pausesKey": "[[],{\"maxGapSec\":0.28,\"tempo\":1,\"holds\":[{\"after\":\"सात विकेटले जित्यो।\",\"sec\":0.3},{\"after\":\"पनि कसरी?\",\"sec\":0.6},{\"after\":\"सम्हाल्ने को छ?\",\"sec\":0.4},{\"after\":\"उसैलाई छान्ने हो?\",\"sec\":0.3},{\"after\":\"मौका पाउन के गर्नुपर्छ?\",\"sec\":0.45},{\"after\":\"सोध्न पाउँछ नि।\",\"sec\":0.45},{\"after\":\"भन्न छाड्छन्।\",\"sec\":0.5},{\"after\":\"क्रेज हराउला।\",\"sec\":0.45}]}]",
+  "edits": {
+    "removedSec": 1.43,
+    "addedSec": 0.26,
+    "count": 15
+  }
+}
