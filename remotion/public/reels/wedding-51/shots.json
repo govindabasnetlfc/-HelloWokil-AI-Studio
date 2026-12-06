@@ -1,0 +1,296 @@
+{
+ "type-00": {
+  "file": "app/type-00.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-01": {
+  "file": "app/type-01.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामा",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-02": {
+  "file": "app/type-02.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-03": {
+  "file": "app/type-03.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक ",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-04": {
+  "file": "app/type-04.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक व्यव",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-05": {
+  "file": "app/type-05.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक व्यवहार",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-06": {
+  "file": "app/type-06.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक व्यवहार (",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-07": {
+  "file": "app/type-07.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक व्यवहार (सुधा",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-08": {
+  "file": "app/type-08.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक व्यवहार (सुधार",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-09": {
+  "file": "app/type-09.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक व्यवहार (सुधार) ",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-10": {
+  "file": "app/type-10.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   }
+  },
+  "text": "सामाजिक व्यवहार (सुधार) ऐन",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "type-go": {
+  "file": "app/type-go.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "box": {
+    "x": 29.390625,
+    "y": 362.609375,
+    "w": 350,
+    "h": 52.375
+   },
+   "button": {
+    "x": 29.390625,
+    "y": 426.171875,
+    "w": 94.84375,
+    "h": 38.234375
+   }
+  },
+  "text": "सामाजिक व्यवहार (सुधार) ऐन",
+  "url": "https://hellowokil.com/acts",
+  "scrollY": 0
+ },
+ "results": {
+  "file": "app/results.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "card": {
+    "x": 32.59375,
+    "y": 780.8125,
+    "w": 324.8125,
+    "h": 27.21875
+   },
+   "title": {
+    "x": 32.59375,
+    "y": 711.1875,
+    "w": 217.9375,
+    "h": 27
+   }
+  },
+  "text": null,
+  "url": "https://hellowokil.com/acts?q=%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95+%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B9%E0%A4%BE%E0%A4%B0+%28%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0%29+%E0%A4%90%E0%A4%A8",
+  "scrollY": 0
+ },
+ "act-top": {
+  "file": "app/act-top.png",
+  "w": 390,
+  "h": 844,
+  "rects": {},
+  "text": null,
+  "url": "https://hellowokil.com/acts/e068e364-912b-5dbb-aaa9-530626014d0f",
+  "scrollY": 0
+ },
+ "act-sections": {
+  "file": "app/act-sections.png",
+  "w": 390,
+  "h": 844,
+  "rects": {
+   "s7": {
+    "x": 32.390625,
+    "y": 300.125,
+    "w": 347.609375,
+    "h": 29.59375
+   },
+   "s8": {
+    "x": 32.390625,
+    "y": 336.90625,
+    "w": 347.609375,
+    "h": 29.59375
+   }
+  },
+  "text": null,
+  "url": "https://hellowokil.com/acts/e068e364-912b-5dbb-aaa9-530626014d0f",
+  "scrollY": 2248
+ },
+ "ng-head": {
+  "file": "news/ng-head.png",
+  "w": 390,
+  "h": 171.22,
+  "rects": {
+   "m1": {
+    "x": 330.6,
+    "y": 53,
+    "w": 27.6,
+    "h": 27
+   },
+   "m2": {
+    "x": 47.3,
+    "y": 79.4,
+    "w": 122.5,
+    "h": 27
+   },
+   "date": {
+    "x": 162.8,
+    "y": 144.2,
+    "w": 70.2,
+    "h": 14
+   }
+  }
+ },
+ "ng-mast": {
+  "file": "news/ng-mast.png",
+  "w": 390,
+  "h": 75,
+  "rects": {}
+ },
+ "ok-title": {
+  "file": "news/ok-title.png",
+  "w": 390,
+  "h": 220,
+  "rects": {}
+ },
+ "ok-byline": {
+  "file": "news/ok-byline.png",
+  "w": 390,
+  "h": 43.3,
+  "rects": {}
+ }
+}

@@ -21,6 +21,10 @@ import {
   CricketFanReel,
   calculateCricketFanMetadata,
 } from "./reels/cricket-fan-reaction/CricketFanReel";
+import {
+  Wedding51Reel,
+  calculateWedding51Metadata,
+} from "./reels/wedding-51/Wedding51Reel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -145,6 +149,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateCricketFanMetadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
+      />
+      <Composition
+        id="Wedding51Reel"
+        component={Wedding51Reel}
+        durationInFrames={1490}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateWedding51Metadata}
         defaultProps={{
           timing: {
             source: "estimate",

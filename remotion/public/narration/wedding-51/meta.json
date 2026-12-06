@@ -1,0 +1,29 @@
+{
+  "key": "159c9eaf50b98fab890099d8ab31674129ec0d54e51d70670b9c4fbd1c855e39",
+  "audioFile": "audio.mp3",
+  "rawAudioFile": "audio-raw.mp3",
+  "durationSec": 44.930612,
+  "voice": {
+    "name": "Aswin - Nepali Young Male",
+    "voiceId": "9P6nFewEyR3y0aY0G6Bs",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261206,
+    "settings": {
+      "speed": 1,
+      "stability": 0.4,
+      "style": 0.3
+    }
+  },
+  "characters": 654,
+  "requestId": "7sZqBAkAqOC2jc1TP1D3",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-06T12:21:10.866Z",
+  "pausesKey": "[[],{\"maxGapSec\":0.3,\"tempo\":1.04,\"holds\":[{\"after\":\"थाहा थियो त?\",\"sec\":0.3},{\"after\":\"पाइन्छ रे!\",\"sec\":0.22},{\"after\":\"कि छुट्टै?\",\"sec\":0.5},{\"after\":\"खबर आयो।\",\"sec\":0.3},{\"after\":\"कहाँबाट आयो त?\",\"sec\":0.45},{\"after\":\"ऐन हेरौँ।\",\"sec\":0.3},{\"after\":\"बढीमा एकाउन्न जना।\",\"sec\":0.35},{\"after\":\"जनासम्म बोलाउन पाइन्छ।\",\"sec\":0.3},{\"after\":\"एकाउन्नमा गनिँदैनन्।\",\"sec\":0.6},{\"after\":\"कापी खोलिन्छ।\",\"sec\":0.3},{\"after\":\"पचास कट्छन्।\",\"sec\":0.4},{\"after\":\"कलम लिएर भन्नुहुन्छ,\",\"sec\":0.55},{\"after\":\"मेरो पालो?’\",\"sec\":0.6}]}]",
+  "edits": {
+    "removedSec": 1.04,
+    "addedSec": 0.47,
+    "count": 13
+  }
+}
