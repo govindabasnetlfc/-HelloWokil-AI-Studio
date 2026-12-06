@@ -1,8 +1,8 @@
 {
-  "key": "159c9eaf50b98fab890099d8ab31674129ec0d54e51d70670b9c4fbd1c855e39",
+  "key": "64302766cf667e16388de4c5eefb78de140b0d59b74ae11edcde02fc77cd53c7",
   "audioFile": "audio.mp3",
   "rawAudioFile": "audio-raw.mp3",
-  "durationSec": 44.930612,
+  "durationSec": 47.203265,
   "voice": {
     "name": "Aswin - Nepali Young Male",
     "voiceId": "9P6nFewEyR3y0aY0G6Bs",
@@ -16,14 +16,21 @@
       "style": 0.3
     }
   },
-  "characters": 654,
+  "characters": 697,
   "requestId": "7sZqBAkAqOC2jc1TP1D3",
   "characterCostHeader": null,
   "createdAt": "2026-12-06T12:21:10.866Z",
-  "pausesKey": "[[],{\"maxGapSec\":0.3,\"tempo\":1.04,\"holds\":[{\"after\":\"थाहा थियो त?\",\"sec\":0.3},{\"after\":\"पाइन्छ रे!\",\"sec\":0.22},{\"after\":\"कि छुट्टै?\",\"sec\":0.5},{\"after\":\"खबर आयो।\",\"sec\":0.3},{\"after\":\"कहाँबाट आयो त?\",\"sec\":0.45},{\"after\":\"ऐन हेरौँ।\",\"sec\":0.3},{\"after\":\"बढीमा एकाउन्न जना।\",\"sec\":0.35},{\"after\":\"जनासम्म बोलाउन पाइन्छ।\",\"sec\":0.3},{\"after\":\"एकाउन्नमा गनिँदैनन्।\",\"sec\":0.6},{\"after\":\"कापी खोलिन्छ।\",\"sec\":0.3},{\"after\":\"पचास कट्छन्।\",\"sec\":0.4},{\"after\":\"कलम लिएर भन्नुहुन्छ,\",\"sec\":0.55},{\"after\":\"मेरो पालो?’\",\"sec\":0.6}]}]",
+  "pausesKey": "[[],{\"maxGapSec\":0.25,\"tempo\":1.04,\"holds\":[{\"after\":\"थाहा थियो त?\",\"sec\":0.25},{\"after\":\"पाइन्छ रे!\",\"sec\":0.2},{\"after\":\"कि छुट्टै?\",\"sec\":0.4},{\"after\":\"सुन्नुभयो होला।\",\"sec\":0.25},{\"after\":\"कहाँबाट आयो त?\",\"sec\":0.35},{\"after\":\"ऐन हेरौँ।\",\"sec\":0.25},{\"after\":\"बढीमा एकाउन्न जना।\",\"sec\":0.3},{\"after\":\"जनासम्म बोलाउन पाइन्छ।\",\"sec\":0.25},{\"after\":\"एकाउन्नमा गनिँदैनन्।\",\"sec\":0.45},{\"after\":\"कापी खोलिन्छ।\",\"sec\":0.25},{\"after\":\"पचास कट्छन्।\",\"sec\":0.3},{\"after\":\"कलम लिएर भन्नुहुन्छ,\",\"sec\":0.55},{\"after\":\"मेरो पालो?’\",\"sec\":0.45}]}]",
   "edits": {
-    "removedSec": 1.04,
-    "addedSec": 0.47,
+    "removedSec": 1.71,
+    "addedSec": 0.21,
     "count": 13
-  }
+  },
+  "splices": [
+    {
+      "sentence": "c04",
+      "take": "same voice and settings, seed 51",
+      "createdAt": "2026-12-06T13:29:28.630Z"
+    }
+  ]
 }

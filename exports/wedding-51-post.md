@@ -1,10 +1,10 @@
-# "बिहेमा ५१ जना?" HelloWokil reel (review draft v1)
+# "बिहेमा ५१ जना?" HelloWokil reel (review draft v2)
 
 **Files**
 
-- Video: `exports/wedding-51-reel.mp4`. Format: 1080×1920, 30 fps, H.264 + AAC, 1487 frames (about 49.6 s). It has about 45 s of voice, then a 4 s end card with no voice.
+- Video: `exports/wedding-51-reel.mp4`. Format: 1080×1920, 30 fps, H.264 + AAC, 1555 frames (about 51.8 s). It has about 47 s of voice, then a 4 s end card with no voice.
 - Cover: `exports/wedding-51-cover.png` (frame 250, without captions).
-- Voiceover only: `exports/wedding-51-voiceover.mp3` (44.9 s). The same file is at `remotion/public/narration/wedding-51/audio.mp3`, with its word timestamps in `alignment.json` beside it.
+- Voiceover only: `exports/wedding-51-voiceover.mp3` (47.2 s). The same file is at `remotion/public/narration/wedding-51/audio.mp3`, with its word timestamps in `alignment.json` beside it.
 - Screen recording: `exports/wedding-51-screen-recording.mp4` (390×844, 14.9 s). It is a real browser recording of the public HelloWokil page https://hellowokil.com/acts on a phone-size screen, made on 6 Dec 2026 with no login. It shows typing the Act's name, the search, the result card, opening the Act, and its section list. The phone scenes in the reel use still captures from the same run (`remotion/public/reels/wedding-51/app/`).
 - Composition (editable): `remotion/src/reels/wedding-51/Wedding51Reel.tsx`, Remotion id `Wedding51Reel`. The scenes are in the same folder:
 
@@ -39,6 +39,14 @@
 ## Script
 
 Your script, word for word and in your order. For the voice only, "५१" is read as "एकाउन्न" and "२०३३" as "दुई हजार तेत्तीस". The captions show the digits.
+
+## What changed in v2 (your feedback: add the missing line)
+
+- The second part now reads, as you sent it: "अस्ति गृहमन्त्री सुधन गुरुङको बिहेमा ५१ जना मात्रै बोलाउने खबर आएपछि सायद तपाईंले पनि पहिलोपटक सुन्नुभयो होला। यो हिसाब कहाँबाट आयो त?"
+- Only this sentence was voiced again, with the same voice and settings (two takes, 115 characters each). Take 2 was used. ElevenLabs' speech-to-text hears it back as written, including "सुधन" and "एकाउन्न". It is spliced in at the natural pauses before and after; the rest of the voice is unchanged.
+- While the new words are spoken, Nagarik's headline stays on screen and slowly comes closer. The captions show it as a third short line.
+- To make room, the pauses between sentences are a little shorter. The voice itself is not sped up any more than before.
+- The reel is now about 51.8 s, slightly over the 45–50 s you first asked for, because of the added line.
 
 ## Wedding video (you asked for video, not a photo)
 
@@ -105,7 +113,7 @@ Your script, word for word and in your order. For the voice only, "५१" is re
 - Two Nepali voices were tested on the same lines: Aswin and Niraj. Ram – Clear was not the default this time, as you asked.
 - The father's line uses ElevenLabs' "[suppressing laughter]" direction before "‘ल, अब मेरो पालो?’". It is performed, not read, and is not in the captions. Music drops further under that line.
 - "पचास कट्छन्" was re-voiced in a short separate take and spliced in at a natural pause. ElevenLabs' own speech-to-text heard the first take as "गर्छन्".
-- **Credits used:** about 1,100 characters (voice tests 105×2 + 71 + 48, full take 654, re-take 38×3), plus short speech-to-text checks.
+- **Credits used:** about 1,330 characters (voice tests 105×2 + 71 + 48, full take 654, re-take 38×3, the added line 115×2), plus short speech-to-text checks.
 - **Please listen for:**
   - "सुधन" (speech-to-text heard "सुदन")
   - "कट्छन्" (heard as "काट्छन्")

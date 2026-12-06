@@ -163,6 +163,8 @@ const NagarikCard: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   const s = CARD_W / head.w;
   const ms = 560 / mast.w;
   const sweep = ramp(f, m.ngMark[0], m.ngMark[1]);
+  // "सायद तपाईंले पनि पहिलोपटक सुन्नुभयो होला": the headline slowly comes closer while it is read
+  const closer = rampIO(f, m.c04[11]?.start ?? m.ngMark[1], m.hisabAt);
   return (
     <div
       style={{
@@ -175,8 +177,8 @@ const NagarikCard: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
         backgroundColor: "#fff",
         boxShadow: "0 50px 110px -30px rgba(0,0,0,.9)",
         opacity: a * (1 - out),
-        translate: `0px ${(1 - a) * 300 - out * 160}px`,
-        scale: String(lerp(0.92, 1, a) * lerp(1, 0.6, out)),
+        scale: String(lerp(0.92, 1, a) * lerp(1, 0.6, out) * (1 + 0.06 * closer)),
+        translate: `0px ${(1 - a) * 300 - out * 160 - closer * 70}px`,
       }}
     >
       <UrlBar url="nagariknews.com" label="१६ मंसिर २०८३" />
