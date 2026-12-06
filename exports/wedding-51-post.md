@@ -33,7 +33,7 @@
   1. `npx remotion render Wedding51Reel mix.wav --codec=wav`
   2. Process the mix at 192 kHz with `volume=5.3dB,alimiter=limit=0.78:attack=2:release=80:level=disabled`.
   3. Put it back on the video with `-c:v copy -c:a aac -b:a 192k -movflags +faststart`.
-- Result: −13.6 LUFS, peak −2.1 dBFS.
+- Result: −13.7 LUFS, peak −2.1 dBFS.
 - Music and sound effects are made with `python3 scripts/make-wedding-audio.py public/reels/wedding-51/audio 52`.
 
 ## Script
