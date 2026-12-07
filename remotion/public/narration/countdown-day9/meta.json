@@ -1,0 +1,27 @@
+{
+  "key": "a7a6d6f7f6860ee4cc447bc1bdf9951bef47d3e9571048d93288e5ce64c70b67",
+  "audioFile": "audio.mp3",
+  "rawAudioFile": "audio-raw.mp3",
+  "durationSec": 29.283265,
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261207,
+    "settings": {
+      "speed": 1.1
+    }
+  },
+  "characters": 400,
+  "requestId": "N6plJTlwaSSg5kxAJDKR",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-07T09:19:31.765Z",
+  "pausesKey": "[[],{\"maxGapSec\":0.22,\"tempo\":1,\"holds\":[{\"after\":\"निर्णय नम्बर याद छैन?\",\"sec\":0.15},{\"after\":\"अब नजिर कसरी खोज्ने?\",\"sec\":0.3},{\"after\":\"यहाँ एक क्लिकमै चाहिएको प्रकरणमा।\",\"sec\":0.25},{\"after\":\"उद्धरण कपी पनि छिनमै।\",\"sec\":0.5},{\"after\":\"हेलोवकिल लन्च हुन अब नौ दिन बाँकी।\",\"sec\":0.75}]}]",
+  "edits": {
+    "removedSec": 2.21,
+    "addedSec": 0.4,
+    "count": 15
+  }
+}

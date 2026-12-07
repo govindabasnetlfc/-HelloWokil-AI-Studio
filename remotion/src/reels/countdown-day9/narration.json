@@ -1,0 +1,163 @@
+{
+ "slug": "countdown-day9",
+ "composition": "CountdownDay9",
+ "voice": {
+  "name": "Ram - Clear",
+  "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+  "modelId": "eleven_v4",
+  "languageCode": "ne",
+  "outputFormat": "mp3_44100_128",
+  "seed": 20261207,
+  "settings": {
+   "speed": 1.1
+  }
+ },
+ "text": "निर्णय नम्बर याद छैन? अब नजिर कसरी खोज्ने?\n\nहेलोवकिलको नजिरमा लेख्नुहोस्, अंशबण्डा।\n\nचौध सयभन्दा बढी फैसला। माथिकै नतिजा, निर्णय नम्बर आठ सय उनन्तीस।\n\nपूरा फैसला खोल्नुहोस्। बायाँ, फैसलाको क्रम प्रकरणसहित।\n\nनेकापमा पूरा पाठ एउटै लामो पानामा। यहाँ एक क्लिकमै चाहिएको प्रकरणमा।\n\nउद्धरण कपी पनि छिनमै।\n\nहेलोवकिल लन्च हुन अब नौ दिन बाँकी।\n\nनिःशुल्क डेमो बुक गर्नुहोस्, वा चौध दिनको ट्रायल सुरु गर्नुहोस्।",
+ "post": {
+  "maxGapSec": 0.22,
+  "tempo": 1.0,
+  "holds": [
+   {
+    "after": "निर्णय नम्बर याद छैन?",
+    "sec": 0.15
+   },
+   {
+    "after": "अब नजिर कसरी खोज्ने?",
+    "sec": 0.3
+   },
+   {
+    "after": "यहाँ एक क्लिकमै चाहिएको प्रकरणमा।",
+    "sec": 0.25
+   },
+   {
+    "after": "उद्धरण कपी पनि छिनमै।",
+    "sec": 0.5
+   },
+   {
+    "after": "हेलोवकिल लन्च हुन अब नौ दिन बाँकी।",
+    "sec": 0.75
+   }
+  ]
+ },
+ "cues": {
+  "hook": {
+   "phrase": "निर्णय नम्बर याद छैन?",
+   "occurrence": 1,
+   "words": true
+  },
+  "how": {
+   "phrase": "अब नजिर कसरी खोज्ने?",
+   "occurrence": 1,
+   "words": true
+  },
+  "bridge": {
+   "phrase": "हेलोवकिलको नजिरमा",
+   "occurrence": 1,
+   "words": true
+  },
+  "type": {
+   "phrase": "लेख्नुहोस्, अंशबण्डा।",
+   "occurrence": 1,
+   "words": true
+  },
+  "count": {
+   "phrase": "चौध सयभन्दा बढी फैसला।",
+   "occurrence": 1,
+   "words": true
+  },
+  "top": {
+   "phrase": "माथिकै नतिजा, निर्णय नम्बर आठ सय उनन्तीस।",
+   "occurrence": 1,
+   "words": true
+  },
+  "open": {
+   "phrase": "पूरा फैसला खोल्नुहोस्।",
+   "occurrence": 1,
+   "words": true
+  },
+  "outline": {
+   "phrase": "बायाँ, फैसलाको क्रम प्रकरणसहित।",
+   "occurrence": 1,
+   "words": true
+  },
+  "nkp": {
+   "phrase": "नेकापमा पूरा पाठ एउटै लामो पानामा।",
+   "occurrence": 1,
+   "words": true
+  },
+  "jump": {
+   "phrase": "यहाँ एक क्लिकमै चाहिएको प्रकरणमा।",
+   "occurrence": 1,
+   "words": true
+  },
+  "cite": {
+   "phrase": "उद्धरण कपी पनि छिनमै।",
+   "occurrence": 1,
+   "words": true
+  },
+  "launch": {
+   "phrase": "हेलोवकिल लन्च हुन अब नौ दिन बाँकी।",
+   "occurrence": 1,
+   "words": true
+  },
+  "cta": {
+   "phrase": "निःशुल्क डेमो बुक गर्नुहोस्, वा चौध दिनको ट्रायल सुरु गर्नुहोस्।",
+   "occurrence": 1,
+   "words": true
+  }
+ },
+ "captions": [
+  {
+   "say": "निर्णय नम्बर याद छैन?"
+  },
+  {
+   "say": "अब नजिर कसरी खोज्ने?"
+  },
+  {
+   "say": "हेलोवकिलको नजिरमा",
+   "show": "HelloWokil को नजिरमा"
+  },
+  {
+   "say": "लेख्नुहोस्, अंशबण्डा।"
+  },
+  {
+   "say": "चौध सयभन्दा बढी फैसला।",
+   "show": "१४०० भन्दा बढी फैसला।"
+  },
+  {
+   "say": "माथिकै नतिजा, निर्णय नम्बर आठ सय उनन्तीस।",
+   "show": "माथिकै नतिजा, निर्णय नं. ८२९"
+  },
+  {
+   "say": "पूरा फैसला खोल्नुहोस्।"
+  },
+  {
+   "say": "बायाँ, फैसलाको क्रम प्रकरणसहित।"
+  },
+  {
+   "say": "नेकापमा पूरा पाठ एउटै लामो पानामा।",
+   "show": "ने.का.प. मा पूरा पाठ एउटै लामो पानामा।"
+  },
+  {
+   "say": "यहाँ एक क्लिकमै चाहिएको प्रकरणमा।"
+  },
+  {
+   "say": "उद्धरण कपी पनि छिनमै।"
+  },
+  {
+   "say": "हेलोवकिल लन्च हुन अब नौ दिन बाँकी।",
+   "show": "HelloWokil लन्च हुन अब ९ दिन बाँकी।"
+  },
+  {
+   "say": "निःशुल्क डेमो बुक गर्नुहोस्,"
+  },
+  {
+   "say": "वा चौध दिनको ट्रायल सुरु गर्नुहोस्।",
+   "show": "वा १४ दिनको ट्रायल सुरु गर्नुहोस्।"
+  }
+ ],
+ "sources": {
+  "app": "app.hellowokil.com/najir, signed-in demo account, 2026-12-07: search अंशबण्डा -> 1407 results (owner's desktop screenshot; 1400 in our phone capture), top result ने.का.प. २०३१, अङ्क १, नि.नं. ८२९, पृष्ठ १६९ (अंश, पूर्ण इजलास); opened judgment shows फैसलाको क्रम with प्रकरण links, नीति AI को सार, उद्धरण कपी.",
+  "nkp": "nkp.gov.np/full_detail/7881 (निर्णय नं. ८२९ - अंश), checked 2026-12-07: one long text page (about 5,700 px at 1440 px wide), no outline, no प्रकरण links, no citation button. Keyword search अंशबण्डा on nkp.gov.np/advance_search: ७२८ results."
+ }
+}
