@@ -14,7 +14,7 @@ App का दृश्यहरू सबै असली HelloWokil app (demo 
 | 06 | कानून | `06-kanun.mp4` | `06-kanun-cover.png` | 50.03 s |
 | 07 | कम्पनी दर्ता | `07-company-darta.mp4` | `07-company-darta-cover.png` | 55.47 s |
 | 08 | उपकरण | `08-upakaran.mp4` | `08-upakaran-cover.png` | 54.67 s |
-| 09 | Launch trailer (सबै features) | `09-trailer.mp4` | `09-trailer-cover.png` | TRAILER_LEN |
+| 09 | Launch trailer (सबै features) | `09-trailer.mp4` | `09-trailer-cover.png` | 55.47 s |
 
 सुझाव: लन्चको दिन ०९ trailer पहिले राख्ने, त्यसपछि ०१–०८ क्रमैसँग।
 
