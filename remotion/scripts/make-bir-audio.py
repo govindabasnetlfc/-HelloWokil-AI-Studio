@@ -5,6 +5,11 @@
 bed.wav    low, sober instrumental: soft piano notes over a warm pad (D minor), for under the voice
 amb.wav    light hospital ambience: room tone, a distant murmur of voices, far footsteps
 swipe.wav  a sheet of paper sliding (for the headline turning into the prescription)
+sting.wav  a short, sober news sting for the first frame: low hit, two-note chime (D minor), soft ticks
+marker.wav a felt marker drawing one line (the yellow stroke under the headline)
+step.wav   one footstep on a hard floor (placed on each step of the running husband)
+flick.wav  a banknote flicked out of a wallet
+beep.wav   a soft bedside-monitor beep
 The reel sets all levels (voice first, music and ambience low).
 """
 import sys
@@ -105,7 +110,8 @@ verb = bed.copy()
 for d, g in ((0.031, 0.32), (0.053, 0.24), (0.087, 0.17), (0.13, 0.11)):
     s = int(d * SR)
     verb[s:] += g * bed[:-s]
-fade = np.minimum(np.clip(np.arange(N) / (1.5 * SR), 0, 1), np.clip((N - np.arange(N)) / (2.0 * SR), 0, 1))
+# short fade-in: the music is heard from the first frame, under the news sting
+fade = np.minimum(np.clip(np.arange(N) / (0.12 * SR), 0, 1), np.clip((N - np.arange(N)) / (2.0 * SR), 0, 1))
 L = verb * fade
 R = np.roll(verb, int(0.011 * SR)) * fade
 save("bed", None, 0.85, np.stack([L, R], axis=1))
@@ -151,4 +157,60 @@ sw = band(noise, 1200, 7000) * np.sin(np.pi * np.clip(t / 0.5, 0, 1)) ** 1.6
 sw += 0.35 * band(noise, 300, 1200) * np.exp(-((t - 0.1) ** 2) / 0.004)
 grain = 1 + 0.5 * np.sign(np.sin(2 * np.pi * 37 * t)) * rng.random(n)
 save("swipe", sw * grain, 0.7)
-print("bed.wav, amb.wav, swipe.wav ->", out_dir)
+
+# ---------------------------------------------------------------- news sting (first frame)
+n = int(2.4 * SR)
+t = np.arange(n) / SR
+sub = np.sin(2 * np.pi * (38 * t + (70 - 38) / 9.0 * (1 - np.exp(-9.0 * t)))) * np.exp(-t / 0.55)
+thump = band(rng.normal(0, 1, n), 60, 900) * np.exp(-t / 0.045)
+air = band(rng.normal(0, 1, n), 2500, 9000) * np.exp(-t / 0.18) * 0.35
+
+
+def bell(midi, at, amp):
+    tt = np.clip(t - at, 0, None)
+    on = (t >= at).astype(float)
+    f0 = hz(midi)
+    mod = 1.4 * np.exp(-tt / 0.25) * np.sin(2 * np.pi * f0 * 2.0 * tt)
+    return on * amp * np.sin(2 * np.pi * f0 * tt + mod) * np.exp(-tt / 0.9) * np.clip(tt / 0.004, 0, 1)
+
+
+chime = bell(74, 0.0, 0.5) + bell(69, 0.0, 0.32) + bell(81, 0.2, 0.42)
+ticks = np.zeros(n)
+for i in range(7):  # a quiet pulse under the headline, fading before the voice
+    j = int((0.25 + i * 0.25) * SR)
+    k = int(0.012 * SR)
+    ticks[j : j + k] += rng.normal(0, 1, k) * np.exp(-np.arange(k) / (0.002 * SR)) * (1.0 if i % 2 == 0 else 0.6) * (1 - i / 8)
+ticks = band(ticks, 2200, 7000) * 0.5
+sting = 0.9 * sub + 0.5 * thump + air + 0.55 * chime + ticks
+sting *= np.clip((2.4 - t) / 0.5, 0, 1)
+save("sting", None, 0.85, np.stack([sting, np.roll(sting, int(0.006 * SR))], axis=1))
+
+# ---------------------------------------------------------------- marker stroke (about 0.55 s)
+n = int(0.62 * SR)
+t = np.arange(n) / SR
+felt = band(rng.normal(0, 1, n), 1800, 6500)
+rough = 1 + 0.6 * band(rng.normal(0, 1, n), 25, 90) / 0.05
+env = np.sin(np.pi * np.clip(t / 0.55, 0, 1)) ** 0.8
+save("marker", felt * np.clip(rough, 0.2, 2.2) * env, 0.6)
+
+# ---------------------------------------------------------------- footstep
+n = int(0.16 * SR)
+t = np.arange(n) / SR
+step = np.sin(2 * np.pi * (85 * t + 40 * t * np.exp(-t / 0.02))) * np.exp(-t / 0.028)
+step += 0.45 * band(rng.normal(0, 1, n), 250, 2200) * np.exp(-t / 0.014)
+step += 0.12 * band(rng.normal(0, 1, n), 2500, 6500) * np.exp(-t / 0.035)
+save("step", step * np.clip(t / 0.002, 0, 1), 0.8)
+
+# ---------------------------------------------------------------- banknote flick
+n = int(0.22 * SR)
+t = np.arange(n) / SR
+fl = band(rng.normal(0, 1, n), 2200, 9000)
+env = np.clip(t / 0.004, 0, 1) * np.exp(-t / 0.05) + 0.45 * (t > 0.045) * np.exp(-np.clip(t - 0.045, 0, None) / 0.03)
+save("flick", fl * env, 0.6)
+
+# ---------------------------------------------------------------- monitor beep
+n = int(0.16 * SR)
+t = np.arange(n) / SR
+bp = (np.sin(2 * np.pi * 1000 * t) + 0.12 * np.sin(2 * np.pi * 2000 * t)) * np.clip(t / 0.005, 0, 1) * np.clip((0.12 - t) / 0.04, 0, 1)
+save("beep", bp, 0.5)
+print("bed, amb, swipe, sting, marker, step, flick, beep ->", out_dir)

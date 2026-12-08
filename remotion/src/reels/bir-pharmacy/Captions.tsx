@@ -25,14 +25,19 @@ export const timedPages = (pages: CaptionPage[], C: CueFrames) =>
     return { cue: p.cue, words, start: words[0]?.start ?? 0, end: words[words.length - 1]?.end ?? 0 };
   });
 
-export const Captions: React.FC<{ f: number; pages: ReturnType<typeof timedPages>; hide?: (cue: string, f: number) => boolean }> = ({ f, pages, hide }) => {
+export const Captions: React.FC<{ f: number; pages: ReturnType<typeof timedPages>; hide?: (cue: string, f: number) => boolean; bottom?: number }> = ({
+  f,
+  pages,
+  hide,
+  bottom = CAPTION_BOTTOM,
+}) => {
   const i = pages.findIndex((p, k) => f >= p.start - 3 && f < (pages[k + 1] ? pages[k + 1].start - 3 : p.end + 16));
   if (i < 0) return null;
   const page = pages[i];
   if (hide?.(page.cue, f)) return null;
   const a = interpolate(f, [page.start - 3, page.start], [0, 1], clamp);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, bottom: CAPTION_BOTTOM, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
       <div
         style={{
           maxWidth: 840,

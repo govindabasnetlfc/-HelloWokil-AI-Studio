@@ -2,7 +2,7 @@ import { Easing, interpolate, spring } from "remotion";
 import type { CueFrames, TimedWord } from "../narration-timing";
 
 export const FPS = 30;
-export const OPEN = 66; // 2.2 s silent headline before the voice
+export const OPEN = 36; // the voice starts at 1.2 s; before it, the headline with the news sting, music and marker
 export const CTA_GAP = 8; // the end card starts only after "कहिले पाउने?" has ended
 export const CTA_LEN = 105; // 3.5 s
 export const W = 1080;
@@ -59,25 +59,31 @@ export const moments = (C: CueFrames) => {
   const ctaAt = c14[c14.length - 1].end + CTA_GAP;
   return {
     c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14,
-    // 0. headline (no voice), underline, then it becomes line 1 of the prescription
-    lineDraw: [6, 24] as const,
-    morph: [OPEN - 18, OPEN + 2] as const,
+    // 0. headline from frame 0 (news sting), the yellow stroke, then on "पर्चामा" it becomes line 1 of the prescription
+    lineDraw: [4, 20] as const,
+    morph: [OPEN + 10, OPEN + 30] as const,
     // 1. prescription
-    linesIn: [c01[1].start, c01[3].start] as const,
+    linesIn: [Math.max(c01[1].start, OPEN + 30), c01[3].start] as const,
     tenAt: c01[3].start,
     twoAt: c02[4].start,
     eightAt: c03[1].start,
-    moneyAt: c03[3].start,
-    shopAt: c03[6].start,
+    // 1b. "किन्न कति पैसा बोकेर, कति पसल चहार्ने?": wallet, then the route from shop to shop (Errand.tsx)
+    errIn: c03[2].start - 6,
+    walletAt: c03[3].start,
+    notesAt: c03[4].start,
+    askMoney: c03[5].start,
+    routeAt: c03[6].start - 4,
+    shopsAt: [c03[7].start, c03[8].start, c03[8].start + 7, c03[8].start + 14] as const,
     blankAt: c04[0].start,
     // 2. hospital (illustrated, symbolic)
     toHand: c05[0].start - 6,
     wideFrom: c05[3].start,
     wideAt: c05[6].start,
-    wifeFrom: c06[4].start,
-    wifeAt: c06[6].start,
-    husbandFrom: c06[8].start,
-    husbandAt: c06[10].start,
+    // "घरमा कोही बिरामी हुँदा एक जना बेडमा हुन्छ": to the bed; "अर्को…दौडिरहन्छ": split screen, he runs (RunPanel.tsx)
+    bedFrom: c06[0].start,
+    bedAt: c06[4].start,
+    splitAt: c06[8].start - 4,
+    runFast: c06[12].start,
     // 3. HelloWokil app: धारा ३५(१)
     appIn: c07[0].start - 8,
     suggestAt: c07[1].start - 2,

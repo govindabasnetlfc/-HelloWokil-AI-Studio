@@ -1,7 +1,7 @@
 import { AbsoluteFill, interpolate } from "remotion";
 import { fonts } from "../../brand";
 import { BLANK, LINE_X, LINE_Y, PAPER_H, PAPER_W, Paper, lineLen, type PaperState } from "./Paper";
-import { OPEN, clamp, colors, lerp, pop, ramp, rampIO, rampOut, type Moments } from "./layout";
+import { clamp, colors, lerp, pop, ramp, rampIO, rampOut, type Moments } from "./layout";
 
 // 0. Kantipur's headline (re-typed editorial card: ekantipur.com cannot be opened from here),
 //    readable from frame 0, one yellow stroke under "टाँका लगाउने धागोसमेत छैन"; no voice.
@@ -14,12 +14,26 @@ const LINES = ["सरकारलाई गिज्याइरहेको", 
 export const UNDER = { x: HL.x - 6, y: HL.top + 3 * HL.lh + 88, w: 762 }; // under line 4 (measured on a still)
 export const PAPER_POS = { x: (1080 - PAPER_W) / 2, y: 236 };
 
+// A slow push on the card while it is read (about the card's centre), so the first second is not a still.
+const headScale = (f: number, m: Moments) => 1 + 0.03 * rampOut(f, 0, m.morph[0]);
+const HEAD_O = { x: 540, y: 662 };
+
 export const Headline: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   if (f > m.morph[1] + 2) return null;
   const out = rampIO(f, m.morph[0], m.morph[1] - 4);
   const draw = rampOut(f, m.lineDraw[0], m.lineDraw[1]);
   return (
-    <div style={{ position: "absolute", inset: 0, fontFamily: fonts.sans, opacity: 1 - out, translate: `0px ${-90 * out}px` }}>
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        fontFamily: fonts.sans,
+        opacity: 1 - out,
+        translate: `0px ${-90 * out}px`,
+        scale: headScale(f, m),
+        transformOrigin: `${HEAD_O.x}px ${HEAD_O.y}px`,
+      }}
+    >
       <div
         style={{
           position: "absolute",
@@ -71,9 +85,12 @@ export const FlyingStroke: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   const t = rampIO(f, m.morph[0], m.morph[1]);
   const rise = 1 - rampOut(f, m.morph[0], m.morph[1]);
   const to = { x: PAPER_POS.x + LINE_X - 10, y: PAPER_POS.y + LINE_Y(0) + 5 + 420 * rise * 0, w: lineLen(0) + 20 };
-  const x = lerp(UNDER.x, to.x, t);
-  const y = lerp(UNDER.y, PAPER_POS.y + paperRise(f, m) + LINE_Y(0) + 5, t);
-  const w = lerp(UNDER.w, to.w, t);
+  // start exactly where the stroke sat on the (slightly pushed-in) headline card
+  const s0 = headScale(m.morph[0], m);
+  const from = { x: HEAD_O.x + (UNDER.x - HEAD_O.x) * s0, y: HEAD_O.y + (UNDER.y - HEAD_O.y) * s0, w: UNDER.w * s0 };
+  const x = lerp(from.x, to.x, t);
+  const y = lerp(from.y, PAPER_POS.y + paperRise(f, m) + LINE_Y(0) + 5, t);
+  const w = lerp(from.w, to.w, t);
   return (
     <div
       style={{
@@ -95,7 +112,7 @@ const paperRise = (f: number, m: Moments) => 560 * (1 - rampOut(f, m.morph[0] + 
 
 export const paperState = (f: number, m: Moments): PaperState => {
   const lines = Array.from({ length: 10 }, (_, i) => {
-    if (i === 0) return rampOut(f, OPEN - 4, OPEN + 10);
+    if (i === 0) return rampOut(f, m.morph[1] - 6, m.morph[1] + 8);
     const a = lerp(m.linesIn[0], m.linesIn[1] - 6, (i - 1) / 8);
     return rampOut(f, a, a + 9);
   });
@@ -108,20 +125,23 @@ export const paperState = (f: number, m: Moments): PaperState => {
   };
 };
 
-// paper transform on screen: push into the empty space, then shrink into the husband's hand
+// paper transform on screen: to the top-left corner while the wallet and the shops play out,
+// back for "पर्चामा त्यो चाहिँ…" and into the empty space, then shrink into the husband's hand
 export const HAND_SCREEN = { cx: 540, cy: 860, scale: 0.52, rot: -5 };
+export const PRESC_SMALL = { cx: 250, cy: 470, scale: 0.34, rot: -3 };
 const paperXf = (f: number, m: Moments) => {
   const push = rampOut(f, m.blankAt, m.blankAt + 18);
   const sc = lerp(1, 1.15, push);
   const cy0 = PAPER_POS.y + PAPER_H / 2;
   const blankOff = BLANK.y + BLANK.h / 2 - PAPER_H / 2; // from the paper's centre
   const cyPush = lerp(cy0, 1000 - blankOff * 1.15, push);
+  const small = rampIO(f, m.errIn, m.errIn + 14) * (1 - rampIO(f, m.blankAt - 6, m.blankAt + 8));
   const h = rampIO(f, m.toHand, m.toHand + 14);
   return {
-    cx: 540,
-    cy: lerp(cyPush, HAND_SCREEN.cy, h),
-    scale: lerp(sc, HAND_SCREEN.scale, h),
-    rot: lerp(0, HAND_SCREEN.rot, h),
+    cx: lerp(lerp(540, PRESC_SMALL.cx, small), 540, h),
+    cy: lerp(lerp(cyPush, PRESC_SMALL.cy, small), HAND_SCREEN.cy, h),
+    scale: lerp(lerp(sc, PRESC_SMALL.scale, small), HAND_SCREEN.scale, h),
+    rot: lerp(lerp(0, PRESC_SMALL.rot, small), HAND_SCREEN.rot, h),
   };
 };
 
@@ -170,36 +190,6 @@ const Badge: React.FC<{ n: string; label: string; red: boolean; f: number; at: n
   );
 };
 
-const Chip: React.FC<{ f: number; at: number; out: number; y: number; text: string }> = ({ f, at, out, y, text }) => {
-  if (f < at || f > out + 8) return null;
-  const p = pop(f, at, 12);
-  const o = 1 - ramp(f, out, out + 8);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 930,
-        top: y,
-        translate: "-50% -50%",
-        scale: String(Math.min(1.05, p)),
-        opacity: o,
-        padding: "8px 24px 12px",
-        borderRadius: 30,
-        backgroundColor: colors.ink900,
-        border: "2px solid rgba(255,255,255,.25)",
-        color: "#fff",
-        fontFamily: fonts.sans,
-        fontWeight: 700,
-        fontSize: 40,
-        boxShadow: "0 18px 40px -16px rgba(0,0,0,.7)",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {text}
-    </div>
-  );
-};
-
 export const PrescriptionScene: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   if (f < m.morph[0] || f > m.toHand + 16) return null;
   const xf = paperXf(f, m);
@@ -229,13 +219,11 @@ export const PrescriptionScene: React.FC<{ f: number; m: Moments }> = ({ f, m })
         <Paper s={s} />
       </div>
       {showBadges ? (
-        <div style={{ opacity: 1 - ramp(f, m.blankAt, m.blankAt + 10) }}>
+        <div style={{ opacity: 1 - ramp(f, m.errIn, m.errIn + 8) }}>
           <Badge n="१०" label="औषधि" red={false} f={f} at={m.tenAt} dock={{ x: 828, y: 288 }} />
           <Badge n="२" label="पाइयो" red f={f} at={m.twoAt} dock={{ x: 828, y: 356 }} />
         </div>
       ) : null}
-      <Chip f={f} at={m.moneyAt} out={m.blankAt} y={640} text="रु ?" />
-      <Chip f={f} at={m.shopAt} out={m.blankAt} y={880} text="पसल ?" />
       {/* source */}
       <div
         style={{
@@ -248,7 +236,7 @@ export const PrescriptionScene: React.FC<{ f: number; m: Moments }> = ({ f, m })
           fontSize: 30,
           fontWeight: 600,
           color: "#c9d3e6",
-          opacity: ramp(f, OPEN, OPEN + 10) * (1 - ramp(f, m.toHand, m.toHand + 6)),
+          opacity: ramp(f, m.morph[1] - 2, m.morph[1] + 8) * (1 - ramp(f, m.errIn, m.errIn + 6) * (1 - ramp(f, m.blankAt + 6, m.blankAt + 14))) * (1 - ramp(f, m.toHand, m.toHand + 6)),
         }}
       >
         स्रोत: The Kathmandu Post, ७ डिसेम्बर २०२६

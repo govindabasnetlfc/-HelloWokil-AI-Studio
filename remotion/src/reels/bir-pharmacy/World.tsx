@@ -2,6 +2,7 @@ import { interpolate } from "remotion";
 import { fonts } from "../../brand";
 import { PAPER_H, PAPER_W, Paper, fullPaper } from "./Paper";
 import { HAND_SCREEN } from "./Opening";
+import { NURSE, PersonAt } from "./Person";
 import { clamp, colors, lerp, pop, ramp, rampIO, type Moments } from "./layout";
 
 // Original illustration of a Nepali government hospital (symbolic): a ward through a doorway
@@ -74,21 +75,6 @@ const Background: React.FC = () => (
         <circle cx={x} cy={1218} r={13} fill="#5d6678" />
       </g>
     ))}
-    {/* the wife, resting: same face, hair and maroon shawl in every shot */}
-    <ellipse cx={196} cy={1000} rx={68} ry={24} fill="#fbfbfc" stroke="#e1e4ea" strokeWidth={2} />
-    <path d="M150 996 C 150 950, 196 930, 228 948 C 246 958, 250 980, 244 1000 Z" fill={HAIR} />
-    <ellipse cx={158} cy={1000} rx={22} ry={16} fill={HAIR} />
-    <ellipse cx={216} cy={978} rx={30} ry={35} fill={SKIN_W} />
-    <path d="M200 958 C 214 946, 236 950, 246 966 C 232 958, 214 958, 200 966 Z" fill={HAIR} />
-    <path d="M222 972 q8 4 14 0" fill="none" stroke="#5a3626" strokeWidth={2.6} strokeLinecap="round" />
-    <path d="M244 984 q5 6 -1 10" fill="none" stroke="#9c6a44" strokeWidth={2.4} strokeLinecap="round" />
-    <path d="M214 1000 C 236 1006, 262 1000, 290 1006 L 300 1030 L 214 1030 Z" fill={SHAWL} />
-    <path d="M250 1010 C 320 996, 360 1000, 400 1004 C 440 990, 470 992, 500 1002 C 530 1006, 556 1008, 566 1016 L 566 1048 L 250 1048 Z" fill={BLANKET} />
-    {[300, 350, 400, 450, 500].map((x) => (
-      <line key={x} x1={x} y1={1004} x2={x - 6} y2={1048} stroke="#a3b4cb" strokeWidth={4} />
-    ))}
-    <path d="M286 1018 C 300 1012, 336 1014, 352 1020" fill="none" stroke={SKIN_W} strokeWidth={12} strokeLinecap="round" />
-    <path d="M276 1018 C 284 1014, 292 1014, 300 1016" fill="none" stroke={SHAWL} strokeWidth={14} strokeLinecap="round" />
     {/* curtain and door frame */}
     <path d="M560 486 C 590 640, 570 860, 600 1246 L 640 1246 L 640 486 Z" fill="#c4d4e8" />
     <path d="M585 520 C 600 700, 592 900, 610 1240" fill="none" stroke="#adc0da" strokeWidth={5} />
@@ -138,6 +124,69 @@ const Background: React.FC = () => (
     </g>
   </svg>
 );
+
+// The wife resting in bed (same face, hair and maroon shawl in every shot); the blanket rises
+// and falls with her breathing.
+const Wife: React.FC<{ f: number }> = ({ f }) => {
+  const sy = 1 + 0.07 * (0.5 - 0.5 * Math.cos((2 * Math.PI * f) / 84));
+  return (
+    <svg width={WORLD_W} height={1920} viewBox={`0 0 ${WORLD_W} 1920`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+    {/* the wife, resting: same face, hair and maroon shawl in every shot */}
+    <ellipse cx={196} cy={1000} rx={68} ry={24} fill="#fbfbfc" stroke="#e1e4ea" strokeWidth={2} />
+    <path d="M150 996 C 150 950, 196 930, 228 948 C 246 958, 250 980, 244 1000 Z" fill={HAIR} />
+    <ellipse cx={158} cy={1000} rx={22} ry={16} fill={HAIR} />
+    <ellipse cx={216} cy={978} rx={30} ry={35} fill={SKIN_W} />
+    <path d="M200 958 C 214 946, 236 950, 246 966 C 232 958, 214 958, 200 966 Z" fill={HAIR} />
+    <path d="M222 972 q8 4 14 0" fill="none" stroke="#5a3626" strokeWidth={2.6} strokeLinecap="round" />
+    <path d="M244 984 q5 6 -1 10" fill="none" stroke="#9c6a44" strokeWidth={2.4} strokeLinecap="round" />
+      <g transform={`translate(0 ${1048 * (1 - sy)}) scale(1 ${sy})`}>
+    <path d="M214 1000 C 236 1006, 262 1000, 290 1006 L 300 1030 L 214 1030 Z" fill={SHAWL} />
+    <path d="M250 1010 C 320 996, 360 1000, 400 1004 C 440 990, 470 992, 500 1002 C 530 1006, 556 1008, 566 1016 L 566 1048 L 250 1048 Z" fill={BLANKET} />
+    {[300, 350, 400, 450, 500].map((x) => (
+      <line key={x} x1={x} y1={1004} x2={x - 6} y2={1048} stroke="#a3b4cb" strokeWidth={4} />
+    ))}
+    <path d="M286 1018 C 300 1012, 336 1014, 352 1020" fill="none" stroke={SKIN_W} strokeWidth={12} strokeLinecap="round" />
+    <path d="M276 1018 C 284 1014, 292 1014, 300 1016" fill="none" stroke={SHAWL} strokeWidth={14} strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+};
+
+// Life in the ward: a bedside monitor with a moving heart trace, and the IV drip.
+export const ECG_PERIOD = 24; // frames per beat (the trace moves 4 px a frame, a beat every 96 px)
+export const ECG_BEEP = 9; // the spike enters the screen when f % ECG_PERIOD === ECG_BEEP
+const ecgY = (x: number) => {
+  const u = ((x % 96) + 96) % 96;
+  if (u > 40 && u < 46) return -6 * Math.sin(((u - 40) / 6) * Math.PI);
+  if (u >= 50 && u < 54) return 8 * ((u - 50) / 4);
+  if (u >= 54 && u < 58) return 8 - 40 * ((u - 54) / 4);
+  if (u >= 58 && u < 63) return -32 + 40 * ((u - 58) / 5);
+  if (u >= 63 && u < 66) return 8 - 8 * ((u - 63) / 3);
+  if (u > 74 && u < 86) return -8 * Math.sin(((u - 74) / 12) * Math.PI);
+  return 0;
+};
+const WardLife: React.FC<{ f: number }> = ({ f }) => {
+  const X0 = 402;
+  const W = 116;
+  const pts = Array.from({ length: 59 }, (_, i) => {
+    const x = X0 + 2 + i * 2;
+    return `${x},${858 + ecgY(i * 2 + f * 4)}`;
+  }).join(" ");
+  const drop = (f % 28) / 28;
+  return (
+    <svg width={WORLD_W} height={1920} viewBox={`0 0 ${WORLD_W} 1920`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      {/* monitor on a wall arm */}
+      <line x1={460} y1={812} x2={460} y2={790} stroke="#8d97a9" strokeWidth={8} />
+      <rect x={X0 - 10} y={808} width={W + 20} height={100} rx={12} fill="#3a4256" />
+      <rect x={X0} y={818} width={W} height={80} rx={6} fill="#0c1a17" />
+      <polyline points={pts} fill="none" stroke="#45e08a" strokeWidth={3} strokeLinejoin="round" />
+      <path d="M0 4 C -8 -6, -16 2, 0 12 C 16 2, 8 -6, 0 4 Z" transform={`translate(${X0 + W - 14} 826) scale(.8)`} fill="#e8364f" opacity={0.6 + 0.4 * Math.max(0, Math.cos((2 * Math.PI * (f - ECG_BEEP)) / ECG_PERIOD))} />
+      {/* IV drip chamber with a falling drop */}
+      <rect x={85} y={784} width={14} height={32} rx={4} fill="rgba(220,236,250,.9)" stroke="#9fb0c6" strokeWidth={2} />
+      <ellipse cx={92} cy={788 + drop * 22} rx={3} ry={4} fill="#8fb4d8" opacity={drop < 0.9 ? 1 : 0} />
+    </svg>
+  );
+};
 
 // The husband (navy jacket, light shirt, dark trousers). Head faces the window; it turns
 // toward the bed in the last shot.
@@ -210,16 +259,20 @@ const camAt = (f: number, keys: Key[]) => {
 };
 
 const HAND_S = HAND_SCREEN.scale / PAPER_AT.scale; // 2.6: world paper matches the screen paper
-export const cameraKeys = (m: Moments): Key[] => [
+// scene 2 (hospital): from the prescription in his hand out to the wide view, then to the bed,
+// which moves into the top half when the screen splits (he runs in the bottom half)
+const keysS2 = (m: Moments): Key[] => [
   [m.toHand + 14, HAND_S, PAPER_AT.cx, PAPER_AT.cy, 6, 0],
   [m.wideFrom, HAND_S * 0.95, PAPER_AT.cx - 10, PAPER_AT.cy - 20, 6, 0],
   [m.wideAt, 0.8, 740, 1060, 0, 0],
-  [m.wifeFrom, 0.92, 650, 1050, 0, 0],
-  [m.wifeAt, 1.08, 470, 1020, 0, 7],
-  [m.husbandFrom + 2, 1.1, 480, 1020, 0, 7],
-  [m.husbandAt + 6, 1.05, 760, 1000, 5, 0],
-  [m.appIn + 12, 1.09, 770, 1005, 5, 0],
-  // packets cut to the empty tray, then the counter and the prescription next to it
+  [m.bedFrom, 0.86, 700, 1050, 0, 0],
+  [m.bedAt, 1.5, 345, 1005, 0, 0],
+  [m.splitAt, 1.54, 345, 1005, 0, 0],
+  [m.splitAt + 16, 1.54, 345, 1250, 0, 0],
+  [m.appIn + 14, 1.6, 345, 1248, 0, 0],
+];
+// scene 5: packets cut to the empty tray, then the counter, then the final shot
+const keysS5 = (m: Moments): Key[] => [
   [m.cutAt, 3.4, 1100, 1058, 0, 4],
   [m.pullFrom, 3.2, 1100, 1058, 0, 4],
   [m.pullFrom + 30, 1.62, 1070, 830, 0, 1],
@@ -237,13 +290,12 @@ export const World: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   const inS2 = f >= m.toHand + 6 && f < m.appIn + 14;
   const inS5 = f >= m.cutAt && f < m.ctaAt + 8;
   if (!inS2 && !inS5) return null;
-  const keys = cameraKeys(m);
-  const k = inS2 ? camAt(f, keys.slice(0, 8)) : camAt(f, keys.slice(8));
+  const k = inS2 ? camAt(f, keysS2(m)) : camAt(f, keysS5(m));
   const [, s, fx, fy, bgBlur, fgBlur] = k;
   const opacity = inS2 ? ramp(f, m.toHand + 6, m.toHand + 14) : 1;
   const turn = rampIO(f, m.turnAt, m.turnAt + 8);
   const fgShow = inS5 ? ramp(f, m.pullFrom + 4, m.pullFrom + 22) : 1;
-  const wifeLight = inS2 ? ramp(f, m.wifeFrom, m.wifeAt) * (1 - ramp(f, m.husbandFrom, m.husbandAt)) : 0;
+  const wifeLight = inS2 ? ramp(f, m.bedFrom, m.bedAt) : 0;
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", opacity, backgroundColor: "#e4ddcc" }}>
       <div
@@ -259,6 +311,14 @@ export const World: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
       >
         <div style={{ position: "absolute", inset: 0, filter: bgBlur > 0.2 ? `blur(${bgBlur / s}px)` : undefined }}>
           <Background />
+          <Wife f={f} />
+          <WardLife f={f} />
+          {/* a nurse walks along the corridor while the camera is wide */}
+          {inS2 && f >= m.wideFrom - 10 && f < m.bedAt ? (
+            <svg width={WORLD_W} height={1920} viewBox={`0 0 ${WORLD_W} 1920`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+              <PersonAt x={lerp(-260, 1020, (f - (m.wideFrom - 10)) / (m.bedAt - (m.wideFrom - 10)))} y={1520} size={640} phase={(f - m.wideFrom) / 44} run={0} holding={false} look={NURSE} />
+            </svg>
+          ) : null}
           {/* a soft light on the bed when the story turns to the wife */}
           <div style={{ position: "absolute", left: 40, top: 760, width: 640, height: 420, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(255,248,225,.55), rgba(255,248,225,0))", opacity: wifeLight }} />
         </div>
