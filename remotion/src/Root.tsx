@@ -32,6 +32,8 @@ import {
 import { LaunchNajirReel, calculateLaunchNajirMetadata } from "./reels/launch-najir/LaunchNajirReel";
 import { LaunchDraftReel, calculateLaunchDraftMetadata } from "./reels/launch-draft/LaunchDraftReel";
 import { launchDefaults } from "./reels/launch/kit";
+import { LaunchResearchReel, calculateLaunchResearchMetadata } from "./reels/launch-research/LaunchResearchReel";
+import { LaunchCasesReel, calculateLaunchCasesMetadata } from "./reels/launch-cases/LaunchCasesReel";
 import { LaunchNitiReel, calculateLaunchNitiMetadata } from "./reels/launch-niti/LaunchNitiReel";
 
 
@@ -225,6 +227,26 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateLaunchDraftMetadata}
+        defaultProps={launchDefaults}
+      />
+      <Composition
+        id="LaunchResearchReel"
+        component={LaunchResearchReel}
+        durationInFrames={1790}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchResearchMetadata}
+        defaultProps={launchDefaults}
+      />
+      <Composition
+        id="LaunchCasesReel"
+        component={LaunchCasesReel}
+        durationInFrames={1790}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchCasesMetadata}
         defaultProps={launchDefaults}
       />
       <Composition
