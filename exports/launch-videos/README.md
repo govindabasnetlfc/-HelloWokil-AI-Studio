@@ -165,4 +165,4 @@ HelloWokil को उपकरणमा अदालती शुल्क, ब�
 1. उच्चारण: STT ले "हेलो वकिल" लाई "हलो, वकिल", "नजिर" लाई "नजीर", "पेशी" लाई "पेसी", "थिचाइमा" लाई "थिचाईमा" लेख्यो; सुनेर हेर्नुहोस्।
 2. Demo account को नाम र email watermark देखिन सक्छ (तपाईंले ठीक छ भन्नुभएको)।
 3. Music bed: `remotion/public/reels/bir-pharmacy/audio/bed.wav` सानो आवाजमा।
-4. ElevenLabs credits: यो रातमा ६–९ का लागि करिब ५५३ + ५३९ + ५४८ characters, अघि ६ का लागि करिब ५५० (Starter plan)।
+4. ElevenLabs credits: ०६–०९ को आवाजमा करिब 2,137 characters लाग्यो। अहिले यो महिना 13,717 / 33,902 प्रयोग भएको छ (करिब 20,185 बाँकी, Starter plan)।
