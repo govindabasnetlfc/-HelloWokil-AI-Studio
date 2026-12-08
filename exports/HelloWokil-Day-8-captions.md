@@ -1,0 +1,81 @@
+# HelloWokil · Day 8 captions (Facebook, Instagram, TikTok)
+
+Video: `exports/HelloWokil-Day-8.mp4`. Drafts only; do not publish before the owner approves.
+
+What the captions rely on (all seen in the app or its login page on 8 Dec 2026):
+- The search, ७४१ फैसला, नि.नं. ७६१८, the नीति AI ठहर, प्रकरण ५०, १६ कानून and the citation come from this video's capture.
+- The menu items come from the app sidebar: आज, नीति AI, मुद्दा, मस्यौदा, कम्पनी दर्ता, नजिर, कानून, नोट्स, उपकरण.
+- The कानून tabs are संविधान, ऐन, नियमावली, राजपत्र, अदालत सूचना र फाराम.
+- The नजिर tabs are सर्वोच्च नजिर, बुलेटिन, अन्तर्राष्ट्रिय. The search box has ने/EN and a microphone.
+- On the login page (app.hellowokil.com/login): "खाता छैन? Free Trial सुरु गर्नुहोस्" and "सहायकले दिएको हरेक उत्तर प्रयोग गर्नुअघि वकिलले जाँच्नुपर्छ।"
+- The 14-day free trial and the free demo come from the campaign brief.
+- Not confirmed: how people book the demo. The drafts say "Message गर्नुहोस्"; change it if the team has a form or phone number.
+
+---
+
+## Facebook
+
+भ्रष्टाचार नियन्त्रण शाही आयोगको अधिकारक्षेत्रबारे नजिर चाहियो? 🤔
+नेकापमा यो फैसला एउटै लामो पानामा छ। ठहर भेट्न सुरुदेखि अन्त्यसम्म पढ्नुपर्छ।
+
+HelloWokil मा भने यस्तो हुन्छ 👇
+🔎 नजिरमा विषय लेख्नुहोस्: ७४१ फैसला भेटिन्छन्
+⚖️ विशेष इजलासको नि.नं. ७६१८ खोल्नुहोस्
+✅ नीति AI को सार: ठहर सिधै (शाही आयोग खारेज, निवेदक थुनाबाट मुक्त)
+📑 फैसलाको क्रम: एक क्लिकमै प्रकरण ५० मा
+📚 फैसलामा उल्लेख भएका १६ कानून: कुन धारा, कति पटक
+📋 उद्धरण: एक क्लिकमै, प्रकरण नम्बरसहित कपी
+
+HelloWokil मा अरू के-के छ?
+• कानून: संविधान, ऐन, नियमावली, राजपत्र, अदालत सूचना र फाराम, एकै ठाउँमा
+• नजिर: सर्वोच्च अदालतका नजिर, बुलेटिन र अन्तर्राष्ट्रिय
+• नीति AI: कानुनी प्रश्न नेपालीमै सोध्नुहोस्
+• मुद्दा, मस्यौदा, नोट्स र उपकरण, वकिलको दैनिक काम एउटै app मा
+• नेपाली वा English मा खोज्नुहोस्
+
+🚀 लन्च हुन अब ८ दिन बाँकी · १६ डिसेम्बर
+🎁 १४ दिनको निःशुल्क ट्रायल: app.hellowokil.com मा "खाता छैन? Free Trial सुरु गर्नुहोस्" थिच्नुहोस्।
+📅 निःशुल्क डेमो चाहिन्छ? हामीलाई Message गर्नुहोस्।
+
+(नीति AI ले दिएको उत्तर प्रयोग गर्नुअघि वकिलले जाँच्नुपर्छ।)
+
+#HelloWokil #नजिर #NepalLaw #LegalTech #वकिल #NepaliLawyer #सर्वोच्चअदालत #कानून #LaunchCountdown
+
+---
+
+## Instagram
+
+शाही आयोगको अधिकारक्षेत्रबारे नजिर? लामो फैसला पूरै पढ्नु पर्दैन। 👀
+
+HelloWokil को नजिरमा विषय लेख्नुहोस् → ७४१ फैसला → नि.नं. ७६१८
+✅ नीति AI को सार: ठहर सिधै
+📑 एक क्लिकमै प्रकरण ५०
+📚 १६ कानून: कुन धारा, कति पटक
+📋 उद्धरण, प्रकरण नम्बरसहित
+
+साथमा: संविधान, ऐन, नियमावली, राजपत्र, नीति AI, मुद्दा, मस्यौदा र नोट्स, एउटै app मा।
+
+🚀 लन्च हुन ८ दिन बाँकी · १६ डिसेम्बर
+🎁 १४ दिनको निःशुल्क ट्रायल: link bio मा
+📅 निःशुल्क डेमोका लागि DM गर्नुहोस्
+
+यो post लाई Save गर्नुहोस्, र वकिल साथीलाई Tag गर्नुहोस् 👇
+
+#HelloWokil #नजिर #NepalLaw #LegalTech #वकिल #NepaliLawyer #LawNepal #सर्वोच्चअदालत #LaunchCountdown
+
+---
+
+## TikTok
+
+नजिर खोज्न घण्टौँ? अब छिनमै ⚖️
+शाही आयोगको अधिकारक्षेत्र → ७४१ फैसला → नि.नं. ७६१८ → ठहर, प्रकरण ५०, १६ कानून, उद्धरण।
+लन्च हुन ८ दिन बाँकी 🚀 १४ दिनको निःशुल्क ट्रायल, link profile मा।
+
+#HelloWokil #NepalLaw #वकिल #LegalTech #नजिर #fyp #NepaliTikTok
+
+---
+
+## Notes
+
+- Instagram and TikTok captions do not show clickable links. Put app.hellowokil.com (or the team's trial link) in the bio or profile before posting.
+- "नजिर खोज्न घण्टौँ?" in the TikTok hook is a question, not a measured claim. Change it if you prefer something softer.
