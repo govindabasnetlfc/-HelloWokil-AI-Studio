@@ -18,7 +18,7 @@ import { SfxTrack } from "./SfxTrack";
 
 const FPS = 30;
 const PREROLL = 8; // frames of the office scene before the voice
-const HOLD = 10; // frames after the last word
+const HOLD = 8; // frames after the last word
 const RED = "#E3101E";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ramp = (f: number, a: number, b: number, ease = easeOut) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: ease });

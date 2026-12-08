@@ -30,6 +30,10 @@ import {
   calculateBirPharmacyMetadata,
 } from "./reels/bir-pharmacy/BirPharmacyReel";
 import { LaunchNajirReel, calculateLaunchNajirMetadata } from "./reels/launch-najir/LaunchNajirReel";
+import { LaunchDraftReel, calculateLaunchDraftMetadata } from "./reels/launch-draft/LaunchDraftReel";
+import { launchDefaults } from "./reels/launch/kit";
+import { LaunchNitiReel, calculateLaunchNitiMetadata } from "./reels/launch-niti/LaunchNitiReel";
+
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -212,6 +216,26 @@ export const RemotionRoot: React.FC = () => {
           timing: { source: "estimate", audio: null, cues: {}, captions: [], speechEndSec: 0 },
           ending: { source: "estimate", audio: null, cues: {}, captions: [], speechEndSec: 0 },
         }}
+      />
+      <Composition
+        id="LaunchDraftReel"
+        component={LaunchDraftReel}
+        durationInFrames={1790}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchDraftMetadata}
+        defaultProps={launchDefaults}
+      />
+      <Composition
+        id="LaunchNitiReel"
+        component={LaunchNitiReel}
+        durationInFrames={1790}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchNitiMetadata}
+        defaultProps={launchDefaults}
       />
     </>
   );
