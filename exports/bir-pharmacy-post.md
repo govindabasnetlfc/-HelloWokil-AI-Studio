@@ -143,6 +143,20 @@ The hospital, doctor, pharmacy and packet scenes are original illustrations, mar
 - "१४ दिने" trial length.
 - The cover frame.
 
+## Checks done before delivery (v3)
+
+- Final file: 64.50 s (1935 frames), 1080×1920, 30 fps, H.264 + AAC 192k. Sound master: the mix measured −20.3 LUFS; +6.7 dB and the limiter at 0.7 give −14.2 LUFS, true peak −3.1 dBFS.
+- Sound from the first frame: the news sting at frame 0, the headline voice from 0.13 s, the story voice from 7.33 s.
+- Watched at phone width (390 px) from frames of the final MP4:
+  - The headline card is readable from frame 0, and the marker moves word by word with the voice; "छैन" turns red with the stamp.
+  - The Bir Hospital front, its sign, the pharmacy window, the empty slots and the suture can be seen; the "सांकेतिक दृश्य" chip is on the panel.
+  - The doctor's room sign "वीर अस्पताल · ओपीडी · डाक्टर कक्ष", the doctor writing, "१०", the Bir Hospital pharmacy window, the two boxes with ticks, "२" and the eight empty slots.
+  - The hand holding the prescription shows four fingertips round the edge; no single finger sticks out.
+  - The doctor at the bed and the "वीर अस्पताल" gate in the split screen; the doctor's head is not cut off or under the logo.
+  - The c12 card (प्रशासन, खरिद, आपूर्ति, समस्या) and the c14 flow (डाक्टर → वीर अस्पताल १०/१० ✓ → बिरामी, "कहिले?") are readable, and the flow does not cover his face.
+  - The end card is readable.
+- Sync: every beat is placed from the word timestamps of the two takes (`layout.ts`, `headline.json`). I cannot listen to Nepali audio, so please check the sync by ear.
+
 ## Checks done before delivery (v2)
 
 - Final file: 58.57 s, 1080×1920, 30 fps, H.264 + AAC 192k, −14.1 LUFS, true peak −2.9 dBFS.
