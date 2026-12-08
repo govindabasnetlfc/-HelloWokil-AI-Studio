@@ -1,0 +1,27 @@
+{
+  "key": "c203cbaa0b688529e0270084313c60133893db115557a5f8e00f023695744d8e",
+  "audioFile": "audio.mp3",
+  "rawAudioFile": "audio-raw.mp3",
+  "durationSec": 34.586122,
+  "voice": {
+    "name": "Ram - Clear",
+    "voiceId": "y0MwmNFdzDdYeB1EYYkk",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261208,
+    "settings": {
+      "speed": 1.1
+    }
+  },
+  "characters": 459,
+  "requestId": "3igGHd23pxoZoE2FGw1R",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-08T06:39:29.486Z",
+  "pausesKey": "[[],{\"maxGapSec\":0.22,\"tempo\":1,\"holds\":[{\"after\":\"निर्णय नम्बर याद छैन?\",\"sec\":0.15},{\"after\":\"अब नजिर कसरी खोज्ने?\",\"sec\":0.3},{\"after\":\"नेकापमा यही फैसला, एउटै लामो पाना।\",\"sec\":0.3},{\"after\":\"उद्धरण कपी, प्रकरण नम्बरसहित।\",\"sec\":0.4},{\"after\":\"हेलोवकिल लन्च हुन अब आठ दिन बाँकी।\",\"sec\":0.6}]}]",
+  "edits": {
+    "removedSec": 2.3,
+    "addedSec": 0.28,
+    "count": 17
+  }
+}

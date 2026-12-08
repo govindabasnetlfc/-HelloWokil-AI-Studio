@@ -65,8 +65,8 @@ const J = {
   p12: [866, 102, 950, 130] as Box,
 };
 
-type T = { s: number; e: number; w: number[] };
-const cueT = (c: Cue | undefined): T => ({ s: c?.start ?? 0, e: c?.end ?? 0, w: (c?.words ?? []).map((x) => x.start) });
+export type T = { s: number; e: number; w: number[] };
+export const cueT = (c: Cue | undefined): T => ({ s: c?.start ?? 0, e: c?.end ?? 0, w: (c?.words ?? []).map((x) => x.start) });
 
 export const CountdownDay9: React.FC<CountdownDay9Props> = ({ timing }) => {
   useBrandFonts();
@@ -139,7 +139,7 @@ export const CountdownDay9: React.FC<CountdownDay9Props> = ({ timing }) => {
 };
 
 // 0 – bridge: dark navy, kinetic question, a case note with a decision number that won't resolve.
-const DarkHook: React.FC<{ f: number; hook: T; how: T; bridge: T; type: T }> = ({ f, hook, how, bridge, type }) => {
+export const DarkHook: React.FC<{ f: number; hook: T; how: T; bridge: T; type: T }> = ({ f, hook, how, bridge, type }) => {
   const textOut = ramp(f, bridge.s - 6, bridge.s + 6);
   const digits = (k: number) => "०१२३४५६७८९"[Math.floor(random(`d${k}-${Math.floor(f / 3)}`) * 10)];
   const scramble = f < bridge.s - 4;
@@ -212,7 +212,7 @@ const DarkHook: React.FC<{ f: number; hook: T; how: T; bridge: T; type: T }> = (
 
 // Bridge: the split logo assembles (H swings in, swoosh, W, lawyer snaps in, "HelloWokil" types,
 // shine) while the light template opens around it, then it zooms away into the app.
-const LogoBridge: React.FC<{ f: number; bridge: T; type: T }> = ({ f, bridge, type }) => {
+export const LogoBridge: React.FC<{ f: number; bridge: T; type: T }> = ({ f, bridge, type }) => {
   const logoF = interpolate(f, [bridge.s - 6, type.s + 14], [56, 172], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const logoIn = ramp(f, bridge.s - 8, bridge.s);
   const logoOut = ramp(f, type.s + 4, type.s + 18, easeInOut);
@@ -498,7 +498,7 @@ const CountScene: React.FC<{ f: number; launch: T; cta: T }> = ({ f, launch, cta
 };
 
 // Last seconds: the logo pops in from its split layers, then one still end card with both actions.
-const EndScene: React.FC<{ f: number; cta: T }> = ({ f, cta }) => {
+export const EndScene: React.FC<{ f: number; cta: T }> = ({ f, cta }) => {
   const o = ramp(f, cta.s - 4, cta.s + 6);
   const logoF = interpolate(f, [cta.s - 2, cta.s + 34], [60, 180], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const p1 = pop(f, cta.w[1] - 2);
