@@ -1,0 +1,181 @@
+{
+ "law": "नेपालको संविधान",
+ "article": "३५",
+ "phrase": "आधारभूत स्वास्थ्य सेवा निःशुल्क",
+ "steps": [
+  {
+   "file": "01-laws.png",
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-1.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "नेपा",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-2.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "नेपाल",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-3.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "नेपालको ",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-4.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "नेपालको सं",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-5.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "नेपालको संविधा",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-6.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "नेपालको संविधान",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "03-suggest.png",
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 306.8125,
+    "w": 335.75,
+    "h": 59.4375
+   }
+  },
+  {
+   "file": "04-law-top.png",
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-1",
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   }
+  },
+  {
+   "file": "05-art-1.png",
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-1",
+   "text": "३",
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   }
+  },
+  {
+   "file": "05-art-2.png",
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-1",
+   "text": "३५",
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   }
+  },
+  {
+   "file": "06-art-suggest.png",
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-1",
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   },
+   "hit": {
+    "x": 19,
+    "y": 224.5,
+    "w": 352,
+    "h": 44.71875
+   }
+  },
+  {
+   "file": "07-arrive.png",
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-35",
+   "head": {
+    "x": 25,
+    "y": 1551.28125,
+    "w": 58.578125,
+    "h": 26.765625
+   }
+  },
+  {
+   "file": "08-article.png",
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-35",
+   "head": {
+    "x": 25,
+    "y": 330.28125,
+    "w": 58.578125,
+    "h": 26.765625
+   },
+   "phrase": [
+    {
+     "x": 243.171875,
+     "y": 424.046875,
+     "w": 60.84375,
+     "h": 22
+    },
+    {
+     "x": 66.6875,
+     "y": 456.34375,
+     "w": 126.90625,
+     "h": 22
+    }
+   ]
+  }
+ ]
+}

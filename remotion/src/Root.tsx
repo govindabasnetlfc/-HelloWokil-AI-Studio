@@ -25,6 +25,10 @@ import {
   Wedding51Reel,
   calculateWedding51Metadata,
 } from "./reels/wedding-51/Wedding51Reel";
+import {
+  BirPharmacyReel,
+  calculateBirPharmacyMetadata,
+} from "./reels/bir-pharmacy/BirPharmacyReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -167,6 +171,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateWedding51Metadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
+      />
+      <Composition
+        id="BirPharmacyReel"
+        component={BirPharmacyReel}
+        durationInFrames={1787}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateBirPharmacyMetadata}
         defaultProps={{
           timing: {
             source: "estimate",

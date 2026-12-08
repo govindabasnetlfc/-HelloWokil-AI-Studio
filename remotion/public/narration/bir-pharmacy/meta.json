@@ -1,0 +1,22 @@
+{
+  "key": "d0e474a45c42cb2116b53db3764ee7e23fa0c79ad25a2b69dfe5f9da5268f194",
+  "audioFile": "audio.mp3",
+  "durationSec": 53.55102,
+  "voice": {
+    "name": "Prince - Warm, Confident Nepali",
+    "voiceId": "lPHWMglbJDz6P4NtblyR",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261222,
+    "settings": {
+      "speed": 1,
+      "stability": 0.4,
+      "style": 0.3
+    }
+  },
+  "characters": 792,
+  "requestId": null,
+  "createdAt": "2026-12-08T11:30:00.000Z",
+  "note": "Chosen from 3 test voices (Prince, Aswin, Niraj; Ram/Ram – Clear excluded) and 3 Prince takes (seeds 20261211/22/33). Take seed 20261222 kept as generated: no speed change, no silence edits."
+}
