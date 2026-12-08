@@ -122,15 +122,26 @@
 
 The hospital, doctor, pharmacy and packet scenes are original illustrations, marked "सांकेतिक दृश्य" / "सांकेतिक" (the doctor's room and the pharmacy window carry no chip; they are plainly drawings). The Bir Hospital front, the OPD room sign and the pharmacy sign are symbolic, not the real building or signs. The doctor and the pharmacist are not real people. No real medicine names, doses, brands, patient details or photos of people are used.
 
-## Caption draft (for your approval)
+## Caption draft v3 (short, with a suggestion to the government; for your approval)
 
-डाक्टरको पर्चामा १० औषधि, वीर अस्पतालको फार्मेसीमा भेटियो २ वटा। बाँकी ८ का लागि बिरामीका आफन्त पसल-पसल चहार्छन्।
-संविधानको धारा ३५ ले हरेक नागरिकलाई आधारभूत स्वास्थ्य सेवा निःशुल्क पाउने हक दिएको छ। अस्पतालभित्रै पूरा पर्चाको औषधि कहिले पाइएला?
+पर्चामा १० औषधि। अस्पतालकै फार्मेसीमा २ मात्र।
+बाँकी ८ का लागि बिरामीको आफन्त पसल–पसल दौडिन्छ।
 
-स्रोत: कान्तिपुर (अर्जुन पौडेल, २१ मंसिर २०८३) · The Kathmandu Post (७ डिसेम्बर २०२६) · नेपालको संविधान, धारा ३५(१), नेपाल कानून आयोग
+संविधानको धारा ३५ ले आधारभूत स्वास्थ्य सेवा निःशुल्क पाउने हक दिएको छ। तर औषधि त बिरामीलाई आजै चाहिन्छ।
+
+सरकारलाई सानो सल्लाह:
+✅ अत्यावश्यक औषधि अस्पतालकै फार्मेसीमा सधैँ उपलब्ध होस्।
+✅ के छ, के छैन, फार्मेसीमा र अनलाइन दैनिक सार्वजनिक गरियोस्।
+✅ खरिद अड्किँदा अत्यावश्यक औषधिका लागि छिटो वैकल्पिक व्यवस्था होस्।
+
+पर्चा पूरा, औषधि आधा… कहिलेसम्म?
+
+स्रोत: कान्तिपुर (२१ मंसिर २०८३) · The Kathmandu Post (७ डिसेम्बर २०२६) · नेपालको संविधान, धारा ३५(१)
 कानुन र नजिर एकै ठाउँमा: hellowokil.com
 
 #वीरअस्पताल #स्वास्थ्यसेवा #धारा३५ #नेपालकोसंविधान #कानुनीसचेतना #HelloWokil #NepalLaw #BirHospital
+
+The three points are a suggestion (opinion), not a claim about the law.
 
 ## Please check
 
