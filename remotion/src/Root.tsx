@@ -29,6 +29,7 @@ import {
   BirPharmacyReel,
   calculateBirPharmacyMetadata,
 } from "./reels/bir-pharmacy/BirPharmacyReel";
+import { LaunchNajirReel, calculateLaunchNajirMetadata } from "./reels/launch-najir/LaunchNajirReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -189,6 +190,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateBirPharmacyMetadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
+      />
+      <Composition
+        id="LaunchNajirReel"
+        component={LaunchNajirReel}
+        durationInFrames={1662}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchNajirMetadata}
         defaultProps={{
           timing: {
             source: "estimate",
