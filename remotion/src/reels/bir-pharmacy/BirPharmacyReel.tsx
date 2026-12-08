@@ -99,7 +99,7 @@ export const BirPharmacyReel: React.FC<BirPharmacyProps> = ({ timing, cover }) =
           <Audio src={timing.audio} volume={1} />
         </Sequence>
       ) : null}
-      <Sfx at={0} src={AUDIO("sting")} volume={0.5} len={72} />
+      <Sfx at={0} src={AUDIO("sting")} volume={0.3} len={72} />
       <Sfx at={m.lineDraw[0]} src={AUDIO("marker")} volume={0.3} len={20} />
       <Sfx at={m.morph[0] + 2} src={AUDIO("swipe")} volume={0.5} len={20} />
       <Sfx at={m.twoAt} src={staticFile("sfx/pop.wav")} volume={0.3} />
