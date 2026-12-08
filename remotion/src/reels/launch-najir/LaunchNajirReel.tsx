@@ -12,6 +12,7 @@ import {
 import { colors, easeInOut, easeOut, fonts, glass, useBrandFonts } from "../../brand";
 import { LogoBadge } from "../../components/LogoBadge";
 import { SfxTrack, type SfxCue } from "../../components/SfxTrack";
+import { Chips, LogoMark, logoStingSfx } from "../../logo/LogoSting";
 import { loadNarrationTiming, type Cue, type NarrationSpec, type ResolvedTiming } from "../narration-timing";
 import narrationJson from "./narration.json";
 
@@ -25,7 +26,7 @@ import narrationJson from "./narration.json";
 
 const narration = narrationJson as unknown as NarrationSpec;
 const FPS = 30;
-const END_HOLD = 100;
+const END_HOLD = 75;
 const W = 1080;
 
 // Colours of the official logo: deep navy, bright red, white.
@@ -578,7 +579,7 @@ type Shot = { f: number; src: string; fade?: number };
 type Mark = { from: number; to: number; r: Rect; kind?: "marker" | "ring" | "pulse" };
 type CursorKey = { f: number; x: number; y: number };
 type Enter = "rise" | "zoomIn" | "swing" | "slideRight" | "push";
-type Exit = "zoomThrough" | "whip" | "drop" | "back" | "none";
+type Exit = "zoomThrough" | "whip" | "drop" | "back" | "fold" | "none";
 
 const VIEW_W = 1440;
 const VIEW_H = 900;
@@ -598,10 +599,12 @@ const camAt = (f: number, keys: CamKey[]) => {
 };
 
 // Places a 1440x900 capture so that the camera (centre and visible width, in page px) fills the box.
-const view = (c: CamKey, boxW: number, boxH: number) => {
+// minX keeps the app's left sidebar out of the shot.
+const view = (c0: CamKey, boxW: number, boxH: number, minX = 0) => {
+  const c = { ...c0, vw: Math.min(c0.vw, VIEW_W - minX) };
   const s = boxW / c.vw;
   const vh = boxH / s;
-  const cx = c.vw >= VIEW_W ? VIEW_W / 2 : Math.min(Math.max(c.cx, c.vw / 2), VIEW_W - c.vw / 2);
+  const cx = Math.min(Math.max(c.cx, minX + c.vw / 2), VIEW_W - c.vw / 2);
   const cy = vh >= VIEW_H ? VIEW_H / 2 : Math.min(Math.max(c.cy, vh / 2), VIEW_H - vh / 2);
   return { s, left: boxW / 2 - cx * s, top: boxH / 2 - cy * s };
 };
@@ -689,13 +692,18 @@ const ShotCard: React.FC<{
   clicks?: number[];
   box?: Rect;
   z?: number;
-}> = ({ f, from, to, shots, cams, enter, exit, marks = [], cursor = [], clicks = [], box = CARD, z = 1 }) => {
-  if (f < from - 1 || f > to + 16) return null;
+  minX?: number;
+  pushed?: number[];
+  foldDelay?: number;
+}> = ({ f, from, to, shots, cams, enter, exit, marks = [], cursor = [], clicks = [], box = CARD, z = 1, minX = 0, pushed = [], foldDelay = 0 }) => {
+  if (f < from - 1 || f > to + 16 + foldDelay) return null;
+  // cards stacked on top push this one back, like a deck
+  const depth = pushed.reduce((d, at) => d + ramp(f, at, at + 14, easeInOut), 0);
   const e = spring({ frame: f - from, fps: FPS, config: { damping: 17, stiffness: 120, mass: 0.9 } });
   const ec = Math.min(1, e);
   const x = ramp(f, to - 4, to + 12, easeInOut);
-  let tf = "";
-  let blur = 0;
+  let tf = depth ? `translateY(${-depth * 70}px) scale(${1 - depth * 0.07}) rotateX(${depth * 9}deg) ` : "";
+  let blur = depth * 1.5;
   let op = Math.min(1, e * 1.6);
   if (enter === "rise") {
     tf += `translateY(${(1 - e) * 700}px) rotateX(${(1 - ec) * 28}deg) `;
@@ -724,6 +732,10 @@ const ShotCard: React.FC<{
     tf += `translateY(${x * 420}px) scale(${1 - x * 0.25}) rotateX(${-x * 22}deg) `;
     blur += x * 14;
     op *= 1 - x;
+  } else if (exit === "fold") {
+    const k = ramp(f, to - 4 + foldDelay, to + 12 + foldDelay, easeInOut);
+    tf += `translateY(${-k * 260}px) rotateX(${k * 88}deg) `;
+    op *= 1 - ramp(f, to + 4 + foldDelay, to + 12 + foldDelay);
   } else if (exit === "back") {
     tf += `scale(${1 - x * 0.12}) translateY(${-x * 60}px) `;
     blur += x * 8;
@@ -732,7 +744,8 @@ const ShotCard: React.FC<{
   // a slow drift keeps every card alive
   tf += `rotateY(${Math.sin((f - from) / 60) * 2}deg) rotateX(${Math.cos((f - from) / 75) * 1.2}deg)`;
   const c = camAt(f, cams);
-  const v = view(c, box.w, box.h);
+  const RIM = 12;
+  const v = view(c, box.w - RIM * 2, box.h - RIM * 2, minX);
   let cur = 0;
   shots.forEach((sh, i) => {
     if (f >= sh.f) cur = i;
@@ -746,15 +759,18 @@ const ShotCard: React.FC<{
         style={{
           position: "absolute",
           inset: 0,
-          borderRadius: 34,
-          overflow: "hidden",
-          backgroundColor: "#fff",
+          borderRadius: 42,
+          ...glass,
+          backgroundColor: "rgba(255,255,255,.14)",
+          border: "1.5px solid rgba(255,255,255,.5)",
           transform: tf,
-          filter: blur > 0.2 ? `blur(${blur}px)` : undefined,
+          transformOrigin: exit === "fold" ? "50% 0%" : "50% 50%",
+          filter: `${blur > 0.2 ? `blur(${blur}px) ` : ""}brightness(${1 - depth * 0.22})`,
           opacity: op,
-          boxShadow: "0 50px 110px -30px rgba(0,0,0,.85), 0 0 0 1.5px rgba(255,255,255,.55), 0 0 60px -10px rgba(227,16,30,.25)",
+          boxShadow: "0 50px 110px -30px rgba(0,0,0,.85), 0 0 60px -10px rgba(227,16,30,.3), inset 0 1px 0 rgba(255,255,255,.4)",
         }}
       >
+      <div style={{ position: "absolute", inset: RIM, borderRadius: 32, overflow: "hidden", backgroundColor: "#fff" }}>
         <div style={{ position: "absolute", left: v.left, top: v.top, width: VIEW_W * v.s, height: VIEW_H * v.s }}>
           {prev >= 0 && curAlpha < 1 ? <Img src={shots[prev].src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} /> : null}
           <Img src={shots[cur].src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: curAlpha }} />
@@ -772,6 +788,7 @@ const ShotCard: React.FC<{
             pointerEvents: "none",
           }}
         />
+      </div>
       </div>
     </div>
   );
@@ -909,6 +926,12 @@ const CountCard: React.FC<{ f: number; from: number; to: number; src: string }> 
 };
 
 // ---------- end card ----------
+// The 6 s logo sting (src/logo/LogoSting.tsx) played in 3 s: office 0–46 -> 0–20, merge and build
+// 46–108 -> 20–56, typing 108–156 -> 56–80, shine 156–180 -> 80–90.
+const STING_IN = [0, 20, 56, 80, 90];
+const STING_OUT = [0, 46, 108, 156, 180];
+const stingFrame = (t: number) => interpolate(t, STING_IN, STING_OUT, clamp);
+const stingAt = (g: number) => interpolate(g, STING_OUT, STING_IN, clamp);
 const EndCard: React.FC<{ f: number; C: Cues; end: number }> = ({ f, C, end }) => {
   const from = C.cta.start;
   if (f < from - 4) return null;
@@ -924,21 +947,13 @@ const EndCard: React.FC<{ f: number; C: Cues; end: number }> = ({ f, C, end }) =
   return (
     <AbsoluteFill style={{ opacity: bg }}>
       <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 36%, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 70%)" }} />
-      <div
-        style={{
-          position: "absolute",
-          left: W / 2 - 360,
-          top: 390,
-          width: 720,
-          height: 520,
-          borderRadius: 48,
-          backgroundColor: "rgba(255,255,255,.94)",
-          boxShadow: "0 40px 100px -30px rgba(0,0,0,.8), 0 0 80px -10px rgba(227,16,30,.45)",
-          transform: `scale(${0.85 + 0.15 * Math.min(1, spring({ frame: f - from, fps: FPS, config: { damping: 15, stiffness: 120 } }))})`,
-          opacity: ramp(f, from, from + 10),
-        }}
-      />
-      <LogoReveal f={f} from={from} to={end + 40} y={650} width={560} />
+      {/* the logo sting, squeezed into 3 s: the lawyer at his laptop, the pop-ups merge into H and W, he settles into the W, "HelloWokil" types on */}
+      <AbsoluteFill style={{ transform: "translateY(-330px) scale(0.8)" }}>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+          <LogoMark frame={stingFrame(f - from)} />
+        </AbsoluteFill>
+        <Chips frame={stingFrame(f - from)} />
+      </AbsoluteFill>
       <div
         style={{
           position: "absolute",
@@ -1104,7 +1119,7 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
     { at: copyIn - 2, sfx: "swoosh", volume: 0.24 },
     { at: wordAt(C, "punch", 2), sfx: "hit", volume: 0.3 },
     { at: wordAt(C, "punch", 3), sfx: "whoosh", volume: 0.35 },
-    { at: C.cta.start, sfx: "chime", volume: 0.38 },
+    ...logoStingSfx(0, 0.9).map((c) => ({ ...c, at: C.cta.start + Math.round(stingAt(c.at)) })),
     { at: wordAt(C, "cta", 2), sfx: "pop", volume: 0.3 },
     { at: wordAt(C, "cta", 7), sfx: "pop", volume: 0.26 },
   ];
@@ -1144,6 +1159,7 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
         to={count - 4}
         enter="rise"
         exit="zoomThrough"
+        minX={272}
         shots={[
           { f: appFrom, src: cap("najir/002-type-1") },
           { f: R(1), src: cap("najir/003-type-2") },
@@ -1174,6 +1190,7 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
         to={tabs - 4}
         enter="zoomIn"
         exit="whip"
+        minX={272}
         shots={[{ f: count - 4, src: LIST }]}
         cams={[
           { f: count - 4, cx: 720, cy: 450, vw: 1440 },
@@ -1184,17 +1201,20 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
       />
       <CountCard f={f} from={count + 8} to={tabs - 6} src={LIST} />
 
-      {/* tabs: the list, then bulletin and landmark judgments slide in on top */}
+      {/* tabs: the list, then bulletin and landmark judgments land on top like a deck; then the deck folds away */}
       <ShotCard
         f={f}
         from={tabs - 4}
         to={open - 4}
         enter="swing"
-        exit="drop"
+        exit="fold"
+        foldDelay={6}
+        minX={272}
+        pushed={[tB + 2, tR + 2]}
         shots={[{ f: tabs - 4, src: LIST }]}
         cams={[
-          { f: tabs - 4, cx: 470, cy: 200, vw: 640 },
-          { f: open, cx: 520, cy: 260, vw: 760 },
+          { f: tabs - 4, cx: 560, cy: 200, vw: 640 },
+          { f: open, cx: 600, cy: 260, vw: 760 },
         ]}
         marks={[
           { from: tB, to: open, r: { x: 496, y: 70, w: 48, h: 28 }, kind: "ring" },
@@ -1206,13 +1226,16 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
         from={tB + 2}
         to={open - 4}
         enter="slideRight"
-        exit="drop"
+        exit="fold"
+        foldDelay={3}
         z={2}
-        box={{ x: 90, y: 640, w: 900, h: 760 }}
+        minX={272}
+        pushed={[tR + 2]}
+        box={{ x: 70, y: 640, w: 940, h: 800 }}
         shots={[{ f: tB, src: cap("najir/028-bulletin") }]}
         cams={[
-          { f: tB, cx: 700, cy: 380, vw: 1100 },
-          { f: open, cx: 680, cy: 360, vw: 980 },
+          { f: tB, cx: 800, cy: 380, vw: 1000 },
+          { f: open, cx: 820, cy: 360, vw: 920 },
         ]}
       />
       <ShotCard
@@ -1220,13 +1243,14 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
         from={tR + 2}
         to={open - 4}
         enter="slideRight"
-        exit="drop"
+        exit="fold"
         z={3}
-        box={{ x: 140, y: 720, w: 860, h: 720 }}
+        minX={272}
+        box={{ x: 100, y: 720, w: 880, h: 760 }}
         shots={[{ f: tR, src: cap("najir/027-ratna") }]}
         cams={[
-          { f: tR, cx: 700, cy: 360, vw: 1100 },
-          { f: open, cx: 680, cy: 340, vw: 980 },
+          { f: tR, cx: 800, cy: 360, vw: 1000 },
+          { f: open, cx: 820, cy: 340, vw: 920 },
         ]}
       />
       <PopOut f={f} from={tB} to={open - 4} src={LIST} r={{ x: 292, y: 62, w: 370, h: 44 }} y={1440} width={900} ring={{ x: 404, y: 68, w: 144, h: 32 }} />
@@ -1238,6 +1262,7 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
         to={cites - 4}
         enter="swing"
         exit="zoomThrough"
+        minX={392}
         shots={[{ f: open - 4, src: cap("najir/022-reader-top") }]}
         cams={[
           { f: open - 4, cx: 720, cy: 430, vw: 1200 },
@@ -1278,6 +1303,7 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
         to={kRes}
         enter="rise"
         exit="back"
+        minX={272}
         shots={[
           { f: cmp - 4, src: cap("najir2/010-compare-1-before") },
           { f: k1 + 3, src: cap("najir2/011-compare-2-before") },
@@ -1305,6 +1331,7 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
         enter="push"
         exit="zoomThrough"
         z={2}
+        minX={340}
         shots={[{ f: kRes - 2, src: cap("najir2/028-compare-14") }]}
         cams={[
           { f: kRes - 2, cx: 870, cy: 330, vw: 900 },

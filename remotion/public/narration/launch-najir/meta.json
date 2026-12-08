@@ -1,10 +1,10 @@
 {
-  "key": "4afebdd3a3334156a61adee777840a354358e534e106948953d54b8be935741e",
+  "key": "009dacf60a47f7918f9eb54aad669d89b7abf7fef8de8a0061f6585029097c64",
   "audioFile": "audio.mp3",
-  "durationSec": 52.349388,
+  "durationSec": 56.189388,
   "voice": {
-    "name": "Prince - Warm, Confident Nepali",
-    "voiceId": "lPHWMglbJDz6P4NtblyR",
+    "name": "Ananta - authentic Nepali Narrator",
+    "voiceId": "eiNWvXoXBHpg1oOt2CG5",
     "modelId": "eleven_v4",
     "languageCode": "ne",
     "outputFormat": "mp3_44100_128",
@@ -12,11 +12,11 @@
     "settings": {
       "speed": 1,
       "stability": 0.4,
-      "style": 0.3
+      "style": 0.35
     }
   },
   "characters": 733,
-  "requestId": "ql6qSu1bS55WeRXDO80T",
+  "requestId": "bw8ZwUtoHrjwH2SLOcP4",
   "characterCostHeader": null,
-  "createdAt": "2026-12-08T18:32:10.570Z"
+  "createdAt": "2026-12-08T19:22:56.218Z"
 }

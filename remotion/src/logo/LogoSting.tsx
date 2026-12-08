@@ -170,7 +170,7 @@ export const LogoMark: React.FC<{ frame: number }> = ({ frame: f }) => {
   );
 };
 
-const Chips: React.FC<{ frame: number }> = ({ frame: f }) => {
+export const Chips: React.FC<{ frame: number }> = ({ frame: f }) => {
   const merge = p(f, 46, 16, easeInOut);
   const orb = p(f, 52, 8) * (1 - p(f, 60, 10));
   const burst = p(f, 60, 16);

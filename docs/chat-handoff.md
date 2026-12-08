@@ -30,12 +30,18 @@ Read this after `CLAUDE.md`. It carries over what the earlier chat learned and w
 - **Captions for posting:** short and sharp Nepali. When asked, add a small, polite suggestion to the government (✅ points), the sources and hashtags.
 - **Upload format:** after mastering, always run `remotion/scripts/tools/upload-encode.sh`. Remotion writes full-range yuvj420p with an ICC profile, and an app rejected it as a "wrong aspect ratio". Tell the user to post as a Reel, not as a feed Post.
 
+- **Colours match the logo** (8 Dec): deep navy, bright red (#E3101E), white. No gold/brass in new videos.
+- **Screens are shots, not a TV** (8 Dec): every app screenshot is its own glass-rimmed card that enters and leaves with its own move (rise, zoom, swing, slide, push; zoom-through, whip, fold). Keep the app's left sidebar out of the shot (`minX` in `ShotCard`). Lift key parts out as magnified glass pop-outs (real pixels only).
+- **End logo** (8 Dec): the logo sting (lawyer at his laptop → pop-ups merge into H and W → "HelloWokil" types on), squeezed to about 3 s, then the CTA pills. No white box.
+- **Voice** (8 Dec): Ananta for everything from now on; Ram and Prince sound thin to the owner. Master to about -13 LUFS with a little low-mid warmth and presence.
+
 ## Voices used (eleven_v4, language ne)
 
 | Reel | Voice |
 | --- | --- |
 | Constitution, foreign-job fraud, cricket | Ram – Clear |
 | Wedding-51 | Aswin – Nepali Young Male |
+| Launch videos (from 8 Dec) | Ananta – authentic Nepali Narrator (`eiNWvXoXBHpg1oOt2CG5`), speed 1.0, stability 0.4, style 0.35. The default for every new video. |
 | Bir pharmacy | Prince – Warm, Confident Nepali (`lPHWMglbJDz6P4NtblyR`), speed 1.0, stability 0.4, style 0.3. The user said not to use Ram or Ram – Clear for this reel. |
 
 ## Render pipeline (from `remotion/`)

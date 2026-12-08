@@ -1,11 +1,13 @@
-# HelloWokil launch reel 1: नजिर खोज (draft v2, for review; not published)
+# HelloWokil launch reel 1: नजिर खोज (draft v3, for review; not published)
+
+v3 (owner's feedback on v2): the voice is now Ananta – authentic Nepali Narrator (eleven_v4, one take, 56.2 s, about 733 credits; the owner chose it and wants it for every video); the tabs deck no longer shows the app's blue sidebar, each card has a glass rim and the deck folds away; the end uses the logo sting (lawyer at his laptop → H and W → "HelloWokil" types on) in 3 s instead of the logo on a white box. Length about 58.7 s.
 
 v2 (owner's feedback on v1: the voice sounded thin and not loud; colours must match the logo; the app looked like one TV frame with motion only inside): colours now come from the official logo (navy, red, white; no gold); every screen is its own card with its own entrance and exit (rise, zoom-in, swing, slide, push; zoom-through, whip, drop); key parts of the real screens lift out magnified on glass cards; the mix is mastered warmer and louder (low-mid warmth, presence, gentle compression, about -13 LUFS). The voice take is the same Prince take; a new voice is waiting for the owner's approval of the credits.
 
 - Video: `exports/launch-najir-reel.mp4` (1080×1920, 30 fps, H.264, about 55 s, re-encoded for phone upload). Post it as a Reel, not a feed post.
 - Cover: `exports/launch-najir-cover.png`.
 - Composition: `remotion/src/reels/launch-najir/LaunchNajirReel.tsx` (`LaunchNajirReel`).
-- Voice: ElevenLabs "Prince – Warm, Confident Nepali" (`lPHWMglbJDz6P4NtblyR`), eleven_v4, Nepali, speed 1.0, stability 0.4, style 0.3; one take as generated (733 characters, about 733 credits), no speed or silence edits. Audio and timestamps: `remotion/public/narration/launch-najir/`.
+- Voice: ElevenLabs "Ananta – authentic Nepali Narrator" (`eiNWvXoXBHpg1oOt2CG5`), eleven_v4, Nepali, speed 1.0, stability 0.4, style 0.35; one take as generated (733 characters), no speed or silence edits. (v1–v2 used Prince.) Audio and timestamps: `remotion/public/narration/launch-najir/`.
 - Footage: the real HelloWokil app with the demo account, recorded 8 Dec 2026 (`remotion/public/launch-capture/najir`, `najir2`), and the owner's script v2 (`exports/launch-feature-scripts.md`, script 2).
 
 ## Caption (draft)
@@ -36,7 +38,7 @@ The old-way scenes (shelf of NKP volumes, an index page, the "भेटिएन
 
 ## To check before publishing
 
-1. Pronunciation: the voice says "नेकापका" (written that way so it reads naturally; the screen shows "ने.का.प.का"). The transcript heard "नेकापाका" and "थिचाइमा" close to "ठिच्चाइमा"; please listen.
+1. Pronunciation (Ananta take): the transcript heard "नेकाबका" for "नेकापका" (the screen shows "ने.का.प.का") and "थिचाईमा"; please listen.
 2. The screen shows the demo account's name and the email watermark; the owner said this is fine (demo account).
 3. Music bed: reused `public/reels/bir-pharmacy/audio/bed.wav` at a low level.
 4. Free Trial: no number of days is said or shown.
