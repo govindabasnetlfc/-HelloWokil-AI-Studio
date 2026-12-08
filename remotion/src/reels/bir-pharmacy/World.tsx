@@ -2,7 +2,7 @@ import { interpolate } from "remotion";
 import { fonts } from "../../brand";
 import { PAPER_H, PAPER_W, Paper, fullPaper } from "./Paper";
 import { HAND_SCREEN } from "./Opening";
-import { NURSE, PersonAt } from "./Person";
+import { DOCTOR, NURSE, PersonAt } from "./Person";
 import { clamp, colors, lerp, pop, ramp, rampIO, type Moments } from "./layout";
 
 // Original illustration of a Nepali government hospital (symbolic): a ward through a doorway
@@ -233,13 +233,29 @@ const Husband: React.FC<{ turn: number }> = ({ turn }) => (
   </svg>
 );
 
-// fingers in front of the prescription
+// His hand holds the prescription by its right edge: the palm and thumb behind the sheet, four
+// fingers curled round the edge, so only their tips (with nails) show on the front, close together.
+const FINGERS = [
+  { y: 1186, len: 34 },
+  { y: 1205, len: 38 },
+  { y: 1224, len: 35 },
+  { y: 1242, len: 27 },
+];
 const Hand: React.FC = () => (
   <svg width={WORLD_W} height={1920} viewBox={`0 0 ${WORLD_W} 1920`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-    <path d="M1054 1188 C 1070 1170, 1098 1170, 1110 1190 C 1120 1208, 1120 1236, 1110 1252 C 1100 1266, 1080 1266, 1066 1256 C 1058 1236, 1054 1210, 1054 1188 Z" fill={SKIN_H} />
-    <path d="M1088 1196 q10 6 14 18 M1090 1222 q9 5 12 15" fill="none" stroke="#9c663f" strokeWidth={2.2} strokeLinecap="round" />
-    <path d="M1066 1200 C 1050 1194, 1032 1196, 1024 1206 C 1018 1214, 1024 1224, 1036 1223 L 1068 1220 Z" fill={SKIN_H} stroke="#9c663f" strokeWidth={2} />
-    <ellipse cx={1031} cy={1210} rx={6} ry={5} fill="#d8a47c" />
+    <g transform="rotate(-5 1082 1215)">
+      {/* the bent fingers beyond the edge (their backs) */}
+      <path d="M1078 1174 C 1100 1170, 1114 1184, 1114 1206 L 1112 1240 C 1110 1258, 1096 1266, 1078 1262 Z" fill="#a86f46" />
+      <path d="M1080 1196 q 18 2 30 0 M 1080 1215 q 18 2 32 0 M 1080 1234 q 16 2 28 0" fill="none" stroke="#8e5a37" strokeWidth={2.4} strokeLinecap="round" />
+      {/* soft shadow on the paper, then the four fingertips on the front */}
+      <ellipse cx={1070} cy={1216} rx={16} ry={38} fill="rgba(0,0,0,.07)" />
+      {FINGERS.map((g, i) => (
+        <g key={i}>
+          <rect x={1082 - g.len} y={g.y - 9} width={g.len + 4} height={18} rx={9} fill={SKIN_H} stroke="#9c663f" strokeWidth={2} />
+          <ellipse cx={1082 - g.len + 9} cy={g.y} rx={5.5} ry={5} fill="#d8a47c" />
+        </g>
+      ))}
+    </g>
   </svg>
 );
 
@@ -268,8 +284,8 @@ const keysS2 = (m: Moments): Key[] => [
   [m.bedFrom, 0.86, 700, 1050, 0, 0],
   [m.bedAt, 1.5, 345, 1005, 0, 0],
   [m.splitAt, 1.54, 345, 1005, 0, 0],
-  [m.splitAt + 16, 1.54, 345, 1250, 0, 0],
-  [m.appIn + 14, 1.6, 345, 1248, 0, 0],
+  [m.splitAt + 16, 1.3, 330, 1120, 0, 0],
+  [m.appIn + 14, 1.34, 330, 1118, 0, 0],
 ];
 // scene 5: packets cut to the empty tray, then the counter, then the final shot
 const keysS5 = (m: Moments): Key[] => [
@@ -282,8 +298,9 @@ const keysS5 = (m: Moments): Key[] => [
   [m.riseAt, HAND_S * 0.96, PAPER_AT.cx, PAPER_AT.cy - 8, 5, 0],
   [m.turnAt - 4, 2.1, 905, 860, 6, 0],
   [m.revealFrom, 2.05, 900, 866, 6, 0],
-  [m.revealAt, 1.0, 600, 1390, 1.5, 0],
-  [m.end, 1.0, 590, 1392, 1.5, 0],
+  // wide enough for the bed and him, his head below the wish flow at the top (Wish.tsx)
+  [m.revealAt, 0.92, 600, 1228, 1.5, 0],
+  [m.end, 0.92, 590, 1230, 1.5, 0],
 ];
 
 export const World: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
@@ -313,6 +330,12 @@ export const World: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
           <Background />
           <Wife f={f} />
           <WardLife f={f} />
+          {/* the doctor at the foot of her bed, reading her chart (hospital scenes before the app) */}
+          {inS2 ? (
+            <svg width={WORLD_W} height={1920} viewBox={`0 0 ${WORLD_W} 1920`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+              <PersonAt x={604} y={1246} size={560} phase={0.02 * Math.sin(f / 20)} run={0} flip holding look={DOCTOR} />
+            </svg>
+          ) : null}
           {/* a nurse walks along the corridor while the camera is wide */}
           {inS2 && f >= m.wideFrom - 10 && f < m.bedAt ? (
             <svg width={WORLD_W} height={1920} viewBox={`0 0 ${WORLD_W} 1920`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>

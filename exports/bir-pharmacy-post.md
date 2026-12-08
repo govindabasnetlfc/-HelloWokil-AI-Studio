@@ -1,4 +1,22 @@
-# "वीरको फार्मेसी" HelloWokil storytelling reel (review draft v2)
+# "वीरको फार्मेसी" HelloWokil storytelling reel (review draft v3)
+
+**v3 (your feedback on v2: the hand holding the prescription looked like a middle finger; read the news headline aloud instead of staying silent; better animation; no doctor or Bir Hospital on screen; match everything word by word):**
+
+- **Hand fixed:** he now holds the prescription by its right edge, with four fingertips curled round it (the thumb and palm behind the sheet). No finger sticks out.
+- **Headline read aloud:** the same voice (Prince, eleven_v4, same settings) reads Kantipur's headline from 0.13 s. Each word gets a yellow marker on the card as it is said, and "छैन" turns red. Under the card, a symbolic Bir Hospital front: on "वीरको" its sign "वीर अस्पताल" lights up, on "फार्मेसी" the camera goes to the pharmacy window, on "अत्यावश्यक औषधि" empty slots appear (✕), on "टाँका लगाउने धागोसमेत" a suture needle and thread are drawn in an empty slot, and on "छैन" a red "छैन" stamp lands. The story voice ("डाक्टरको…") starts at 7.33 s.
+- **Doctor and Bir Hospital on screen:**
+  - "डाक्टरको": a doctor (white coat, stethoscope) at his desk in a room signed "वीर अस्पताल · ओपीडी · डाक्टर कक्ष".
+  - "पर्चामा": the camera pushes into the prescription; his pen writes the ten lines. On "दसवटा" the hand lifts and "१०" pops.
+  - "वीर अस्पतालको फार्मेसीमा पाइयो दुईटा": a whip to the "वीर अस्पताल · फार्मेसी" window; the pharmacist puts two boxes on the counter, each with a tick, as the two ticks go on the paper. On "आठवटा" eight empty slots appear (✕).
+  - The route now starts at "वीर अस्पताल". A doctor stands at the foot of the wife's bed and at the ward door as he runs out. The gate he runs through is signed "वीर अस्पताल".
+- **More word-by-word beats:**
+  - c12: the card builds on the words: "वीर अस्पताल प्रशासन", a cart on "खरिद", a truck on "आपूर्तिमा", red "समस्या".
+  - c14: a small flow at the top while the camera still rises from the prescription to him looking at the bed: डाक्टर ("डाक्टरलाई") → वीर अस्पताल ("अस्पतालमै") with २ → १०/१० ("पूरा पर्चाको औषधि") and a tick ("किनेर") → one straight line ("सिधै") to the bed ("बिरामीको"), and he walks it ("छेउमा फर्किन"). On "कहिले" the flow turns to dashes with a red "कहिले?".
+- **Length: 64.5 s, over your 60 s limit.** The headline read is 6.8 s, the story voice is unchanged (53.6 s, no speed or silence edits), and the end card is now 3.3 s. A version under 60 s would need the headline not read aloud, or a shorter part of it.
+
+---
+
+**v2 notes (still true unless v3 above changes them)**
 
 **v2 (your feedback on v1: the silent start did not work; the story stayed in one place; show the patient in bed while the attendant runs to the pharmacy and the shops, and show "कति पैसा… कति पसल" as an interactive flow):**
 
@@ -10,12 +28,12 @@
 
 **Files**
 
-- Video: `exports/bir-pharmacy-reel.mp4`, 1080×1920, 30 fps, H.264 + AAC, 1757 frames (58.6 s).
-  - 0–1.2 s: the headline with the news sting and music; the voice starts at 1.2 s, with the headline still on screen.
-  - 53.6 s of voice.
-  - Then a 3.5 s end card, with no voice.
-- Cover: `exports/bir-pharmacy-cover.png` (frame 215: the prescription with "१०", "२ पाइयो" and the two ticks, no captions).
-- Voiceover only: `exports/bir-pharmacy-voiceover.mp3` (53.6 s, ElevenLabs as generated). The same file and its word timestamps are in `remotion/public/narration/bir-pharmacy/` (`audio.mp3`, `alignment.json`).
+- Video: `exports/bir-pharmacy-reel.mp4` (v3), 1080×1920, 30 fps, H.264 + AAC, 1935 frames (64.5 s).
+  - 0.13–6.92 s: the headline, read aloud, with the news sting and music under it.
+  - 7.33 s: the story voice starts (53.6 s of voice).
+  - Then a 3.3 s end card, with no voice.
+- Cover: `exports/bir-pharmacy-cover.png` (frame 206: the headline with every word marked, the Bir Hospital pharmacy window and the "छैन" stamp; no captions).
+- Voiceover only: `exports/bir-pharmacy-voiceover.mp3` (60.9 s): the headline take at 0.13 s and the story take at 7.33 s, both as generated, placed as in the reel. The two takes and their word timestamps are in `remotion/public/narration/bir-pharmacy/` (`audio.mp3`, `alignment.json`) and `remotion/public/narration/bir-pharmacy/headline/`.
 - Screen recording: `exports/bir-pharmacy-screen-recording.mp4` (390×844).
   - What it is: the real HelloWokil app (app.hellowokil.com) on a phone-size screen, signed in with the demo account, recorded on 8 Dec 2026.
   - What it shows: कानून → typing "नेपालको संविधान" → the suggestion → नेपालको संविधान → typing "३५" in "यस संविधानभित्र" → धारा ३५ स्वास्थ्य सम्बन्धी हक.
@@ -26,9 +44,13 @@
 
 | File | What it holds |
 | --- | --- |
-| `Opening.tsx` | Kantipur headline card, the yellow stroke that becomes line 1, the prescription scene ("१०", "२", ticks, the corner, the blank space) |
+| `Headline.tsx` | v3: Kantipur headline card with a marker on each spoken word; the symbolic Bir Hospital front, pharmacy window, empty slots, suture and "छैन" stamp |
+| `Doctor.tsx` | v3: the doctor at his desk (Bir Hospital OPD), the pen writing the ten lines, the Bir Hospital pharmacy window with the pharmacist, two boxes and eight empty slots |
+| `Wish.tsx` | v3: the c14 flow (डाक्टर → वीर अस्पताल १०/१० → बिरामी, "कहिले?") |
+| `headline.json` | v3: the headline take's word timestamps |
+| `Opening.tsx` | The prescription scene ("१०", "२", ticks, the corner, the blank space) and its moves between scenes |
 | `Errand.tsx` | "कति पैसा… कति पसल": wallet and notes, the route from the hospital to shop after shop |
-| `Person.tsx` | The husband in side view with a walk and run rig (same clothes, face and prescription); also the nurse |
+| `Person.tsx` | The husband in side view with a walk and run rig (same clothes, face and prescription); also the nurse and the doctor |
 | `RunPanel.tsx` | The bottom half of the split screen: him running past the ward, pharmacy and gate to the shops |
 | `Paper.tsx` | The one prescription used everywhere (ten unreadable pen lines; no names, doses or patient details) |
 | `World.tsx` | Illustrated hospital (symbolic): ward bed with the wife (breathing), monitor and drip, bench, 'फार्मेसी' window, empty tray, the husband, the nurse; the camera for each beat; "आजै" |
@@ -48,7 +70,7 @@
 
 - Then master the sound:
   1. `npx remotion render BirPharmacyReel mix.wav --codec=wav`
-  2. Process the mix at 192 kHz with `volume=6.9dB,alimiter=limit=0.7:attack=2:release=80:level=disabled`. The mix measures −20.5 LUFS before and −14.1 LUFS after (true peak −2.9 dBFS).
+  2. Process the mix at 192 kHz with a gain and `alimiter=limit=0.7:attack=2:release=80:level=disabled` (v3 values in the checks below).
   3. Put it back on the video with `-c:v copy -c:a aac -b:a 192k -movflags +faststart`.
 - Music, ambience and the effects (paper swipe, news sting, marker, footstep, note flick, monitor beep) are made from scratch with `python3 scripts/make-bir-audio.py public/reels/bir-pharmacy/audio 61`.
 
@@ -71,6 +93,7 @@
   - 0.2 s after "छेउमा फर्किन" before "हामीले कहिले पाउने?".
 - **Tone:** delivery hints [sarcastic] before "पर्चामा त्यो चाहिँ…" and [concerned] before "श्रीमतीको औषधि…". They are not spoken.
 - **Credits:** about 5,000 used for the tests and takes; 22,941 left on the Starter plan.
+- **v3 headline take:** the same voice and settings read "सरकारलाई गिज्याइरहेको वीरको फार्मेसी। अत्यावश्यक औषधि मात्र होइन, टाँका लगाउने धागोसमेत छैन।" (the headline's words; a full stop after "फार्मेसी" and a comma after "होइन" for the reading). I made three takes (one with a news-anchor tag) and kept seed 20261233 as generated. Scribe heard it back as "सरकारलाई गिज्याइरहेको बिरको फार्मेसी। अत्यावश्यक औषधि मात्र होइन, टांका लगाउने धागो समेत छैन।" (only spelling differences). About 120 credits used; 22,819 left.
 
 ## How the picture follows the voice
 
@@ -84,6 +107,8 @@
 
 **Sound:** voice in front; a short news sting on frame 0; a low piano and pad (D minor) from frame 0; light hospital ambience in the hospital scenes; marker, paper swipe, two soft pops on the ticks; wallet pop, note flicks, a pop at each shop and light steps on the route; soft monitor beeps by the bed; footsteps while he runs; two soft app clicks; a short logo sound.
 
+**v3 sound additions:** the headline voice from 0.13 s with the news sting lower under it; a pop when the "वीर अस्पताल" sign lights up, a swoosh to the pharmacy window, ticks on the empty slots, a marker sound on the suture, a soft hit on "छैन", a whoosh into the doctor's room, pen scribbles while he writes, a pop on "१०", a paper whip to the pharmacy, ticks on the eight empty slots, pops on the c12 card items and a soft hit on "समस्या", pops and a chime in the c14 flow, light steps as he walks the straight line.
+
 ## Sources
 
 | Claim on screen or in the voice | Source | Status |
@@ -95,7 +120,7 @@
 | "बाहिर कहिलेकाहीँ उही औषधिका तीन–चार ब्रान्ड रोज्न पाइन्छन्" | Your script | **Not in either report.** It is a general statement, so the packets are labelled "सांकेतिक" and have no names. |
 | "१४ दिने Free Trial" | Your end-card text | Not checked by me (hellowokil.com does not state the trial length). |
 
-The hospital and packet scenes are original illustrations, marked "सांकेतिक दृश्य" / "सांकेतिक". No real medicine names, doses, brands, patient details or photos of people are used.
+The hospital, doctor, pharmacy and packet scenes are original illustrations, marked "सांकेतिक दृश्य" / "सांकेतिक" (the doctor's room and the pharmacy window carry no chip; they are plainly drawings). The Bir Hospital front, the OPD room sign and the pharmacy sign are symbolic, not the real building or signs. The doctor and the pharmacist are not real people. No real medicine names, doses, brands, patient details or photos of people are used.
 
 ## Caption draft (for your approval)
 
@@ -109,6 +134,9 @@ The hospital and packet scenes are original illustrations, marked "सांक�
 
 ## Please check
 
+- v3: the length (64.5 s, over 60 s). Is that fine, or should I make a version under 60 s?
+- v3: the headline read (pronunciation of "गिज्याइरहेको" and "धागोसमेत") and that each marker lands on its word.
+- v3: the new hand, the doctor and the Bir Hospital scenes.
 - Pronunciation: "चहार्ने" (Scribe heard "चाहार्ने"), "सहुलियत" and "फार्मेसी".
 - The Kantipur card against the real page.
 - Whether the "तीन–चार ब्रान्ड" line can stay without a source.

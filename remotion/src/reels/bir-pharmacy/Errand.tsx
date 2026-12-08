@@ -168,7 +168,7 @@ export const Errand: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
             {NODES.map((p, i) => {
               const at = i === 0 ? m.routeAt : T[i];
               if (f < at - 1) return null;
-              return <Node key={i} p={p} s={Math.min(1.08, pop(f, at - 1, 10))} shop={i > 0} label={i === 0 ? "अस्पताल" : `पसल ${ne(i)}`} done={i > 0 ? rampOut(f, at + 4, at + 10) : 0} />;
+              return <Node key={i} p={p} s={Math.min(1.08, pop(f, at - 1, 10))} shop={i > 0} label={i === 0 ? "वीर अस्पताल" : `पसल ${ne(i)}`} done={i > 0 ? rampOut(f, at + 4, at + 10) : 0} />;
             })}
             {tailUp > 0 ? (
               <text x={TAIL[2].x + 66} y={TAIL[2].y + 22} fontSize={70} fontWeight={800} fill={colors.redHi} opacity={tailUp} style={{ fontFamily: fonts.sans }}>

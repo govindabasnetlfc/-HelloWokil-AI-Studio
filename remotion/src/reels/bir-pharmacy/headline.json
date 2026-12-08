@@ -1,0 +1,69 @@
+{
+ "source": "ElevenLabs text-to-speech with timestamps, voice Prince - Warm, Confident Nepali (lPHWMglbJDz6P4NtblyR), eleven_v4, ne, speed 1.0, stability 0.4, style 0.3, seed 20261233; used as generated (no speed or silence edits).",
+ "text": "सरकारलाई गिज्याइरहेको वीरको फार्मेसी। अत्यावश्यक औषधि मात्र होइन, टाँका लगाउने धागोसमेत छैन।",
+ "audio": "narration/bir-pharmacy/headline/audio.mp3",
+ "durationSec": 7.158,
+ "speechEndSec": 6.79,
+ "words": [
+  {
+   "text": "सरकारलाई",
+   "start": 0,
+   "end": 0.64
+  },
+  {
+   "text": "गिज्याइरहेको",
+   "start": 0.72,
+   "end": 1.44
+  },
+  {
+   "text": "वीरको",
+   "start": 1.52,
+   "end": 1.88
+  },
+  {
+   "text": "फार्मेसी",
+   "start": 1.92,
+   "end": 2.88
+  },
+  {
+   "text": "अत्यावश्यक",
+   "start": 2.96,
+   "end": 3.6
+  },
+  {
+   "text": "औषधि",
+   "start": 3.68,
+   "end": 4
+  },
+  {
+   "text": "मात्र",
+   "start": 4.04,
+   "end": 4.32
+  },
+  {
+   "text": "होइन",
+   "start": 4.347,
+   "end": 4.96
+  },
+  {
+   "text": "टाँका",
+   "start": 5.04,
+   "end": 5.32
+  },
+  {
+   "text": "लगाउने",
+   "start": 5.36,
+   "end": 5.76
+  },
+  {
+   "text": "धागोसमेत",
+   "start": 5.84,
+   "end": 6.453
+  },
+  {
+   "text": "छैन",
+   "start": 6.507,
+   "end": 6.79
+  }
+ ]
+}

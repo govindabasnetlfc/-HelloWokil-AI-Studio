@@ -100,25 +100,77 @@ export const Packets: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   );
 };
 
-// c12: what the hospital administration pointed to (KTM Post), small, no quotation marks
+// c12, word by word: "वीर अस्पताल प्रशासनले" (the card with its header), "खरिद" (a cart),
+// "आपूर्तिमा" (a truck), "समस्या" (red). What the administration pointed to, per The Kathmandu Post.
+const Cart: React.FC = () => (
+  <svg width={70} height={60} viewBox="0 0 70 60">
+    <path d="M4 8 h12 l8 30 h32 l8 -22 H 20" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx={28} cy={50} r={5} fill="#fff" />
+    <circle cx={52} cy={50} r={5} fill="#fff" />
+  </svg>
+);
+const Truck: React.FC = () => (
+  <svg width={84} height={60} viewBox="0 0 84 60">
+    <rect x={4} y={12} width={46} height={30} rx={4} fill="none" stroke="#fff" strokeWidth={5} />
+    <path d="M50 22 h16 l10 12 v8 h-26 z" fill="none" stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+    <circle cx={20} cy={48} r={6} fill="#fff" />
+    <circle cx={62} cy={48} r={6} fill="#fff" />
+  </svg>
+);
 export const ProcNote: React.FC<{ f: number; m: Moments }> = ({ f, m }) => {
   if (f < m.procAt || f > m.finalAt + 10) return null;
   const p = rampOut(f, m.procAt, m.procAt + 10);
   const o = 1 - ramp(f, m.finalAt, m.finalAt + 10);
+  const item = (at: number) => Math.min(1.06, pop(f, at, 11));
+  const bad = pop(f, m.problemAt, 9);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 560, display: "flex", justifyContent: "center", opacity: p * o, translate: `0px ${(1 - p) * 20}px` }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 520, display: "flex", justifyContent: "center", opacity: p * o, translate: `0px ${(1 - p) * 20}px` }}>
       <div
         style={{
-          padding: "16px 34px 20px",
-          borderRadius: 26,
-          backgroundColor: "rgba(11,20,40,.86)",
+          width: 800,
+          padding: "18px 34px 22px",
+          borderRadius: 30,
+          backgroundColor: "rgba(11,20,40,.88)",
           border: "1px solid rgba(255,255,255,.18)",
           textAlign: "center",
           fontFamily: fonts.sans,
+          boxShadow: "0 30px 70px -30px rgba(0,0,0,.7)",
         }}
       >
-        <div style={{ fontSize: 46, fontWeight: 800, color: "#fff" }}>खरिद र आपूर्तिमा समस्या</div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: colors.muted, marginTop: 4 }}>वीर अस्पताल प्रशासन · स्रोत: The Kathmandu Post</div>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 14, fontSize: 38, fontWeight: 800, color: "#fff" }}>
+          <span style={{ display: "inline-flex", width: 46, height: 46, borderRadius: 8, backgroundColor: colors.red, alignItems: "center", justifyContent: "center" }}>
+            <svg width={30} height={30} viewBox="0 0 30 30">
+              <path d="M11 3 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8 v-8 h8 z" fill="#fff" />
+            </svg>
+          </span>
+          वीर अस्पताल प्रशासन
+        </div>
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 30, marginTop: 18, fontSize: 46, fontWeight: 800, color: "#fff" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 12, scale: String(item(m.buyAt)), opacity: f >= m.buyAt ? 1 : 0 }}>
+            <Cart /> खरिद
+          </span>
+          <span style={{ color: colors.muted, opacity: f >= m.supplyAt ? 1 : 0 }}>र</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 12, scale: String(item(m.supplyAt)), opacity: f >= m.supplyAt ? 1 : 0 }}>
+            <Truck /> आपूर्ति
+          </span>
+        </div>
+        <div
+          style={{
+            display: "inline-block",
+            marginTop: 16,
+            padding: "2px 30px 8px",
+            borderRadius: 16,
+            backgroundColor: colors.red,
+            color: "#fff",
+            fontSize: 48,
+            fontWeight: 800,
+            scale: String(bad > 0 ? lerp(1.4, 1, Math.min(1, bad)) : 0),
+            opacity: bad > 0 ? 1 : 0,
+          }}
+        >
+          समस्या
+        </div>
+        <div style={{ fontSize: 26, fontWeight: 600, color: colors.muted, marginTop: 10 }}>स्रोत: The Kathmandu Post</div>
       </div>
     </div>
   );

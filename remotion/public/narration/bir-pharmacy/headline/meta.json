@@ -1,0 +1,10 @@
+{
+  "voice": "Prince - Warm, Confident Nepali (lPHWMglbJDz6P4NtblyR)",
+  "modelId": "eleven_v4",
+  "languageCode": "ne",
+  "settings": { "speed": 1.0, "stability": 0.4, "style": 0.3 },
+  "seed": 20261233,
+  "text": "सरकारलाई गिज्याइरहेको वीरको फार्मेसी। अत्यावश्यक औषधि मात्र होइन, टाँका लगाउने धागोसमेत छैन।",
+  "note": "Kantipur's headline read aloud for v3 (owner's request). Chosen from 3 takes (one with a [news anchor tone] tag, seeds 20261222 and 20261233); Scribe check: 'सरकारलाई गिज्याइरहेको बिरको फार्मेसी। अत्यावश्यक औषधि मात्र होइन, टांका लगाउने धागो समेत छैन।' Used as generated.",
+  "createdAt": "2026-12-08"
+}

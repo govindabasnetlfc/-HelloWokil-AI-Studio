@@ -1,10 +1,10 @@
 import { fonts } from "../../brand";
-import { PersonAt } from "./Person";
+import { DOCTOR, PersonAt } from "./Person";
 import { colors, ramp, rampIO, type Moments } from "./layout";
 
 // "अर्को हातमा पर्चा लिएर दौडिरहन्छ": the bottom half of a split screen (the wife stays in bed
-// above). The husband runs with the prescription past the ward, the hospital pharmacy and the
-// main gate, out to the medicine shops on the street. Symbolic; no real place or shop names.
+// above). The husband runs with the prescription past the ward (a doctor at the door), the hospital
+// pharmacy and the Bir Hospital gate, out to the medicine shops on the street. Symbolic; no real place or shop names.
 export const PANEL_H = 960;
 const GROUND_Y = 858; // soles, in panel px
 const RUNNER_X = 330;
@@ -63,6 +63,8 @@ const Strip: React.FC = () => (
     <rect x={140} y={230} width={250} height={470} fill="#dfe4ea" stroke="#7c8aa5" strokeWidth={12} />
     <rect x={200} y={300} width={130} height={110} rx={6} fill="#cfe2f2" stroke="#9aa9bf" strokeWidth={6} />
     <Sign x={180} y={130} w={170} text="वार्ड" size={40} />
+    {/* a doctor at the ward door, looking at a chart */}
+    <PersonAt x={470} y={GROUND_Y - 6} size={500} phase={0.02} run={0} flip holding look={DOCTOR} />
     {/* bench */}
     <rect x={520} y={620} width={300} height={16} rx={6} fill="#8f99ab" />
     {[540, 800].map((x) => (
@@ -87,9 +89,11 @@ const Strip: React.FC = () => (
     <rect x={1900} y={430} width={2600} height={270} fill="#cfc7b6" />
     <rect x={1880} y={60} width={90} height={640} fill="#8b8f9b" />
     <rect x={2150} y={60} width={90} height={640} fill="#8b8f9b" />
-    <rect x={1860} y={40} width={400} height={70} rx={6} fill="#5d6678" />
-    <text x={2060} y={92} textAnchor="middle" fontSize={44} fontWeight={800} fill="#fff" style={{ fontFamily: fonts.sans }}>
-      मूल गेट
+    <rect x={1860} y={40} width={400} height={70} rx={6} fill={colors.ink900} />
+    <rect x={1878} y={52} width={46} height={46} rx={6} fill={colors.red} />
+    <path d="M1895 58 h12 v12 h12 v12 h-12 v12 h-12 v-12 h-12 v-12 h12 z" fill="#fff" />
+    <text x={2084} y={92} textAnchor="middle" fontSize={46} fontWeight={800} fill="#fff" style={{ fontFamily: fonts.sans }}>
+      वीर अस्पताल
     </text>
     {Array.from({ length: 9 }, (_, i) => (
       <line key={i} x1={1980 + i * 20} x2={1980 + i * 20} y1={120} y2={700} stroke="#6f7480" strokeWidth={5} />

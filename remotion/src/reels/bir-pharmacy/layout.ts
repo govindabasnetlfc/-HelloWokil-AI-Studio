@@ -1,10 +1,14 @@
 import { Easing, interpolate, spring } from "remotion";
 import type { CueFrames, TimedWord } from "../narration-timing";
+import headline from "./headline.json";
 
 export const FPS = 30;
-export const OPEN = 36; // the voice starts at 1.2 s; before it, the headline with the news sting, music and marker
+// v3: Kantipur's headline is read aloud first (same voice, its own take: headline.json), from frame
+// HEAD_AT with the news sting under it; the story voice starts at OPEN, about half a second later.
+export const HEAD_AT = 4;
+export const OPEN = 220;
 export const CTA_GAP = 8; // the end card starts only after "कहिले पाउने?" has ended
-export const CTA_LEN = 105; // 3.5 s
+export const CTA_LEN = 99; // 3.3 s
 export const W = 1080;
 export const H = 1920;
 export const CAPTION_BOTTOM = 392; // keep the bottom of the screen for the platform UI
@@ -59,12 +63,17 @@ export const moments = (C: CueFrames) => {
   const ctaAt = c14[c14.length - 1].end + CTA_GAP;
   return {
     c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14,
-    // 0. headline from frame 0 (news sting), the yellow stroke, then on "पर्चामा" it becomes line 1 of the prescription
-    lineDraw: [4, 20] as const,
-    morph: [OPEN + 10, OPEN + 30] as const,
-    // 1. prescription
-    linesIn: [Math.max(c01[1].start, OPEN + 30), c01[3].start] as const,
+    // 0. the headline, read aloud: each word in frames (from the headline take's own timestamps)
+    head: headline.words.map((w) => ({ text: w.text, start: HEAD_AT + Math.round(w.start * FPS), end: HEAD_AT + Math.round(w.end * FPS) })),
+    headOut: [OPEN - 13, OPEN - 2] as const,
+    // 1. "डाक्टरको पर्चामा औषधि दसवटा": the doctor writes the prescription; on "पर्चामा" the camera
+    //    pushes into the paper; the pen writes ten lines; on "दसवटा" the hand lifts and "१०" pops
+    docIn: OPEN - 5,
+    deskPush: [c01[1].start - 2, c01[1].start + 14] as const,
+    linesIn: [c01[0].start + 4, c01[3].start - 2] as const,
     tenAt: c01[3].start,
+    // "वीर अस्पतालको फार्मेसीमा पाइयो दुईटा": a whip to the Bir Hospital pharmacy window; two boxes, two ticks
+    pharmFrom: c02[0].start - 4,
     twoAt: c02[4].start,
     eightAt: c03[1].start,
     // 1b. "किन्न कति पैसा बोकेर, कति पसल चहार्ने?": wallet, then the route from shop to shop (Errand.tsx)
@@ -107,7 +116,10 @@ export const moments = (C: CueFrames) => {
     packs: [c10[3].start, c10[4].start, c10[4].start + 4, c10[5].start] as const,
     cutAt: c11[0].start,
     pullFrom: c11[2].start,
-    procAt: c12[3].start,
+    procAt: c12[0].start,
+    buyAt: c12[3].start,
+    supplyAt: c12[5].start,
+    problemAt: c12[6].start,
     // 5. final: from the prescription up to the husband looking at the bed
     finalAt: c13[0].start,
     riseAt: c13[2].start,
@@ -116,6 +128,8 @@ export const moments = (C: CueFrames) => {
     revealFrom: c14[2].start,
     revealAt: c14[8].start,
     holdAt: c14[11].start,
+    // the wish, as a flow at the top: doctor -> hospital pharmacy (१०/१०) -> straight back to the bed
+    wish: { doctor: c14[0].start, hospital: c14[2].start, full: c14[3].start, bought: c14[6].start, straight: c14[7].start, bed: c14[8].start, back: [c14[9].start, c14[10].end] as const, when: c14[12].start },
     ctaAt,
     end: ctaAt + CTA_LEN,
   };

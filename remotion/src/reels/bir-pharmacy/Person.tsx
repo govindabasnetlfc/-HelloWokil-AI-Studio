@@ -27,6 +27,18 @@ export const NURSE: Look = {
   trouserD: "#7d9fc2",
   shoe: "#e4e8ee",
 };
+// a doctor (white coat over a light-blue shirt, grey trousers, stethoscope): same rig
+export const DOCTOR: Look = {
+  skin: "#a8744c",
+  skinD: "#966641",
+  hair: "#2a2522",
+  jacket: "#f4f6f9",
+  jacketD: "#dde2ea",
+  shirt: "#9cc3e6",
+  trouser: "#4a505e",
+  trouserD: "#3e4350",
+  shoe: "#1f2024",
+};
 const THIGH = 92;
 const SHIN = 92;
 export const GROUND = 196; // soles, with the legs straight
@@ -97,6 +109,14 @@ const Arm: React.FC<{ a: number; elbow: number; near: boolean; holding?: boolean
   );
 };
 
+// stethoscope around the neck, hanging down the chest (side view)
+const Steth: React.FC = () => (
+  <g>
+    <path d="M2 -184 C -8 -160, -6 -132, 8 -118 C 18 -110, 26 -118, 24 -134" fill="none" stroke="#5c6474" strokeWidth={5} strokeLinecap="round" />
+    <circle cx={8} cy={-112} r={7} fill="#c9ced8" stroke="#5c6474" strokeWidth={3} />
+  </g>
+);
+
 const Head: React.FC<{ L: Look; man: boolean }> = ({ L, man }) => (
   <g transform="translate(6 -196)">
     <rect x={-11} y={-14} width={24} height={34} rx={9} fill={L.skin} />
@@ -113,7 +133,7 @@ const Head: React.FC<{ L: Look; man: boolean }> = ({ L, man }) => (
 
 export const Person: React.FC<{ phase: number; run: number; holding?: boolean; look?: Look }> = ({ phase, run, holding = true, look = LOOK }) => {
   const L = look;
-  const man = look === LOOK;
+  const man = look !== NURSE;
   const P = pose(phase, run);
   return (
     <g transform={`translate(0 ${P.hipY})`}>
@@ -128,6 +148,7 @@ export const Person: React.FC<{ phase: number; run: number; holding?: boolean; l
         <path d="M20 -140 L 30 6" fill="none" stroke={L.jacketD} strokeWidth={3} />
         <rect x={-34} y={-2} width={66} height={12} rx={4} fill={L.jacketD} />
         <Head L={L} man={man} />
+        {look === DOCTOR ? <Steth /> : null}
       </g>
       <Leg thigh={P.thigh[0]} knee={P.knee[0]} near L={L} />
       <g transform={`rotate(${P.lean})`}>

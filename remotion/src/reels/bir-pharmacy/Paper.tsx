@@ -161,4 +161,4 @@ export const Paper: React.FC<{ s: PaperState; shadow?: boolean }> = ({ s, shadow
   </div>
 );
 
-export const fullPaper: PaperState = { lines: Array(10).fill(1), ticks: [1, 1], line1Marker: 1 };
+export const fullPaper: PaperState = { lines: Array(10).fill(1), ticks: [1, 1] };
