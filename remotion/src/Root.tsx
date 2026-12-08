@@ -27,6 +27,7 @@ import {
 } from "./reels/wedding-51/Wedding51Reel";
 import { CountdownDay9, DAY9_FRAMES, calculateCountdownDay9Metadata } from "./reels/countdown-day9/CountdownDay9";
 import { CountdownDay8, calculateCountdownDay8Metadata } from "./reels/countdown-day8/CountdownDay8";
+import { CountdownDay8b, calculateCountdownDay8bMetadata } from "./reels/countdown-day8b/CountdownDay8b";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -205,6 +206,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateCountdownDay8Metadata}
+        defaultProps={{
+          timing: {
+            source: "estimate",
+            audio: null,
+            cues: {},
+            captions: [],
+            speechEndSec: 0,
+          },
+        }}
+      />
+      <Composition
+        id="CountdownDay8b"
+        component={CountdownDay8b}
+        durationInFrames={1560}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateCountdownDay8bMetadata}
         defaultProps={{
           timing: {
             source: "estimate",

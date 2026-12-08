@@ -73,6 +73,14 @@ What the reference does, to adapt for vertical 1080×1920:
 - **One judgment per video:** the search result, the opened judgment and every tab shown must be the
   same decision. Never mix tabs from another judgment.
 - Countdown reels: about 30 s, a few seconds more is fine when the demo needs it.
+- **A different entrance for every screen** (owner feedback, Day 8 v2): never the same frame with motion only
+  inside it. Rotate between a 3D rise from below, a swing in from the side, a drop from the top, a zoom-through
+  and a card flip, and leave each screen a different way. Lift key facts into glass cards that pop in one by one,
+  stamp a real word of the holding, and put big words at the top that land with each spoken word
+  (`remotion/src/reels/countdown-day8b/CountdownDay8b.tsx`).
+- **Mix: the voice on top.** Music bed about volume 0.28 and SFX at about half the earlier levels; the owner found
+  the pops and music too loud against the voice. Prefer a louder, confident voice (Prince – Warm, Confident Nepali)
+  at speed 1.0 and an explaining script over a fast, clipped one.
 
 ## Competitors to beat
 

@@ -1,67 +1,72 @@
 # HelloWokil · Day 8 countdown (लन्च हुन ८ दिन बाँकी · ८ डिसेम्बर)
 
-Day 9 was not posted, so this video replaces it with a feature-led comparison.
+Topic: भ्रष्टाचार नियन्त्रण शाही आयोग अधिकारक्षेत्र (नजिर खोज). Replaces the first Day 8 (अंशबण्डा), which was not posted.
 
-Video: `exports/HelloWokil-Day-8.mp4` (35.1 s, 1080×1920, 30 fps, H.264, -14 LUFS)
+Video: `exports/HelloWokil-Day-8.mp4` (about 52 s, 1080×1920, 30 fps, H.264, -14 LUFS)
 Cover: `exports/HelloWokil-Day-8-cover.png`
-Source: `remotion/src/reels/countdown-day8/` (composition `CountdownDay8`)
+Source: `remotion/src/reels/countdown-day8b/` (composition `CountdownDay8b`)
 
 ## Caption
 
-निर्णय नम्बर याद छैन? HelloWokil को नजिरमा "अंशबण्डा" लेख्नुहोस्। १४०० भन्दा बढी फैसला, माथिकै नतिजा नि.नं. ८२९।
-✦ नीति AI को सार: ठहर प्रकरणसहित, पूरा फैसला पढ्नै नपर्ने
-✦ फैसलाको क्रम खण्ड-खण्ड: एक क्लिकमै प्रकरण १२
-✦ पछिका फैसलाले उद्धृत गरेको र मिल्दा नजिर, सबै छेउमै
-✦ उद्धरण कपी, प्रकरण नम्बरसहित
+भ्रष्टाचार नियन्त्रण शाही आयोगको अधिकारक्षेत्रबारे नजिर चाहियो? नेकापमा फैसला एउटै लामो पानामा हुन्छ; ठहर भेट्न सुरुदेखि अन्त्यसम्म पढ्नुपर्छ।
+HelloWokil को नजिरमा यही विषय लेख्नुहोस्: ७४१ फैसला। विशेष इजलासको नि.नं. ७६१८ खोल्नुहोस्।
+✦ नीति AI को सार: ठहर सिधै (शाही आयोग खारेज, निवेदक थुनाबाट मुक्त)
+✦ फैसलाको क्रम: एक क्लिकमै प्रकरण ५०
+✦ कानून र नजिर: फैसलामा उल्लेख भएका १६ कानून, कुन धारा, कति पटक
+✦ उद्धरण: एक क्लिकमै, प्रकरण नम्बरसहित
 
 लन्च हुन ८ दिन बाँकी · १६ डिसेम्बर।
 निःशुल्क डेमो बुक गर्नुहोस्, वा १४ दिनको निःशुल्क ट्रायल सुरु गर्नुहोस्।
 
-#HelloWokil #नजिर #NepalLaw #LegalTech #वकिल #अंशबण्डा #LaunchCountdown
+#HelloWokil #नजिर #NepalLaw #LegalTech #वकिल #सर्वोच्चअदालत #LaunchCountdown
 
-## Voiceover (Ram – Clear, eleven_v4, speed 1.1, about 460 credits)
+## Voiceover (Prince – Warm, Confident Nepali, eleven_v4, speed 1.0, about 660 credits)
 
-निर्णय नम्बर याद छैन? अब नजिर कसरी खोज्ने?
-हेलोवकिलको नजिरमा लेख्नुहोस्, अंशबण्डा।
-चौध सयभन्दा बढी फैसला। माथिकै नतिजा, निर्णय नम्बर आठ सय उनन्तीस।
-नेकापमा यही फैसला, एउटै लामो पाना।
-यहाँ नीति एआईको सार, ठहर प्रकरणसहित।
-फैसलाको क्रम खण्ड खण्ड, एक क्लिकमै प्रकरण बाह्र।
-पछिका फैसलाले उद्धृत गरेको, मिल्दा नजिर, सबै छेउमै।
-उद्धरण कपी, प्रकरण नम्बरसहित।
+भ्रष्टाचार नियन्त्रण शाही आयोगको अधिकारक्षेत्रबारे नजिर चाहियो?
+नेकापमा यो फैसला एउटै लामो पानामा छ। ठहर भेट्न सुरुदेखि अन्त्यसम्म पढ्नुपर्छ।
+हेलोवकिलमा भने, नजिरमा गएर यही विषय लेख्नुहोस्।
+सात सय एकचालीस फैसला भेटिए। तीमध्ये विशेष इजलासको फैसला, निर्णय नम्बर सात हजार छ सय अठार खोल्नुहोस्।
+नीति एआईको सारमा ठहर सिधै देखिन्छ: शाही आयोग खारेज, निवेदक थुनाबाट मुक्त।
+यो कुन प्रकरणमा छ? फैसलाको क्रममा, प्रकरण पचास। एक क्लिकमै त्यहीँ पुगिन्छ।
+छेउमा, यो फैसलामा उल्लेख भएका सोह्र वटा कानून: कुन धारा, कति पटक।
+अनि उद्धरण? एक क्लिकमै, प्रकरण नम्बरसहित कपी।
 हेलोवकिल लन्च हुन अब आठ दिन बाँकी।
 निःशुल्क डेमो बुक गर्नुहोस्, वा चौध दिनको ट्रायल सुरु गर्नुहोस्।
 
 ## What is on screen and where it came from
 
-All app screens are my own captures of app.hellowokil.com on 8 Dec 2026 (desktop 1440×900 at 3x, demo account). The account name in the sidebar is blurred.
+All app screens are my own captures of app.hellowokil.com on 8 Dec 2026 (desktop 1440×900 at 3x, demo account), in one run with `remotion/scripts/capture-najir-flow.cjs`. The account name and avatar are blurred.
 
-| Time | Scene | Source |
-|---|---|---|
-| 0–3 s | Hook, case note with an unknown नि.नं. | Our own graphics |
-| 3–5 s | Split-logo bridge | Official logo layers |
-| 5–7 s | Search box types "अंशबण्डा", tap खोज्नुहोस् | App capture `/najir` |
-| 7–11 s | "१४०७ फैसला भेटिए", top result ने.का.प. २०३१, अङ्क १, नि.नं. ८२९ | App capture |
-| 11–14 s | NKP: the same judgment, one long page | nkp.gov.np/full_detail/7881 (captured 7 Dec 2026) |
-| 14–18 s | ① नीति AI को सार · ठहर with प्रकरण link | App, judgment ८२९ |
-| 18–21 s | ② फैसलाको क्रम, tap → jumps to प्रकरण १२ | App, judgment ८२९ |
-| 21–23 s | ③ कानून र नजिर tab: "यसलाई उद्धृत गर्ने फैसला" (८२२७, ४४४७) | App, judgment ८२९ |
-| 23–25 s | ④ मिल्दा नजिर tab | App, judgment ८२९ |
-| 25–28 s | ⑤ उद्धरण → प्रकरणसहित → copied | App, judgment ८२९ |
-| 28–31 s | ८ दिन बाँकी · १६ डिसेम्बर | Our own graphics |
-| 31–35 s | Logo + still end card, both CTAs | Official logo |
+| Time | Scene | Entrance | Source |
+|---|---|---|---|
+| 0–4 s | Hook on navy, drifting glass chips | word-by-word | Our own graphics |
+| 4–10.5 s | NKP page of ७६१८ scrolling, length bar | drops in, tilted | nkp.gov.np/full_detail/2166 (captured 8 Dec 2026) |
+| 10.5–12 s | Split logo, light template opens | logo bridge | Official logo |
+| 12–16.5 s | Search box types the topic → खोज्नुहोस् | 3D rise | App `/najir` |
+| 14–16.5 s | "७४१ फैसला भेटिए" | flip card | App |
+| 16.5–22 s | List scrolls to ने.का.प. २०६२, अङ्क ११, नि.नं. ७६१८ (विशेष इजलास), preview, पूरा फैसला खोल्नुहोस् | scroll + side card, zoom-through | App |
+| 22–28.5 s | ① नीति AI को सार: ठहर, "भ्रष्टाचार नियन्त्रण शाही आयोग खारेज", "थुनाबाट मुक्त" stamps | swing from right | App, judgment ७६१८ |
+| 28.5–34.5 s | ② फैसलाको क्रम → ठहर प्रकरण ५० → jumps to paragraph ५० | drop from top | App, judgment ७६१८ |
+| 34.5–39.5 s | ③ कानून र नजिर: सम्बद्ध कानूनहरू (१६), धारा chips, "पटक" counts | zoom-through, cards pop in | App, judgment ७६१८ |
+| 39.5–43.5 s | ④ उद्धरण → प्रकरणसहित → copied | flip | App, judgment ७६१८ |
+| 43.5–46 s | ८ दिन बाँकी · १६ डिसेम्बर | — | Our own graphics |
+| 46–52 s | Logo + still end card, both CTAs | — | Official logo |
 
 Checks:
-- One judgment throughout: the search result, the opened judgment and every tab are नि.नं. ८२९.
-- The citation copied from the app read exactly: "ने.का.प. २०३१, अङ्क १, नि.नं. ८२९, प्रकरण नं. १२".
-- For this judgment the "कानून र नजिर" tab lists no laws (०); it does list 2 later judgments that cite it. So the voice says "पछिका फैसलाले उद्धृत गरेको", not "लागेको कानून".
-- On NKP, judgment ८२९ is one long page with no outline, no प्रकरण links and no citation button (checked 7 Dec 2026).
-- No legal holding is spoken.
+- One judgment throughout: the result card, the preview, the opened judgment, every tab and the citation are नि.नं. ७६१८.
+- The citation copied from the app read exactly: "ने.का.प. २०६२, अङ्क ११, नि.नं. ७६१८, प्रकरण नं. ५०".
+- The ठहर shown is the app's नीति AI summary. I checked it against the official text on nkp.gov.np/full_detail/2166:
+  - प्रकरण ४९: the continuation order of 2062/1/16 was declared invalid (अमान्य) under धारा ८८(१).
+  - प्रकरण ५०: "भ्रष्टाचार नियन्त्रण शाही आयोग कायम रहन सक्ने अवस्था नहुँदा आजैका मितिबाट खारेज गरिएको छ।"
+  - प्रकरण ५१: बन्दीप्रत्यक्षीकरणको आदेश जारी. The petitioner had already been freed on bail by the court's 2062/5/28 order.
+- The NKP page of this judgment is very long (about 62,000 px tall at 1280 px wide, about 150,000 characters), with no outline, no प्रकरण links and no citation button.
+- In the app search the order of results changes as the meaning-based ranking finishes. ७६१८ was 8th in the final order (the bar shows "नतिजा ८ / २०"), so the video scrolls the list to it and the voice says "तीमध्ये", not "पहिलो".
+- The "मिल्दा नजिर" tab for this judgment said "यो फैसलासँग मिल्ने अर्को नजिर भेटिएन।", so it is not shown.
 
 ## Open before publishing
 
-1. Pronunciation: please listen to "उनन्तीस", "नेकापमा", "हेलोवकिल" and "एआई".
-2. Length is 35 s, a few seconds over the 30 s brief (you said that is OK).
-3. CTA destination: the end card has no link. Send the confirmed demo-booking or trial link if one should appear.
-4. Party names from the public 2031 judgment show small in the result and judgment. They are public court record. Say if you want them blurred.
-5. The result count changes between searches (१४०० / १४०७), so the voice says "चौध सयभन्दा बढी".
+1. Voice: this is the new Prince voice, slower (speed 1.0). Please listen to "भ्रष्टाचार", "अधिकारक्षेत्रबारे", "एकचालीस", "अठार", "बन्दीप्रत्यक्षीकरण" (not spoken, only on screen) and "हेलोवकिल".
+2. Length is about 52 s (the slower, easier script). Say if it should be shorter.
+3. The "कानून र नजिर" list for this judgment begins with "नेपालको संविधान, २०१९ (१४ पटक)". The judgment does discuss the 2019 constitution, but please confirm you are happy for that card to appear.
+4. CTA destination: the end card has no link.
+5. Party names (राजीव पराजुलीको हकमा संजीव पराजुली) appear small in the judgment. They are public court record. Say if you want them blurred.
