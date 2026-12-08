@@ -57,6 +57,23 @@ What the reference does, to adapt for vertical 1080×1920:
 - **Format.** 1080×1920, 30 fps, H.264 MP4; about 30–45 s; hook in the first 1.5 s; captions at
   most two lines and never over the UI being shown.
 
+## Screens: crisp, flowing, never a flat screenshot (owner feedback, Day 9 → Day 8)
+
+- **Capture sharp.** Signed-in app captures at deviceScaleFactor 3 (desktop 1440×900 → 4320 px wide;
+  phone 390×844 → 1170 px). Never upscale a small or compressed screenshot: the owner saw soft crops
+  and called them low quality. Use an owner's screenshot only for a judgment you cannot capture yourself.
+- **Flow motion, like the owner's reference recording.** Put the real page on a large canvas and
+  move a camera over it: slow push-ins, pans that follow the narration, and a zoom into the exact
+  control or line being spoken. Pull key elements out of the UI (a number, a citation, a tab) into
+  a glass card with a glow, then let them settle back. Short kinetic text beside the UI, never over it.
+- **Sell the product's strengths, in this order, for judgments:** नीति AI को सार (the holding
+  without reading the whole judgment) → फैसलाको क्रम, खण्ड खण्ड with प्रकरण links → कानून र नजिर
+  (laws the judgment uses) → मिल्दा नजिर (related judgments) → उद्धरण कपी. Compare with the same judgment
+  on nkp.gov.np (official source, one long page), respectfully, and only with what you have checked.
+- **One judgment per video:** the search result, the opened judgment and every tab shown must be the
+  same decision. Never mix tabs from another judgment.
+- Countdown reels: about 30 s, a few seconds more is fine when the demo needs it.
+
 ## Competitors to beat
 
 - Instagram: @merocase.official
