@@ -1,0 +1,27 @@
+{
+  "key": "f086b585205264d464185441adbcdd2a988a2ad55dfb0c86fc66ab56a2b43e6c",
+  "audioFile": "audio.mp3",
+  "rawAudioFile": "audio-raw.mp3",
+  "durationSec": 50.155102,
+  "voice": {
+    "name": "Prince - Warm, Confident Nepali",
+    "voiceId": "lPHWMglbJDz6P4NtblyR",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261208,
+    "settings": {
+      "speed": 1
+    }
+  },
+  "characters": 660,
+  "requestId": "jLdBrAPPppA9UV32SX63",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-08T07:49:11.275Z",
+  "pausesKey": "[[],{\"maxGapSec\":0.3,\"tempo\":1,\"holds\":[{\"after\":\"भ्रष्टाचार नियन्त्रण शाही आयोगको अधिकारक्षेत्रबारे नजिर चाहियो?\",\"sec\":0.35},{\"after\":\"ठहर भेट्न सुरुदेखि अन्त्यसम्म पढ्नुपर्छ।\",\"sec\":0.3},{\"after\":\"निर्णय नम्बर सात हजार छ सय अठार खोल्नुहोस्।\",\"sec\":0.3},{\"after\":\"शाही आयोग खारेज, निवेदक थुनाबाट मुक्त।\",\"sec\":0.45},{\"after\":\"एक क्लिकमै त्यहीँ पुगिन्छ।\",\"sec\":0.3},{\"after\":\"कुन धारा, कति पटक।\",\"sec\":0.35},{\"after\":\"एक क्लिकमै, प्रकरण नम्बरसहित कपी।\",\"sec\":0.4},{\"after\":\"हेलोवकिल लन्च हुन अब आठ दिन बाँकी।\",\"sec\":0.6}]}]",
+  "edits": {
+    "removedSec": 1.51,
+    "addedSec": 0.28,
+    "count": 17
+  }
+}
