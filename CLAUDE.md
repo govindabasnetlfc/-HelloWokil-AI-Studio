@@ -86,7 +86,7 @@ HelloWokil AI Studio makes Nepal legal awareness posts and HelloWokil product de
 
 ## Working in several chats
 
-- Each chat works on its own branch. At the start, merge the latest work from `claude/intelligent-wozniak-mt37eu` (the repository's main branch), then read this file.
+- Each chat works on its own branch. At the start, merge the latest work from `claude/intelligent-wozniak-mt37eu` (the repository's main branch), then read this file and `docs/chat-handoff.md` (what earlier chats learned, the render pipeline and open questions). Helper tools are in `remotion/scripts/tools/`.
 - Push when a piece of work is done, so other chats can merge it.
 - Two chats should not change the same files at the same time (for example, one chat on the constitution reel, another on a HelloWokil demo).
 

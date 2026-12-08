@@ -1,0 +1,76 @@
+# Handoff to a new chat (8 Dec 2026)
+
+Read this after `CLAUDE.md`. It carries over what the earlier chat learned and what is still open. The old chat's full history stays in its own session (https://claude.ai/code/session_01RCt8vZYUvuPoE5c5AATWq9). It cannot be copied into a new chat, so everything that matters is written here.
+
+## What a new chat gets automatically
+
+- `CLAUDE.md` (project rules) and the repo skills in `.claude/skills/`: `hellowokil-reel-style` and the Remotion skills (`remotion-best-practices`, `remotion-render`, `remotion-captions` and others).
+- The skills and plugins on the user's claude.ai account (for example the account copy of `hellowokil-reel-style` and `nepal-viral-legal-reel-script`). They load in every chat.
+- The cloud environment "HelloWokil-AI-Studio" with its network secrets: ElevenLabs (api.elevenlabs.io) and the short-lived app token (app.hellowokil.com). Code only ever sends the placeholder `proxy-injected`.
+- The helper tools, now in the repo: `remotion/scripts/tools/` (see its README).
+
+## How the user works
+
+- Reply in simple Nepali, one small step at a time. The user often writes Romanised Nepali ("bhayena ni…", "malai … chaiyo").
+- Keep the user's script word for word. Ask before changing a word.
+- Ask before using ElevenLabs credits: name the voice and the approximate cost first.
+- Never publish anything. Deliver review drafts (video, voiceover, cover, caption, sources) and wait.
+- Flag every claim you cannot verify. Never invent UI, search results, case names or numbers.
+
+## Preferences learned from feedback (apply to every reel)
+
+- **No silence at the start.** Sound from frame 0. If a news headline is shown, read it aloud in the same voice (a separate take), with a marker sweeping each word as it is said.
+- **Sync word by word.** Every visual beat lands on a spoken word's timestamp, not on the sentence.
+- **Never change the voice's speed** and never stretch or cut silences to make it fit. Fix timing with visuals or a new take, and ask first.
+- **Best possible animation.** Keep the camera moving. Show the place and the people the story names (for the Bir reel: the doctor, Bir Hospital's OPD and pharmacy window).
+- **Check gestures and shapes.** A hand holding a paper looked like a middle finger; hands now hold paper with four fingertips round the edge. Look at stills of every hand, sign and icon before rendering.
+- **Under 60 s** unless the user agrees otherwise.
+- **Logo:** `remotion/public/brand/hello-wokil-logo.png`, small (~95 px wide), top right from the first frame.
+- **HelloWokil end card (last 3–4 s):** "नजिर खोज · कानुनी अनुसन्धान / मस्यौदा तयारी · मुद्दा व्यवस्थापन", "१४ दिने Free Trial सुरु गर्नुहोस्", "निःशुल्क Demo बुक गर्नुहोस् · hellowokil.com". ("१४ दिने" is still unconfirmed by the user.)
+- **Captions for posting:** short and sharp Nepali. When asked, add a small, polite suggestion to the government (✅ points), the sources and hashtags.
+- **Upload format:** after mastering, always run `remotion/scripts/tools/upload-encode.sh`. Remotion writes full-range yuvj420p with an ICC profile, and an app rejected it as a "wrong aspect ratio". Tell the user to post as a Reel, not as a feed Post.
+
+## Voices used (eleven_v4, language ne)
+
+| Reel | Voice |
+| --- | --- |
+| Constitution, foreign-job fraud, cricket | Ram – Clear |
+| Wedding-51 | Aswin – Nepali Young Male |
+| Bir pharmacy | Prince – Warm, Confident Nepali (`lPHWMglbJDz6P4NtblyR`), speed 1.0, stability 0.4, style 0.3. The user said not to use Ram or Ram – Clear for this reel. |
+
+## Render pipeline (from `remotion/`)
+
+```bash
+BIN=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+npx remotion render BirPharmacyReel /tmp/v.mp4 --codec=h264 --crf=18 --browser-executable=$BIN
+npx remotion render BirPharmacyReel /tmp/mix.wav --codec=wav --browser-executable=$BIN
+# Master (tune the volume so the result is about -14 LUFS), then remux and re-encode:
+ffmpeg -y -i /tmp/mix.wav -af "aresample=192000,volume=6.7dB,alimiter=limit=0.7:attack=2:release=80:level=disabled,aresample=48000" /tmp/master.wav
+ffmpeg -y -i /tmp/v.mp4 -i /tmp/master.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest /tmp/remux.mp4
+bash scripts/tools/upload-encode.sh /tmp/remux.mp4 ../exports/bir-pharmacy-reel.mp4
+# Cover:
+npx remotion still BirPharmacyReel ../exports/bir-pharmacy-cover.png --frame=206 --props='{"cover":true}' --browser-executable=$BIN
+```
+
+Before a full render, check stills: `node scripts/tools/stills.mjs <Id> <dir> f1,f2,…` and `python3 scripts/tools/sheet.py <dir> <sheet.png> 6`. Then look at the sheet.
+
+Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- <slug>` (see `scripts/narration.mjs`, `scripts/render-reel.mjs`).
+
+## Status of each reel (all waiting for the user's review; none published)
+
+See "Current work" in `CLAUDE.md` for the full list. The latest is the Bir pharmacy reel v3: `exports/bir-pharmacy-reel.mp4` (64.5 s, −14.2 LUFS, upload re-encode done). Its notes, sources and caption are in `exports/bir-pharmacy-post.md`.
+
+Questions the user has not answered yet (Bir reel):
+
+1. The reel is 64.5 s, over 60 s, because the headline is read aloud (6.8 s). Options: keep it, read only part of the headline, or don't read it.
+2. Which app showed the "wrong aspect ratio" message (Instagram, Facebook or TikTok)? Has the re-encoded file uploaded?
+3. Pronunciation in the headline take: "गिज्याइरहेको", "धागोसमेत"; in the story: "चहार्ने".
+4. Check the Kantipur card against the real page; the source for the "तीन–चार ब्रान्ड" line; whether the trial is really "१४ दिने".
+
+Older open items: the wedding-51 reel's wedding clip and app recording (see `CLAUDE.md`), where the logo sting goes, and whether to keep a logo memory file.
+
+## Start of every new chat
+
+1. Merge the latest `claude/intelligent-wozniak-mt37eu` into the chat's own branch.
+2. Read `CLAUDE.md`, then this file.
+3. Greet the user in simple Nepali and ask what to do today.
