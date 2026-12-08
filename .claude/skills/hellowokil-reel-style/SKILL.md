@@ -79,7 +79,7 @@ What the reference does, to adapt for vertical 1080×1920:
   stamp a real word of the holding, and put big words at the top that land with each spoken word
   (`remotion/src/reels/countdown-day8b/CountdownDay8b.tsx`).
 - **Mix: the voice on top.** Music bed about volume 0.28 and SFX at about half the earlier levels; the owner found
-  the pops and music too loud against the voice. Prefer a louder, confident voice (Prince – Warm, Confident Nepali)
+  the pops and music too loud against the voice. Owner's chosen voice: Niraj Bhattarai – Friendly (ubpFZg0gcpvUfEsIiIMo) with stability 0.5, style 0.35; stability 1 with style 0 sounds flat and dry. Use it
   at speed 1.0 and an explaining script over a fast, clipped one.
 
 ## Competitors to beat

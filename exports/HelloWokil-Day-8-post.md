@@ -2,7 +2,7 @@
 
 Topic: भ्रष्टाचार नियन्त्रण शाही आयोग अधिकारक्षेत्र (नजिर खोज). Replaces the first Day 8 (अंशबण्डा), which was not posted.
 
-Video: `exports/HelloWokil-Day-8.mp4` (about 52 s, 1080×1920, 30 fps, H.264, -14 LUFS)
+Video: `exports/HelloWokil-Day-8.mp4` (about 52.4 s, 1080×1920, 30 fps, H.264, -14 LUFS)
 Cover: `exports/HelloWokil-Day-8-cover.png`
 Source: `remotion/src/reels/countdown-day8b/` (composition `CountdownDay8b`)
 
@@ -20,7 +20,7 @@ HelloWokil को नजिरमा यही विषय लेख्नु�
 
 #HelloWokil #नजिर #NepalLaw #LegalTech #वकिल #सर्वोच्चअदालत #LaunchCountdown
 
-## Voiceover (Prince – Warm, Confident Nepali, eleven_v4, speed 1.0, about 660 credits)
+## Voiceover (Niraj Bhattarai – Friendly, eleven_v4, speed 1.0, stability 0.5, style 0.35; about 660 credits; the Prince take sounded flat)
 
 भ्रष्टाचार नियन्त्रण शाही आयोगको अधिकारक्षेत्रबारे नजिर चाहियो?
 नेकापमा यो फैसला एउटै लामो पानामा छ। ठहर भेट्न सुरुदेखि अन्त्यसम्म पढ्नुपर्छ।
@@ -65,7 +65,7 @@ Checks:
 
 ## Open before publishing
 
-1. Voice: this is the new Prince voice, slower (speed 1.0). Please listen to "भ्रष्टाचार", "अधिकारक्षेत्रबारे", "एकचालीस", "अठार", "बन्दीप्रत्यक्षीकरण" (not spoken, only on screen) and "हेलोवकिल".
+1. Voice: Niraj Bhattarai – Friendly (your choice), with more expression and a warmer, fuller mix. Please listen to "भ्रष्टाचार", "अधिकारक्षेत्रबारे", "एकचालीस", "अठार", "बन्दीप्रत्यक्षीकरण" (not spoken, only on screen) and "हेलोवकिल".
 2. Length is about 52 s (the slower, easier script). Say if it should be shorter.
 3. The "कानून र नजिर" list for this judgment begins with "नेपालको संविधान, २०१९ (१४ पटक)". The judgment does discuss the 2019 constitution, but please confirm you are happy for that card to appear.
 4. CTA destination: the end card has no link.
