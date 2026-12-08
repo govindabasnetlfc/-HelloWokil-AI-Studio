@@ -1,0 +1,375 @@
+// Launch feature captures in the signed-in HelloWokil app (desktop 1440x900 at 2x).
+// Each flow clicks through one feature for real, saves a 2x screenshot after every step
+// (with the rectangles of the things it clicked or typed into, so Remotion can zoom and
+// draw a cursor on them) and records a video of the whole flow as a motion reference.
+//
+//   node remotion/scripts/capture-launch.cjs <flow> [outRoot]
+//   flows: najir, niti, doc, draft, cases, research, laws, company, tools, probe
+//
+// Login: see hellowokil-app.cjs (the proxy adds the token; this script never holds it).
+// Never clicks logout. Uses the demo account and its demo data only.
+const fs = require("fs");
+const path = require("path");
+const { openApp, APP } = require("./hellowokil-app.cjs");
+
+const [flow, outRoot = path.join(__dirname, "../public/launch-capture")] = process.argv.slice(2);
+const outDir = path.join(outRoot, flow || "none");
+const W = 1440, H = 900;
+const graphemes = (s) => [...new Intl.Segmenter("ne", { granularity: "grapheme" }).segment(s)].map((x) => x.segment);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function run(fn) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const { browser, context, page } = await openApp({
+    viewport: { width: W, height: H }, isMobile: false, hasTouch: false, deviceScaleFactor: 2,
+    recordVideo: { dir: outDir, size: { width: W, height: H } },
+  });
+  const t0 = Date.now();
+  const log = { flow, viewport: { w: W, h: H, scale: 2 }, steps: [], errors: [], apiErrors: [] };
+  page.on("response", (r) => {
+    try { const u = new URL(r.url()); if (u.pathname.startsWith("/api/") && r.status() >= 400) log.apiErrors.push(`${r.status()} ${u.pathname}`); } catch {}
+  });
+  let n = 0;
+  const rect = async (loc) => {
+    try { const b = await loc.boundingBox({ timeout: 2000 }); return b && { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; } catch { return null; }
+  };
+  const h = {
+    page, log,
+    rect,
+    async shot(name, extra = {}) {
+      const file = `${String(++n).padStart(3, "0")}-${name}.png`;
+      await page.screenshot({ path: path.join(outDir, file) });
+      log.steps.push({ file, sec: +((Date.now() - t0) / 1000).toFixed(2), url: page.url(), ...extra });
+      return file;
+    },
+    async go(p) {
+      await page.goto(APP + p, { waitUntil: "domcontentloaded", timeout: 60000 });
+      await h.settle();
+      if (page.url().includes("/login")) throw new Error("not signed in (token expired)");
+    },
+    async settle(max = 45000) {
+      await page.waitForLoadState("networkidle", { timeout: max }).catch(() => {});
+      await page.waitForFunction(() => !/खुल्दैछ|लोड हुँदैछ|Loading…/.test(document.body.innerText), null, { timeout: max }).catch(() => {});
+      await sleep(1200);
+    },
+    async type(loc, text, name, steps = 8) {
+      await loc.click();
+      await sleep(250);
+      const g = graphemes(text);
+      let typed = 0;
+      for (let s = 1; s <= steps; s++) {
+        const c = Math.round((g.length * s) / steps);
+        if (c <= typed) continue;
+        await page.keyboard.type(g.slice(typed, c).join(""), { delay: 40 });
+        typed = c;
+        await h.shot(`${name}-${s}`, { typed: g.slice(0, c).join(""), box: await rect(loc) });
+      }
+    },
+    async click(loc, name, extra = {}) {
+      await loc.scrollIntoViewIfNeeded({ timeout: 5000 }).catch(() => {});
+      const box = await rect(loc);
+      await h.shot(`${name}-before`, { click: box, ...extra });
+      await loc.click({ timeout: 10000 });
+      await sleep(900);
+      return box;
+    },
+    // Screenshot every `every` ms until the main text stops changing for `quiet` ms.
+    async watch(name, { every = 2500, quiet = 8000, max = 240000 } = {}) {
+      const start = Date.now();
+      let last = "", since = Date.now(), i = 0;
+      while (Date.now() - start < max) {
+        await sleep(every);
+        const text = await page.evaluate(() => (document.querySelector("main") || document.body).innerText);
+        await h.shot(`${name}-${++i}`, { chars: text.length });
+        if (text !== last) { last = text; since = Date.now(); } else if (Date.now() - since > quiet) break;
+      }
+      return last;
+    },
+    async step(label, fn) {
+      try { await fn(); } catch (e) {
+        log.errors.push(`${label}: ${e.message.split("\n")[0]}`);
+        await h.shot(`error-${label}`).catch(() => {});
+      }
+    },
+    // Text, inputs and buttons of the current page, for writing the next flow.
+    async dump() {
+      return page.evaluate(() => {
+        const m = document.querySelector("main") || document.body;
+        const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+        return {
+          inputs: [...m.querySelectorAll("input,textarea,[contenteditable=true]")].filter(vis).map((e) => ({ tag: e.tagName, type: e.type, ph: e.placeholder || e.getAttribute("aria-label") || "" })),
+          files: document.querySelectorAll("input[type=file]").length,
+          buttons: [...new Set([...m.querySelectorAll("button,[role=tab],a[href]")].filter(vis).map((b) => (b.innerText || b.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 40)).filter(Boolean))].slice(0, 80),
+          dialogs: [...document.querySelectorAll("[role=dialog]")].map((d) => d.innerText.slice(0, 400)),
+        };
+      });
+    },
+  };
+  try {
+    await fn(h);
+  } catch (e) {
+    log.errors.push(`fatal: ${e.message.split("\n")[0]}`);
+  } finally {
+    const video = page.video();
+    await context.close();
+    if (video) { try { fs.renameSync(await video.path(), path.join(outDir, "recording.webm")); } catch {} }
+    fs.writeFileSync(path.join(outDir, "capture.json"), JSON.stringify(log, null, 1));
+    await browser.close();
+  }
+  console.log(`${flow}: ${log.steps.length} shots, errors: ${JSON.stringify(log.errors)}, api errors: ${JSON.stringify([...new Set(log.apiErrors)])}`);
+}
+
+const firstInput = (page) => page.locator("main input[type=search], main input[type=text]:not([readonly]), main input:not([type])").first();
+
+const flows = {
+  // Prints what each page offers, to fix selectors quickly while the token is fresh.
+  async probe(h) {
+    for (const p of ["/najir", "/assistant", "/drafts/copilot", "/company", "/tools", "/laws/constitution", "/cases/all", "/cases/research"]) {
+      await h.step(p, async () => { await h.go(p); h.log.steps.push({ probe: p, ...(await h.dump()) }); });
+    }
+  },
+
+  async najir(h) {
+    const { page } = h;
+    await h.go("/najir");
+    await h.shot("list");
+    await h.step("search", async () => {
+      const q = page.getByPlaceholder("विषय, कानूनी सिद्धान्त", { exact: false }).first();
+      await h.type(q, "jagga khichola", "type", 7);
+      await page.keyboard.press("Enter");
+      await h.settle();
+      await h.shot("results", { box: await h.rect(q), count: await h.rect(page.getByText("फैसला भेटिए").first()) });
+      await page.mouse.wheel(0, 500); await h.settle(5000); await h.shot("results-scroll");
+      await page.mouse.wheel(0, -500); await sleep(600);
+    });
+    await h.step("preview", async () => {
+      const pv = page.getByText("यसले टेकेका नजिर").first();
+      if (await pv.count()) { await pv.scrollIntoViewIfNeeded(); await sleep(600); await h.shot("preview-links", { label: await h.rect(pv) }); }
+      await page.mouse.wheel(0, -2000); await sleep(600);
+    });
+    await h.step("compare", async () => {
+      const boxes = page.getByLabel("तुलनाका लागि छान्नुहोस्");
+      await h.click(boxes.nth(0), "compare-1");
+      await h.click(boxes.nth(1), "compare-2");
+      await h.shot("compare-bar");
+      h.log.compare = await h.dump();
+      const go = page.getByRole("button", { name: /तुलना/ }).last();
+      if (await go.count()) { await h.click(go, "compare-go"); await h.settle(); await h.watch("compare", { every: 2500, quiet: 8000, max: 150000 }); }
+      await h.go("/najir");
+    });
+    await h.step("filters", async () => { await h.click(page.getByRole("button", { name: "फिल्टर" }).first(), "filter"); await h.shot("filter-open"); await page.keyboard.press("Escape"); });
+    await h.step("open", async () => {
+      await h.click(page.locator("main a", { hasText: "पढ्नुहोस्" }).first(), "read");
+      await h.settle();
+      await h.shot("reader-top");
+      for (const t of ["प्रश्न र ठहर", "सिद्धान्त र कानून", "आफ्नो मुद्दासँग मिलाउने मुख्य तथ्य", "ठहर / आदेश"]) {
+        const l = page.getByText(t).first();
+        if (await l.count()) { await l.scrollIntoViewIfNeeded(); await sleep(700); await h.shot(`reader-${t.replace(/\s+/g, "_").replace(/\//g, "")}`, { label: await h.rect(l) }); }
+      }
+    });
+    for (const [p, n] of [["/najir?tab=landmark", "ratna"], ["/bulletins", "bulletin"], ["/foreign-najir", "foreign"]]) {
+      await h.step(n, async () => { await h.go(p); await h.shot(n); });
+    }
+  },
+
+  async niti(h) {
+    const { page } = h;
+    await h.go("/assistant");
+    await h.shot("home");
+    await h.step("ask", async () => {
+      const box = page.locator("main textarea").first();
+      await h.type(box, "छिमेकीले मेरो जग्गा मिचेर पर्खाल लगायो। अब मैले के गर्न सक्छु? कुन कानून र नजिर लाग्छ?", "type", 10);
+      await h.click(page.getByRole("button", { name: "पठाउनुहोस्" }).first(), "send");
+      h.log.answer = await h.watch("answer");
+      await h.shot("answer-final");
+      await page.screenshot({ path: path.join(outDir, "answer-full.png"), fullPage: true });
+    });
+  },
+
+  // Upload a public judgment (PDF) and ask for its summary.
+  async doc(h) {
+    const { page } = h;
+    const pdf = path.join(outRoot, "sample-najir.pdf");
+    await h.go("/assistant");
+    await h.shot("home");
+    await h.step("attach", async () => {
+      const btn = page.getByRole("button", { name: "कागजात जोड्नुहोस्" }).first();
+      const box = await h.click(btn, "attach");
+      const consent = page.getByRole("button", { name: /पढेँ, अगाडि बढ्नुहोस्/ }).first();
+      if (await consent.count()) { await h.shot("notice"); await consent.click(); await sleep(700); }
+      const chooserP = page.waitForEvent("filechooser", { timeout: 4000 }).catch(() => null);
+      const chooser = await chooserP;
+      if (chooser) await chooser.setFiles(pdf); else await page.locator("input[type=file]").first().setInputFiles(pdf);
+      await sleep(2500);
+      await h.shot("attached", { attach: box });
+      const ok = page.getByRole("button", { name: /पढेँ, अगाडि बढ्नुहोस्/ }).first();
+      if (await ok.count()) { await h.click(ok, "consent"); await sleep(800); }
+    });
+    await h.step("summary", async () => {
+      const chip = page.getByRole("button", { name: "सारांश", exact: true }).first();
+      await h.click(chip, "chip-summary");
+      await h.shot("chip-filled");
+      const send = page.getByRole("button", { name: "पठाउनुहोस्" }).first();
+      await h.click(send, "send");
+      h.log.answer = await h.watch("summary", { every: 3000, quiet: 25000, max: 300000 });
+      await page.screenshot({ path: path.join(outDir, "summary-full.png"), fullPage: true });
+    });
+    await h.step("chips", async () => {
+      for (const c of ["तुलना", "अनुवाद"]) {
+        const chip = page.getByRole("button", { name: c, exact: true }).first();
+        if (await chip.count()) { await chip.scrollIntoViewIfNeeded(); await h.shot(`chip-${c}`, { chip: await h.rect(chip) }); }
+      }
+    });
+  },
+
+  async draft(h) {
+    const { page } = h;
+    await h.go("/drafts/create");
+    await h.shot("three-ways");
+    await h.step("templates", async () => { await h.go("/templates"); await h.shot("templates"); await page.mouse.wheel(0, 600); await sleep(800); await h.shot("templates-scroll"); });
+    await h.step("copilot", async () => {
+      await h.go("/drafts/copilot");
+      await h.shot("copilot");
+      const ok = page.getByRole("button", { name: "बुझें" }).first();
+      if (await ok.count()) { await ok.click(); await sleep(500); }
+      const box = page.locator("main textarea").first();
+      await h.type(box, "विपक्षी हरि प्रसाद ढकालले दिएको रु. १५ लाखको चेक बैंकबाट अनादर भयो। काठमाडौं जिल्ला अदालतमा फिरादपत्र चाहियो।", "type", 10);
+      await h.click(page.getByRole("button", { name: /पठाउनुहोस्|सुरु गर्नुहोस्|बनाउनुहोस्/ }).first(), "send");
+      h.log.answer = await h.watch("draft", { every: 8000, quiet: 75000, max: 900000 });
+      await page.screenshot({ path: path.join(outDir, "draft-full.png"), fullPage: true });
+      h.log.after = await h.dump();
+    });
+  },
+
+  // Search, open a matching judgment and walk its reader tabs; then run a real compare.
+  async najir2(h) {
+    const { page } = h;
+    await h.go("/najir");
+    const q = page.getByPlaceholder("विषय, कानूनी सिद्धान्त", { exact: false }).first();
+    await h.type(q, "jagga khichola", "type", 4);
+    await page.keyboard.press("Enter");
+    await h.settle();
+    await h.shot("results");
+    await h.step("reader", async () => {
+      await h.click(page.locator("main a", { hasText: "पढ्नुहोस्" }).first(), "read");
+      await h.settle();
+      await h.shot("reader-top");
+      h.log.reader = await h.dump();
+      for (const t of ["ने.का.प. सारांश", "विवेचना", "ठहर / आदेश", "नीति AI को सार"]) {
+        const tab = page.getByRole("button", { name: t, exact: true }).or(page.getByRole("tab", { name: t, exact: true })).first();
+        if (await tab.count()) { await h.click(tab, `tab-${t.replace(/[\s\/.]+/g, "_")}`); await h.settle(5000); await h.shot(`tab-${t.replace(/[\s\/.]+/g, "_")}`); }
+      }
+      await page.mouse.wheel(0, 900); await sleep(900); await h.shot("reader-scroll-1");
+      await page.mouse.wheel(0, 900); await sleep(900); await h.shot("reader-scroll-2");
+      const cite = page.getByRole("button", { name: "उद्धरण", exact: true }).first();
+      if (await cite.count()) { await page.mouse.wheel(0, -3000); await sleep(600); await h.click(cite, "cite"); await h.shot("cite-done"); }
+    });
+    await h.step("compare", async () => {
+      await h.go("/najir");
+      const q2 = page.getByPlaceholder("विषय, कानूनी सिद्धान्त", { exact: false }).first();
+      await q2.fill("jagga khichola"); await page.keyboard.press("Enter"); await h.settle();
+      const boxes = page.getByLabel("तुलनाका लागि छान्नुहोस्");
+      await h.click(boxes.nth(0), "compare-1");
+      await h.click(boxes.nth(1), "compare-2");
+      await h.click(page.getByRole("button", { name: /नीति AI मा तुलना/ }).first(), "compare-go");
+      await h.settle();
+      await h.shot("compare-prompt");
+      await h.click(page.getByRole("button", { name: "पठाउनुहोस्" }).first(), "send");
+      h.log.answer = await h.watch("compare", { every: 3000, quiet: 25000, max: 300000 });
+      await page.screenshot({ path: path.join(outDir, "compare-full.png"), fullPage: true });
+    });
+  },
+
+  async cases(h) {
+    const { page } = h;
+    await h.go("/");
+    await h.shot("today");
+    await h.go("/cases/calendar");
+    await h.shot("calendar");
+    await h.step("next-month", async () => { await h.click(page.getByRole("button", { name: "›" }).first(), "next"); await h.shot("calendar-next"); });
+    await h.step("sync", async () => { await h.click(page.getByRole("button", { name: /Google \/ फोन पात्रो/ }).first(), "sync"); await h.shot("sync-open"); await page.keyboard.press("Escape"); });
+    await h.step("list", async () => {
+      await h.go("/cases/all"); await h.shot("cases");
+      const ok = page.getByRole("button", { name: "बुझें" }).first(); if (await ok.count()) { await ok.click(); await sleep(400); }
+      await h.click(page.getByText("०८२-DEMO-०००१").first(), "open-case");
+      await h.settle(); await h.shot("case-detail");
+      await page.mouse.wheel(0, 700); await sleep(800); await h.shot("case-detail-2");
+    });
+    await h.step("clients", async () => { await h.go("/clients"); await h.shot("clients"); });
+    await h.step("documents", async () => { await h.go("/cases/documents"); await h.shot("documents"); });
+  },
+
+  // Save a judgment to a named research file, then open the research page.
+  async research(h) {
+    const { page } = h;
+    await h.go("/najir");
+    await h.step("save", async () => {
+      await h.shot("list");
+      await h.click(page.getByRole("button", { name: /राख्नुहोस्/ }).first(), "save");
+      await h.shot("save-open");
+      h.log.dialog = await h.dump();
+      const name = page.locator("[role=dialog] input, [role=dialog] textarea").first();
+      if (await name.count()) {
+        await h.type(name, "बहस: जग्गा मिचेको मुद्दा", "name", 4);
+        await h.click(page.locator("[role=dialog] button").filter({ hasText: /राख्नुहोस्|बनाउनुहोस्|सेभ|थप्नुहोस्/ }).last(), "confirm");
+        await h.shot("saved");
+      }
+    });
+    await h.step("page", async () => { await h.go("/cases/research"); await h.shot("research"); h.log.page = await h.dump(); });
+  },
+
+  async laws(h) {
+    const { page } = h;
+    await h.go("/laws");
+    await h.shot("acts");
+    for (const [p, n] of [["/laws?tab=rules", "rules"], ["/rajpatra", "rajpatra"], ["/court-notices", "notices"]]) await h.step(n, async () => { await h.go(p); await h.shot(n); });
+    await h.step("constitution", async () => {
+      await h.go("/laws/constitution");
+      await h.shot("constitution");
+      const q = page.getByPlaceholder("भित्र", { exact: false }).first();
+      await h.type(q, "२०", "type", 2);
+      await sleep(800);
+      await h.shot("suggest", { box: await h.rect(q), hit: await h.rect(page.locator("button", { hasText: "धारा २०" }).first()) });
+      await page.keyboard.press("Enter");
+      await sleep(2200);
+      await h.shot("article-20", { head: await h.rect(page.getByText("धारा २०", { exact: false }).first()) });
+      await h.click(page.getByRole("button", { name: /मूल PDF/ }).first(), "pdf");
+      await sleep(2500);
+      await h.shot("pdf");
+    });
+  },
+
+  async company(h) {
+    const { page } = h;
+    await h.go("/company");
+    await h.shot("step1");
+    await h.step("fill", async () => {
+      const box = page.locator("main textarea").first();
+      await h.type(box, "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी पूँजी ५ लाख, ३ सञ्चालक।", "type", 10);
+      await h.click(page.getByRole("button", { name: "विवरणबाट फाराम भर्नुहोस्" }).first(), "fill");
+      await h.watch("filling", { every: 2000, quiet: 25000, max: 240000 });
+      await page.mouse.wheel(0, 700); await sleep(800); await h.shot("filled-2");
+      await page.mouse.wheel(0, 700); await sleep(800); await h.shot("filled-3");
+    });
+  },
+
+  async tools(h) {
+    const { page } = h;
+    await h.go("/tools");
+    await h.shot("grid");
+    const links = await page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href^='/tools/']")].map((a) => a.getAttribute("href")))]);
+    h.log.links = links;
+    for (const l of links) {
+      await h.step(l, async () => {
+        await h.go(l);
+        await h.shot(l.split("/").pop());
+        const inp = firstInput(page);
+        if (l.includes("court-fee") && (await inp.count())) { await inp.fill(""); await h.type(inp, "500000", "fee", 3); await sleep(800); await h.shot("fee-result"); }
+        if (/typing|nepali/.test(l) && (await inp.count())) { await h.type(inp, "nyaya", "nyaya", 5); await h.shot("nyaya-result"); }
+      });
+    }
+  },
+};
+
+if (!flows[flow]) { console.error(`usage: node capture-launch.cjs <${Object.keys(flows).join("|")}> [outRoot]`); process.exit(1); }
+run(flows[flow]).catch((e) => { console.error("ERROR", e.message); process.exit(1); });

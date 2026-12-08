@@ -1,228 +1,120 @@
-# HelloWokil launch: feature video scripts (draft v1, for review)
+# HelloWokil launch: feature video scripts (draft v2, for review)
 
-Draft written 8 Dec 2026 (२२ मंसिर २०८३). Nothing here is voiced or published yet.
+v2, 8 Dec 2026 (२२ मंसिर २०८३). Owner's feedback on v1: the point-by-point lines sounded choppy and hard. v2 tells each feature as one flowing spoken story: the old way, then the HelloWokil way, then the CTA "आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्" (no number of days). Nothing is voiced or published yet.
 
-Format for every video: vertical 1080×1920, 40–55 s. Order: पुरानो तरिका (old way) → HelloWokil तरिका (new way) → CTA. Logo small, top right, from the first frame.
-Quality reference: the "Pulse" launch video (kinetic words, accent pills, glow/blur transitions, camera zooms into the real UI). Format reference: our competitor's feature reels (hook → logo reveal → numbered chapters). Similar energy, never a copy.
+Format: vertical 1080×1920, 40–55 s, logo small at top right from the first frame. Quality reference: the "Pulse" launch video (kinetic words timed to the voice, accent pills, glow and blur transitions, the camera moving into the real UI). Format reference: our competitor's feature reels. Similar energy, never a copy. Every screen is the real HelloWokil app (demo account), recorded with Playwright.
 
-Every screen shown will be the real HelloWokil app (demo account, Playwright recording). No invented UI or results.
-
-Facts used, and where they come from:
-- App (seen 8 Dec 2026): नजिर page "११०६७ फैसला भेटिए"; tabs सर्वोच्च नजिर, नजिर रत्न, बुलेटिन, अन्तर्राष्ट्रिय; filters फैसला वर्ष, इजलास, मुद्दाको किसिम; नजिर reader with "नीति AI को सार", "प्रश्न र ठहर", "आफ्नो मुद्दासँग मिलाउने मुख्य तथ्य", उद्धरण कपी, ने.का.प. मूल link.
-- App: नीति AI buttons मस्यौदा, सारांश, तुलना, अनुवाद; कागजात जोड्नुहोस् (PDF, Word वा फोटो); बोलेर; ने/EN; नोट्समा राख्नुहोस्.
-- App: मस्यौदा has three ways (नीति AI सँग, प्रश्नको जवाफ दिँदै, तयार ढाँचा); templates page "सबै ढाँचा १८०", "अदालती निवेदन फाराम १३३"; Word/PDF.
-- App: मुद्दा tabs पात्रो, मुद्दाहरू, सेवाग्राही, कागजात, अनुसन्धान; वि.सं. पात्रो with बिदा; "Google / फोन पात्रो"; आज page "म्याद … ९ दिन बाँकी", "अदालतबाट जाँचियो".
+Facts used and their source:
+- App, seen 8 Dec 2026: नजिर "११०६७ फैसला भेटिए"; सर्वोच्च नजिर, नजिर रत्न, बुलेटिन, अन्तर्राष्ट्रिय; "तुलनाका लागि छान्नुहोस्" checkboxes; preview with "यसले टेकेका नजिर", "यसलाई उद्धृत गर्ने फैसला", "यस्तै विषयका नजिर", "उद्धरण कपी", "राख्नुहोस्"; reader with "नीति AI को सार", "प्रश्न र ठहर", "सिद्धान्त र कानून".
+- App: नीति AI chips मस्यौदा, सारांश, तुलना, अनुवाद; कागजात जोड्नुहोस्; बोल्नुहोस्; ने/EN; नोट्समा राख्नुहोस्.
+- App: मस्यौदा three ways; "सबै ढाँचा १८०"; Word/PDF.
+- App: आज page "म्याद … ९ दिन बाँकी", "अदालतबाट जाँचियो"; वि.सं. पात्रो with बिदा; "Google / फोन पात्रो"; मुद्दाहरू, सेवाग्राही, कागजात, अनुसन्धान.
 - App: अनुसन्धान "खोजेका कानून र नजिरलाई मुद्दाअनुसार नाम दिएर राख्नुहोस्, अनि जुनसुकै मस्यौदामा प्रयोग गर्नुहोस्".
-- App: कानून tabs संविधान, ऐन, नियमावली, राजपत्र, अदालत सूचना र फाराम; "यस संविधानभित्र खोज", "मूल PDF हेर्नुहोस्", "नीति AI लाई सोध्नुहोस्".
-- App: कम्पनी दर्ता 3 steps, "बोलेर वा टाइप गरी लेख्नुहोस्, तलको फाराम आफैँ भरिन्छ", Word निकासी.
-- App: उपकरण list (अदालती शुल्क, ब्याज, जग्गा क्षेत्रफल, म्याद गणना, मिति रूपान्तरण, कागजात चेकलिस्ट, स्क्यान रिडर, नेपाली टाइपिङ, हदम्याद, शब्दकोश; "nyaya → न्याय").
-- Website hellowokil.com: "घण्टौँको नजिर खोज, अब मिनेटमै"; Romanized search example "jagga khichola"; "यहीँ नजिर खोज निःशुल्क, login चाहिँदैन"; "Free Demo बुक गर्नुहोस्", "Free Trial सुरु गर्नुहोस्".
+- App: कानून tabs; "प्रचलित पाठ", "अन्तिम जाँच २०८३/०८/१७", "यस संविधानभित्र: धारा नं. वा शब्द", "मूल PDF हेर्नुहोस्", "नीति AI लाई सोध्नुहोस्".
+- App: कम्पनी दर्ता three steps, fill from one sentence, Word.
+- App: उपकरण list, "nyaya → न्याय".
+- Website: "घण्टौँको नजिर खोज, अब मिनेटमै"; "jagga khichola"; Free Trial and Free Demo buttons.
 
-To check before voicing (flagged):
-1. सारांश, तुलना, अनुवाद and document chat: seen as buttons, not yet run. Test during recording.
-2. "संशोधन चिन्ह" and "खारेज ऐनमा नयाँ ऐनको लिङ्क" are website claims; check in the app before using.
-3. The website gives two sets of numbers (१०,७८७ vs ११,०६७ नजिर; ७२५ vs ७४६ ऐन). The scripts use only ११,०६७, which the app itself shows.
-4. "१०३ अदालत" is a website claim; not used in the script until confirmed.
-5. Free Trial length ("१४ दिने") is unconfirmed, so the CTA does not give a number of days.
+To check against the recordings before voicing:
+1. That the draft writes itself on screen ("आँखैअगाडि लेखिँदै जान्छ") and comes with नजिर and कानून.
+2. That सारांश on an uploaded PDF works, and whether its answer shows sources. तुलना and अनुवाद are buttons; not yet run.
+3. That the najir compare works with two ticked judgments.
+4. The court-fee result for रु. ५,००,०००.
+5. Website number mismatch (१०,७८७ vs ११,०६७ नजिर; ७२५ vs ७४६ ऐन): scripts say "एघार हजारभन्दा बढी", which matches the app's ११,०६७.
+6. Free Trial length unconfirmed, so no days are named.
 
 ---
 
-## 1. मस्यौदा (about 48 s)
+## 1. मस्यौदा (about 50 s)
 
-**पुरानो तरिका**
-एउटा फिरादपत्र।
-पुरानो फाइल खोज्यो, कपी गर्यो, नाम र मिति मिलायो।
-दफा खोज्न ऐनका पाना पल्टायो।
-टाइप गर्यो, सच्यायो, फेरि टाइप गर्यो।
-एउटै मस्यौदामा पूरै साँझ गयो।
+साँझ छ बजिसक्यो। भोलि बिहानै फिरादपत्र दर्ता गर्नुपर्ने छ, अनि तपाईं अझै पुरानो फाइलबाट ढाँचा कपी गर्दै, नाम र मिति मिलाउँदै, कुन दफा लाग्छ भनेर ऐनका पाना पल्टाउँदै हुनुहुन्छ। एउटै मस्यौदामा पूरै साँझ सकिन्छ।
 
-**HelloWokil तरिका**
-अब HelloWokil मा।
-मुद्दाको कुरा आफ्नै शब्दमा लेख्नुहोस्: "चेक बाउन्स भयो, फिरादपत्र चाहियो।"
-वा तमसुकको फोटो राख्नुहोस्।
-नीति AI ले तथ्य निकाल्छ।
-मिल्दो नजिर खोज्छ।
-लागू हुने कानून खोज्छ।
-मस्यौदा पानामै तयार।
-फाराम आफैँ भर्न मन छ? १८० तयार ढाँचा छन्।
-जाँच्नुहोस्, सच्याउनुहोस्, अनि Word मा निकाल्नुहोस्।
+अब यही काम HelloWokil मा गरेर हेर्नुहोस्। मुद्दाको कुरा आफ्नै शब्दमा लेखिदिनुहोस्, जस्तै "चेक बाउन्स भयो, फिरादपत्र चाहियो", वा तमसुकको फोटो मात्र राखिदिनुहोस्। नीति AI ले तथ्य आफैँ छुट्याउँछ, मिल्दो नजिर र लागू हुने कानून खोज्छ, अनि तपाईंकै आँखाअगाडि मस्यौदा लेखिँदै जान्छ। फाराम आफैँ भर्न मन छ भने एक सय असीवटा तयार ढाँचा पनि छन्। जाँच्नुहोस्, सच्याउनुहोस्, अनि Word मा निकाल्नुहोस्। AI ले सुरु गर्छ, अन्तिम निर्णय तपाईंकै।
 
-**CTA**
-मस्यौदा AI ले सुरु गर्छ, अन्तिम निर्णय तपाईंकै।
-HelloWokil। आजै निःशुल्क Demo बुक गर्नुहोस्।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* a desk with a paper pile, the pages flipping, a clock running fast. "अब" with the logo reveal. Real app clips: typing the case, three green ticks (तथ्य, नजिर, कानून), the draft writing itself, "१८०" counting up, the Word download button.
+*Visuals:* a dark desk at dusk, a clock spinning, files and pages flying. "अब" + logo reveal. Real app: the case typed into नीति AI, three green ticks (तथ्य, नजिर, कानून), the draft appearing, the template grid with "१८०" counting up, the Word button.
 
-## 2. नजिर खोज (about 50 s)
+## 2. नजिर खोज (about 52 s)
 
-**पुरानो तरिका**
-एउटा नजिर चाहियो।
-दराजबाट ने.का.प.का मोटा भोल्युम झिक्नुहोस्।
-अनुक्रमणिका हेर्नुहोस्, पाना पल्टाउनुहोस्।
-भेटिएन? अर्को भोल्युम।
-अनि अर्को।
+एउटा नजिर चाहियो भने के गर्नुहुन्छ? दराजबाट ने.का.प.का मोटा भोल्युम झिक्नुहुन्छ, अनुक्रमणिका हेर्नुहुन्छ, पाना पल्टाउनुहुन्छ। भेटिएन, अर्को भोल्युम, अनि फेरि अर्को। घण्टौँ यसैमा जान्छ।
 
-**HelloWokil तरिका**
-अब HelloWokil मा आफ्नै शब्दमा लेख्नुहोस्।
-"jagga khichola" जस्तो Romanized मा पनि हुन्छ, बोलेर पनि।
-सर्वोच्चका ११,०६७ नजिर।
-बुलेटिनका फैसला, नजिर रत्न, अन्तर्राष्ट्रिय नजिर।
-वर्ष, इजलास र मुद्दाको किसिमले छान्नुहोस्।
-नजिर खोल्नासाथ नीति AI को सार: प्रश्न, ठहर र सिद्धान्त।
-तपाईंको मुद्दासँग मिल्ने मुख्य तथ्य पनि।
-उद्धरण एक थिचाइमा कपी, ने.का.प. मूलको लिङ्कसहित।
+HelloWokil मा भने आफ्नै शब्दमा लेखे पुग्छ। "jagga khichola" जस्तो Romanized मा लेख्नुहोस्, वा बोलेरै सोध्नुहोस्। सर्वोच्च अदालतका एघार हजारभन्दा बढी नजिर, बुलेटिनका फैसला र नजिर रत्न एकै खोजमा आउँछन्। नजिर खोल्नासाथ नीति AI ले प्रश्न, ठहर र सिद्धान्त छोटकरीमा देखाइदिन्छ, यसले कुन नजिर टेकेको छ र पछि कुन फैसलाले यसलाई उद्धृत गर्यो भन्ने पनि। दुई नजिर दाँज्नुपर्यो भने छानेर तुलना गर्नुहोस्, उद्धरण चाहियो भने एक थिचाइमा कपी। भोल्युम पल्टाउने होइन, एउटा खोज।
 
-**CTA**
-भोल्युम होइन, एउटा खोज।
-hellowokil.com मा नजिर खोज्नुहोस्, login बिना निःशुल्क।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* illustrated shelf of colourful NKP volumes; one volume pulls out, falls and flips its pages; the volumes fade and turn into the search box. Search typed letter by letter, "११०६७ फैसला भेटिए" counts up, result cards fly in, then the reader: सार → ठहर → मुख्य तथ्य, highlighted.
+*Visuals:* an illustrated shelf of colourful NKP volumes; one volume slides out, falls and fans its pages; more pile up. The volumes dissolve into the search box. "jagga khichola" typed letter by letter, "११०६७ फैसला भेटिए" counting, result cards flying in, the preview with its citation links, two ticks → compare, the copy-citation toast.
 
 ## 3. नीति AI र कागजात (about 48 s)
 
-**पुरानो तरिका**
-सेवाग्राहीले मोटो फैसला दियो: "यसमा के छ?"
-रातभर पढ्नुहोस्, हाइलाइट गर्नुहोस्, नोट बनाउनुहोस्।
-अंग्रेजी फैसला भए झन् अनुवाद पनि आफैँ।
+सेवाग्राहीले मोटो फैसलाको प्रति टेबलमा राख्दै सोध्छन्, "यसमा के लेखेको छ, हाम्रो पक्षमा छ कि छैन?" अनि तपाईंको रात त्यही पढ्दै, हाइलाइट गर्दै, नोट बनाउँदै बित्छ।
 
-**HelloWokil तरिका**
-नीति AI मा कागजात जोड्नुहोस्: PDF, Word वा फोटो।
-"सारांश" थिच्नुहोस्, मुख्य कुरा एकैछिनमा।
-जे मन लाग्छ सोध्नुहोस्: नेपाली, English वा बोलेर।
-दुई नजिर? "तुलना" गर्नुहोस्।
-अंग्रेजी फैसला? "अनुवाद"।
-हरेक जवाफमा स्रोत, आफैँ जाँच्न मिल्ने।
-काम लाग्ने उत्तर एक थिचाइमा नोट्समा।
+अब HelloWokil को नीति AI मा त्यो PDF, Word वा फोटो जोडिदिनुहोस् र सारांश थिच्नुहोस्। मुख्य कुरा एकैछिनमा अगाडि आउँछ। त्यसपछि जे मन लाग्छ सोध्नुहोस्, नेपालीमा, English मा, वा बोलेरै। दुई कागज दाँज्नुपर्यो भने तुलना, अंग्रेजी फैसला भए अनुवाद। हरेक जवाफसँग स्रोत आउँछ, त्यसैले आफैँ जाँच्न सकिन्छ, र काम लाग्ने उत्तर एक थिचाइमा नोट्समा बस्छ। पढ्ने समय घट्यो, बुझ्ने समय बढ्यो।
 
-**CTA**
-कागज पढ्ने होइन, बुझ्ने समय।
-HelloWokil। निःशुल्क Demo बुक गर्नुहोस्।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* a thick judgment thudding onto the table, a highlighter, a night clock. The PDF drops into the chat box, the four buttons pop one by one, the answer appears with source chips glowing. (Flag 1: run each button before recording.)
+*Visuals:* a thick judgment thuds onto a table, a highlighter squeaks, a night clock. The PDF drops into the chat box, the four chips pop one by one, the summary arrives with its source chips glowing, "नोट्समा राख्नुहोस्".
 
 ## 4. मुद्दा र पेशी (about 50 s)
 
-**पुरानो तरिका**
-डायरीमा पेशी, भित्तामा पात्रो, फोनमा रिमाइन्डर।
-हरेक बिहान अदालतको वेबसाइटमा पेशी सूची खोज्दै।
-अनि एक दिन, एउटा म्याद छुट्यो।
+डायरीमा पेशी, भित्तामा पात्रो, फोनमा रिमाइन्डर, अनि हरेक बिहान अदालतको वेबसाइटमा पेशी सूची खोज्दै बस्नु। यति गर्दा पनि एक दिन एउटा म्याद छुट्छ, अनि त्यसको असर सिधै मुद्दामा पर्छ।
 
-**HelloWokil तरिका**
-HelloWokil को "आज" खोल्नुहोस्।
-आज र यो हप्ताका पेशी, तारेख र म्याद एकै ठाउँमा।
-"म्याद, ९ दिन बाँकी।" नाघ्नै नदिने सम्झना।
-अदालतबाट नयाँ मिति आफैँ जाँचिन्छ।
-वि.सं. पात्रोमा पेशी, तारेख र म्याद छुट्टाछुट्टै, अदालत बिदा चिनेर।
-फोनको पात्रोमा पनि जोड्न सकिन्छ।
-मुद्दा, सेवाग्राही र कागजात, सबै एउटै ठाउँमा।
+HelloWokil खोल्नासाथ "आज" पानामा आज र यो हप्ताका पेशी, तारेख र म्याद एकै ठाउँमा देखिन्छन्। म्याद नजिकिँदै गर्दा "नौ दिन बाँकी" भनेर सम्झाइरहन्छ, र अदालतबाट नयाँ मिति आफैँ जाँचिन्छ। विक्रम संवत्को पात्रोमा पेशी, तारेख र म्याद छुट्टाछुट्टै देखिन्छन्, अदालत बिदा चिनेरै। चाहे भने फोनको पात्रोमा पनि जोड्न सकिन्छ। मुद्दा, सेवाग्राही र कागजात, सबै एउटै ठाउँमा। अब म्याद छुट्ने डर छैन।
 
-**CTA**
-म्याद छुट्ने डर अब होइन।
-HelloWokil। निःशुल्क Demo बुक गर्नुहोस्।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* sticky notes and a diary flying around a worried phone; a red "म्याद नाघ्यो" stamp. Then the clean आज page, the "९ दिन बाँकी" chip pulsing, the month calendar with coloured dots, the "Google / फोन पात्रो" button.
+*Visuals:* sticky notes and a diary swirling round a phone, a red "म्याद नाघ्यो" stamp. Then the calm आज page, the "९ दिन बाँकी" chip pulsing, the month calendar with coloured dots and holidays, the "Google / फोन पात्रो" button, the case page.
 
 ## 5. अनुसन्धान: बहसको तयारी (about 42 s)
 
-**पुरानो तरिका**
-भोलि बहस छ।
-कुन नजिर कहाँ राखेँ? कुन दफा कुन फोल्डरमा?
-ब्राउजरमा बीस ट्याब, टेबलमा कागजको थुप्रो।
+भोलि बहस छ। हिजो पढेको त्यो नजिर कहाँ राखेँ? कुन दफा कुन फोल्डरमा? ब्राउजरमा बीसवटा ट्याब खुला छन्, टेबलमा कागजको थुप्रो।
 
-**HelloWokil तरिका**
-HelloWokil मा जुन नजिर वा दफा काम लाग्छ, "अनुसन्धानमा राख्नुहोस्" थिच्नुहोस्।
-मुद्दाको नाम दिनुहोस्।
-बहसका सबै कानून र नजिर एउटै फाइलमा, मुद्दाअनुसार।
-मस्यौदा बनाउँदा त्यही अनुसन्धान सिधै प्रयोग गर्नुहोस्।
+HelloWokil मा भने जुन नजिर वा दफा काम लाग्छ, त्यहीँ "राख्नुहोस्" थिचेर मुद्दाको नाम दिनुहोस्। बहसका लागि चाहिने सबै कानून र नजिर एउटै अनुसन्धान फाइलमा मुद्दाअनुसार जम्मा हुँदै जान्छन्, र मस्यौदा लेख्दा त्यही अनुसन्धान सिधै प्रयोग हुन्छ। बहसको अघिल्लो रात खोज्ने होइन, तयारी दोहोर्याउने।
 
-**CTA**
-बहसको तयारी, एउटै ठाउँमा।
-HelloWokil। निःशुल्क Demo बुक गर्नुहोस्।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* twenty browser tabs shrinking to slivers, paper pile. Then one click on "अनुसन्धानमा राख्नुहोस्", the card flies into a named folder, the folder opens inside a draft.
+*Visuals:* twenty browser tabs shrinking into slivers, a paper pile. Then "राख्नुहोस्" clicked on a judgment, the card flying into a named file, the अनुसन्धान page.
 
 ## 6. कानून (about 45 s)
 
-**पुरानो तरिका**
-एउटा दफा पक्का गर्नु छ।
-ऐनको किताब खोज्नुहोस्, संशोधनको राजपत्र खोज्नुहोस्।
-अनि प्रश्न: यो दफा अहिले पनि लागू छ?
+एउटा दफा पक्का गर्नुपर्यो। ऐनको किताब खोज्नुभयो, संशोधन आएको राजपत्र खोज्नुभयो, अनि पनि मनमा शंका रहन्छ, यो दफा अहिले पनि यस्तै छ कि बदलियो?
 
-**HelloWokil तरिका**
-HelloWokil को कानूनमा संविधान, ऐन, नियमावली, राजपत्र, अदालत सूचना र फाराम।
-ऐनभित्र दफा नम्बर वा शब्द लेख्नुहोस्, सिधै त्यही दफामा पुग्नुहोस्।
-नेपाल कानून आयोगको मूल PDF सँगै।
-बुझिएन? "नीति AI लाई सोध्नुहोस्"।
+HelloWokil को कानून खण्डमा संविधान, ऐन, नियमावली, राजपत्र, अदालतका सूचना र फाराम सबै एकै ठाउँमा छन्, प्रचलित पाठ र अन्तिम पटक कहिले जाँचियो भन्ने मितिसहित। ऐन खोलेर दफा नम्बर वा शब्द लेख्नुहोस्, सिधै त्यही दफामा पुगिन्छ। नेपाल कानून आयोगको मूल PDF पनि सँगै खुल्छ। कुरा बुझिएन भने त्यहीँबाट नीति AI लाई सोध्नुहोस्। किताब पल्टाउने होइन, सिधै दफामा पुग्ने।
 
-**CTA**
-किताब पल्टाउने होइन, दफा भेट्ने।
-HelloWokil। निःशुल्क Demo बुक गर्नुहोस्।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* a law book and a gazette stack. Tabs sliding in one by one, typing "२०" → "धारा २० न्याय सम्बन्धी हक", the camera jumping to the article, the PDF opening beside it. (Flag 2: show amendment marks only after checking them in the app.)
+*Visuals:* a heavy law book and a stack of gazettes, a question mark. Tabs sliding in, "प्रचलित पाठ · अन्तिम जाँच" highlighted, "२०" typed → "धारा २० न्याय सम्बन्धी हक", the jump to the article, the PDF opening.
 
 ## 7. कम्पनी दर्ता (about 42 s)
 
-**पुरानो तरिका**
-कम्पनी दर्ता।
-प्रबन्धपत्र र नियमावलीको पुरानो नमुना खोज्यो, नाम फेर्यो, पूँजीको हिसाब मिलायो।
-एउटा अङ्क गल्ती भयो भने फेरि सुरुदेखि।
+नयाँ कम्पनी दर्ता गर्नु छ। प्रबन्धपत्र र नियमावलीको पुरानो नमुना खोज्नुभयो, नाम फेर्नुभयो, पूँजीको हिसाब मिलाउनुभयो, तर एउटा अङ्क मात्र गल्ती भए पनि फेरि सुरुदेखि गर्नुपर्छ।
 
-**HelloWokil तरिका**
-HelloWokil मा कम्पनीबारे एक वाक्य बोल्नुहोस्।
-"नमुना प्रविधि, ललितपुर, सफ्टवेयर, अधिकृत पूँजी १ करोड…"
-फाराम आफैँ भरिन्छ।
-संस्थापक, साक्षी र सञ्चालक, तीन चरणमा।
-कानूनी जाँचपछि प्रबन्धपत्र र नियमावली Word मा तयार।
+HelloWokil मा कम्पनीबारे एउटै वाक्यमा भनिदिनुहोस्, लेखेर वा बोलेर: "नमूना प्रविधि, ललितपुर, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी एक करोड।" फाराम आफैँ भरिन्छ। त्यसपछि संस्थापक, साक्षी र सञ्चालकको विवरण, अनि कानूनी जाँच। तीन चरणमै प्रबन्धपत्र र नियमावली Word मा तयार। कम्पनीको कागज, बोल्दाबोल्दै तयार।
 
-**CTA**
-कम्पनीको कागज, बोल्दाबोल्दै तयार।
-HelloWokil। निःशुल्क Demo बुक गर्नुहोस्।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* a calculator, crossed-out numbers. Then the mic button, a waveform, form fields filling one after another with a glow, 1 → 2 → 3 steps, the Word file icon.
+*Visuals:* a calculator and crossed-out figures. Then the sentence typed, the fields filling one after another with a glow, the steps १ → २ → ३, the Word file icon.
 
-## 8. उपकरण (about 40 s)
+## 8. उपकरण (about 42 s)
 
-**पुरानो तरिका**
-बिगोमा अदालती शुल्क कति?
-रोपनी-आना, बिघा-कट्ठामा कति?
-म्यादको अन्तिम दिन कहिले?
-क्याल्कुलेटर, पुरानो चार्ट, अनि अनुमान।
+पाँच लाखको बिगोमा अदालती शुल्क कति लाग्छ? रोपनी-आनालाई बिघा-कट्ठामा कति हुन्छ? लिखित जवाफको अन्तिम दिन कहिले? हरेक पटक क्याल्कुलेटर, पुरानो चार्ट, अनि अनुमान।
 
-**HelloWokil तरिका**
-HelloWokil उपकरणमा सबै एकै ठाउँमा:
-अदालती शुल्क, ब्याज, जग्गा क्षेत्रफल, म्याद गणना, वि.सं.–ई.सं. मिति।
-कागजात चेकलिस्ट, स्क्यान रिडर, हदम्याद र शब्दकोश।
-"nyaya" लेख्नुहोस्, "न्याय" बन्छ।
+HelloWokil को उपकरणमा यी सबै एकै ठाउँमा छन्: अदालती शुल्क, ब्याज, जग्गाको क्षेत्रफल, म्यादको गणना, विक्रम संवत् र इस्वी मिति। कुन मुद्दामा कुन कागज चाहिन्छ भन्ने चेकलिस्ट, फोटोबाट अक्षर निकाल्ने स्क्यान रिडर, हदम्याद र कानूनी शब्दकोश पनि। Romanized मा "nyaya" लेख्नुहोस्, "न्याय" बन्छ। दिनहुँको हिसाब, एक थिचाइमा।
 
-**CTA**
-दिनहुँको हिसाब, एक थिचाइमा।
-HelloWokil। निःशुल्क Demo बुक गर्नुहोस्।
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
 
-*Visuals:* question marks around a calculator. Then a fast grid of tool cards popping in, each with one live result (शुल्क, रोपनी → बिघा, मिति), and "nyaya → न्याय" typed.
+*Visuals:* question marks round a calculator. Then the tool grid popping in card by card, each with one live result, "nyaya → न्याय" typed.
 
-## 9. Launch trailer (about 40 s)
+## 9. Launch trailer (about 42 s)
 
-**पुरानो तरिका**
-नजिरका लागि भोल्युम।
-मस्यौदाका लागि पूरै साँझ।
-पेशीका लागि डायरी।
-म्यादका लागि डर।
+नजिर खोज्न भोल्युमका थुप्रा, मस्यौदामा पूरै साँझ, पेशी सम्झन डायरी, अनि म्याद छुट्ने डर। वकिलको धेरै समय यसैमा जान्छ।
 
-**HelloWokil तरिका**
-अब, सबै एकै ठाउँमा।
-HelloWokil।
-नजिर खोज। नीति AI। मस्यौदा।
-मुद्दा र पेशी। अनुसन्धान। कानून।
-कम्पनी दर्ता। उपकरण।
-अधिवक्ता, ल फर्म र विद्यार्थीका लागि।
+अब यो सबै एकै ठाउँमा: HelloWokil। आफ्नै शब्दमा नजिर खोज्नुहोस्, नीति AI सँग कानूनी प्रश्न सोध्नुहोस् र कागज बुझ्नुहोस्, मिनेटमै मस्यौदा बनाउनुहोस्, पेशी र म्यादको चिन्ता HelloWokil लाई छोड्नुहोस्, बहसको अनुसन्धान एउटै फाइलमा राख्नुहोस्, अनि कम्पनीको कागज बोलेरै तयार पार्नुहोस्। अधिवक्ता, ल फर्म र कानुनका विद्यार्थी, सबैका लागि। घण्टौँको काम, अब मिनेटमै।
 
-**CTA**
-घण्टौँको काम, अब मिनेटमै।
-HelloWokil। Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्।
-hellowokil.com
+HelloWokil। आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्। hellowokil.com
 
-*Visuals:* four quick "old way" shots (book stack, clock, diary, red stamp), then a dramatic logo reveal and a rapid montage of one real UI moment per feature, one word per beat.
+*Visuals:* four fast "old way" shots (volumes, dusk clock, diary, red stamp), a dramatic logo reveal, then one real UI moment per feature on each beat.
 
 ---
 
-End card for every video (last 3 s): HelloWokil logo · "नजिर खोज · मस्यौदा · मुद्दा व्यवस्थापन" · "निःशुल्क Demo बुक गर्नुहोस् · hellowokil.com".
+End card for every video (last 3 s): HelloWokil logo · "नजिर खोज · मस्यौदा · मुद्दा व्यवस्थापन" · "आजै Free Trial सुरु गर्नुहोस् · निःशुल्क Demo बुक गर्नुहोस् · hellowokil.com".
