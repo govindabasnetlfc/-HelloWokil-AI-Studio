@@ -64,6 +64,9 @@ async function run(fn) {
         typed = c;
         await h.shot(`${name}-${s}`, { typed: g.slice(0, c).join(""), box: await rect(loc) });
       }
+      // Some boxes drop keyboard input while the page is still settling: fall back to fill().
+      const v = await loc.inputValue().catch(() => null);
+      if (v !== null && v.trim() === "") { await loc.fill(text); await sleep(400); await h.shot(`${name}-filled`, { typed: text, box: await rect(loc), fallback: true }); }
     },
     async click(loc, name, extra = {}) {
       await loc.scrollIntoViewIfNeeded({ timeout: 5000 }).catch(() => {});
@@ -224,6 +227,19 @@ const flows = {
 
   async draft(h) {
     const { page } = h;
+    await h.step("my-drafts", async () => {
+      await h.go("/drafts");
+      await h.shot("my-drafts");
+      h.log.myDrafts = await h.dump();
+      const first = page.locator("main a[href^='/drafts/']").filter({ hasNotText: /तयार पार्नुहोस्|मेरा मस्यौदा/ }).first();
+      if (await first.count()) {
+        await h.click(first, "open-draft"); await h.settle(); await h.shot("draft-done");
+        await page.mouse.wheel(0, 900); await sleep(900); await h.shot("draft-done-2");
+        await page.mouse.wheel(0, 900); await sleep(900); await h.shot("draft-done-3");
+        await page.screenshot({ path: path.join(outDir, "draft-done-full.png"), fullPage: true });
+        h.log.doneText = await page.evaluate(() => (document.querySelector("main") || document.body).innerText.slice(0, 4000));
+      }
+    });
     await h.go("/drafts/create");
     await h.shot("three-ways");
     await h.step("templates", async () => { await h.go("/templates"); await h.shot("templates"); await page.mouse.wheel(0, 600); await sleep(800); await h.shot("templates-scroll"); });
@@ -232,6 +248,7 @@ const flows = {
       await h.shot("copilot");
       const ok = page.getByRole("button", { name: "बुझें" }).first();
       if (await ok.count()) { await ok.click(); await sleep(500); }
+      await h.settle(8000);
       const box = page.locator("main textarea").first();
       await h.type(box, "विपक्षी हरि प्रसाद ढकालले दिएको रु. १५ लाखको चेक बैंकबाट अनादर भयो। काठमाडौं जिल्ला अदालतमा फिरादपत्र चाहियो।", "type", 10);
       await h.click(page.getByRole("button", { name: /पठाउनुहोस्|सुरु गर्नुहोस्|बनाउनुहोस्/ }).first(), "send");
@@ -277,6 +294,39 @@ const flows = {
       await h.click(page.getByRole("button", { name: "पठाउनुहोस्" }).first(), "send");
       h.log.answer = await h.watch("compare", { every: 3000, quiet: 25000, max: 300000 });
       await page.screenshot({ path: path.join(outDir, "compare-full.png"), fullPage: true });
+    });
+  },
+
+  // Pages that were still loading in the first pass.
+  async extras(h) {
+    const { page } = h;
+    const slow = async (p, name, until) => {
+      await h.go(p);
+      if (until) await page.getByText(until, { exact: false }).first().waitFor({ timeout: 60000 }).catch(() => {});
+      await sleep(2500);
+      await h.shot(name);
+    };
+    await h.step("today", () => slow("/", "today", "यो हप्ता"));
+    await h.step("acts", () => slow("/laws", "acts", "मुलुकी संहिता"));
+    await h.step("constitution", () => slow("/laws/constitution", "constitution", "प्रचलित पाठ"));
+    await h.step("research-card", async () => {
+      await slow("/cases/research", "research", "केस ब्रीफ");
+      await h.click(page.getByText("केस ब्रीफ", { exact: false }).first(), "open-research");
+      await h.settle(); await h.shot("research-open");
+      await page.mouse.wheel(0, 700); await sleep(800); await h.shot("research-open-2");
+    });
+    await h.step("new-research", async () => {
+      await h.go("/cases/research");
+      await h.click(page.getByRole("button", { name: "नयाँ अनुसन्धान" }).first(), "new");
+      await h.shot("new-open");
+      h.log.dialog = await h.dump();
+      await page.keyboard.press("Escape");
+    });
+    await h.step("typing", async () => {
+      await h.go("/tools");
+      const q = page.getByPlaceholder("उपकरण खोज्नुहोस्", { exact: false }).first();
+      await h.type(q, "byaj", "tool-search", 4);
+      await sleep(800); await h.shot("tool-search-result");
     });
   },
 
