@@ -64,7 +64,7 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 
 ## Status of each reel (all waiting for the user's review; none published)
 
-See "Current work" in `CLAUDE.md` for the full list. The latest is the Bir pharmacy reel v3: `exports/bir-pharmacy-reel.mp4` (64.5 s, −14.2 LUFS, upload re-encode done). Its notes, sources and caption are in `exports/bir-pharmacy-post.md`.
+See "Current work" in `CLAUDE.md` for the full list. The newest work is the nine HelloWokil launch videos, sorted and numbered in `exports/launch-videos/` with `README.md` (captions, what each shows, what to check). They share `remotion/src/reels/launch/kit.tsx` and the ending `remotion/src/components/BrandEnding.tsx`; render one with `bash scripts/tools/render-launch.sh <CompositionId> <export-name> <coverFrame>` (renders, masters to about -12.5 LUFS, upload re-encode, cover). Before that, the latest is the Bir pharmacy reel v3: `exports/bir-pharmacy-reel.mp4` (64.5 s, −14.2 LUFS, upload re-encode done). Its notes, sources and caption are in `exports/bir-pharmacy-post.md`.
 
 Questions the user has not answered yet (Bir reel):
 

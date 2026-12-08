@@ -1,0 +1,22 @@
+{
+  "key": "a709e0b41185a85f00ad69419a8062d75ec38505badbbeab020438d6676a6408",
+  "audioFile": "audio.mp3",
+  "durationSec": 45.400816,
+  "voice": {
+    "name": "Ananta - authentic Nepali Narrator",
+    "voiceId": "eiNWvXoXBHpg1oOt2CG5",
+    "modelId": "eleven_v4",
+    "languageCode": "ne",
+    "outputFormat": "mp3_44100_128",
+    "seed": 20261208,
+    "settings": {
+      "speed": 1,
+      "stability": 0.4,
+      "style": 0.35
+    }
+  },
+  "characters": 539,
+  "requestId": "0aK1r8abgFuVad0LmzHI",
+  "characterCostHeader": null,
+  "createdAt": "2026-12-08T20:28:49.512Z"
+}

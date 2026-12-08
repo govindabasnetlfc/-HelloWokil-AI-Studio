@@ -32,6 +32,9 @@ import {
 import { LaunchNajirReel, calculateLaunchNajirMetadata } from "./reels/launch-najir/LaunchNajirReel";
 import { LaunchDraftReel, calculateLaunchDraftMetadata } from "./reels/launch-draft/LaunchDraftReel";
 import { launchDefaults } from "./reels/launch/kit";
+import { LaunchTrailerReel, calculateLaunchTrailerMetadata } from "./reels/launch-trailer/LaunchTrailerReel";
+import { LaunchToolsReel, calculateLaunchToolsMetadata } from "./reels/launch-tools/LaunchToolsReel";
+import { LaunchCompanyReel, calculateLaunchCompanyMetadata } from "./reels/launch-company/LaunchCompanyReel";
 import { LaunchLawsReel, calculateLaunchLawsMetadata } from "./reels/launch-laws/LaunchLawsReel";
 import { LaunchResearchReel, calculateLaunchResearchMetadata } from "./reels/launch-research/LaunchResearchReel";
 import { LaunchCasesReel, calculateLaunchCasesMetadata } from "./reels/launch-cases/LaunchCasesReel";
@@ -228,6 +231,36 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         calculateMetadata={calculateLaunchDraftMetadata}
+        defaultProps={launchDefaults}
+      />
+      <Composition
+        id="LaunchTrailerReel"
+        component={LaunchTrailerReel}
+        durationInFrames={1790}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchTrailerMetadata}
+        defaultProps={launchDefaults}
+      />
+      <Composition
+        id="LaunchToolsReel"
+        component={LaunchToolsReel}
+        durationInFrames={1790}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchToolsMetadata}
+        defaultProps={launchDefaults}
+      />
+      <Composition
+        id="LaunchCompanyReel"
+        component={LaunchCompanyReel}
+        durationInFrames={1790}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateLaunchCompanyMetadata}
         defaultProps={launchDefaults}
       />
       <Composition
