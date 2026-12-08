@@ -1,4 +1,6 @@
-# HelloWokil launch reel 1: नजिर खोज (draft v3, for review; not published)
+# HelloWokil launch reel 1: नजिर खोज (draft v4, for review; not published)
+
+v4 (owner's feedback on v3: the logo part didn't match the voice, "helllooo wokil"): the reel now ends with the shared BrandEnding used by every video: the logo sting while the voice says "नजिरदेखि मस्यौदासम्म, एकै ठाउँमा।", "HelloWokil" typing on exactly as the voice says "हेलो वकिल" (soft, confident), then the CTA. The reel's own take is cut in the silence before its old closing line. Length 59.97 s.
 
 v3 (owner's feedback on v2): the voice is now Ananta – authentic Nepali Narrator (eleven_v4, one take, 56.2 s, about 733 credits; the owner chose it and wants it for every video); the tabs deck no longer shows the app's blue sidebar, each card has a glass rim and the deck folds away; the end uses the logo sting (lawyer at his laptop → H and W → "HelloWokil" types on) in 3 s instead of the logo on a white box. Length about 58.7 s.
 
