@@ -1,4 +1,6 @@
-# HelloWokil launch reel 1: नजिर खोज (draft v1, for review; not published)
+# HelloWokil launch reel 1: नजिर खोज (draft v2, for review; not published)
+
+v2 (owner's feedback on v1: the voice sounded thin and not loud; colours must match the logo; the app looked like one TV frame with motion only inside): colours now come from the official logo (navy, red, white; no gold); every screen is its own card with its own entrance and exit (rise, zoom-in, swing, slide, push; zoom-through, whip, drop); key parts of the real screens lift out magnified on glass cards; the mix is mastered warmer and louder (low-mid warmth, presence, gentle compression, about -13 LUFS). The voice take is the same Prince take; a new voice is waiting for the owner's approval of the credits.
 
 - Video: `exports/launch-najir-reel.mp4` (1080×1920, 30 fps, H.264, about 55 s, re-encoded for phone upload). Post it as a Reel, not a feed post.
 - Cover: `exports/launch-najir-cover.png`.
