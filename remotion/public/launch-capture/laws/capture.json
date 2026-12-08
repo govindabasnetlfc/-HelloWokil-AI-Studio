@@ -1,0 +1,113 @@
+{
+ "flow": "laws",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-acts.png",
+   "sec": 17.89,
+   "url": "https://app.hellowokil.com/laws"
+  },
+  {
+   "file": "002-rules.png",
+   "sec": 31.83,
+   "url": "https://app.hellowokil.com/laws?tab=rules"
+  },
+  {
+   "file": "003-rajpatra.png",
+   "sec": 39.05,
+   "url": "https://app.hellowokil.com/rajpatra"
+  },
+  {
+   "file": "004-notices.png",
+   "sec": 45.84,
+   "url": "https://app.hellowokil.com/court-notices"
+  },
+  {
+   "file": "005-constitution.png",
+   "sec": 51.03,
+   "url": "https://app.hellowokil.com/laws/constitution"
+  },
+  {
+   "file": "006-type-1.png",
+   "sec": 54.98,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "typed": "२",
+   "box": {
+    "x": 507,
+    "y": 121,
+    "w": 308,
+    "h": 38
+   }
+  },
+  {
+   "file": "007-type-2.png",
+   "sec": 56.9,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "typed": "२०",
+   "box": {
+    "x": 507,
+    "y": 121,
+    "w": 308,
+    "h": 38
+   }
+  },
+  {
+   "file": "008-suggest.png",
+   "sec": 59.66,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "box": {
+    "x": 507,
+    "y": 121,
+    "w": 308,
+    "h": 38
+   },
+   "hit": {
+    "x": 480,
+    "y": 171,
+    "w": 366,
+    "h": 45
+   }
+  },
+  {
+   "file": "009-article-20.png",
+   "sec": 63.73,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20",
+   "head": {
+    "x": 530,
+    "y": 184,
+    "w": 140,
+    "h": 18
+   }
+  },
+  {
+   "file": "010-pdf-before.png",
+   "sec": 67.35,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20",
+   "click": {
+    "x": 1054,
+    "y": 121,
+    "w": 138,
+    "h": 38
+   }
+  },
+  {
+   "file": "011-pdf.png",
+   "sec": 72.13,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-17"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh"
+ ]
+}

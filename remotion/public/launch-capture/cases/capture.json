@@ -1,0 +1,96 @@
+{
+ "flow": "cases",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-today.png",
+   "sec": 16.23,
+   "url": "https://app.hellowokil.com/"
+  },
+  {
+   "file": "002-calendar.png",
+   "sec": 31.51,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "003-next-before.png",
+   "sec": 39.9,
+   "url": "https://app.hellowokil.com/cases/calendar",
+   "click": null
+  },
+  {
+   "file": "004-error-next-month.png",
+   "sec": 51.62,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "005-sync-before.png",
+   "sec": 53.59,
+   "url": "https://app.hellowokil.com/cases/calendar",
+   "click": {
+    "x": 1226,
+    "y": 262,
+    "w": 155,
+    "h": 40
+   }
+  },
+  {
+   "file": "006-sync-open.png",
+   "sec": 57.38,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "007-cases.png",
+   "sec": 64.16,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "008-open-case-before.png",
+   "sec": 67.55,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 702,
+    "y": 439,
+    "w": 150,
+    "h": 33
+   }
+  },
+  {
+   "file": "009-case-detail.png",
+   "sec": 73.67,
+   "url": "https://app.hellowokil.com/cases/6e2c4852-d0ef-476b-a039-df3c9b5f3c29"
+  },
+  {
+   "file": "010-case-detail-2.png",
+   "sec": 76.07,
+   "url": "https://app.hellowokil.com/cases/6e2c4852-d0ef-476b-a039-df3c9b5f3c29"
+  },
+  {
+   "file": "011-clients.png",
+   "sec": 82.63,
+   "url": "https://app.hellowokil.com/clients"
+  },
+  {
+   "file": "012-documents.png",
+   "sec": 89.2,
+   "url": "https://app.hellowokil.com/cases/documents"
+  }
+ ],
+ "errors": [
+  "next-month: locator.click: Timeout 10000ms exceeded."
+ ],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "404 /api/v1/cases/6e2c4852-d0ef-476b-a039-df3c9b5f3c29/court-detail",
+  "404 /api/v1/cases/6e2c4852-d0ef-476b-a039-df3c9b5f3c29/court-detail",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ]
+}

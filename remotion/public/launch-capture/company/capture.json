@@ -1,0 +1,260 @@
+{
+ "flow": "company",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-step1.png",
+   "sec": 44.27,
+   "url": "https://app.hellowokil.com/company"
+  },
+  {
+   "file": "002-type-1.png",
+   "sec": 47.9,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि,",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "003-type-2.png",
+   "sec": 49.3,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर म",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "004-type-3.png",
+   "sec": 50.87,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका ",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "005-type-4.png",
+   "sec": 52.74,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्ट",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "006-type-5.png",
+   "sec": 54.32,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने ",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "007-type-6.png",
+   "sec": 56.3,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधि",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "008-type-7.png",
+   "sec": 58.07,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ ",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "009-type-8.png",
+   "sec": 59.7,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी ",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "010-type-9.png",
+   "sec": 61.69,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी पूँजी ५ लाख,",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "011-type-10.png",
+   "sec": 63.17,
+   "url": "https://app.hellowokil.com/company",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी पूँजी ५ लाख, ३ सञ्चालक।",
+   "box": {
+    "x": 379,
+    "y": 385,
+    "w": 611,
+    "h": 134
+   }
+  },
+  {
+   "file": "012-fill-before.png",
+   "sec": 64.11,
+   "url": "https://app.hellowokil.com/company",
+   "click": {
+    "x": 379,
+    "y": 588,
+    "w": 181,
+    "h": 38
+   }
+  },
+  {
+   "file": "013-filling-1.png",
+   "sec": 68.17,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1508
+  },
+  {
+   "file": "014-filling-2.png",
+   "sec": 71.22,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1508
+  },
+  {
+   "file": "015-filling-3.png",
+   "sec": 74.33,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1508
+  },
+  {
+   "file": "016-filling-4.png",
+   "sec": 77.44,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1508
+  },
+  {
+   "file": "017-filling-5.png",
+   "sec": 79.82,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "018-filling-6.png",
+   "sec": 82.33,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "019-filling-7.png",
+   "sec": 84.84,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "020-filling-8.png",
+   "sec": 87.49,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "021-filling-9.png",
+   "sec": 89.66,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "022-filling-10.png",
+   "sec": 91.87,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "023-filling-11.png",
+   "sec": 94.08,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "024-filling-12.png",
+   "sec": 96.37,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "025-filling-13.png",
+   "sec": 98.55,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "026-filling-14.png",
+   "sec": 100.75,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "027-filling-15.png",
+   "sec": 103.12,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "028-filling-16.png",
+   "sec": 105.3,
+   "url": "https://app.hellowokil.com/company",
+   "chars": 1792
+  },
+  {
+   "file": "029-filled-2.png",
+   "sec": 106.42,
+   "url": "https://app.hellowokil.com/company"
+  },
+  {
+   "file": "030-filled-3.png",
+   "sec": 107.37,
+   "url": "https://app.hellowokil.com/company"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ]
+}

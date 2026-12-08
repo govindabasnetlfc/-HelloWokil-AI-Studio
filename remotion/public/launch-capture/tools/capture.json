@@ -1,0 +1,99 @@
+{
+ "flow": "tools",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-grid.png",
+   "sec": 18.17,
+   "url": "https://app.hellowokil.com/tools"
+  },
+  {
+   "file": "002-court-fee.png",
+   "sec": 31.24,
+   "url": "https://app.hellowokil.com/tools/court-fee"
+  },
+  {
+   "file": "003-fee-1.png",
+   "sec": 34.22,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=50",
+   "typed": "50",
+   "box": {
+    "x": 406,
+    "y": 602,
+    "w": 440,
+    "h": 56
+   }
+  },
+  {
+   "file": "004-fee-2.png",
+   "sec": 35.52,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=5000",
+   "typed": "5000",
+   "box": {
+    "x": 406,
+    "y": 602,
+    "w": 440,
+    "h": 56
+   }
+  },
+  {
+   "file": "005-fee-3.png",
+   "sec": 36.82,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=500000",
+   "typed": "500000",
+   "box": {
+    "x": 406,
+    "y": 602,
+    "w": 440,
+    "h": 56
+   }
+  },
+  {
+   "file": "006-fee-result.png",
+   "sec": 38.1,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=500000"
+  },
+  {
+   "file": "007-interest.png",
+   "sec": 44.42,
+   "url": "https://app.hellowokil.com/tools/interest"
+  },
+  {
+   "file": "008-land-area.png",
+   "sec": 51.4,
+   "url": "https://app.hellowokil.com/tools/land-area"
+  },
+  {
+   "file": "009-deadlines.png",
+   "sec": 58.46,
+   "url": "https://app.hellowokil.com/tools/deadlines"
+  },
+  {
+   "file": "010-date.png",
+   "sec": 68.59,
+   "url": "https://app.hellowokil.com/tools/date"
+  },
+  {
+   "file": "011-checklist.png",
+   "sec": 76.95,
+   "url": "https://app.hellowokil.com/tools/checklist"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat"
+ ],
+ "links": [
+  "/tools/court-fee",
+  "/tools/interest",
+  "/tools/land-area",
+  "/tools/deadlines",
+  "/tools/date",
+  "/tools/checklist"
+ ]
+}

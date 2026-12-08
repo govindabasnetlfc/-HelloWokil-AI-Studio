@@ -1,0 +1,115 @@
+{
+ "flow": "extras",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-today.png",
+   "sec": 31.58,
+   "url": "https://app.hellowokil.com/"
+  },
+  {
+   "file": "002-acts.png",
+   "sec": 43,
+   "url": "https://app.hellowokil.com/laws"
+  },
+  {
+   "file": "003-constitution.png",
+   "sec": 53.52,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1"
+  },
+  {
+   "file": "004-research.png",
+   "sec": 61.98,
+   "url": "https://app.hellowokil.com/cases/research"
+  },
+  {
+   "file": "005-open-research-before.png",
+   "sec": 62.19,
+   "url": "https://app.hellowokil.com/cases/research",
+   "click": {
+    "x": 378,
+    "y": 371,
+    "w": 279,
+    "h": 28
+   }
+  },
+  {
+   "file": "006-research-open.png",
+   "sec": 65.25,
+   "url": "https://app.hellowokil.com/cases/research/231ddd6b-13dd-4f32-8f15-bdee398283de"
+  },
+  {
+   "file": "007-research-open-2.png",
+   "sec": 66.33,
+   "url": "https://app.hellowokil.com/cases/research/231ddd6b-13dd-4f32-8f15-bdee398283de"
+  },
+  {
+   "file": "008-new-before.png",
+   "sec": 71.92,
+   "url": "https://app.hellowokil.com/cases/research",
+   "click": {
+    "x": 1213,
+    "y": 153,
+    "w": 142,
+    "h": 42
+   }
+  },
+  {
+   "file": "009-new-open.png",
+   "sec": 73.13,
+   "url": "https://app.hellowokil.com/cases/research"
+  },
+  {
+   "file": "010-error-typing.png",
+   "sec": 73.45,
+   "url": "https://app.hellowokil.com/cases/research"
+  }
+ ],
+ "errors": [
+  "typing: page.goto: net::ERR_ABORTED at https://app.hellowokil.com/tools"
+ ],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh"
+ ],
+ "dialog": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "अनुसन्धान खोज्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "जस्तै: राम बहादुर · जग्गा बैना"
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "पात्रो",
+   "मुद्दाहरू",
+   "सेवाग्राही",
+   "कागजात",
+   "अनुसन्धान",
+   "अनुसन्धान गर्नुहोस्",
+   "नयाँ अनुसन्धान",
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "केस ब्रीफ — २२ मंसिर २०८३ मुद्दासँग जोडि",
+   "बन्द गर्नुहोस्",
+   "बोलेर लेख्नुहोस्",
+   "रद्द गर्नुहोस्",
+   "अनुसन्धान बनाउनुहोस्"
+  ],
+  "dialogs": []
+ }
+}

@@ -1,0 +1,472 @@
+{
+ "flow": "najir",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-list.png",
+   "sec": 42.46,
+   "url": "https://app.hellowokil.com/najir"
+  },
+  {
+   "file": "002-type-1.png",
+   "sec": 43.3,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "ja",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   }
+  },
+  {
+   "file": "003-type-2.png",
+   "sec": 43.71,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagg",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   }
+  },
+  {
+   "file": "004-type-3.png",
+   "sec": 44.24,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga ",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   }
+  },
+  {
+   "file": "005-type-4.png",
+   "sec": 44.84,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga kh",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   }
+  },
+  {
+   "file": "006-type-5.png",
+   "sec": 45.41,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga khic",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   }
+  },
+  {
+   "file": "007-type-6.png",
+   "sec": 45.96,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga khicho",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   }
+  },
+  {
+   "file": "008-type-7.png",
+   "sec": 46.44,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga khichola",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   }
+  },
+  {
+   "file": "009-results.png",
+   "sec": 50.11,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1",
+   "box": {
+    "x": 329,
+    "y": 131,
+    "w": 808,
+    "h": 44
+   },
+   "count": null
+  },
+  {
+   "file": "010-results-scroll.png",
+   "sec": 51.65,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1"
+  },
+  {
+   "file": "011-compare-1-before.png",
+   "sec": 53.52,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1",
+   "click": {
+    "x": 309,
+    "y": 325,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "file": "012-compare-2-before.png",
+   "sec": 54.8,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1",
+   "click": {
+    "x": 309,
+    "y": 810,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "file": "013-compare-bar.png",
+   "sec": 56.19,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1"
+  },
+  {
+   "file": "014-compare-go-before.png",
+   "sec": 56.46,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1",
+   "click": {
+    "x": 414,
+    "y": 839,
+    "w": 217,
+    "h": 40
+   }
+  },
+  {
+   "file": "015-compare-1.png",
+   "sec": 67.66,
+   "url": "https://app.hellowokil.com/assistant",
+   "chars": 788
+  },
+  {
+   "file": "016-compare-2.png",
+   "sec": 70.43,
+   "url": "https://app.hellowokil.com/assistant",
+   "chars": 788
+  },
+  {
+   "file": "017-compare-3.png",
+   "sec": 73.18,
+   "url": "https://app.hellowokil.com/assistant",
+   "chars": 788
+  },
+  {
+   "file": "018-compare-4.png",
+   "sec": 75.93,
+   "url": "https://app.hellowokil.com/assistant",
+   "chars": 788
+  },
+  {
+   "file": "019-filter-before.png",
+   "sec": 83.28,
+   "url": "https://app.hellowokil.com/najir",
+   "click": {
+    "x": 834,
+    "y": 220,
+    "w": 77,
+    "h": 34
+   }
+  },
+  {
+   "file": "020-filter-open.png",
+   "sec": 84.57,
+   "url": "https://app.hellowokil.com/najir"
+  },
+  {
+   "file": "021-read-before.png",
+   "sec": 84.94,
+   "url": "https://app.hellowokil.com/najir",
+   "click": {
+    "x": 299,
+    "y": 456,
+    "w": 88,
+    "h": 32
+   }
+  },
+  {
+   "file": "022-reader-top.png",
+   "sec": 87.58,
+   "url": "https://app.hellowokil.com/najir/189c4d6b-2c3f-4116-bfa8-d65c2eee6bed"
+  },
+  {
+   "file": "023-reader-प्रश्न_र_ठहर.png",
+   "sec": 88.56,
+   "url": "https://app.hellowokil.com/najir/189c4d6b-2c3f-4116-bfa8-d65c2eee6bed",
+   "label": {
+    "x": 502,
+    "y": 357,
+    "w": 75,
+    "h": 47
+   }
+  },
+  {
+   "file": "024-reader-सिद्धान्त_र_कानून.png",
+   "sec": 89.55,
+   "url": "https://app.hellowokil.com/najir/189c4d6b-2c3f-4116-bfa8-d65c2eee6bed",
+   "label": {
+    "x": 637,
+    "y": 357,
+    "w": 108,
+    "h": 47
+   }
+  },
+  {
+   "file": "025-reader-आफ्नो_मुद्दासँग_मिलाउने_मुख्य_तथ्य.png",
+   "sec": 90.49,
+   "url": "https://app.hellowokil.com/najir/189c4d6b-2c3f-4116-bfa8-d65c2eee6bed",
+   "label": {
+    "x": 467,
+    "y": 743,
+    "w": 558,
+    "h": 23
+   }
+  },
+  {
+   "file": "026-reader-ठहर__आदेश.png",
+   "sec": 91.44,
+   "url": "https://app.hellowokil.com/najir/189c4d6b-2c3f-4116-bfa8-d65c2eee6bed",
+   "label": {
+    "x": 109,
+    "y": 303,
+    "w": 70,
+    "h": 22
+   }
+  },
+  {
+   "file": "027-ratna.png",
+   "sec": 97.04,
+   "url": "https://app.hellowokil.com/najir?tab=landmark"
+  },
+  {
+   "file": "028-bulletin.png",
+   "sec": 103.1,
+   "url": "https://app.hellowokil.com/bulletins"
+  },
+  {
+   "file": "029-foreign.png",
+   "sec": 108.58,
+   "url": "https://app.hellowokil.com/foreign-najir"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ],
+ "compare": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "विषय, कानूनी सिद्धान्त, पक्षको नाम, निर्णय नं. वा मुद्दा नं. …"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "छनोटबाट हटाउनुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "छनोटबाट हटाउनुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": "तुलनाका लागि छान्नुहोस्"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "सर्वोच्च नजिर",
+   "नजिर रत्न",
+   "बुलेटिन",
+   "अन्तर्राष्ट्रिय",
+   "खोज खाली गर्नुहोस्",
+   "ने",
+   "EN",
+   "बोलेर खोज्नुहोस्",
+   "खोज्नुहोस्",
+   "फैसला वर्ष",
+   "इजलास",
+   "मुद्दाको किसिम",
+   "हेडनोटमा मात्र",
+   "नजिर रत्न मात्र",
+   "फिल्टर",
+   "अनुसन्धान",
+   "सबैभन्दा मिल्दो पहिले",
+   "पूर्वावलोकन",
+   "डाटाबेस कभरेज र ताजापन",
+   "जग्गा खिचोला",
+   "हेडनोट",
+   "पढ्नुहोस्",
+   "थप काम",
+   "लुटपीट",
+   "नापी दर्ता बदर खिचोला",
+   "मिलापत्र बदर",
+   "१ - जग्गा खिचोला मेटाई चलन चलाई पाउँ",
+   "जग्गा खिचोला मेटाई चलन चलाई पाउँ",
+   "जग्गा खिचोला चलन, घर भत्काई चलन",
+   "घर जग्गा खिचोला",
+   "जग्गा खिचोला चलन, हक कायम दर्ता वदर दर्त",
+   "खिचोला मेटाई पाउँ समेत",
+   "जग्गा हक कायम खिचोला मेटाई दूषित कित्ताक",
+   "जग्गा खिचोला चलन",
+   "अघिल्लो",
+   "१",
+   "२",
+   "४२",
+   "अर्को",
+   "✦ नीति AI मा तुलना गर्नुहोस्",
+   "छनोट हटाउनुहोस्",
+   "पूरा फैसला खोल्नुहोस्",
+   "उद्धरण कपी",
+   "राख्नुहोस्",
+   "काम लागेन",
+   "तथ्य १०",
+   "तल्लो अदालत र आदेश ५",
+   "कानूनी प्रश्न १",
+   "निवेदक / पुनरावेदक बहस २",
+   "विपक्षी / प्रत्यर्थी बहस २",
+   "कानूनको विश्लेषण ३",
+   "अदालतको तर्क ३",
+   "ठहर १",
+   "यसले टेकेका नजिर पहिलेका फैसला",
+   "यसलाई उद्धृत गर्ने फैसला पछिका फैसलामा य",
+   "यस्तै विषयका नजिर यही मुद्दाको किसिममा"
+  ],
+  "dialogs": []
+ }
+}
