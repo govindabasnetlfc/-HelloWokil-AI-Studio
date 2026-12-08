@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
   type CalculateMetadataFunction,
 } from "remotion";
-import { colors, easeInOut, easeOut, fonts, glass, heroGradient, useBrandFonts } from "../../brand";
+import { colors, easeInOut, easeOut, fonts, glass, useBrandFonts } from "../../brand";
 import { LogoBadge } from "../../components/LogoBadge";
 import { SfxTrack, type SfxCue } from "../../components/SfxTrack";
 import { loadNarrationTiming, type Cue, type NarrationSpec, type ResolvedTiming } from "../narration-timing";
@@ -28,6 +28,10 @@ const FPS = 30;
 const END_HOLD = 100;
 const W = 1080;
 
+// Colours of the official logo: deep navy, bright red, white.
+const RED = "#E3101E";
+const NAVY = "#0A1A3F";
+const FOIL = "#e8dfc6";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ramp = (f: number, a: number, b: number, ease = easeOut) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: ease });
@@ -56,12 +60,12 @@ const DISPLAY: Record<string, string[]> = {
   cmp: ["दुई", "नजिर", "दाँज्नुपर्यो", "भने", "दुवैमा", "टिक", "लगाएर", "नीति", "AI मा", "तुलना", "गर्नुहोस्,"],
 };
 // Key words drawn in a pill (indices into the words); "red" pills for the old way's pain.
-const PILLS: Record<string, { idx: number[]; tone?: "brass" | "red" }> = {
+const PILLS: Record<string, { idx: number[]; tone?: "main" | "pain" }> = {
   q: { idx: [1] },
   shelf: { idx: [1] },
   index: { idx: [0] },
-  miss: { idx: [0], tone: "red" },
-  hours: { idx: [0], tone: "red" },
+  miss: { idx: [0], tone: "pain" },
+  hours: { idx: [0], tone: "pain" },
   hw: { idx: [3, 4] },
   roman: { idx: [0, 1] },
   conv: { idx: [1] },
@@ -144,7 +148,7 @@ const Phrase: React.FC<{
         if (!g.pill) return wordEl(g.idx[0], false);
         const at = words[g.idx[0]].start;
         const pp = spring({ frame: f - at, fps: FPS, config: { damping: 14, stiffness: 160 } });
-        const red = pill.tone === "red";
+        const pain = pill.tone === "pain";
         return (
           <span
             key={`g${gi}`}
@@ -153,11 +157,11 @@ const Phrase: React.FC<{
               margin: "0.06em 0.1em",
               padding: "0.02em 0.22em 0.08em",
               borderRadius: size * 0.26,
-              backgroundColor: red ? colors.seal : colors.brass,
-              color: red ? "#fff" : colors.ink950,
+              backgroundColor: pain ? "#ffffff" : RED,
+              color: pain ? RED : "#ffffff",
               transform: `scale(${0.6 + 0.4 * Math.min(1, pp)})`,
               opacity: Math.min(1, pp * 1.4),
-              boxShadow: red ? "0 10px 30px -8px rgba(179,38,62,.7)" : "0 10px 34px -8px rgba(217,183,121,.75)",
+              boxShadow: pain ? "0 10px 34px -8px rgba(255,255,255,.45)" : "0 12px 36px -8px rgba(227,16,30,.75)",
             }}
           >
             {g.idx.map((i) => wordEl(i, true))}
@@ -170,7 +174,7 @@ const Phrase: React.FC<{
 
 // ---------- backgrounds ----------
 const Backdrop: React.FC<{ f: number }> = ({ f }) => (
-  <AbsoluteFill style={{ background: heroGradient }}>
+  <AbsoluteFill style={{ background: "linear-gradient(165deg, #0d2152 0%, #071533 52%, #030a1d 100%)" }}>
     <div
       style={{
         position: "absolute",
@@ -179,7 +183,7 @@ const Backdrop: React.FC<{ f: number }> = ({ f }) => (
         left: -300 + Math.sin(f / 70) * 80,
         top: 900 + Math.cos(f / 90) * 90,
         borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(217,183,121,.16) 0%, rgba(217,183,121,0) 62%)",
+        background: "radial-gradient(circle, rgba(227,16,30,.16) 0%, rgba(227,16,30,0) 62%)",
       }}
     />
     <div
@@ -213,9 +217,9 @@ const Spine: React.FC<{ color: string; year: string; w: number; h: number }> = (
     }}
   >
     {[34, 46, h - 52, h - 40].map((y) => (
-      <div key={y} style={{ position: "absolute", left: 6, right: 6, top: y, height: 3, backgroundColor: colors.brass, opacity: 0.85 }} />
+      <div key={y} style={{ position: "absolute", left: 6, right: 6, top: y, height: 3, backgroundColor: FOIL, opacity: 0.85 }} />
     ))}
-    <div style={{ position: "absolute", top: 58, width: "100%", textAlign: "center", color: colors.brass, fontFamily: fonts.serif, fontWeight: 700, fontSize: 15 }}>
+    <div style={{ position: "absolute", top: 58, width: "100%", textAlign: "center", color: FOIL, fontFamily: fonts.serif, fontWeight: 700, fontSize: 15 }}>
       ने.का.प.
     </div>
     <div
@@ -457,15 +461,15 @@ const Pile: React.FC<{ f: number; C: Cues }> = ({ f, C }) => {
               alignItems: "center",
               justifyContent: "center",
               gap: 26,
-              color: colors.brass,
+              color: FOIL,
               fontFamily: fonts.serif,
               fontWeight: 700,
               fontSize: 26,
             }}
           >
-            <span style={{ width: 70, height: 3, backgroundColor: colors.brass, opacity: 0.8 }} />
+            <span style={{ width: 70, height: 3, backgroundColor: FOIL, opacity: 0.8 }} />
             ने.का.प. {YEARS[(i * 4 + 2) % YEARS.length]}
-            <span style={{ width: 70, height: 3, backgroundColor: colors.brass, opacity: 0.8 }} />
+            <span style={{ width: 70, height: 3, backgroundColor: FOIL, opacity: 0.8 }} />
           </div>
         );
       })}
@@ -500,9 +504,9 @@ const Clock: React.FC<{ f: number; C: Cues }> = ({ f, C }) => {
           style={{ position: "absolute", left: 186, top: 18, width: 8, height: i % 3 === 0 ? 34 : 20, borderRadius: 4, backgroundColor: colors.onInk2, transformOrigin: "4px 172px", transform: `rotate(${i * 30}deg)` }}
         />
       ))}
-      <div style={{ position: "absolute", left: 184, top: 70, width: 12, height: 122, borderRadius: 6, backgroundColor: colors.brass, transformOrigin: "6px 120px", transform: `rotate(${t * 28}deg)` }} />
+      <div style={{ position: "absolute", left: 184, top: 70, width: 12, height: 122, borderRadius: 6, backgroundColor: RED, transformOrigin: "6px 120px", transform: `rotate(${t * 28}deg)` }} />
       <div style={{ position: "absolute", left: 185, top: 110, width: 10, height: 82, borderRadius: 5, backgroundColor: colors.onInk, transformOrigin: "5px 80px", transform: `rotate(${60 + t * 3}deg)` }} />
-      <div style={{ position: "absolute", left: 176, top: 176, width: 28, height: 28, borderRadius: "50%", backgroundColor: colors.brass }} />
+      <div style={{ position: "absolute", left: 176, top: 176, width: 28, height: 28, borderRadius: "50%", backgroundColor: RED }} />
     </div>
   );
 };
@@ -520,8 +524,8 @@ const GlowRing: React.FC<{ f: number; at: number; y?: number }> = ({ f, at, y = 
           width: 400,
           height: 400,
           borderRadius: "50%",
-          border: `${18 * (1 - t) + 2}px solid rgba(217,183,121,${0.9 * (1 - t)})`,
-          boxShadow: `0 0 120px 40px rgba(217,183,121,${0.5 * (1 - t)}), inset 0 0 80px rgba(217,183,121,${0.4 * (1 - t)})`,
+          border: `${18 * (1 - t) + 2}px solid rgba(255,255,255,${0.9 * (1 - t)})`,
+          boxShadow: `0 0 120px 40px rgba(227,16,30,${0.55 * (1 - t)}), inset 0 0 80px rgba(255,255,255,${0.4 * (1 - t)})`,
           transform: `scale(${0.2 + t * 4.2})`,
         }}
       />
@@ -567,16 +571,18 @@ const LogoReveal: React.FC<{ f: number; from: number; to: number; y: number; wid
   );
 };
 
-// ---------- the real app on a floating screen ----------
+// ---------- the real app: one card per screen, each with its own entrance and exit ----------
 type Rect = { x: number; y: number; w: number; h: number };
 type CamKey = { f: number; cx: number; cy: number; vw: number };
 type Shot = { f: number; src: string; fade?: number };
 type Mark = { from: number; to: number; r: Rect; kind?: "marker" | "ring" | "pulse" };
 type CursorKey = { f: number; x: number; y: number };
+type Enter = "rise" | "zoomIn" | "swing" | "slideRight" | "push";
+type Exit = "zoomThrough" | "whip" | "drop" | "back" | "none";
 
-const SCREEN = { x: 30, y: 560, w: 1020, h: 1080 };
 const VIEW_W = 1440;
 const VIEW_H = 900;
+const CARD = { x: 40, y: 560, w: 1000, h: 860 };
 
 const camAt = (f: number, keys: CamKey[]) => {
   if (f <= keys[0].f) return keys[0];
@@ -591,27 +597,142 @@ const camAt = (f: number, keys: CamKey[]) => {
   return keys[keys.length - 1];
 };
 
-const Screen: React.FC<{
+// Places a 1440x900 capture so that the camera (centre and visible width, in page px) fills the box.
+const view = (c: CamKey, boxW: number, boxH: number) => {
+  const s = boxW / c.vw;
+  const vh = boxH / s;
+  const cx = c.vw >= VIEW_W ? VIEW_W / 2 : Math.min(Math.max(c.cx, c.vw / 2), VIEW_W - c.vw / 2);
+  const cy = vh >= VIEW_H ? VIEW_H / 2 : Math.min(Math.max(c.cy, vh / 2), VIEW_H - vh / 2);
+  return { s, left: boxW / 2 - cx * s, top: boxH / 2 - cy * s };
+};
+
+const MarkEl: React.FC<{ f: number; m: Mark; s: number }> = ({ f, m, s }) => {
+  if (f < m.from || f > m.to + 8) return null;
+  const p = ramp(f, m.from, m.from + 9, easeOut);
+  const o = 1 - ramp(f, m.to, m.to + 8);
+  const pad = 6;
+  const base: React.CSSProperties = {
+    position: "absolute",
+    left: (m.r.x - pad) * s,
+    top: (m.r.y - pad) * s,
+    width: (m.r.w + pad * 2) * s,
+    height: (m.r.h + pad * 2) * s,
+    borderRadius: 10 * s,
+    opacity: o,
+  };
+  const kind = m.kind ?? "marker";
+  if (kind === "marker")
+    return (
+      <div style={{ ...base, overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, width: `${p * 100}%`, backgroundColor: "rgba(227,16,30,.13)" }} />
+        <div style={{ position: "absolute", inset: 0, border: `${2.5 * s}px solid rgba(227,16,30,${p})`, borderRadius: 10 * s, boxShadow: `0 0 ${18 * s}px rgba(227,16,30,${0.35 * p})` }} />
+      </div>
+    );
+  if (kind === "pulse") {
+    const k = ((f - m.from) % 24) / 24;
+    return <div style={{ ...base, borderRadius: "50%", border: `${3 * s}px solid rgba(227,16,30,${(1 - k) * o})`, transform: `scale(${1 + k * 1.2})` }} />;
+  }
+  return <div style={{ ...base, border: `${3 * s}px solid rgba(227,16,30,${p})`, boxShadow: `0 0 ${26 * s}px rgba(227,16,30,${0.55 * p})` }} />;
+};
+
+const Pointer: React.FC<{ f: number; cursor: CursorKey[]; clicks: number[]; s: number }> = ({ f, cursor, clicks, s }) => {
+  if (!cursor.length || f < cursor[0].f) return null;
+  let pos = cursor[cursor.length - 1];
+  for (let i = 0; i < cursor.length - 1; i++) {
+    const a = cursor[i];
+    const b = cursor[i + 1];
+    if (f <= b.f) {
+      const t = easeInOut(Math.min(1, Math.max(0, (f - a.f) / Math.max(1, b.f - a.f))));
+      pos = { f, x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) };
+      break;
+    }
+  }
+  const pressed = clicks.some((k) => f >= k && f < k + 5);
+  return (
+    <div style={{ position: "absolute", left: pos.x * s, top: pos.y * s, width: 0, height: 0 }}>
+      {clicks.map((k) =>
+        f >= k && f < k + 16 ? (
+          <div
+            key={k}
+            style={{
+              position: "absolute",
+              left: -40 * s,
+              top: -40 * s,
+              width: 80 * s,
+              height: 80 * s,
+              borderRadius: "50%",
+              border: `${3 * s}px solid rgba(227,16,30,${1 - (f - k) / 16})`,
+              transform: `scale(${0.3 + ((f - k) / 16) * 1.2})`,
+            }}
+          />
+        ) : null,
+      )}
+      <svg width={26 * s} height={38 * s} viewBox="0 0 26 38" style={{ position: "absolute", left: -3 * s, top: -2 * s, transform: `scale(${pressed ? 0.86 : 1})`, filter: "drop-shadow(0 3px 5px rgba(0,0,0,.45))" }}>
+        <path d="M2 2 L2 31 L9.5 24 L14.5 35.5 L19 33.5 L14 22.5 L24 22.5 Z" fill="#111" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+};
+
+// One real screen as a floating card. It arrives with its own move, the camera drifts inside it,
+// and it leaves with its own move, so each screen is a shot of its own.
+const ShotCard: React.FC<{
   f: number;
   from: number;
   to: number;
-  cams: CamKey[];
   shots: Shot[];
-  marks: Mark[];
-  cursor: CursorKey[];
-  clicks: number[];
-}> = ({ f, from, to, cams, shots, marks, cursor, clicks }) => {
-  if (f < from - 2 || f > to + 14) return null;
-  const enter = spring({ frame: f - from, fps: FPS, config: { damping: 18, stiffness: 90 } });
-  const out = ramp(f, to - 2, to + 12, easeInOut);
+  cams: CamKey[];
+  enter: Enter;
+  exit: Exit;
+  marks?: Mark[];
+  cursor?: CursorKey[];
+  clicks?: number[];
+  box?: Rect;
+  z?: number;
+}> = ({ f, from, to, shots, cams, enter, exit, marks = [], cursor = [], clicks = [], box = CARD, z = 1 }) => {
+  if (f < from - 1 || f > to + 16) return null;
+  const e = spring({ frame: f - from, fps: FPS, config: { damping: 17, stiffness: 120, mass: 0.9 } });
+  const ec = Math.min(1, e);
+  const x = ramp(f, to - 4, to + 12, easeInOut);
+  let tf = "";
+  let blur = 0;
+  let op = Math.min(1, e * 1.6);
+  if (enter === "rise") {
+    tf += `translateY(${(1 - e) * 700}px) rotateX(${(1 - ec) * 28}deg) `;
+    blur += (1 - ec) * 14;
+  } else if (enter === "zoomIn") {
+    tf += `scale(${0.72 + 0.28 * e}) `;
+    blur += (1 - ec) * 24;
+  } else if (enter === "swing") {
+    tf += `translateX(${(1 - e) * 900}px) rotateY(${(1 - ec) * -38}deg) `;
+    blur += (1 - ec) * 12;
+  } else if (enter === "slideRight") {
+    tf += `translateX(${(1 - e) * 1100}px) rotate(${(1 - ec) * 6}deg) `;
+    blur += (1 - ec) * 16;
+  } else if (enter === "push") {
+    tf += `translateY(${(1 - e) * 1300}px) scale(${0.94 + 0.06 * ec}) `;
+  }
+  if (exit === "zoomThrough") {
+    tf += `scale(${1 + x * 0.45}) `;
+    blur += x * 18;
+    op *= 1 - Math.min(1, x * 1.6);
+  } else if (exit === "whip") {
+    tf += `translateX(${-x * 1300}px) skewX(${x * 8}deg) `;
+    blur += x * 22;
+    op *= 1 - x * 0.6;
+  } else if (exit === "drop") {
+    tf += `translateY(${x * 420}px) scale(${1 - x * 0.25}) rotateX(${-x * 22}deg) `;
+    blur += x * 14;
+    op *= 1 - x;
+  } else if (exit === "back") {
+    tf += `scale(${1 - x * 0.12}) translateY(${-x * 60}px) `;
+    blur += x * 8;
+    op *= 1 - x * 0.85;
+  }
+  // a slow drift keeps every card alive
+  tf += `rotateY(${Math.sin((f - from) / 60) * 2}deg) rotateX(${Math.cos((f - from) / 75) * 1.2}deg)`;
   const c = camAt(f, cams);
-  const s = SCREEN.w / c.vw;
-  const vh = SCREEN.h / s;
-  const cx = c.vw >= VIEW_W ? VIEW_W / 2 : Math.min(Math.max(c.cx, c.vw / 2), VIEW_W - c.vw / 2);
-  const cy = vh >= VIEW_H ? VIEW_H / 2 : Math.min(Math.max(c.cy, vh / 2), VIEW_H - vh / 2);
-  const left = SCREEN.w / 2 - cx * s;
-  const top = SCREEN.h / 2 - cy * s;
-  // which captured frame, with a short crossfade
+  const v = view(c, box.w, box.h);
   let cur = 0;
   shots.forEach((sh, i) => {
     if (f >= sh.f) cur = i;
@@ -619,113 +740,100 @@ const Screen: React.FC<{
   const prev = cur > 0 ? cur - 1 : -1;
   const fade = shots[cur].fade ?? 0;
   const curAlpha = fade ? ramp(f, shots[cur].f, shots[cur].f + fade, easeInOut) : 1;
-  // cursor
-  let cpos: CursorKey | null = null;
-  if (cursor.length && f >= cursor[0].f) {
-    cpos = cursor[cursor.length - 1];
-    for (let i = 0; i < cursor.length - 1; i++) {
-      const a = cursor[i];
-      const b = cursor[i + 1];
-      if (f <= b.f) {
-        const t = easeInOut(Math.min(1, Math.max(0, (f - a.f) / Math.max(1, b.f - a.f))));
-        cpos = { f, x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) };
-        break;
-      }
-    }
-  }
-  const pressed = clicks.some((k) => f >= k && f < k + 5);
+  return (
+    <div style={{ position: "absolute", left: box.x, top: box.y, width: box.w, height: box.h, perspective: 2200, zIndex: z }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: 34,
+          overflow: "hidden",
+          backgroundColor: "#fff",
+          transform: tf,
+          filter: blur > 0.2 ? `blur(${blur}px)` : undefined,
+          opacity: op,
+          boxShadow: "0 50px 110px -30px rgba(0,0,0,.85), 0 0 0 1.5px rgba(255,255,255,.55), 0 0 60px -10px rgba(227,16,30,.25)",
+        }}
+      >
+        <div style={{ position: "absolute", left: v.left, top: v.top, width: VIEW_W * v.s, height: VIEW_H * v.s }}>
+          {prev >= 0 && curAlpha < 1 ? <Img src={shots[prev].src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} /> : null}
+          <Img src={shots[cur].src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: curAlpha }} />
+          {marks.map((m, i) => (
+            <MarkEl key={i} f={f} m={m} s={v.s} />
+          ))}
+          <Pointer f={f} cursor={cursor} clicks={clicks} s={v.s} />
+        </div>
+        {/* glass sheen across the card */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `linear-gradient(120deg, rgba(255,255,255,0) ${20 + Math.sin((f - from) / 40) * 6}%, rgba(255,255,255,.16) ${32 + Math.sin((f - from) / 40) * 6}%, rgba(255,255,255,0) ${46 + Math.sin((f - from) / 40) * 6}%)`,
+            pointerEvents: "none",
+          }}
+        />
+      </div>
+    </div>
+  );
+};
+
+// A real piece of the screen, lifted out and magnified on a glass card.
+const PopOut: React.FC<{
+  f: number;
+  from: number;
+  to: number;
+  src: string;
+  r: Rect;
+  y: number;
+  width: number;
+  ring?: Rect;
+  label?: string;
+}> = ({ f, from, to, src, r, y, width, ring, label }) => {
+  if (f < from - 1 || f > to + 10) return null;
+  const e = spring({ frame: f - from, fps: FPS, config: { damping: 14, stiffness: 150 } });
+  const ec = Math.min(1, e);
+  const o = 1 - ramp(f, to - 2, to + 8);
+  const s = width / r.w;
+  const h = r.h * s;
+  const pad = 14;
   return (
     <div
       style={{
         position: "absolute",
-        left: SCREEN.x,
-        top: SCREEN.y,
-        width: SCREEN.w,
-        height: SCREEN.h,
-        perspective: 2400,
-        opacity: Math.min(1, enter * 1.3) * (1 - out),
-        transform: `translateY(${(1 - enter) * 420 + out * 80}px) scale(${1 - out * 0.12})`,
-        filter: `blur(${out * 14}px)`,
+        left: W / 2 - width / 2 - pad,
+        top: y,
+        width: width + pad * 2,
+        padding: pad,
+        borderRadius: 30,
+        ...glass,
+        backgroundColor: "rgba(255,255,255,.16)",
+        border: "1.5px solid rgba(255,255,255,.55)",
+        boxShadow: "0 40px 90px -20px rgba(0,0,0,.8), 0 0 50px -6px rgba(227,16,30,.55)",
+        transform: `translateY(${(1 - e) * 120}px) scale(${0.78 + 0.22 * e})`,
+        opacity: Math.min(1, ec * 1.5) * o,
+        filter: ec < 0.98 ? `blur(${(1 - ec) * 10}px)` : undefined,
+        zIndex: 20,
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          inset: -14,
-          ...glass,
-          borderRadius: 44,
-          transform: `rotateX(${(1 - enter) * 18}deg) rotateY(${Math.sin(f / 85) * 2.2}deg)`,
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            inset: 14,
-            borderRadius: 32,
-            overflow: "hidden",
-            backgroundColor: "#fff",
-            boxShadow: "0 40px 90px -30px rgba(0,0,0,.75)",
-          }}
-        >
-          <div style={{ position: "absolute", left, top, width: VIEW_W * s, height: VIEW_H * s }}>
-            {prev >= 0 && curAlpha < 1 ? <Img src={shots[prev].src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} /> : null}
-            <Img src={shots[cur].src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: curAlpha }} />
-            {marks.map((m, i) => {
-              if (f < m.from || f > m.to + 8) return null;
-              const p = ramp(f, m.from, m.from + 9, easeOut);
-              const o = 1 - ramp(f, m.to, m.to + 8);
-              const kind = m.kind ?? "marker";
-              const pad = 6;
-              const base: React.CSSProperties = {
-                position: "absolute",
-                left: (m.r.x - pad) * s,
-                top: (m.r.y - pad) * s,
-                width: (m.r.w + pad * 2) * s,
-                height: (m.r.h + pad * 2) * s,
-                borderRadius: 10 * s,
-                opacity: o,
-              };
-              if (kind === "marker")
-                return (
-                  <div key={i} style={{ ...base, overflow: "hidden" }}>
-                    <div style={{ position: "absolute", inset: 0, width: `${p * 100}%`, backgroundColor: "rgba(246,203,92,.38)", mixBlendMode: "multiply" }} />
-                    <div style={{ position: "absolute", inset: 0, border: `${2.5 * s}px solid rgba(217,163,60,${p})`, borderRadius: 10 * s }} />
-                  </div>
-                );
-              if (kind === "pulse") {
-                const k = ((f - m.from) % 24) / 24;
-                return (
-                  <div key={i} style={{ ...base, borderRadius: "50%", border: `${3 * s}px solid rgba(217,163,60,${(1 - k) * o})`, transform: `scale(${1 + k * 1.2})` }} />
-                );
-              }
-              return <div key={i} style={{ ...base, border: `${3 * s}px solid rgba(217,163,60,${p})`, boxShadow: `0 0 ${24 * s}px rgba(217,163,60,${0.6 * p})` }} />;
-            })}
-            {cpos ? (
-              <div style={{ position: "absolute", left: cpos.x * s, top: cpos.y * s, width: 0, height: 0 }}>
-                {clicks.map((k) =>
-                  f >= k && f < k + 16 ? (
-                    <div
-                      key={k}
-                      style={{
-                        position: "absolute",
-                        left: -40 * s,
-                        top: -40 * s,
-                        width: 80 * s,
-                        height: 80 * s,
-                        borderRadius: "50%",
-                        border: `${3 * s}px solid rgba(217,163,60,${1 - (f - k) / 16})`,
-                        transform: `scale(${0.3 + ((f - k) / 16) * 1.2})`,
-                      }}
-                    />
-                  ) : null,
-                )}
-                <svg width={26 * s} height={38 * s} viewBox="0 0 26 38" style={{ position: "absolute", left: -3 * s, top: -2 * s, transform: `scale(${pressed ? 0.86 : 1})`, filter: "drop-shadow(0 3px 5px rgba(0,0,0,.45))" }}>
-                  <path d="M2 2 L2 31 L9.5 24 L14.5 35.5 L19 33.5 L14 22.5 L24 22.5 Z" fill="#111" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
-                </svg>
-              </div>
-            ) : null}
-          </div>
-        </div>
+      {label ? (
+        <div style={{ position: "absolute", top: -26, left: 24, padding: "4px 18px 8px", borderRadius: 16, backgroundColor: RED, color: "#fff", fontFamily: fonts.sans, fontWeight: 700, fontSize: 28 }}>{label}</div>
+      ) : null}
+      <div style={{ position: "relative", width, height: h, overflow: "hidden", borderRadius: 18, backgroundColor: "#fff" }}>
+        <Img src={src} style={{ position: "absolute", left: -r.x * s, top: -r.y * s, width: VIEW_W * s, height: VIEW_H * s }} />
+        {ring ? (
+          <div
+            style={{
+              position: "absolute",
+              left: (ring.x - r.x - 5) * s,
+              top: (ring.y - r.y - 5) * s,
+              width: (ring.w + 10) * s,
+              height: (ring.h + 10) * s,
+              borderRadius: 10 * s,
+              border: `${2.5 * s}px solid rgba(227,16,30,${ramp(f, from + 8, from + 16)})`,
+              boxShadow: `0 0 ${20 * s}px rgba(227,16,30,.5)`,
+            }}
+          />
+        ) : null}
       </div>
     </div>
   );
@@ -748,41 +856,54 @@ const Chapter: React.FC<{ f: number; from: number; to: number; text: string }> =
         fontWeight: 700,
         fontSize: 30,
         letterSpacing: 1,
-        color: colors.brass,
+        color: "#ffffff",
         opacity: p * o,
         transform: `translateX(${(1 - p) * -30}px)`,
       }}
     >
-      <span style={{ width: 46 * p, height: 3, backgroundColor: colors.brass, display: "inline-block" }} />
+      <span style={{ width: 46 * p, height: 4, borderRadius: 2, backgroundColor: RED, display: "inline-block" }} />
       {text}
     </div>
   );
 };
 
-// A glass chip that counts up to the real number shown in the app.
 const toDev = (n: number) => n.toLocaleString("en-IN").replace(/[0-9]/g, (d) => "०१२३४५६७८९"[Number(d)]);
-const Counter: React.FC<{ f: number; from: number; to: number; value: number }> = ({ f, from, to, value }) => {
-  if (f < from || f > to + 8) return null;
-  const s = spring({ frame: f - from, fps: FPS, config: { damping: 14, stiffness: 140 } });
-  const n = Math.round(value * ramp(f, from, from + 34, easeOut));
-  const o = 1 - ramp(f, to, to + 8);
+
+// The real count line from the app, magnified, with the number counting up to it.
+const CountCard: React.FC<{ f: number; from: number; to: number; src: string }> = ({ f, from, to, src }) => {
+  if (f < from - 1 || f > to + 10) return null;
+  const e = spring({ frame: f - from, fps: FPS, config: { damping: 14, stiffness: 140 } });
+  const n = Math.round(11067 * ramp(f, from, from + 34, easeOut));
+  const o = 1 - ramp(f, to - 2, to + 8);
+  const r = { x: 284, y: 258, w: 410, h: 26 };
+  const width = 860;
+  const s = width / r.w;
   return (
     <div
       style={{
         position: "absolute",
-        right: 70,
-        top: SCREEN.y + SCREEN.h - 210,
+        left: W / 2 - width / 2 - 20,
+        top: 1210,
+        width: width + 40,
+        padding: "26px 20px 20px",
+        borderRadius: 34,
         ...glass,
-        backgroundColor: "rgba(14,26,51,.72)",
-        padding: "22px 34px",
-        transform: `scale(${0.7 + 0.3 * s})`,
-        opacity: Math.min(1, s * 1.4) * o,
-        fontFamily: fonts.sans,
-        color: colors.onInk,
+        backgroundColor: "rgba(10,26,63,.72)",
+        border: "1.5px solid rgba(255,255,255,.45)",
+        boxShadow: "0 40px 90px -20px rgba(0,0,0,.85), 0 0 60px -10px rgba(227,16,30,.6)",
+        transform: `translateY(${(1 - e) * 140}px) scale(${0.8 + 0.2 * Math.min(1, e)})`,
+        opacity: Math.min(1, e * 1.5) * o,
+        zIndex: 20,
+        textAlign: "center",
       }}
     >
-      <div style={{ fontSize: 84, fontWeight: 800, color: colors.brass, lineHeight: 1 }}>{toDev(n)}</div>
-      <div style={{ fontSize: 30, fontWeight: 600, marginTop: 6, color: colors.onInk2 }}>फैसला भेटिए · सर्वोच्च नजिर</div>
+      <div style={{ fontFamily: fonts.sans, fontWeight: 800, fontSize: 120, lineHeight: 1, color: "#fff", textShadow: "0 0 40px rgba(227,16,30,.6)" }}>
+        {toDev(n)}
+        <span style={{ color: RED }}>+</span>
+      </div>
+      <div style={{ position: "relative", width, height: r.h * s, marginTop: 18, borderRadius: 14, overflow: "hidden", backgroundColor: "#fff" }}>
+        <Img src={src} style={{ position: "absolute", left: -r.x * s, top: -r.y * s, width: VIEW_W * s, height: VIEW_H * s }} />
+      </div>
     </div>
   );
 };
@@ -802,26 +923,40 @@ const EndCard: React.FC<{ f: number; C: Cues; end: number }> = ({ f, C, end }) =
   const pulse = 1 + 0.025 * Math.sin((f - trial) / 6) * ramp(f, trial + 20, trial + 30);
   return (
     <AbsoluteFill style={{ opacity: bg }}>
-      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 38%, rgba(217,183,121,.22) 0%, rgba(217,183,121,0) 70%)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 36%, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 70%)" }} />
+      <div
+        style={{
+          position: "absolute",
+          left: W / 2 - 360,
+          top: 390,
+          width: 720,
+          height: 520,
+          borderRadius: 48,
+          backgroundColor: "rgba(255,255,255,.94)",
+          boxShadow: "0 40px 100px -30px rgba(0,0,0,.8), 0 0 80px -10px rgba(227,16,30,.45)",
+          transform: `scale(${0.85 + 0.15 * Math.min(1, spring({ frame: f - from, fps: FPS, config: { damping: 15, stiffness: 120 } }))})`,
+          opacity: ramp(f, from, from + 10),
+        }}
+      />
       <LogoReveal f={f} from={from} to={end + 40} y={650} width={560} />
       <div
         style={{
           position: "absolute",
           left: 90,
           right: 90,
-          top: 960,
+          top: 1000,
           textAlign: "center",
           padding: "34px 20px 40px",
           borderRadius: 40,
-          backgroundColor: colors.brass,
-          color: colors.ink950,
+          backgroundColor: RED,
+          color: "#fff",
           fontFamily: fonts.sans,
           fontWeight: 800,
           fontSize: 64,
           lineHeight: 1.2,
           transform: `scale(${(0.6 + 0.4 * Math.min(1, a)) * pulse})`,
           opacity: Math.min(1, a * 1.5),
-          boxShadow: "0 30px 80px -20px rgba(217,183,121,.65)",
+          boxShadow: "0 30px 80px -20px rgba(227,16,30,.75)",
         }}
       >
         आजै Free Trial
@@ -833,25 +968,25 @@ const EndCard: React.FC<{ f: number; C: Cues; end: number }> = ({ f, C, end }) =
           position: "absolute",
           left: 120,
           right: 120,
-          top: 1250,
+          top: 1290,
           textAlign: "center",
           padding: "26px 20px 30px",
           borderRadius: 34,
-          border: `3px solid ${colors.brass}`,
-          color: colors.onInk,
+          border: "3px solid rgba(255,255,255,.9)",
+          color: "#fff",
           fontFamily: fonts.sans,
           fontWeight: 700,
           fontSize: 52,
           transform: `scale(${0.6 + 0.4 * Math.min(1, b)})`,
           opacity: Math.min(1, b * 1.5),
-          ...{ backgroundColor: "rgba(255,255,255,.06)" },
+          backgroundColor: "rgba(255,255,255,.08)",
         }}
       >
         निःशुल्क Demo बुक गर्नुहोस्
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1450, textAlign: "center", fontFamily: fonts.sans, opacity: c, transform: `translateY(${(1 - c) * 20}px)` }}>
-        <div style={{ fontSize: 56, fontWeight: 800, color: colors.onInk, letterSpacing: 1 }}>hellowokil.com</div>
-        <div style={{ fontSize: 34, fontWeight: 600, color: colors.onInk3, marginTop: 18 }}>नजिर खोज · मस्यौदा · मुद्दा व्यवस्थापन</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1490, textAlign: "center", fontFamily: fonts.sans, opacity: c, transform: `translateY(${(1 - c) * 20}px)` }}>
+        <div style={{ fontSize: 56, fontWeight: 800, color: "#fff", letterSpacing: 1 }}>hellowokil.com</div>
+        <div style={{ fontSize: 34, fontWeight: 600, color: colors.onInk2, marginTop: 18 }}>नजिर खोज · मस्यौदा · मुद्दा व्यवस्थापन</div>
       </div>
     </AbsoluteFill>
   );
@@ -875,7 +1010,7 @@ const Punch: React.FC<{ f: number; C: Cues }> = ({ f, C }) => {
         {[0, 1, 2].map((i) => (
           <div key={i} style={{ position: "absolute", left: 20 + i * 8, top: 170 - i * 62, width: 260, height: 54, borderRadius: 8, backgroundColor: BOOK_COLORS[i * 2], boxShadow: "0 10px 20px -8px rgba(0,0,0,.6)" }} />
         ))}
-        <div style={{ position: "absolute", left: -10, top: 120, width: 320 * strike, height: 14, borderRadius: 7, backgroundColor: colors.seal, transform: "rotate(-24deg)", transformOrigin: "0 50%", boxShadow: "0 6px 18px rgba(179,38,62,.6)" }} />
+        <div style={{ position: "absolute", left: -10, top: 120, width: 320 * strike, height: 14, borderRadius: 7, backgroundColor: RED, transform: "rotate(-24deg)", transformOrigin: "0 50%", boxShadow: "0 6px 18px rgba(227,16,30,.6)" }} />
       </div>
       <div
         style={{
@@ -887,8 +1022,8 @@ const Punch: React.FC<{ f: number; C: Cues }> = ({ f, C }) => {
           ...glass,
           borderRadius: 65,
           backgroundColor: "rgba(255,255,255,.12)",
-          border: `2px solid rgba(217,183,121,${0.4 + 0.6 * bar})`,
-          boxShadow: `0 0 ${60 * bar}px rgba(217,183,121,.45)`,
+          border: `2px solid rgba(255,255,255,${0.4 + 0.6 * bar})`,
+          boxShadow: `0 0 ${70 * bar}px rgba(227,16,30,.5)`,
           display: "flex",
           alignItems: "center",
           paddingLeft: 48,
@@ -898,10 +1033,10 @@ const Punch: React.FC<{ f: number; C: Cues }> = ({ f, C }) => {
         }}
       >
         <svg width="54" height="54" viewBox="0 0 24 24">
-          <circle cx="10.5" cy="10.5" r="6.5" stroke={colors.brass} strokeWidth="2.6" fill="none" />
-          <path d="M15.5 15.5 L21 21" stroke={colors.brass} strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="10.5" cy="10.5" r="6.5" stroke="#fff" strokeWidth="2.6" fill="none" />
+          <path d="M15.5 15.5 L21 21" stroke={RED} strokeWidth="2.8" strokeLinecap="round" />
         </svg>
-        <span style={{ width: 4, height: 60, borderRadius: 2, backgroundColor: colors.onInk, opacity: caret ? 1 : 0 }} />
+        <span style={{ width: 4, height: 60, borderRadius: 2, backgroundColor: "#fff", opacity: caret ? 1 : 0 }} />
       </div>
     </AbsoluteFill>
   );
@@ -912,10 +1047,9 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
   useBrandFonts();
   const f = useCurrentFrame();
   const C = timing.cues as Cues;
-  if (!C.cta?.words) return <AbsoluteFill style={{ backgroundColor: colors.ink950 }} />;
+  if (!C.cta?.words) return <AbsoluteFill style={{ backgroundColor: NAVY }} />;
   const end = Math.round(timing.speechEndSec * FPS) + END_HOLD;
 
-  // app part: one floating screen from "जग्गा खिचोला" to the punch line
   const appFrom = C.roman.start - 4;
   const appTo = C.punch.start - 2;
   const R = (i: number) => wordAt(C, "roman", i);
@@ -925,7 +1059,6 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
   const tabs = C.tabs.start;
   const tB = wordAt(C, "tabs", 0);
   const tR = wordAt(C, "tabs", 3);
-  const tOne = wordAt(C, "tabs", 5);
   const open = C.open.start;
   const oQ = wordAt(C, "open", 4);
   const oT = wordAt(C, "open", 5);
@@ -938,79 +1071,7 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
   const kRes = wordAt(C, "cmp", 9);
   const kCopy = wordAt(C, "copy", 5);
   const copyIn = wordAt(C, "copy", 2);
-
-  const shots: Shot[] = [
-    { f: appFrom, src: cap("najir/002-type-1") },
-    { f: R(1), src: cap("najir/003-type-2") },
-    { f: R(2), src: cap("najir/004-type-3") },
-    { f: R(3), src: cap("najir/005-type-4") },
-    { f: R(4), src: cap("najir/006-type-5") },
-    { f: R(5), src: cap("najir/007-type-6") },
-    { f: conv, src: cap("najir/008-type-7") },
-    { f: count - 2, src: cap("najir/001-list"), fade: 8 },
-    { f: tB + 4, src: cap("najir/028-bulletin"), fade: 8 },
-    { f: tR + 4, src: cap("najir/027-ratna"), fade: 8 },
-    { f: tOne, src: cap("najir/001-list"), fade: 8 },
-    { f: open - 2, src: cap("najir/022-reader-top"), fade: 8 },
-    { f: cites - 2, src: cap("najir/001-list"), fade: 8 },
-    { f: cmp - 2, src: cap("najir2/010-compare-1-before"), fade: 8 },
-    { f: k1 + 3, src: cap("najir2/011-compare-2-before") },
-    { f: k2 + 3, src: cap("najir2/012-compare-go-before") },
-    { f: kRes, src: cap("najir2/028-compare-14"), fade: 8 },
-    { f: copyIn, src: cap("najir2/012-compare-go-before"), fade: 8 },
-  ];
-  const cams: CamKey[] = [
-    { f: appFrom, cx: 720, cy: 450, vw: 1440 },
-    { f: appFrom + 18, cx: 560, cy: 180, vw: 560 },
-    { f: mic - 4, cx: 600, cy: 180, vw: 560 },
-    { f: mic + 10, cx: 1180, cy: 170, vw: 520 },
-    { f: count - 2, cx: 1180, cy: 170, vw: 520 },
-    { f: count + 14, cx: 520, cy: 300, vw: 720 },
-    { f: tabs - 2, cx: 520, cy: 300, vw: 720 },
-    { f: tabs + 12, cx: 470, cy: 160, vw: 640 },
-    { f: tB + 6, cx: 640, cy: 330, vw: 1000 },
-    { f: tOne - 2, cx: 640, cy: 330, vw: 1000 },
-    { f: tOne + 12, cx: 720, cy: 450, vw: 1440 },
-    { f: open - 2, cx: 720, cy: 450, vw: 1440 },
-    { f: open + 14, cx: 745, cy: 470, vw: 720 },
-    { f: oT, cx: 745, cy: 450, vw: 680 },
-    { f: cites - 2, cx: 745, cy: 450, vw: 680 },
-    { f: cites + 14, cx: 1120, cy: 700, vw: 640 },
-    { f: cmp - 2, cx: 1120, cy: 700, vw: 640 },
-    { f: cmp + 14, cx: 560, cy: 560, vw: 760 },
-    { f: kGo - 10, cx: 560, cy: 560, vw: 760 },
-    { f: kGo + 2, cx: 540, cy: 720, vw: 700 },
-    { f: kRes - 1, cx: 540, cy: 720, vw: 700 },
-    { f: kRes + 14, cx: 870, cy: 390, vw: 800 },
-    { f: copyIn, cx: 870, cy: 390, vw: 800 },
-    { f: copyIn + 14, cx: 1110, cy: 400, vw: 640 },
-  ];
-  const marks: Mark[] = [
-    { from: conv, to: count - 4, r: { x: 322, y: 136, w: 98, h: 32 } },
-    { from: mic, to: count - 4, r: { x: 1262, y: 137, w: 30, h: 30 }, kind: "pulse" },
-    { from: count + 12, to: tabs - 2, r: { x: 286, y: 259, w: 116, h: 24 } },
-    { from: tB, to: tB + 10, r: { x: 496, y: 70, w: 48, h: 28 }, kind: "ring" },
-    { from: tR, to: tR + 10, r: { x: 406, y: 70, w: 64, h: 28 }, kind: "ring" },
-    { from: oQ, to: cites - 4, r: { x: 508, y: 366, w: 64, h: 26 } },
-    { from: oT, to: cites - 4, r: { x: 467, y: 420, w: 558, h: 48 } },
-    { from: oS, to: cites - 4, r: { x: 643, y: 366, w: 96, h: 26 } },
-    { from: cites + 12, to: cmp - 4, r: { x: 888, y: 726, w: 156, h: 22 } },
-    { from: wordAt(C, "cites", 4), to: cmp - 4, r: { x: 892, y: 760, w: 523, h: 92 }, kind: "ring" },
-    { from: kGo - 6, to: kRes - 2, r: { x: 414, y: 839, w: 217, h: 40 }, kind: "ring" },
-    { from: kRes + 12, to: copyIn - 2, r: { x: 558, y: 372, w: 132, h: 24 } },
-    { from: kRes + 18, to: copyIn - 2, r: { x: 1122, y: 404, w: 96, h: 22 } },
-    { from: kCopy - 6, to: appTo, r: { x: 1053, y: 422, w: 104, h: 34 }, kind: "ring" },
-  ];
-  const cursor: CursorKey[] = [
-    { f: cmp + 6, x: 640, y: 620 },
-    { f: k1 - 2, x: 318, y: 335 },
-    { f: k2 - 2, x: 318, y: 820 },
-    { f: kGo - 2, x: 500, y: 860 },
-    { f: kRes - 2, x: 520, y: 860 },
-    { f: copyIn + 2, x: 980, y: 560 },
-    { f: kCopy - 2, x: 1104, y: 440 },
-  ];
-  const clicks = [k1, k2, kGo, kCopy];
+  const LIST = cap("najir/001-list");
 
   // sound
   const sfx: SfxCue[] = [
@@ -1024,20 +1085,23 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
     ...Array.from({ length: 6 }).map((_, i) => ({ at: C.hours.start + i * 7, sfx: "tick" as const, volume: 0.14 })),
     { at: C.hw.start - 4, sfx: "whoosh", volume: 0.45 },
     { at: C.hw.start + 6, sfx: "chime", volume: 0.35 },
-    { at: appFrom, sfx: "swoosh", volume: 0.3 },
+    { at: appFrom, sfx: "swoosh", volume: 0.32 },
     ...[R(1), R(2), R(3), R(4), R(5)].map((at) => ({ at, sfx: "tick" as const, volume: 0.2 })),
     { at: conv, sfx: "pop", volume: 0.35 },
     { at: mic, sfx: "pop", volume: 0.22 },
-    { at: count + 2, sfx: "swoosh", volume: 0.22 },
-    { at: count + 30, sfx: "chime", volume: 0.2 },
-    { at: tB, sfx: "click", volume: 0.3 },
-    { at: tR, sfx: "click", volume: 0.3 },
-    { at: open - 2, sfx: "swoosh", volume: 0.25 },
+    { at: count - 4, sfx: "whoosh", volume: 0.3 },
+    { at: count + 34, sfx: "chime", volume: 0.2 },
+    { at: tabs - 4, sfx: "swoosh", volume: 0.28 },
+    { at: tB, sfx: "swoosh", volume: 0.24 },
+    { at: tR, sfx: "swoosh", volume: 0.24 },
+    { at: open - 4, sfx: "whoosh", volume: 0.28 },
     ...[oQ, oT, oS].map((at) => ({ at, sfx: "pop" as const, volume: 0.22 })),
-    { at: cites - 2, sfx: "swoosh", volume: 0.22 },
-    { at: cmp - 2, sfx: "swoosh", volume: 0.2 },
-    ...clicks.map((at) => ({ at, sfx: "click" as const, volume: 0.42 })),
-    { at: kRes + 6, sfx: "chime", volume: 0.28 },
+    { at: cites - 4, sfx: "whoosh", volume: 0.26 },
+    { at: cmp - 4, sfx: "swoosh", volume: 0.26 },
+    ...[k1, k2, kGo, kCopy].map((at) => ({ at, sfx: "click" as const, volume: 0.42 })),
+    { at: kRes, sfx: "whoosh", volume: 0.26 },
+    { at: kRes + 8, sfx: "chime", volume: 0.28 },
+    { at: copyIn - 2, sfx: "swoosh", volume: 0.24 },
     { at: wordAt(C, "punch", 2), sfx: "hit", volume: 0.3 },
     { at: wordAt(C, "punch", 3), sfx: "whoosh", volume: 0.35 },
     { at: C.cta.start, sfx: "chime", volume: 0.38 },
@@ -1047,9 +1111,8 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
   const music = (fr: number) =>
     interpolate(fr, [0, 15], [0, 0.07], clamp) + 0.04 * ramp(fr, C.cta.start - 4, C.cta.start + 10) - 0.11 * ramp(fr, end - 30, end);
 
-  const hookTop = 300;
   return (
-    <AbsoluteFill style={{ backgroundColor: colors.ink950, overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: NAVY, overflow: "hidden" }}>
       <Backdrop f={f} />
       {/* old way */}
       <Shelf f={f} C={C} />
@@ -1059,23 +1122,222 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
       <Clock f={f} C={C} />
       <GlowRing f={f} at={C.hw.start - 6} />
       <LogoReveal f={f} from={C.hw.start - 2} to={C.roman.start - 2} y={760} width={600} />
-      {/* words: big and centred for the story, smaller and left for the app */}
       <Phrase C={C} id="q" f={f} size={104} top={720} />
       {["shelf", "index", "miss", "hours"].map((id) => (
-        <Phrase key={id} C={C} id={id} f={f} size={84} top={hookTop} />
+        <Phrase key={id} C={C} id={id} f={f} size={84} top={300} />
       ))}
       <Phrase C={C} id="hw" f={f} size={74} top={1130} />
       {["roman", "conv", "count", "tabs", "open", "cites", "cmp", "copy"].map((id) => (
         <Phrase key={id} C={C} id={id} f={f} size={60} top={232} align="left" />
       ))}
       <Phrase C={C} id="punch" f={f} size={96} top={1000} />
-      <Chapter f={f} from={appFrom} to={C.count.start - 4} text="०१ · आफ्नै शब्दमा खोज" />
-      <Chapter f={f} from={C.count.start} to={C.open.start - 4} text="०२ · सबै नजिर एकै ठाउँमा" />
-      <Chapter f={f} from={C.open.start} to={C.cmp.start - 4} text="०३ · नीति AI को सार" />
-      <Chapter f={f} from={C.cmp.start} to={C.copy.start - 4} text="०४ · दुई नजिर तुलना" />
+      <Chapter f={f} from={appFrom} to={count - 4} text="०१ · आफ्नै शब्दमा खोज" />
+      <Chapter f={f} from={count} to={open - 4} text="०२ · सबै नजिर एकै ठाउँमा" />
+      <Chapter f={f} from={open} to={cmp - 4} text="०३ · नीति AI को सार" />
+      <Chapter f={f} from={cmp} to={C.copy.start - 4} text="०४ · दुई नजिर तुलना" />
       <Chapter f={f} from={C.copy.start} to={appTo} text="०५ · उद्धरण एक थिचाइमा" />
-      <Screen f={f} from={appFrom} to={appTo} cams={cams} shots={shots} marks={marks} cursor={cursor} clicks={clicks} />
-      <Counter f={f} from={count + 8} to={tabs - 2} value={11067} />
+
+      {/* 01 search: Romanized typing that turns into Nepali */}
+      <ShotCard
+        f={f}
+        from={appFrom}
+        to={count - 4}
+        enter="rise"
+        exit="zoomThrough"
+        shots={[
+          { f: appFrom, src: cap("najir/002-type-1") },
+          { f: R(1), src: cap("najir/003-type-2") },
+          { f: R(2), src: cap("najir/004-type-3") },
+          { f: R(3), src: cap("najir/005-type-4") },
+          { f: R(4), src: cap("najir/006-type-5") },
+          { f: R(5), src: cap("najir/007-type-6") },
+          { f: conv, src: cap("najir/008-type-7") },
+        ]}
+        cams={[
+          { f: appFrom, cx: 720, cy: 420, vw: 1200 },
+          { f: appFrom + 20, cx: 560, cy: 200, vw: 600 },
+          { f: mic - 4, cx: 620, cy: 200, vw: 600 },
+          { f: mic + 10, cx: 1160, cy: 190, vw: 560 },
+        ]}
+        marks={[
+          { from: conv, to: count, r: { x: 322, y: 136, w: 98, h: 32 } },
+          { from: mic, to: count, r: { x: 1262, y: 137, w: 30, h: 30 }, kind: "pulse" },
+        ]}
+      />
+      <PopOut f={f} from={conv + 2} to={mic - 2} src={cap("najir/008-type-7")} r={{ x: 292, y: 128, w: 470, h: 50 }} y={1330} width={940} ring={{ x: 322, y: 136, w: 98, h: 32 }} label="आफैँ नेपालीमा" />
+      <PopOut f={f} from={mic} to={count - 4} src={cap("najir/008-type-7")} r={{ x: 1150, y: 128, w: 160, h: 50 }} y={1330} width={560} ring={{ x: 1262, y: 137, w: 30, h: 30 }} label="बोलेर खोज्नुहोस्" />
+
+      {/* 02 all judgments: the real count */}
+      <ShotCard
+        f={f}
+        from={count - 4}
+        to={tabs - 4}
+        enter="zoomIn"
+        exit="whip"
+        shots={[{ f: count - 4, src: LIST }]}
+        cams={[
+          { f: count - 4, cx: 720, cy: 450, vw: 1440 },
+          { f: count + 16, cx: 560, cy: 330, vw: 820 },
+          { f: tabs, cx: 600, cy: 360, vw: 760 },
+        ]}
+        marks={[{ from: count + 10, to: tabs, r: { x: 286, y: 259, w: 116, h: 24 } }]}
+      />
+      <CountCard f={f} from={count + 8} to={tabs - 6} src={LIST} />
+
+      {/* tabs: the list, then bulletin and landmark judgments slide in on top */}
+      <ShotCard
+        f={f}
+        from={tabs - 4}
+        to={open - 4}
+        enter="swing"
+        exit="drop"
+        shots={[{ f: tabs - 4, src: LIST }]}
+        cams={[
+          { f: tabs - 4, cx: 470, cy: 200, vw: 640 },
+          { f: open, cx: 520, cy: 260, vw: 760 },
+        ]}
+        marks={[
+          { from: tB, to: open, r: { x: 496, y: 70, w: 48, h: 28 }, kind: "ring" },
+          { from: tR, to: open, r: { x: 406, y: 70, w: 64, h: 28 }, kind: "ring" },
+        ]}
+      />
+      <ShotCard
+        f={f}
+        from={tB + 2}
+        to={open - 4}
+        enter="slideRight"
+        exit="drop"
+        z={2}
+        box={{ x: 90, y: 640, w: 900, h: 760 }}
+        shots={[{ f: tB, src: cap("najir/028-bulletin") }]}
+        cams={[
+          { f: tB, cx: 700, cy: 380, vw: 1100 },
+          { f: open, cx: 680, cy: 360, vw: 980 },
+        ]}
+      />
+      <ShotCard
+        f={f}
+        from={tR + 2}
+        to={open - 4}
+        enter="slideRight"
+        exit="drop"
+        z={3}
+        box={{ x: 140, y: 720, w: 860, h: 720 }}
+        shots={[{ f: tR, src: cap("najir/027-ratna") }]}
+        cams={[
+          { f: tR, cx: 700, cy: 360, vw: 1100 },
+          { f: open, cx: 680, cy: 340, vw: 980 },
+        ]}
+      />
+      <PopOut f={f} from={tB} to={open - 4} src={LIST} r={{ x: 292, y: 62, w: 370, h: 44 }} y={1440} width={900} ring={{ x: 404, y: 68, w: 144, h: 32 }} />
+
+      {/* 03 the Niti AI summary of a judgment */}
+      <ShotCard
+        f={f}
+        from={open - 4}
+        to={cites - 4}
+        enter="swing"
+        exit="zoomThrough"
+        shots={[{ f: open - 4, src: cap("najir/022-reader-top") }]}
+        cams={[
+          { f: open - 4, cx: 720, cy: 430, vw: 1200 },
+          { f: open + 18, cx: 745, cy: 470, vw: 700 },
+          { f: cites, cx: 745, cy: 440, vw: 640 },
+        ]}
+        marks={[
+          { from: oQ, to: cites, r: { x: 508, y: 366, w: 64, h: 26 } },
+          { from: oS, to: cites, r: { x: 643, y: 366, w: 96, h: 26 } },
+          { from: oT, to: cites, r: { x: 467, y: 420, w: 558, h: 48 } },
+        ]}
+      />
+      <PopOut f={f} from={oT} to={cites - 4} src={cap("najir/022-reader-top")} r={{ x: 462, y: 414, w: 570, h: 60 }} y={1330} width={980} label="ठहर" />
+
+      {/* the laws and judgments it cites */}
+      <ShotCard
+        f={f}
+        from={cites - 4}
+        to={cmp - 4}
+        enter="zoomIn"
+        exit="whip"
+        shots={[{ f: cites - 4, src: LIST }]}
+        cams={[
+          { f: cites - 4, cx: 1100, cy: 520, vw: 820 },
+          { f: cmp, cx: 1120, cy: 680, vw: 640 },
+        ]}
+        marks={[
+          { from: cites + 8, to: cmp, r: { x: 888, y: 726, w: 156, h: 22 } },
+          { from: wordAt(C, "cites", 4), to: cmp, r: { x: 892, y: 760, w: 523, h: 92 }, kind: "ring" },
+        ]}
+      />
+      <PopOut f={f} from={wordAt(C, "cites", 3)} to={cmp - 4} src={LIST} r={{ x: 884, y: 722, w: 536, h: 134 }} y={1300} width={980} label="उल्लेख भएका कानून र नजिर" />
+
+      {/* 04 compare two judgments, for real */}
+      <ShotCard
+        f={f}
+        from={cmp - 4}
+        to={kRes}
+        enter="rise"
+        exit="back"
+        shots={[
+          { f: cmp - 4, src: cap("najir2/010-compare-1-before") },
+          { f: k1 + 3, src: cap("najir2/011-compare-2-before") },
+          { f: k2 + 3, src: cap("najir2/012-compare-go-before") },
+        ]}
+        cams={[
+          { f: cmp - 4, cx: 600, cy: 560, vw: 900 },
+          { f: cmp + 14, cx: 560, cy: 580, vw: 780 },
+          { f: kGo - 10, cx: 560, cy: 600, vw: 780 },
+          { f: kGo + 2, cx: 540, cy: 740, vw: 700 },
+        ]}
+        marks={[{ from: kGo - 6, to: kRes, r: { x: 414, y: 839, w: 217, h: 40 }, kind: "ring" }]}
+        cursor={[
+          { f: cmp + 6, x: 640, y: 620 },
+          { f: k1 - 2, x: 318, y: 335 },
+          { f: k2 - 2, x: 318, y: 820 },
+          { f: kGo - 2, x: 500, y: 860 },
+        ]}
+        clicks={[k1, k2, kGo]}
+      />
+      <ShotCard
+        f={f}
+        from={kRes - 2}
+        to={copyIn}
+        enter="push"
+        exit="zoomThrough"
+        z={2}
+        shots={[{ f: kRes - 2, src: cap("najir2/028-compare-14") }]}
+        cams={[
+          { f: kRes - 2, cx: 870, cy: 330, vw: 900 },
+          { f: copyIn, cx: 870, cy: 380, vw: 780 },
+        ]}
+        marks={[
+          { from: kRes + 10, to: copyIn, r: { x: 558, y: 372, w: 132, h: 24 } },
+          { from: kRes + 16, to: copyIn, r: { x: 1122, y: 404, w: 96, h: 22 } },
+        ]}
+      />
+      <PopOut f={f} from={kRes + 6} to={copyIn} src={cap("najir2/028-compare-14")} r={{ x: 520, y: 368, w: 716, h: 94 }} y={1300} width={980} label="१५ स्रोत पढेर तुलना" />
+
+      {/* 05 copy the citation */}
+      <ShotCard
+        f={f}
+        from={copyIn - 2}
+        to={appTo}
+        enter="swing"
+        exit="drop"
+        shots={[{ f: copyIn - 2, src: cap("najir2/012-compare-go-before") }]}
+        cams={[
+          { f: copyIn - 2, cx: 1100, cy: 360, vw: 800 },
+          { f: kCopy, cx: 1110, cy: 400, vw: 620 },
+        ]}
+        marks={[{ from: kCopy - 6, to: appTo, r: { x: 1053, y: 422, w: 104, h: 34 }, kind: "ring" }]}
+        cursor={[
+          { f: copyIn + 2, x: 980, y: 560 },
+          { f: kCopy - 2, x: 1104, y: 440 },
+        ]}
+        clicks={[kCopy]}
+      />
+      <PopOut f={f} from={kCopy - 4} to={appTo} src={cap("najir2/012-compare-go-before")} r={{ x: 888, y: 416, w: 480, h: 46 }} y={1360} width={980} ring={{ x: 1053, y: 422, w: 104, h: 34 }} />
+
       <Punch f={f} C={C} />
       <EndCard f={f} C={C} end={end} />
       <LogoBadge />
