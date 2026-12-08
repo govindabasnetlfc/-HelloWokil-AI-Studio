@@ -82,6 +82,39 @@ HelloWokil को नजिरमा विषय लेख्नुहोस्
 
 ---
 
+## LinkedIn (English)
+
+Looking for precedent on the jurisdiction of the Royal Commission for Corruption Control?
+
+On the Nepal Kanoon Patrika website, the leading judgment sits on one long page. To find the holding, you read it from start to finish.
+
+Here is the same research on HelloWokil:
+- Type the topic in Najir (precedent search). 741 judgments come up.
+- Open Special Bench decision NKP 2062, Issue 11, Decision No. 7618.
+- The Niti AI summary shows the holding straight away: the Royal Commission was dissolved and the petitioner freed from detention.
+- The judgment outline takes you to exactly paragraph 50 in one click.
+- A side panel lists the 16 laws cited in the judgment, with the sections and how many times each is mentioned.
+- One click copies the citation, paragraph number included.
+
+You can search precedent on any other topic just as easily: type the issue and go straight to the judgment, holding and paragraph you need.
+
+HelloWokil also brings together:
+- The Constitution, Acts, Regulations, the Nepal Gazette, and court notices and forms
+- Supreme Court precedent, bulletins and international precedent
+- Niti AI, for legal questions in Nepali
+- Case management, drafting, notes and tools in one app
+- Search in Nepali or English
+
+HelloWokil launches on 16 December. 8 days to go.
+
+Start a free 14-day trial at app.hellowokil.com ("Free Trial" on the sign-in page), or message us to book a free demo.
+
+Niti AI answers should always be checked by a lawyer before use.
+
+#HelloWokil #LegalTech #NepalLaw #Lawyers #LegalResearch #SupremeCourtNepal #AI #Startup
+
+---
+
 ## Notes
 
 - No emoji (owner's preference).
