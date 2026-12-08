@@ -209,13 +209,8 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         calculateMetadata={calculateLaunchNajirMetadata}
         defaultProps={{
-          timing: {
-            source: "estimate",
-            audio: null,
-            cues: {},
-            captions: [],
-            speechEndSec: 0,
-          },
+          timing: { source: "estimate", audio: null, cues: {}, captions: [], speechEndSec: 0 },
+          ending: { source: "estimate", audio: null, cues: {}, captions: [], speechEndSec: 0 },
         }}
       />
     </>

@@ -3,6 +3,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Img,
+  Sequence,
   interpolate,
   spring,
   staticFile,
@@ -12,7 +13,7 @@ import {
 import { colors, easeInOut, easeOut, fonts, glass, useBrandFonts } from "../../brand";
 import { LogoBadge } from "../../components/LogoBadge";
 import { SfxTrack, type SfxCue } from "../../components/SfxTrack";
-import { Chips, LogoMark, logoStingSfx } from "../../logo/LogoSting";
+import { BrandEnding, brandEndingFrames, loadBrandEnding } from "../../components/BrandEnding";
 import { loadNarrationTiming, type Cue, type NarrationSpec, type ResolvedTiming } from "../narration-timing";
 import narrationJson from "./narration.json";
 
@@ -26,7 +27,8 @@ import narrationJson from "./narration.json";
 
 const narration = narrationJson as unknown as NarrationSpec;
 const FPS = 30;
-const END_HOLD = 75;
+// The shared ending (components/BrandEnding.tsx) starts this many frames after the punch line.
+const END_GAP = 0;
 const W = 1080;
 
 // Colours of the official logo: deep navy, bright red, white.
@@ -38,12 +40,13 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ramp = (f: number, a: number, b: number, ease = easeOut) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: ease });
 const cap = (p: string) => staticFile(`launch-capture/${p}.png`);
 
-export type LaunchNajirProps = { timing: ResolvedTiming; cover?: boolean };
+export type LaunchNajirProps = { timing: ResolvedTiming; ending: ResolvedTiming; cover?: boolean };
 
 export const calculateLaunchNajirMetadata: CalculateMetadataFunction<LaunchNajirProps> = async ({ props }) => {
   const t = await loadNarrationTiming(narration, FPS, staticFile);
-  const end = Math.round(t.speechEndSec * FPS) + END_HOLD;
-  return { fps: FPS, durationInFrames: end, props: { ...props, timing: t } };
+  const ending = await loadBrandEnding(FPS);
+  const endAt = (t.cues.punch?.end ?? 0) + END_GAP;
+  return { fps: FPS, durationInFrames: endAt + brandEndingFrames(ending), props: { ...props, timing: t, ending } };
 };
 
 // ---------- word timing helpers ----------
@@ -925,92 +928,9 @@ const CountCard: React.FC<{ f: number; from: number; to: number; src: string }> 
   );
 };
 
-// ---------- end card ----------
-// The 6 s logo sting (src/logo/LogoSting.tsx) played in 3 s: office 0–46 -> 0–20, merge and build
-// 46–108 -> 20–56, typing 108–156 -> 56–80, shine 156–180 -> 80–90.
-const STING_IN = [0, 20, 56, 80, 90];
-const STING_OUT = [0, 46, 108, 156, 180];
-const stingFrame = (t: number) => interpolate(t, STING_IN, STING_OUT, clamp);
-const stingAt = (g: number) => interpolate(g, STING_OUT, STING_IN, clamp);
-const EndCard: React.FC<{ f: number; C: Cues; end: number }> = ({ f, C, end }) => {
-  const from = C.cta.start;
-  if (f < from - 4) return null;
-  const trial = wordAt(C, "cta", 2);
-  const demo = wordAt(C, "cta", 7);
-  const tail = wordAt(C, "cta", 11) + 4;
-  const bg = ramp(f, from - 4, from + 10);
-  const pillIn = (at: number) => spring({ frame: f - at, fps: FPS, config: { damping: 13, stiffness: 150 } });
-  const a = pillIn(trial);
-  const b = pillIn(demo);
-  const c = ramp(f, tail, tail + 14);
-  const pulse = 1 + 0.025 * Math.sin((f - trial) / 6) * ramp(f, trial + 20, trial + 30);
-  return (
-    <AbsoluteFill style={{ opacity: bg }}>
-      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 36%, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 70%)" }} />
-      {/* the logo sting, squeezed into 3 s: the lawyer at his laptop, the pop-ups merge into H and W, he settles into the W, "HelloWokil" types on */}
-      <AbsoluteFill style={{ transform: "translateY(-330px) scale(0.8)" }}>
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-          <LogoMark frame={stingFrame(f - from)} />
-        </AbsoluteFill>
-        <Chips frame={stingFrame(f - from)} />
-      </AbsoluteFill>
-      <div
-        style={{
-          position: "absolute",
-          left: 90,
-          right: 90,
-          top: 1000,
-          textAlign: "center",
-          padding: "34px 20px 40px",
-          borderRadius: 40,
-          backgroundColor: RED,
-          color: "#fff",
-          fontFamily: fonts.sans,
-          fontWeight: 800,
-          fontSize: 64,
-          lineHeight: 1.2,
-          transform: `scale(${(0.6 + 0.4 * Math.min(1, a)) * pulse})`,
-          opacity: Math.min(1, a * 1.5),
-          boxShadow: "0 30px 80px -20px rgba(227,16,30,.75)",
-        }}
-      >
-        आजै Free Trial
-        <br />
-        सुरु गर्नुहोस्
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 120,
-          right: 120,
-          top: 1290,
-          textAlign: "center",
-          padding: "26px 20px 30px",
-          borderRadius: 34,
-          border: "3px solid rgba(255,255,255,.9)",
-          color: "#fff",
-          fontFamily: fonts.sans,
-          fontWeight: 700,
-          fontSize: 52,
-          transform: `scale(${0.6 + 0.4 * Math.min(1, b)})`,
-          opacity: Math.min(1, b * 1.5),
-          backgroundColor: "rgba(255,255,255,.08)",
-        }}
-      >
-        निःशुल्क Demo बुक गर्नुहोस्
-      </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1490, textAlign: "center", fontFamily: fonts.sans, opacity: c, transform: `translateY(${(1 - c) * 20}px)` }}>
-        <div style={{ fontSize: 56, fontWeight: 800, color: "#fff", letterSpacing: 1 }}>hellowokil.com</div>
-        <div style={{ fontSize: 34, fontWeight: 600, color: colors.onInk2, marginTop: 18 }}>नजिर खोज · मस्यौदा · मुद्दा व्यवस्थापन</div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 // ---------- punch line ----------
-const Punch: React.FC<{ f: number; C: Cues }> = ({ f, C }) => {
+const Punch: React.FC<{ f: number; C: Cues; to: number }> = ({ f, C, to }) => {
   const from = C.punch.start;
-  const to = C.cta.start;
   if (f < from - 4 || f > to + 6) return null;
   const strikeAt = wordAt(C, "punch", 2);
   const barAt = wordAt(C, "punch", 3);
@@ -1058,12 +978,13 @@ const Punch: React.FC<{ f: number; C: Cues }> = ({ f, C }) => {
 };
 
 // ---------- the reel ----------
-export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) => {
+export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, ending, cover }) => {
   useBrandFonts();
   const f = useCurrentFrame();
   const C = timing.cues as Cues;
   if (!C.cta?.words) return <AbsoluteFill style={{ backgroundColor: NAVY }} />;
-  const end = Math.round(timing.speechEndSec * FPS) + END_HOLD;
+  const endAt = C.punch.end + END_GAP;
+  const end = endAt + brandEndingFrames(ending);
 
   const appFrom = C.roman.start - 4;
   const appTo = C.punch.start - 2;
@@ -1119,12 +1040,9 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
     { at: copyIn - 2, sfx: "swoosh", volume: 0.24 },
     { at: wordAt(C, "punch", 2), sfx: "hit", volume: 0.3 },
     { at: wordAt(C, "punch", 3), sfx: "whoosh", volume: 0.35 },
-    ...logoStingSfx(0, 0.9).map((c) => ({ ...c, at: C.cta.start + Math.round(stingAt(c.at)) })),
-    { at: wordAt(C, "cta", 2), sfx: "pop", volume: 0.3 },
-    { at: wordAt(C, "cta", 7), sfx: "pop", volume: 0.26 },
   ];
   const music = (fr: number) =>
-    interpolate(fr, [0, 15], [0, 0.07], clamp) + 0.04 * ramp(fr, C.cta.start - 4, C.cta.start + 10) - 0.11 * ramp(fr, end - 30, end);
+    interpolate(fr, [0, 15], [0, 0.07], clamp) + 0.04 * ramp(fr, endAt - 4, endAt + 10) - 0.11 * ramp(fr, end - 30, end);
 
   return (
     <AbsoluteFill style={{ backgroundColor: NAVY, overflow: "hidden" }}>
@@ -1365,10 +1283,17 @@ export const LaunchNajirReel: React.FC<LaunchNajirProps> = ({ timing, cover }) =
       />
       <PopOut f={f} from={kCopy - 4} to={appTo} src={cap("najir2/012-compare-go-before")} r={{ x: 888, y: 416, w: 480, h: 46 }} y={1360} width={980} ring={{ x: 1053, y: 422, w: 104, h: 34 }} />
 
-      <Punch f={f} C={C} />
-      <EndCard f={f} C={C} end={end} />
+      <Punch f={f} C={C} to={endAt} />
+      <Sequence from={endAt} name="Ending (shared)">
+        <BrandEnding timing={ending} cover={cover} />
+      </Sequence>
       <LogoBadge />
-      {!cover && timing.audio ? <Audio src={timing.audio} /> : null}
+      {/* the reel's own take, cut in the silence before its old closing line; the shared ending speaks the close */}
+      {!cover && timing.audio ? (
+        <Sequence from={0} durationInFrames={C.cta.start - 3} layout="none" name="Voice (Ananta)">
+          <Audio src={timing.audio} />
+        </Sequence>
+      ) : null}
       {!cover ? <Audio src={staticFile("reels/bir-pharmacy/audio/bed.wav")} volume={(fr) => Math.max(0, music(fr))} /> : null}
       {!cover ? <SfxTrack cues={sfx} /> : null}
     </AbsoluteFill>

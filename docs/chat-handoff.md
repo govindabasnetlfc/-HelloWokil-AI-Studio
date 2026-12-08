@@ -32,7 +32,7 @@ Read this after `CLAUDE.md`. It carries over what the earlier chat learned and w
 
 - **Colours match the logo** (8 Dec): deep navy, bright red (#E3101E), white. No gold/brass in new videos.
 - **Screens are shots, not a TV** (8 Dec): every app screenshot is its own glass-rimmed card that enters and leaves with its own move (rise, zoom, swing, slide, push; zoom-through, whip, fold). Keep the app's left sidebar out of the shot (`minX` in `ShotCard`). Lift key parts out as magnified glass pop-outs (real pixels only).
-- **End logo** (8 Dec): the logo sting (lawyer at his laptop → pop-ups merge into H and W → "HelloWokil" types on), squeezed to about 3 s, then the CTA pills. No white box.
+- **Ending of every video** (8 Dec): the shared `remotion/src/components/BrandEnding.tsx` (about 10 s): logo sting while the voice says "नजिरदेखि मस्यौदासम्म, एकै ठाउँमा।", "HelloWokil" types on exactly as the voice says "हेलो वकिल" (soft, confident), then the CTA pills. One shared Ananta take in `public/narration/brand-ending/`; reuse it. Details in the `hellowokil-reel-style` skill.
 - **Voice** (8 Dec): Ananta for everything from now on; Ram and Prince sound thin to the owner. Master to about -13 LUFS with a little low-mid warmth and presence.
 
 ## Voices used (eleven_v4, language ne)

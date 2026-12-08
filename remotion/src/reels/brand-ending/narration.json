@@ -1,0 +1,37 @@
+{
+ "slug": "brand-ending",
+ "composition": "BrandEndingPreview",
+ "voice": {
+  "name": "Ananta - authentic Nepali Narrator",
+  "voiceId": "eiNWvXoXBHpg1oOt2CG5",
+  "modelId": "eleven_v4",
+  "languageCode": "ne",
+  "outputFormat": "mp3_44100_128",
+  "seed": 20261208,
+  "settings": {
+   "speed": 1.0,
+   "stability": 0.5,
+   "style": 0.3
+  }
+ },
+ "text": "नजिरदेखि मस्यौदासम्म, एकै ठाउँमा। [soft and confident] हेलो वकिल। आजै फ्री ट्रायल सुरु गर्नुहोस्, वा निःशुल्क डेमो बुक गर्नुहोस्।",
+ "cues": {
+  "slogan": {
+   "phrase": "नजिरदेखि मस्यौदासम्म, एकै ठाउँमा।",
+   "words": true
+  },
+  "name": {
+   "phrase": "हेलो वकिल।",
+   "words": true
+  },
+  "trial": {
+   "phrase": "आजै फ्री ट्रायल सुरु गर्नुहोस्,",
+   "words": true
+  },
+  "demo": {
+   "phrase": "वा निःशुल्क डेमो बुक गर्नुहोस्।",
+   "words": true
+  }
+ },
+ "captions": []
+}

@@ -24,7 +24,7 @@ What the reference does, to adapt for vertical 1080×1920:
 - Text beside or over the UI that names what is shown, with the key phrase in a pill.
 - A glow-ring transition between sections.
 - Data chips joined by arrows with small percentage badges.
-- End card: logo, one-line tagline, CTA pill.
+- End card: logo, one-line tagline, CTA pill (for HelloWokil: the shared `BrandEnding`, see below).
 
 ## Rules for HelloWokil
 
@@ -44,17 +44,34 @@ What the reference does, to adapt for vertical 1080×1920:
 - **Logo on every video.** `remotion/public/brand/hello-wokil-logo.png` (official PNG, transparent),
   top-right, about 44 px from the top and right edges, about 95 px wide (the owner found 190 px
   too big and asked for half), soft shadow, visible for the whole video.
-- **Logo sting.** The owner wants the logo to arrive with its motion in every post: use
-  `remotion/src/logo/LogoSting.tsx` (lawyer working at his desk in a law office, drawn in the logo's
-  style by `OfficeScene.tsx`; the office clears away; pop-ups "नजिर खोज / Search / Draft / Case" merge
-  into H and W, lawyer fits into the W, "HelloWokil" types on, shine). Ask where to place it
-  (opening or end card) if the owner hasn't said.
-- **Brand.** Colours and fonts in `remotion/src/brand.ts` (ink navy, brass, seal red, paper;
-  Noto Serif/Sans Devanagari from `remotion/public/fonts`).
+- **Ending of every video (owner's rule, 8 Dec 2026).** Every HelloWokil video ends with the shared
+  `remotion/src/components/BrandEnding.tsx`, about 10 s, nothing after it:
+  1. the logo sting (`src/logo/LogoSting.tsx`: lawyer at his laptop in a law office, pop-ups
+     "नजिर खोज / Search / Draft / Case" merge, H and W build), squeezed so it fits the voice, while the
+     voice says the slogan **"नजिरदेखि मस्यौदासम्म, एकै ठाउँमा।"** (built word by word under the logo);
+  2. "HelloWokil" types on exactly while the voice says **"हेलो वकिल"**, soft and confident;
+  3. CTA: "आजै Free Trial सुरु गर्नुहोस्" (red pill), "निःशुल्क Demo बुक गर्नुहोस्", hellowokil.com.
+  The voice is one shared Ananta take in `public/narration/brand-ending/` (spec in
+  `src/reels/brand-ending/narration.json`); reuse it, never re-voice it per reel. Don't put the CTA or
+  "हेलो वकिल" in a reel's own script; if an old take has them, cut the reel's voice before them.
+  Wire-up: `const ending = await loadBrandEnding(fps)` in calculateMetadata, duration = endAt +
+  `brandEndingFrames(ending)`, and `<Sequence from={endAt}><BrandEnding timing={ending} /></Sequence>`.
+  Don't use the competitor-like phrase "कानुनी साथी" (@kanoonisathi).
+- **Brand colours = the logo's** (owner, 8 Dec 2026): deep navy, bright red `#E3101E`, white. No
+  gold/brass in new videos. Fonts: Noto Serif/Sans Devanagari from `remotion/public/fonts`
+  (`remotion/src/brand.ts`).
+- **Real screens as shots, not a TV.** Each app screenshot is its own glass-rimmed card that enters
+  and leaves with its own move (rise, zoom-in, swing, slide, push; zoom-through, whip, fold); cards
+  stacked on top push the one below back like a deck. Keep the app's left sidebar out of the shot.
+  Lift key parts out as magnified glass pop-outs (real pixels only). Reference implementation:
+  `ShotCard`, `PopOut`, `CountCard` in `src/reels/launch-najir/LaunchNajirReel.tsx`.
+- **Voice.** ElevenLabs "Ananta – authentic Nepali Narrator" (`eiNWvXoXBHpg1oOt2CG5`), eleven_v4, for
+  every video unless the owner asks otherwise (Ram and Prince sound thin to the owner). Master the mix
+  to about -13 LUFS with a little low-mid warmth and presence.
 - **Sound.** Voice first. Short, clean SFX under the voice: whoosh on scene changes, soft click
   on taps, light ticks on type-on, gentle pop on highlights, a soft chime on the result reveal.
   No meme sounds. Optional very low music bed, ducked under the voice.
-- **Format.** 1080×1920, 30 fps, H.264 MP4; about 30–45 s; hook in the first 1.5 s; captions at
+- **Format.** 1080×1920, 30 fps, H.264 MP4; under 60 s including the ending; hook in the first 1.5 s; captions at
   most two lines and never over the UI being shown.
 
 ## Competitors to beat
