@@ -142,6 +142,8 @@ export const TrafficJamReel: React.FC<{ cover?: boolean }> = () => {
       <Sfx at={b.think} src="mixkit-1063-fast-wall-clock-ticking" volume={0.18} len={60} />
       <Sfx at={b.sat} src="mixkit-2356-dry-pop" volume={0.3} />
       <Sfx at={b.sun} src="mixkit-2356-dry-pop" volume={0.3} />
+      <Sfx at={city.from + city.cues.mon} src="mixkit-1064-watch-knob-spin" volume={0.22} len={18} />
+      <Sfx at={city.from + city.cues.mon + 16} src="mixkit-1061-clock-ticker-single" volume={0.35} len={20} />
       <Sfx at={b.govt} src="mixkit-2577-interface-device-click" volume={0.22} />
       <Sfx at={b.same1} src="mixkit-1061-clock-ticker-single" volume={0.3} />
       <Sfx at={b.school} src="mixkit-2577-interface-device-click" volume={0.22} />
@@ -201,6 +203,16 @@ const CityOverlays: React.FC<{ cues: ReturnType<typeof cityCues>["cues"] }> = ({
       {/* S3 */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", justifyContent: "center", opacity: vis(12, c.sat) }}>
         <MaskWords words={[{ t: "PROBLEM", at: 12, color: "#fff" }, { t: "कहाँ छ?", at: 18, color: C.goldHi }]} size={120} />
+      </div>
+      {/* bridge: weekend over → Monday 9 AM, so "त्यही time मा" has its time */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 290, display: "flex", flexDirection: "column", alignItems: "center", opacity: vis(c.mon + 2, c.govt + 23) }}>
+        <Slam text="सोमबार बिहान" at={c.mon + 2} size={86} color={C.goldHi} />
+        <div style={{ marginTop: -4 }}>
+          <Slam text="९ बजे" at={c.mon + 12} size={160} color="#fff" />
+        </div>
+        <div style={{ marginTop: 6, opacity: interpolate(f, [c.mon + 16, c.mon + 24], [0, 1], clamp), fontFamily: F.dev, fontWeight: 700, fontSize: 28, color: C.cream, background: "rgba(6,11,24,0.55)", padding: "4px 18px 6px", borderRadius: 999 }}>
+          २ नोभेम्बरदेखि सरकारी कार्यालय बिहान ९ बजेबाट
+        </div>
       </div>
       {/* S4 rhythm: त्यही TIME मा (×2) → सबैको हतार → उही TIME मा! */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", opacity: vis(c.govt + 22, c.school + 31) }}>

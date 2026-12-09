@@ -100,7 +100,7 @@ export const tickSec = (f: number, every = 15, start = 0) => {
 const DAYS: [string, string][] = [
   ["सोम", "MON"], ["मंगल", "TUE"], ["बुध", "WED"], ["बिही", "THU"], ["शुक्र", "FRI"], ["शनि", "SAT"], ["आइत", "SUN"],
 ];
-export const WeekCalendar: React.FC<{ f: number; sat: number; sun: number; bida: number }> = ({ f, sat, sun, bida }) => {
+export const WeekCalendar: React.FC<{ f: number; sat: number; sun: number; bida: number; mon?: number }> = ({ f, sat, sun, bida, mon = 1e9 }) => {
   const cellW = 118, gap = 10;
   const work = ramp(f, bida, bida + 14);
   return (
@@ -113,16 +113,17 @@ export const WeekCalendar: React.FC<{ f: number; sat: number; sun: number; bida:
         {DAYS.map(([np, en], i) => {
           const hol = i === 5 ? ramp(f, sat - 2, sat + 8, ease.snap) : i === 6 ? ramp(f, sun - 2, sun + 8, ease.snap) : 0;
           const wk = i < 5 ? ramp(f, bida + i * 2, bida + i * 2 + 10) : 0;
-          const pop = 1 + 0.12 * Math.sin(Math.min(1, hol) * Math.PI);
-          const bg = hol > 0 ? `rgba(229,56,59,${0.18 + hol * 0.62})` : `rgba(255,255,255,${0.05 + wk * 0.05})`;
+          const mo = i === 0 ? ramp(f, mon - 2, mon + 8, ease.snap) : 0; // Monday morning: back to work
+          const pop = 1 + 0.12 * Math.sin(Math.min(1, hol) * Math.PI) + 0.14 * Math.sin(Math.min(1, mo) * Math.PI);
+          const bg = hol > 0 ? `rgba(229,56,59,${0.18 + hol * 0.62})` : mo > 0 ? `rgba(232,185,84,${0.12 + mo * 0.6})` : `rgba(255,255,255,${0.05 + wk * 0.05})`;
           return (
             <div key={en} style={{
               width: cellW, height: 132, borderRadius: 20, background: bg, transform: `scale(${pop})`,
-              border: `1.5px solid ${hol > 0.3 ? "rgba(255,140,130,0.9)" : wk > 0.3 ? "rgba(232,185,84,0.55)" : "rgba(255,255,255,0.12)"}`,
+              border: `1.5px solid ${hol > 0.3 ? "rgba(255,140,130,0.9)" : mo > 0.3 ? C.goldHi : wk > 0.3 ? "rgba(232,185,84,0.55)" : "rgba(255,255,255,0.12)"}`,
               display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative",
-              boxShadow: hol > 0.3 ? `0 0 ${24 * hol}px rgba(229,56,59,0.55)` : "none",
+              boxShadow: hol > 0.3 ? `0 0 ${24 * hol}px rgba(229,56,59,0.55)` : mo > 0.3 ? `0 0 ${28 * mo}px rgba(232,185,84,0.7)` : "none",
             }}>
-              <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 38, color: C.cream, lineHeight: 1.05 }}>{np}</div>
+              <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 38, color: mo > 0.5 ? C.ink950 : C.cream, lineHeight: 1.05 }}>{np}</div>
               <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 15, letterSpacing: 2, color: hol > 0.3 ? "#ffd9d4" : C.textDim, marginTop: 4 }}>{en}</div>
               {hol > 0 ? (
                 <div style={{
