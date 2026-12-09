@@ -37,6 +37,11 @@ Read this after `CLAUDE.md`. It carries over what the earlier chat learned and w
 | Constitution, foreign-job fraud, cricket | Ram – Clear |
 | Wedding-51 | Aswin – Nepali Young Male |
 | Bir pharmacy | Prince – Warm, Confident Nepali (`lPHWMglbJDz6P4NtblyR`), speed 1.0, stability 0.4, style 0.3. The user said not to use Ram or Ram – Clear for this reel. |
+| Traffic jam | Aswin – Nepali Young Male, speed 1.06, stability 0.35, style 0.5, seed 777 (`remotion/public/narration/traffic-jam/take-A106/`). The user asked for Aswin only, never Ram – Clear. |
+
+**Fitting a take under a time limit without speeding it up (traffic reel):** speed 1.06 barely shortens a take (57.6 → 57.3 s). Instead, shorten the long pauses: silencedetect at −40 dB, d=0.18, cut each long pause to about 0.2–0.3 s with 10 ms crossfades, then shift the alignment piecewise (the `edit_note` in `take-final/alignment.json` lists the cuts). Overlapping the end card with the last syllable saves another few frames.
+
+**Faster render with lossless audio in one pass:** `npx remotion render <Id> out.mkv --codec=h264-mkv --audio-codec=pcm-16 --crf=16`, then master the PCM track and remux as below.
 
 ## Render pipeline (from `remotion/`)
 
@@ -66,6 +71,8 @@ Questions the user has not answered yet (Bir reel):
 2. Which app showed the "wrong aspect ratio" message (Instagram, Facebook or TikTok)? Has the re-encoded file uploaded?
 3. Pronunciation in the headline take: "गिज्याइरहेको", "धागोसमेत"; in the story: "चहार्ने".
 4. Check the Kantipur card against the real page; the source for the "तीन–चार ब्रान्ड" line; whether the trial is really "१४ दिने".
+
+Traffic jam reel (`exports/HelloWokil-Traffic-Jam-Final.mp4`, notes `exports/traffic-jam-post.md`): open questions are in that file (more licensed Kathmandu footage, confirming the CTA offers, the app's Enter jump landing near दफा ११८–११९).
 
 Older open items: the wedding-51 reel's wedding clip and app recording (see `CLAUDE.md`), where the logo sting goes, and whether to keep a logo memory file.
 
