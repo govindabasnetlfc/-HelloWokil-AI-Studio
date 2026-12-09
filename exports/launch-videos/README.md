@@ -1,4 +1,4 @@
-# HelloWokil लन्च भिडियोहरू (क्रमअनुसार) — review का लागि, publish गरिएको छैन
+# HelloWokil लन्च भिडियोहरू (क्रमअनुसार) — final (9 Dec), publish गरिएको छैन
 
 सबै भिडियो 1080×1920, 30 fps, H.264, phone upload का लागि re-encode गरिएका, ६० सेकेन्डभन्दा छोटा। आवाज: ElevenLabs "Ananta – authentic Nepali Narrator" (eleven_v4)। रङ: logo कै navy, रातो र सेतो। हरेक भिडियोको अन्त्यमा एउटै BrandEnding: logo sting + "नजिरदेखि मस्यौदासम्म, एकै ठाउँमा।" + "हेलो वकिल" + "आजै Free Trial सुरु गर्नुहोस्, वा निःशुल्क Demo बुक गर्नुहोस्" + hellowokil.com। Free Trial को दिन संख्या कतै भनिएको वा देखाइएको छैन।
 
@@ -6,15 +6,15 @@ App का दृश्यहरू सबै असली HelloWokil app (demo 
 
 | # | विषय | भिडियो | Cover | लम्बाइ |
 | --- | --- | --- | --- | --- |
-| 01 | नजिर खोज | `01-najir-khoj.mp4` | `01-najir-khoj-cover.png` | 59.97 s |
-| 02 | मस्यौदा (v2, final) | `02-masyauda.mp4` | `02-masyauda-cover.png` | 54.57 s |
-| 03 | नीति AI र कागजात | `03-niti-ai-kagajat.mp4` | `03-niti-ai-kagajat-cover.png` | 55.97 s |
-| 04 | मुद्दा र पेशी (v2, final) | `04-mudda-peshi.mp4` | `04-mudda-peshi-cover.png` | 46.90 s |
-| 05 | अनुसन्धान (बहसको तयारी) | `05-anusandhan.mp4` | `05-anusandhan-cover.png` | 46.67 s |
-| 06 | कानून | `06-kanun.mp4` | `06-kanun-cover.png` | 50.03 s |
-| 07 | कम्पनी दर्ता | `07-company-darta.mp4` | `07-company-darta-cover.png` | 55.47 s |
-| 08 | उपकरण | `08-upakaran.mp4` | `08-upakaran-cover.png` | 54.67 s |
-| 09 | Launch trailer (सबै features) | `09-trailer.mp4` | `09-trailer-cover.png` | 55.47 s |
+| 01 | नजिर खोज (final) | `01-najir-khoj.mp4` | `01-najir-khoj-cover.png` | 59.97 s |
+| 02 | मस्यौदा (final) | `02-masyauda.mp4` | `02-masyauda-cover.png` | 55.30 s |
+| 03 | नीति AI र कागजात (final) | `03-niti-ai-kagajat.mp4` | `03-niti-ai-kagajat-cover.png` | 56.47 s |
+| 04 | मुद्दा र पेशी (final) | `04-mudda-peshi.mp4` | `04-mudda-peshi-cover.png` | 46.90 s |
+| 05 | अनुसन्धान (बहसको तयारी) (final) | `05-anusandhan.mp4` | `05-anusandhan-cover.png` | 46.90 s |
+| 06 | कानून (final) | `06-kanun.mp4` | `06-kanun-cover.png` | 49.80 s |
+| 07 | कम्पनी दर्ता (final) | `07-company-darta.mp4` | `07-company-darta-cover.png` | 55.00 s |
+| 08 | उपकरण (final) | `08-upakaran.mp4` | `08-upakaran-cover.png` | 53.47 s |
+| 09 | Launch trailer (सबै features) (final) | `09-trailer.mp4` | `09-trailer-cover.png` | 55.17 s |
 
 सुझाव: लन्चको दिन ०९ trailer पहिले राख्ने, त्यसपछि ०१–०८ क्रमैसँग।
 
