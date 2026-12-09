@@ -29,14 +29,16 @@ import {
 } from "../launch/kit";
 import narrationJson from "./narration.json";
 
-// HelloWokil launch reel 4: मुद्दा र पेशी. Old way (a diary, a wall calendar, phone reminders, the
-// court website every morning, a missed deadline) -> HelloWokil -> the real app (demo account,
-// 8 Dec 2026): the आज page (this week, पेशी · तारेख · म्याद, the म्याद card with days left, "आज
-// बेलुका … अदालतबाट जाँचियो"), the B.S. calendar with holidays, "Google / फोन पात्रो", and the
-// मुद्दाहरू · सेवाग्राही · कागजात tabs. The demo account's own demo case is shown (owner's OK).
+// HelloWokil launch reel 4: मुद्दा र पेशी (v2, 9 Dec 2026). Old way (a diary, a wall calendar, the
+// court website every morning, a missed deadline) -> the process in the real app (demo account):
+// add a case once ("मुद्दा थप्नुहोस्": court, number, "अदालतमा भेटियो" with the parties and past
+// hearings; shown for a public Supreme Court case, not added), the court history on a case page and
+// "अदालतबाट जाँचियो", the B.S. calendar with the next dates (four clearly fictional "नमुना" demo
+// cases were added on the owner's request so it looks like a working practice), the म्याद reminder,
+// "सेवाग्राहीलाई पठाउनुहोस्" (Viber, WhatsApp, SMS; never sent) and "कागजात थप्नुहोस्" -> punch line.
 const narration = narrationJson as unknown as NarrationSpec;
 export const calculateLaunchCasesMetadata = launchMetadata(narration, "punch");
-const ORDER = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "punch"];
+const ORDER = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "punch"];
 
 // A calm reminder card for the punch line (echoes the app's own म्याद card; illustration).
 const Reminder: React.FC<{ f: number; at: number; leave: number }> = ({ f, at, leave }) => {
@@ -82,203 +84,236 @@ export const LaunchCasesReel: React.FC<LaunchProps> = ({ timing, ending, cover }
   const endAt = endAtOf(C, "punch");
   const next = (id: string) => (ORDER.indexOf(id) < ORDER.length - 1 ? C[ORDER[ORDER.indexOf(id) + 1]].start : endAt);
   const w = (id: string, i: number) => wordAt(C, id, i);
-  const appFrom = C.c5.start - 4;
+  const v2 = (p: string) => cap(`cases-v2/${p}`);
+  const appFrom = w("c3", 2) - 2;
   const appTo = C.punch.start - 2;
-  const TODAY = cap("extras/001-today");
-  const CAL = cap("cases/002-calendar");
+  // the add dialog: court, then the number typed box by box, then the court's answer
+  const num = ["num-y-1", "num-y-2", "num-y-3", "num-t-1", "num-t-2", "num-n-1", "num-n-2", "num-n-3", "num-n-4"];
+  const numFrom = w("c4", 1);
+  const numLen = w("c4", 5) - 6 - numFrom;
+  const addShots = [
+    { f: C.c4.start - 4, src: v2("add-dialog") },
+    { f: w("c4", 0) + 4, src: v2("court-picked") },
+    ...num.map((n, i) => ({ f: numFrom + Math.round((i * numLen) / num.length), src: v2(n) })),
+    { f: w("c4", 5) - 4, src: v2("found-2"), fade: 4 },
+    { f: w("c4", 6), src: v2("found-5") },
+  ];
 
   const sfx: SfxCue[] = [
-    { at: C.c1.start, sfx: "swoosh", volume: 0.3 },
+    { at: C.c1.start + 2, sfx: "pop", volume: 0.24 },
     { at: w("c1", 2), sfx: "pop", volume: 0.22 },
-    { at: w("c1", 4), sfx: "pop", volume: 0.22 },
-    { at: C.c2.start, sfx: "swoosh", volume: 0.28 },
-    ...Array.from({ length: 8 }).map((_, i) => ({ at: C.c2.start + 6 + i * 6, sfx: "tick" as const, volume: 0.12 })),
-    { at: w("c3", 7), sfx: "hit", volume: 0.5 },
-    { at: C.c4.start - 4, sfx: "whoosh", volume: 0.45 },
-    { at: C.c4.start + 6, sfx: "chime", volume: 0.35 },
-    { at: appFrom, sfx: "swoosh", volume: 0.32 },
-    { at: w("c5", 4), sfx: "pop", volume: 0.22 },
-    { at: C.c6.start - 4, sfx: "whoosh", volume: 0.26 },
-    { at: w("c6", 4), sfx: "pop", volume: 0.24 },
-    { at: w("c6", 9), sfx: "chime", volume: 0.22 },
-    { at: C.c7.start - 4, sfx: "swoosh", volume: 0.26 },
-    { at: C.c8.start - 4, sfx: "whoosh", volume: 0.26 },
-    { at: w("c8", 1), sfx: "click", volume: 0.42 },
-    { at: C.c9.start - 4, sfx: "swoosh", volume: 0.26 },
-    { at: w("c9", 1), sfx: "swoosh", volume: 0.22 },
-    { at: w("c9", 3), sfx: "swoosh", volume: 0.22 },
-    { at: C.punch.start, sfx: "chime", volume: 0.3 },
+    { at: w("c1", 7), sfx: "swoosh", volume: 0.26 },
+    ...Array.from({ length: 6 }).map((_, i) => ({ at: w("c1", 8) + i * 5, sfx: "tick" as const, volume: 0.12 })),
+    { at: w("c2", 3), sfx: "hit", volume: 0.38 },
+    { at: C.c3.start - 4, sfx: "whoosh", volume: 0.45 },
+    { at: C.c3.start + 6, sfx: "chime", volume: 0.35 },
+    { at: appFrom, sfx: "swoosh", volume: 0.3 },
+    { at: w("c3", 5), sfx: "click", volume: 0.4 },
+    { at: C.c4.start - 4, sfx: "whoosh", volume: 0.28 },
+    ...addShots.slice(2, 2 + num.length).map((s) => ({ at: s.f, sfx: "tick" as const, volume: 0.14 })),
+    { at: w("c4", 5), sfx: "chime", volume: 0.3 },
+    { at: C.c5.start - 4, sfx: "swoosh", volume: 0.28 },
+    { at: w("c5", 2), sfx: "pop", volume: 0.2 },
+    { at: w("c5", 3), sfx: "pop", volume: 0.2 },
+    { at: w("c5", 5), sfx: "pop", volume: 0.2 },
+    { at: w("c5", 7), sfx: "chime", volume: 0.22 },
+    { at: C.c6.start - 4, sfx: "whoosh", volume: 0.3 },
+    { at: w("c6", 4), sfx: "pop", volume: 0.22 },
+    { at: C.c7.start - 4, sfx: "swoosh", volume: 0.28 },
+    { at: w("c7", 1), sfx: "ring", volume: 0.18 },
+    { at: C.c8.start - 4, sfx: "whoosh", volume: 0.28 },
+    { at: w("c8", 1), sfx: "pop", volume: 0.22 },
+    { at: w("c8", 3), sfx: "pop", volume: 0.22 },
+    { at: w("c8", 5) - 4, sfx: "swoosh", volume: 0.26 },
+    { at: w("c8", 8) - 4, sfx: "swoosh", volume: 0.26 },
+    { at: C.punch.start, sfx: "whoosh", volume: 0.3 },
+    { at: w("punch", 3), sfx: "chime", volume: 0.3 },
   ];
 
   return (
     <LaunchFrame f={f} timing={timing} ending={ending} endAt={endAt} cutAt={endAt + 12} sfx={sfx} cover={cover}>
       {/* old way */}
       <LawBook f={f} at={C.c1.start} leave={C.c2.start + 4} title="डायरी २०८३" y={1150} x={360} color="#22396a" rot={-6} />
-      <StickyNotes f={f} at={w("c1", 2)} leave={C.c2.start + 4} notes={["भित्तामा पात्रो", "⏰ रिमाइन्डर"]} y={1050} />
-      <BrowserTabs f={f} at={C.c2.start} leave={C.c3.start + 4} y={820} />
-      <ClockFace f={f} at={C.c3.start} leave={C.c4.start} y={1000} size={400} />
-      <StampMark f={f} at={w("c3", 7)} leave={C.c4.start} text="✕ म्याद नाघ्यो" y={1260} size={84} />
-      <GlowRing f={f} at={C.c4.start - 6} />
-      <LogoReveal f={f} from={C.c4.start - 2} to={C.c5.start - 2} y={760} width={600} />
-      <Phrase f={f} cue={C.c1} exitAt={next("c1")} size={82} top={300} pills={[1, 3, 5]} />
-      <Phrase f={f} cue={C.c2} exitAt={next("c2")} size={78} top={300} pills={[5, 6]} />
-      <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={76} top={300} pills={[6, 7]} tone="pain" />
-      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={80} top={1130} display={["HelloWokil", "", "खोल्नासाथ"]} pills={[0]} />
+      <StickyNotes f={f} at={w("c1", 2)} leave={C.c2.start + 4} notes={["पेशी: मंसिर २५", "तारेख?"]} y={900} />
+      <BrowserTabs f={f} at={w("c1", 7)} leave={C.c2.start + 4} y={1250} max={10} />
+      <ClockFace f={f} at={C.c2.start} leave={C.c3.start} y={1120} size={360} />
+      <StampMark f={f} at={w("c2", 3)} leave={C.c3.start + 2} text="म्याद गुज्रियो!" y={1150} />
+      <GlowRing f={f} at={C.c3.start - 6} />
+      <LogoReveal f={f} from={C.c3.start - 2} to={appFrom + 8} y={900} width={600} />
+      <Phrase f={f} cue={C.c1} exitAt={next("c1")} size={70} top={300} pills={[0, 1, 2, 3, 8, 9, 10]} />
+      <Phrase f={f} cue={C.c2} exitAt={next("c2")} size={86} top={340} pills={[2, 3]} tone="pain" />
+      <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={64} top={232} align="left" pills={[0, 3, 4]} />
       {/* app */}
-      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={60} top={232} align="left" pills={[0, 1, 6, 7, 9]} />
-      <Phrase f={f} cue={C.c6} exitAt={next("c6")} size={58} top={232} align="left" pills={[3, 4, 5, 9]} />
-      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={58} top={232} align="left" display={["वि.सं.", "", "पात्रोमा", "पेशी,", "तारेख", "र", "म्याद", "छुट्टाछुट्टै", "देखिन्छन्,", "अदालत", "बिदा", "चिनेरै।"]} pills={[0, 1, 9, 10]} />
-      <Phrase f={f} cue={C.c8} exitAt={next("c8")} size={62} top={232} align="left" pills={[2, 3]} />
-      <Phrase f={f} cue={C.c9} exitAt={next("c9")} size={64} top={232} align="left" pills={[0, 1, 3]} />
-      <Chapter f={f} from={appFrom} to={C.c6.start - 4} text="०१ · आजको काम एकै पानामा" />
-      <Chapter f={f} from={C.c6.start} to={C.c7.start - 4} text="०२ · म्याद सम्झाउँछ" />
-      <Chapter f={f} from={C.c7.start} to={C.c8.start - 4} text="०३ · वि.सं. पेशी पात्रो" />
-      <Chapter f={f} from={C.c8.start} to={C.c9.start - 4} text="०४ · फोनको पात्रोमा" />
-      <Chapter f={f} from={C.c9.start} to={appTo} text="०५ · सबै एउटै ठाउँमा" />
+      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={56} top={232} align="left" pills={[0, 2, 3, 5, 7, 8]} />
+      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={62} top={232} align="left" pills={[6, 7]} />
+      <Phrase f={f} cue={C.c6} exitAt={next("c6")} size={66} top={232} align="left" pills={[3, 4]} />
+      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={76} top={232} align="left" pills={[0, 1]} />
+      <Phrase f={f} cue={C.c8} exitAt={next("c8")} size={54} top={232} align="left" display={["सेवाग्राहीलाई", "Viber", "वा", "WhatsApp मा", "अपडेट,", "कागजात", "मुद्दाकै", "फाइलमा,", "सबै", "एकै", "ठाउँमा।"]} pills={[1, 3, 8, 9, 10]} />
+      <Chapter f={f} from={appFrom + 4} to={C.c4.start - 4} text="०१ · एकपटक मात्र थप्नुहोस्" />
+      <Chapter f={f} from={C.c4.start} to={C.c5.start - 4} text="०२ · अदालतबाटै विवरण" />
+      <Chapter f={f} from={C.c5.start} to={C.c6.start - 4} text="०३ · आफैँ अपडेट" />
+      <Chapter f={f} from={C.c6.start} to={C.c7.start - 4} text="०४ · नेपाली पात्रो" />
+      <Chapter f={f} from={C.c7.start} to={C.c8.start - 4} text="०५ · म्याद सम्झाउँछ" />
+      <Chapter f={f} from={C.c8.start} to={appTo} text="०६ · सेवाग्राही र कागजात" />
 
-      {/* 01 the आज page */}
+      {/* 01 add once: the list and its button */}
       <ShotCard
         f={f}
         from={appFrom}
-        to={C.c6.start - 4}
+        to={C.c4.start - 4}
         enter="rise"
+        exit="zoomThrough"
+        minX={272}
+        shots={[{ f: appFrom, src: v2("list") }]}
+        cams={[
+          { f: appFrom, cx: 856, cy: 520, vw: 1080 },
+          { f: w("c3", 4), cx: 1080, cy: 330, vw: 700 },
+        ]}
+        marks={[{ from: w("c3", 4), to: C.c4.start, r: { x: 1268, y: 265, w: 113, h: 38 }, kind: "ring" }]}
+        cursor={[
+          { f: appFrom + 6, x: 900, y: 500 },
+          { f: w("c3", 5) - 2, x: 1324, y: 284 },
+        ]}
+        clicks={[w("c3", 5)]}
+      />
+
+      {/* 02 court and number -> found at the court */}
+      <ShotCard
+        f={f}
+        from={C.c4.start - 4}
+        to={C.c5.start - 4}
+        enter="push"
         exit="whip"
         minX={272}
-        shots={[{ f: appFrom, src: TODAY }]}
+        shots={addShots}
         cams={[
-          { f: appFrom, cx: 860, cy: 320, vw: 1160 },
-          { f: appFrom + 20, cx: 640, cy: 260, vw: 760 },
-          { f: C.c6.start, cx: 650, cy: 280, vw: 740 },
+          { f: C.c4.start - 4, cx: 720, cy: 240, vw: 620 },
+          { f: w("c4", 5) - 6, cx: 720, cy: 240, vw: 620 },
+          { f: w("c4", 5) + 4, cx: 720, cy: 470, vw: 620 },
         ]}
         marks={[
-          { from: w("c5", 4), to: C.c6.start, r: { x: 304, y: 205, w: 674, h: 110 } },
-          { from: w("c5", 7), to: C.c6.start, r: { x: 302, y: 324, w: 162, h: 20 }, kind: "ring" },
+          { from: w("c4", 0), to: w("c4", 5), r: { x: 470, y: 151, w: 500, h: 47 }, kind: "ring" },
+          { from: w("c4", 1), to: w("c4", 5), r: { x: 470, y: 245, w: 502, h: 48 }, kind: "ring" },
+          { from: w("c4", 5), to: C.c5.start, r: { x: 484, y: 362, w: 126, h: 22 }, kind: "ring" },
+          { from: w("c4", 5) + 6, to: C.c5.start, r: { x: 484, y: 393, w: 470, h: 80 } },
+          { from: w("c4", 7), to: C.c5.start, r: { x: 484, y: 562, w: 76, h: 20 } },
         ]}
       />
-      <PopOut f={f} from={w("c5", 7)} to={C.c6.start - 4} src={TODAY} r={{ x: 300, y: 200, w: 680, h: 150 }} y={1290} width={980} ring={{ x: 302, y: 324, w: 162, h: 20 }} label="यो हप्ता · पेशी · तारेख · म्याद" />
+      <PopOut f={f} from={w("c4", 6)} to={C.c5.start - 4} src={v2("found-5")} r={{ x: 470, y: 352, w: 500, h: 274 }} y={1250} width={980} label="अदालतमा भेटियो" />
 
-      {/* 02 the deadline card and the court check */}
+      {/* 03 the court history, updated on its own */}
+      <ShotCard
+        f={f}
+        from={C.c5.start - 4}
+        to={C.c6.start - 4}
+        enter="swing"
+        exit="back"
+        minX={272}
+        shots={[{ f: C.c5.start - 4, src: v2("case-history-2") }]}
+        cams={[
+          { f: C.c5.start - 4, cx: 860, cy: 560, vw: 1080 },
+          { f: w("c5", 1), cx: 640, cy: 640, vw: 640 },
+        ]}
+        marks={[
+          { from: w("c5", 2), to: C.c6.start, r: { x: 493, y: 742, w: 442, h: 118 }, kind: "ring" },
+          { from: w("c5", 3), to: C.c6.start, r: { x: 493, y: 487, w: 442, h: 102 } },
+          { from: w("c5", 5), to: C.c6.start, r: { x: 510, y: 782, w: 410, h: 36 } },
+        ]}
+      />
+      <PopOut f={f} from={w("c5", 6)} to={C.c6.start - 4} src={v2("today")} r={{ x: 1012, y: 690, w: 396, h: 26 }} y={1330} width={900} label="अदालतबाट आफैँ जाँचियो" />
+
+      {/* 04 the B.S. calendar */}
       <ShotCard
         f={f}
         from={C.c6.start - 4}
         to={C.c7.start - 4}
-        enter="swing"
-        exit="zoomThrough"
+        enter="rise"
+        exit="fold"
         minX={272}
-        shots={[{ f: C.c6.start - 4, src: TODAY }]}
+        shots={[{ f: C.c6.start - 4, src: v2("calendar") }]}
         cams={[
-          { f: C.c6.start - 4, cx: 1100, cy: 300, vw: 760 },
-          { f: w("c6", 7), cx: 1150, cy: 340, vw: 600 },
+          { f: C.c6.start - 4, cx: 680, cy: 560, vw: 760 },
+          { f: w("c6", 3), cx: 760, cy: 720, vw: 640 },
         ]}
         marks={[
-          { from: w("c6", 0), to: C.c7.start, r: { x: 1006, y: 168, w: 402, h: 130 }, kind: "ring" },
-          { from: w("c6", 3), to: C.c7.start, r: { x: 1296, y: 251, w: 74, h: 22 } },
-          { from: w("c6", 9), to: C.c7.start, r: { x: 1020, y: 420, w: 230, h: 20 } },
+          { from: w("c6", 1), to: C.c7.start, r: { x: 333, y: 300, w: 692, h: 50 } },
+          { from: w("c6", 3), to: C.c7.start, r: { x: 726, y: 702, w: 298, h: 104 }, kind: "ring" },
         ]}
       />
-      <PopOut f={f} from={w("c6", 3)} to={w("c6", 9) - 2} src={TODAY} r={{ x: 1006, y: 168, w: 402, h: 130 }} y={1270} width={900} ring={{ x: 1296, y: 251, w: 74, h: 22 }} label="म्याद · दिन बाँकी" />
-      <PopOut f={f} from={w("c6", 9)} to={C.c7.start - 4} src={TODAY} r={{ x: 1008, y: 412, w: 400, h: 36 }} y={1330} width={900} label="अदालतबाट जाँचियो" />
 
-      {/* 03 the B.S. calendar */}
+      {/* 05 the reminder */}
       <ShotCard
         f={f}
         from={C.c7.start - 4}
         to={C.c8.start - 4}
         enter="zoomIn"
-        exit="back"
+        exit="whip"
         minX={272}
-        shots={[{ f: C.c7.start - 4, src: CAL }]}
+        shots={[{ f: C.c7.start - 4, src: v2("today") }]}
         cams={[
-          { f: C.c7.start - 4, cx: 860, cy: 520, vw: 1100 },
-          { f: w("c7", 3), cx: 680, cy: 520, vw: 760 },
-          { f: w("c7", 9), cx: 700, cy: 560, vw: 760 },
+          { f: C.c7.start - 4, cx: 860, cy: 360, vw: 1080 },
+          { f: w("c7", 1), cx: 1200, cy: 330, vw: 520 },
         ]}
         marks={[
-          { from: C.c7.start + 6, to: C.c8.start, r: { x: 390, y: 386, w: 128, h: 36 }, kind: "ring" },
-          { from: w("c7", 3), to: C.c8.start, r: { x: 432, y: 320, w: 230, h: 36 } },
-          { from: w("c7", 9), to: C.c8.start, r: { x: 336, y: 505, w: 44, h: 22 }, kind: "ring" },
-          { from: w("c7", 10), to: C.c8.start, r: { x: 926, y: 444, w: 96, h: 444 } },
+          { from: w("c7", 0), to: C.c8.start, r: { x: 304, y: 108, w: 430, h: 34 } },
+          { from: w("c7", 1), to: C.c8.start, r: { x: 1298, y: 249, w: 76, h: 26 }, kind: "pulse" },
+          { from: w("c7", 1), to: C.c8.start, r: { x: 1012, y: 222, w: 394, h: 84 }, kind: "ring" },
         ]}
       />
-      <PopOut f={f} from={w("c7", 9)} to={C.c8.start - 4} src={CAL} r={{ x: 332, y: 440, w: 692, h: 100 }} y={1320} width={980} label="बिदा चिनेको पात्रो" />
 
-      {/* 04 connect the phone calendar */}
+      {/* 06 send to the client, keep the papers, all in one place */}
       <ShotCard
         f={f}
         from={C.c8.start - 4}
-        to={C.c9.start - 4}
+        to={w("c8", 5) - 2}
         enter="push"
-        exit="zoomThrough"
-        z={2}
+        exit="fold"
         minX={272}
-        shots={[
-          { f: C.c8.start - 4, src: CAL },
-          { f: w("c8", 4), src: cap("cases/006-sync-open"), fade: 6 },
-        ]}
+        shots={[{ f: C.c8.start - 4, src: v2("send-dialog") }]}
         cams={[
-          { f: C.c8.start - 4, cx: 1120, cy: 300, vw: 760 },
-          { f: w("c8", 4), cx: 720, cy: 440, vw: 760 },
+          { f: C.c8.start - 4, cx: 720, cy: 450, vw: 640 },
+          { f: w("c8", 1), cx: 760, cy: 500, vw: 600 },
         ]}
         marks={[
-          { from: w("c8", 1), to: w("c8", 4), r: { x: 1228, y: 262, w: 152, h: 38 }, kind: "ring" },
-          { from: w("c8", 4) + 4, to: C.c9.start, r: { x: 477, y: 435, w: 133, h: 40 }, kind: "ring" },
+          { from: C.c8.start, to: w("c8", 5), r: { x: 460, y: 383, w: 520, h: 177 } },
+          { from: w("c8", 1), to: w("c8", 5), r: { x: 908, y: 593, w: 72, h: 40 }, kind: "ring" },
+          { from: w("c8", 3), to: w("c8", 5), r: { x: 724, y: 593, w: 108, h: 40 }, kind: "ring" },
         ]}
-        cursor={[
-          { f: C.c8.start, x: 1000, y: 420 },
-          { f: w("c8", 1) - 2, x: 1300, y: 282 },
-          { f: w("c8", 4) + 6, x: 1300, y: 282 },
-          { f: C.c9.start - 6, x: 545, y: 455 },
-        ]}
-        clicks={[w("c8", 2), C.c9.start - 8]}
       />
-      <PopOut f={f} from={w("c8", 4) + 6} to={C.c9.start - 4} src={cap("cases/006-sync-open")} r={{ x: 460, y: 325, w: 520, h: 165 }} y={1300} width={940} label="Google / फोन पात्रो" />
-
-      {/* 05 cases, clients, documents: a deck */}
       <ShotCard
         f={f}
-        from={C.c9.start - 4}
-        to={appTo}
+        from={w("c8", 5) - 4}
+        to={w("c8", 8) - 2}
         enter="swing"
-        exit="fold"
-        foldDelay={6}
-        minX={272}
-        pushed={[w("c9", 1) + 2, w("c9", 3) + 2]}
-        shots={[{ f: C.c9.start - 4, src: cap("cases/007-cases") }]}
-        cams={[{ f: C.c9.start - 4, cx: 800, cy: 360, vw: 1000 }]}
-        marks={[{ from: C.c9.start, to: appTo, r: { x: 378, y: 104, w: 50, h: 28 }, kind: "ring" }]}
-      />
-      <ShotCard
-        f={f}
-        from={w("c9", 1) + 2}
-        to={appTo}
-        enter="slideRight"
-        exit="fold"
-        foldDelay={3}
+        exit="back"
         z={2}
         minX={272}
-        pushed={[w("c9", 3) + 2]}
-        box={{ x: 70, y: 640, w: 940, h: 800 }}
-        shots={[{ f: w("c9", 1), src: cap("cases/011-clients") }]}
-        cams={[{ f: w("c9", 1), cx: 800, cy: 360, vw: 1000 }]}
-        marks={[{ from: w("c9", 1) + 4, to: appTo, r: { x: 452, y: 104, w: 56, h: 28 }, kind: "ring" }]}
+        shots={[{ f: w("c8", 5) - 4, src: v2("doc-dialog") }]}
+        cams={[{ f: w("c8", 5) - 4, cx: 720, cy: 450, vw: 640 }]}
+        marks={[
+          { from: w("c8", 5), to: w("c8", 8), r: { x: 476, y: 282, w: 489, h: 136 }, kind: "ring" },
+          { from: w("c8", 6), to: w("c8", 8), r: { x: 476, y: 483, w: 489, h: 38 } },
+        ]}
       />
       <ShotCard
         f={f}
-        from={w("c9", 3) + 2}
+        from={w("c8", 8) - 4}
         to={appTo}
-        enter="slideRight"
-        exit="fold"
+        enter="zoomIn"
+        exit="drop"
         z={3}
         minX={272}
-        box={{ x: 100, y: 720, w: 880, h: 760 }}
-        shots={[{ f: w("c9", 3), src: cap("cases/012-documents") }]}
-        cams={[{ f: w("c9", 3), cx: 800, cy: 360, vw: 1000 }]}
-        marks={[{ from: w("c9", 3) + 4, to: appTo, r: { x: 535, y: 104, w: 58, h: 28 }, kind: "ring" }]}
+        shots={[{ f: w("c8", 8) - 4, src: v2("list") }]}
+        cams={[
+          { f: w("c8", 8) - 4, cx: 860, cy: 480, vw: 1100 },
+          { f: appTo, cx: 860, cy: 500, vw: 1060 },
+        ]}
+        marks={[{ from: w("c8", 8), to: appTo, r: { x: 316, y: 104, w: 378, h: 30 }, kind: "ring" }]}
       />
 
       {/* punch */}
       <Reminder f={f} at={C.punch.start} leave={endAt} />
-      <Phrase f={f} cue={C.punch} exitAt={endAt} size={96} top={1000} pills={[3, 4]} />
+      <Phrase f={f} cue={C.punch} exitAt={endAt} size={96} top={1000} pills={[1, 2]} />
     </LaunchFrame>
   );
 };
