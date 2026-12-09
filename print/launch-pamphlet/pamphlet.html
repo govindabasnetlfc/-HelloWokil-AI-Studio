@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<title>HelloWokil Launch Pamphlet A5</title>
+<!-- A5 portrait. 1 unit = 0.1 mm (1480 x 2100). render.cjs prints it to an A5 PDF and a 300 dpi PNG.
+     ?days=7 shows the launch countdown; ?days=0 shows the evergreen "लन्च नजिकै" tile. -->
+<style>
+@font-face { font-family: "NSD"; src: url("../../remotion/public/fonts/NotoSansDevanagari-devanagari.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "NSD"; src: url("../../remotion/public/fonts/NotoSansDevanagari-latin.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  --navy: #0B1838; --navy2: #15306A; --ink: #0E1A33; --muted: #55607A;
+  --red: #D8192B; --red2: #B3101F; --gold: #E8B954; --gold2: #FFE2A0; --gold3: #B8862F;
+  --cream: #F7F3EA; --line: #E4E8F0; --wa: #1E9E52;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1480px; height: 2100px; background: #fff; }
+body { font-family: "NSD", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 1480px; height: 2100px; overflow: hidden; background: #fff; }
+.abs { position: absolute; }
+
+/* ---------- hero ---------- */
+.hero { position: absolute; left: 0; top: 0; width: 1480px; height: 960px; overflow: hidden;
+  background: radial-gradient(900px 640px at 1130px 560px, rgba(64,110,210,.38), transparent 70%),
+              radial-gradient(700px 500px at 160px 120px, rgba(232,185,84,.10), transparent 70%),
+              linear-gradient(160deg, #071127 0%, #0B1838 45%, #102A5C 100%); }
+.hero .grid { position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(232,185,84,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(232,185,84,.07) 1px, transparent 1px);
+  background-size: 60px 60px; }
+.beam { position: absolute; width: 2px; height: 1400px; top: -200px; background: linear-gradient(180deg, transparent, rgba(255,226,160,.14), transparent); transform: rotate(28deg); }
+.dust { position: absolute; border-radius: 50%; background: #FFE2A0; }
+
+.logo-badge { left: 60px; top: 52px; width: 300px; height: 188px; background: #fff; border-radius: 30px;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.logo-badge img { width: 252px; }
+
+.eyebrow { left: 60px; top: 268px; height: 50px; padding: 0 24px; border-radius: 25px; border: 2px solid rgba(232,185,84,.65);
+  color: var(--gold2); font-size: 25px; font-weight: 600; display: flex; align-items: center; gap: 12px; background: rgba(232,185,84,.08); }
+.eyebrow i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(216,25,43,.25); }
+
+h1 { position: absolute; left: 60px; top: 334px; width: 900px; font-size: 76px; line-height: 1.2; font-weight: 700; color: #fff; letter-spacing: -.5px; }
+h1 .g { color: #F3C766; } /* solid gold: gradient-clipped text leaves hairlines in the PDF */
+
+.sub { left: 60px; top: 624px; width: 860px; font-size: 31px; line-height: 1.5; color: #D5DDEE; font-weight: 500; }
+.sub b { color: #fff; font-weight: 700; }
+
+.slogan { left: 60px; top: 730px; width: 860px; height: 96px; border-radius: 22px; padding: 0 28px;
+  background: linear-gradient(90deg, rgba(232,185,84,.20), rgba(232,185,84,.04)); border-left: 8px solid var(--gold);
+  display: flex; align-items: center; gap: 22px; }
+.slogan .t { font-size: 44px; font-weight: 700; color: #fff; }
+.slogan .t span { color: var(--gold2); }
+.slogan svg { flex: none; }
+
+.ticks { left: 60px; top: 846px; width: 900px; display: flex; gap: 14px; }
+.tick { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px 0 10px; border-radius: 27px;
+  background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.18); color: #EEF2FA; font-size: 22.5px; font-weight: 600; white-space: nowrap; }
+.tick .c { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; }
+
+/* countdown tile */
+.cal { right: 60px; top: 46px; width: 236px; height: 262px; border-radius: 26px; background: #fff; overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0,0,0,.45), 0 0 0 6px rgba(216,25,43,.25); transform: rotate(3deg); }
+.cal .top { height: 74px; background: linear-gradient(180deg, #E52235, #B3101F); color: #fff; font-size: 30px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; letter-spacing: .5px; }
+.cal .num { text-align: center; font-size: 118px; line-height: 1; font-weight: 700; color: var(--navy); margin-top: 12px; }
+.cal .lab { text-align: center; font-size: 30px; font-weight: 700; color: var(--red2); margin-top: 2px; }
+.cal .ring { position: absolute; top: -10px; width: 16px; height: 38px; border-radius: 8px; background: #2A3550; border: 3px solid #fff; }
+.cal.ever .num { font-size: 64px; margin-top: 30px; }
+.cal.ever .lab { margin-top: 22px; font-size: 27px; }
+
+/* phone */
+.phone { left: 1000px; top: 330px; width: 410px; height: 888px; border-radius: 60px; background: #0A0F1E; padding: 13px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.12), inset 0 0 0 2px #2B3247; }
+.phone .scr { width: 384px; height: 830px; border-radius: 48px; overflow: hidden; background: #F7F3EA; position: relative; }
+.phone .scr img { width: 384px; display: block; }
+.phone .island { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 104px; height: 28px; border-radius: 14px; background: #0A0F1E; }
+.glow { left: 900px; top: 300px; width: 620px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(232,185,84,.30), transparent); }
+.chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 22px;
+  background: rgba(255,255,255,.94); box-shadow: 0 14px 34px rgba(4,10,30,.40); font-size: 22px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.chip .ic { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+.chip small { display: block; font-size: 17px; font-weight: 600; color: var(--muted); line-height: 1.25; }
+.chip b { display: block; line-height: 1.25; }
+
+.swoosh { left: 0; top: 880px; width: 1480px; height: 120px; }
+
+/* ---------- stats ---------- */
+.stats { left: 60px; top: 982px; width: 1360px; height: 134px; border-radius: 30px; background: #fff;
+  box-shadow: 0 14px 40px rgba(11,24,56,.16); border: 1.5px solid var(--line); display: flex; align-items: center; padding: 0 16px; }
+.stat { flex: 1; display: flex; align-items: center; gap: 16px; padding: 0 18px; height: 96px; }
+.stat + .stat { border-left: 1.5px solid var(--line); }
+.stat .ic { width: 58px; height: 58px; border-radius: 18px; background: #EEF2FA; display: flex; align-items: center; justify-content: center; flex: none; }
+.stat .n { font-size: 40px; font-weight: 700; color: var(--red); line-height: 1.1; }
+.stat .l { font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.stat-note { left: 60px; top: 1124px; width: 1360px; text-align: center; font-size: 19px; color: var(--muted); font-weight: 500; }
+
+/* ---------- steps ---------- */
+.sec { left: 60px; top: 1160px; width: 1360px; display: flex; align-items: center; gap: 26px; }
+.sec .ln { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--red)); }
+.sec .ln.r { background: linear-gradient(90deg, var(--red), transparent); }
+.sec h2 { font-size: 38px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.rows { left: 60px; top: 1228px; width: 1360px; display: flex; flex-direction: column; gap: 10px; }
+.row { position: relative; height: 84px; border-radius: 22px; background: #F3F6FB; border: 1.5px solid #DCE3EF; display: flex; align-items: center; padding: 0 10px; gap: 8px; }
+.row .name { width: 262px; height: 66px; border-radius: 16px; background: #E3EAF6; display: flex; align-items: center; gap: 12px; padding: 0 14px; flex: none; }
+.row .name span { font-size: 27px; font-weight: 700; color: var(--navy); line-height: 1.15; padding-top: 4px; }
+.row .step { flex: 1; height: 66px; border-radius: 16px; background: #fff; border: 1.5px solid #E1E7F1; display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+.row .step .k { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: var(--gold2); font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.row .step span { font-size: 21.5px; font-weight: 600; line-height: 1.3; color: var(--ink); padding-top: 5px; }
+.row .ar { width: 22px; flex: none; display: flex; justify-content: center; }
+.row.hot { background: linear-gradient(90deg, #FFF1F2, #FFF8F8); border: 3px solid var(--red); height: 96px; box-shadow: 0 10px 26px rgba(216,25,43,.16); }
+.row.hot .name { background: var(--red); }
+.row.hot .name span { color: #fff; }
+.row.hot .step { border-color: #F6C9CD; }
+.row.hot .step .k { background: var(--red); color: #fff; }
+.row.hot .step.last span { color: var(--red2); font-weight: 700; }
+.tag { position: absolute; right: 22px; top: -17px; height: 32px; padding: 0 14px; border-radius: 16px; background: var(--gold); color: var(--navy); font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+
+.more { left: 60px; top: 1712px; width: 1360px; height: 58px; border-radius: 29px; background: linear-gradient(90deg, #0B1838, #17346F);
+  display: flex; align-items: center; justify-content: center; gap: 16px; color: #fff; font-size: 22.5px; font-weight: 600; }
+.more b { color: var(--gold2); }
+.more .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+/* ---------- CTA ---------- */
+.cta { left: 60px; top: 1790px; width: 1360px; height: 250px; border-radius: 32px; overflow: hidden;
+  background: radial-gradient(500px 300px at 1180px 120px, rgba(64,110,210,.35), transparent 70%), linear-gradient(120deg, #071127, #0B1838 50%, #15306A);
+  box-shadow: 0 16px 40px rgba(11,24,56,.25); }
+.cta .bar { position: absolute; left: 0; top: 0; width: 12px; height: 250px; background: linear-gradient(180deg, #E52235, #B3101F); }
+.cta h3 { position: absolute; left: 44px; top: 22px; font-size: 40px; font-weight: 700; color: #fff; }
+.cta h3 span { color: var(--gold2); }
+.btn { position: absolute; height: 70px; border-radius: 35px; display: flex; align-items: center; gap: 10px; padding: 0 24px; font-weight: 700; white-space: nowrap; }
+.btn.red { left: 44px; top: 94px; background: linear-gradient(180deg, #EC2538, #C01222); color: #fff; font-size: 27px; box-shadow: 0 8px 20px rgba(216,25,43,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+.btn.out { left: 446px; top: 94px; border: 2.5px solid rgba(255,255,255,.55); color: #fff; font-size: 22px; padding: 0 22px; }
+.cta .fine { position: absolute; left: 44px; top: 186px; width: 640px; font-size: 19.5px; line-height: 1.4; color: #C9D3E6; font-weight: 500; }
+.cta .fine b { color: var(--gold2); }
+.wa { position: absolute; left: 748px; top: 24px; width: 404px; height: 88px; border-radius: 22px; background: linear-gradient(180deg, #25B862, #178A45);
+  display: flex; align-items: center; gap: 14px; padding: 0 18px; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.wa .ic { width: 56px; height: 56px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+.wa small { display: block; white-space: nowrap; font-size: 18px; font-weight: 600; color: #E3FFEE; line-height: 1.2; }
+.wa b { display: block; white-space: nowrap; font-size: 31px; font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: .3px; }
+.contact { position: absolute; left: 752px; top: 128px; width: 390px; display: flex; flex-direction: column; gap: 6px; }
+.contact div { display: flex; align-items: center; gap: 10px; font-size: 19.5px; color: #E6ECF7; font-weight: 600; white-space: nowrap; }
+.qr { position: absolute; left: 1166px; top: 18px; width: 172px; height: 172px; border-radius: 18px; background: #fff; padding: 8px; }
+.qr img { width: 156px; height: 156px; display: block; }
+.qr-cap { position: absolute; left: 1150px; top: 198px; width: 204px; text-align: center; font-size: 17.5px; line-height: 1.3; color: #fff; font-weight: 700; }
+.footer { left: 60px; top: 2056px; width: 1360px; display: flex; justify-content: space-between; align-items: center; font-size: 19px; color: var(--muted); font-weight: 600; }
+.footer b { color: var(--navy); }
+.footer b em { color: var(--red); font-style: normal; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="grid"></div>
+    <div class="beam" style="left:520px"></div>
+    <div class="beam" style="left:760px; opacity:.6"></div>
+    <div class="beam" style="left:1240px; opacity:.5"></div>
+    <div id="dust"></div>
+  </div>
+
+  <div class="abs glow"></div>
+
+  <div class="abs logo-badge"><img src="../../remotion/public/brand/hello-wokil-logo.png" alt="HelloWokil"></div>
+
+  <div class="abs eyebrow"><i></i>नेपालको Legal AI · अधिवक्ता, ल फर्म र कानुन विद्यार्थीका लागि</div>
+
+  <h1>कानुनी काम जटिल होला,<br><span class="g">गर्ने तरिका किन<br>जटिल बनाउने?</span></h1>
+
+  <div class="abs sub">नजिर खोजदेखि <b>मस्यौदा तयारी</b> र <b>मुद्दा व्यवस्थापन</b>सम्म, अब सबै <b>एउटै प्लेटफर्ममा।</b></div>
+
+  <div class="abs slogan">
+    <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E8B954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg>
+    <div class="t">घण्टौँको नजिर खोज, <span>अब मिनेटमै।</span></div>
+  </div>
+
+  <div class="abs ticks">
+    <div class="tick"><div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1838" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>ने.का.प. र राजपत्रबाट, स्रोतसहित</div>
+    <div class="tick"><div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1838" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>फर्मको डेटा गोप्य</div>
+  </div>
+
+  <!-- phone with the real public demo (hellowokil.com, 9 Dec 2026) -->
+  <div class="abs" style="left:0; top:0; width:1480px; height:990px; overflow:hidden;">
+    <div class="abs phone"><div class="scr"><img src="app-draft.jpg" alt=""></div></div>
+  </div>
+
+  <div class="chip" style="left:842px; top:520px;">
+    <div class="ic" style="background:#0B1838"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFE2A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+    <div><b>३ चरणमा फिरादपत्र</b><small>तपाईं जाँचेर Word मा</small></div>
+  </div>
+  <div class="chip" style="left:1060px; top:800px;">
+    <div class="ic" style="background:#FDE8EA"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D8192B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+    <div><b>तपाईंले approve नगरी</b><small>मस्यौदा तयार हुँदैन</small></div>
+  </div>
+
+  <div class="abs cal" id="cal"></div>
+
+  <svg class="abs swoosh" viewBox="0 0 1480 120" preserveAspectRatio="none">
+    <path d="M0 80 C 380 30, 900 20, 1480 52 L1480 120 L0 120 Z" fill="#fff"/>
+    <path d="M0 80 C 380 30, 900 20, 1480 52 L1480 62 C 900 34, 380 46, 0 92 Z" fill="#D8192B"/>
+  </svg>
+
+  <!-- ============ STATS ============ -->
+  <div class="abs stats">
+    <div class="stat"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B1838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 21h8"/></svg></div><div><div class="n">११,०६७+</div><div class="l">ने.का.प. नजिर</div></div></div>
+    <div class="stat"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B1838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h6"/></svg></div><div><div class="n">११,१२२+</div><div class="l">सर्वोच्च अदालत<br>बुलेटिनका फैसला</div></div></div>
+    <div class="stat"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B1838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></div><div><div class="n">७४६+</div><div class="l">ऐन र नियमावली</div></div></div>
+    <div class="stat"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B1838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><div class="n">३४,०८७+</div><div class="l">कानुनी दफा</div></div></div>
+  </div>
+  <div class="abs stat-note">वि.सं. २०१५ देखि २०८३ सम्मका नजिर · पछिल्लो संशोधनसहितका ऐन-नियम</div>
+
+  <!-- ============ STEPS ============ -->
+  <div class="abs sec"><div class="ln"></div><h2>हरेक सुविधाको आफ्नै सरल प्रक्रिया</h2><div class="ln r"></div></div>
+
+  <div class="abs rows" id="rows"></div>
+
+  <div class="abs more">
+    <b>र अझ धेरै:</b> अदालती शुल्क क्याल्कुलेटर <span class="dot"></span> हदम्याद तालिका <span class="dot"></span> वि.सं. ↔ ई.सं. मिति <span class="dot"></span> कम्पनी दर्ता
+  </div>
+
+  <!-- ============ CTA ============ -->
+  <div class="abs cta">
+    <div class="bar"></div>
+    <h3>लन्चअघि नै, <span>आजै सुरु गर्नुहोस्।</span></h3>
+    <div class="btn red"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>निःशुल्क डेमो बुक गर्नुहोस्</div>
+    <div class="btn out">वा Free Trial सुरु गर्नुहोस्</div>
+    <div class="fine"><b>१० मिनेटको डेमो</b> · Online वा तपाईंकै कार्यालयमा · कुनै भुक्तानी चाहिँदैन</div>
+    <div class="wa"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E9E52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.3-.5.8-.5 1-.1l.8 1.7c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.7-.1 1-.9.7-2 .8-3 .3-2-1-3.6-2.6-4.5-4.6-.4-1-.3-2 .7-2.5z" fill="#1E9E52" stroke="none"/></svg></div><div><small>WhatsApp गर्नुहोस्</small><b>+977 9823946988</b></div></div>
+    <div class="contact">
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B954" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>9840777658 · 9861516631 · 9861679132</div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B954" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>hellowokil.com · hello@zoteva.com</div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B954" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>काठमाडौँ, नेपाल</div>
+    </div>
+    <div class="qr"><img src="qr-whatsapp.svg" alt="WhatsApp QR"></div>
+    <div class="qr-cap">स्क्यान गरी<br>सिधै WhatsApp</div>
+  </div>
+
+  <div class="abs footer">
+    <b>Hello<em>Wokil</em> by Zoteva</b>
+    <span>HelloWokil ले गति दिन्छ, निर्णय तपाईंको।</span>
+    <span>अन्तिम कानुनी समीक्षा वकिलले नै गर्नुपर्छ।</span>
+  </div>
+</div>
+
+<script>
+const ne = (s) => String(s).replace(/[0-9]/g, (d) => "०१२३४५६७८९"[d]);
+const days = Number(new URLSearchParams(location.search).get("days") ?? 7);
+
+// countdown tile
+const cal = document.getElementById("cal");
+cal.innerHTML = `<div class="ring" style="left:58px"></div><div class="ring" style="right:58px"></div>` + (days > 0
+  ? `<div class="top">लन्च हुन</div><div class="num">${ne(days)}</div><div class="lab">दिन मात्र बाँकी</div>`
+  : `<div class="top">लन्च</div><div class="num">नजिकै</div><div class="lab">आजै सुरु गर्नुहोस्</div>`);
+if (days <= 0) cal.classList.add("ever");
+
+// gold dust in the hero
+const dust = document.getElementById("dust");
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+for (let i = 0; i < 70; i++) {
+  const d = document.createElement("div"); d.className = "dust";
+  const s = 2 + rnd() * 5; d.style.cssText = `width:${s}px;height:${s}px;left:${rnd() * 1480}px;top:${rnd() * 980}px;opacity:${0.15 + rnd() * 0.5}`;
+  dust.appendChild(d);
+}
+
+// step rows
+const I = {
+  draft: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  ai: '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  note: '<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9.5 8h5M9.5 12h5"/>',
+  case: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+};
+const rows = [
+  { hot: true, icon: "draft", name: "मस्यौदा तयारी", steps: ["मुद्दाको कुरा लेख्नुहोस्<br>वा बोलेर भन्नुहोस्", "Niti AI ले नजिर र<br>कानून आफैँ खोज्छ", "जाँचेर, approve गरी<br>Word मा निकाल्नुहोस्"] },
+  { icon: "ai", name: "नीति AI", steps: ["प्रश्न सोध्नुहोस्", "नजिर र दफा<br>खोज्नुहोस्", "स्रोतसहित उत्तर<br>पाउनुहोस्"] },
+  { icon: "search", name: "अनुसन्धान", steps: ["नयाँ अनुसन्धान<br>सुरु गर्नुहोस्", "नजिर र दफा<br>सङ्कलन गर्नुहोस्", "सन्दर्भ सुरक्षित<br>राख्नुहोस्"] },
+  { icon: "note", name: "वकिल नोट्स", steps: ["कानुनी बुँदा<br>छान्नुहोस्", "तथ्य र निष्कर्ष<br>नोट गर्नुहोस्", "नोट सुरक्षित गरी<br>पुनः प्रयोग गर्नुहोस्"] },
+  { icon: "case", name: "मुद्दा व्यवस्थापन", steps: ["मुद्दा र कागजात<br>दर्ता गर्नुहोस्", "पेशी, तारेख र म्याद<br>वि.सं. पात्रोमा", "पेशी मिति र आदेश<br>आफैँ आउँछ"] },
+];
+const arrow = (c) => `<div class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>`;
+document.getElementById("rows").innerHTML = rows.map((r) => {
+  const ic = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="${r.hot ? "#fff" : "#0B1838"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[r.icon]}</svg>`;
+  const st = r.steps.map((s, i) => `<div class="step${i === 2 ? " last" : ""}"><div class="k">${ne(i + 1)}</div><span>${s}</span></div>`);
+  return `<div class="row${r.hot ? " hot" : ""}">${r.hot ? '<div class="tag">★ मुख्य सुविधा</div>' : ""}<div class="name">${ic}<span>${r.name}</span></div>${st[0]}${arrow(r.hot ? "#D8192B" : "#8A97B3")}${st[1]}${arrow(r.hot ? "#D8192B" : "#8A97B3")}${st[2]}</div>`;
+}).join("");
+</script>
+</body>
+</html>
