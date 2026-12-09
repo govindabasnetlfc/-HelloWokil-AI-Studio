@@ -232,12 +232,14 @@ export const LaunchCasesReel: React.FC<LaunchProps> = ({ timing, ending, cover }
         minX={272}
         shots={[{ f: C.c6.start - 4, src: v2("calendar") }]}
         cams={[
-          { f: C.c6.start - 4, cx: 680, cy: 560, vw: 760 },
-          { f: w("c6", 3), cx: 760, cy: 720, vw: 640 },
+          { f: C.c6.start - 4, cx: 680, cy: 470, vw: 780 },
+          { f: w("c6", 2), cx: 680, cy: 500, vw: 760 },
+          { f: w("c6", 4), cx: 760, cy: 720, vw: 640 },
         ]}
         marks={[
-          { from: w("c6", 1), to: C.c7.start, r: { x: 333, y: 300, w: 692, h: 50 } },
-          { from: w("c6", 3), to: C.c7.start, r: { x: 726, y: 702, w: 298, h: 104 }, kind: "ring" },
+          { from: w("c6", 0), to: w("c6", 4), r: { x: 384, y: 296, w: 150, h: 48 }, kind: "ring" },
+          { from: w("c6", 4), to: C.c7.start, r: { x: 726, y: 702, w: 298, h: 104 }, kind: "ring" },
+          { from: w("c6", 4) + 6, to: C.c7.start, r: { x: 333, y: 806, w: 97, h: 90 }, kind: "ring" },
         ]}
       />
 
