@@ -1,0 +1,274 @@
+{
+ "flow": "draft3",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-form-open-before.png",
+   "sec": 34.97,
+   "url": "https://app.hellowokil.com/drafts/create",
+   "click": {
+    "x": 687,
+    "y": 229,
+    "w": 339,
+    "h": 551
+   }
+  },
+  {
+   "file": "002-form.png",
+   "sec": 37.41,
+   "url": "https://app.hellowokil.com/drafts/new"
+  },
+  {
+   "file": "003-final.png",
+   "sec": 51.95,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "004-scroll-1.png",
+   "sec": 52.41,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "005-scroll-2.png",
+   "sec": 52.82,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "006-scroll-3.png",
+   "sec": 53.25,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "007-scroll-4.png",
+   "sec": 53.74,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "008-scroll-5.png",
+   "sec": 54.2,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "009-scroll-6.png",
+   "sec": 54.71,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "010-scroll-7.png",
+   "sec": 55.22,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "011-scroll-8.png",
+   "sec": 55.67,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "012-scroll-9.png",
+   "sec": 56.11,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "013-scroll-10.png",
+   "sec": 56.57,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "014-scroll-11.png",
+   "sec": 57.11,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "015-scroll-12.png",
+   "sec": 57.51,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "016-scroll-13.png",
+   "sec": 58.09,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "017-scroll-14.png",
+   "sec": 58.58,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "018-scroll-15.png",
+   "sec": 59.01,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "019-scroll-16.png",
+   "sec": 59.48,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "020-scroll-17.png",
+   "sec": 59.9,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "021-scroll-18.png",
+   "sec": 60.35,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "022-scroll-19.png",
+   "sec": 60.8,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "023-scroll-20.png",
+   "sec": 61.23,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "024-scroll-21.png",
+   "sec": 61.66,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "025-scroll-22.png",
+   "sec": 62.12,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "026-scroll-23.png",
+   "sec": 62.55,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "027-scroll-24.png",
+   "sec": 62.95,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "028-scroll-25.png",
+   "sec": 63.42,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "029-scroll-26.png",
+   "sec": 63.87,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  },
+  {
+   "file": "030-scroll-27.png",
+   "sec": 64.35,
+   "url": "https://app.hellowokil.com/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh"
+ ],
+ "form": {
+  "inputs": [],
+  "files": 0,
+  "buttons": [
+   "मस्यौदा तयार पार्नुहोस्",
+   "मेरा मस्यौदा",
+   "१ नयाँ मस्यौदा फिरादपत्र Word डाउनलोड तम",
+   "२ १ के बनाउने? फिरादपत्र फिरादपत्र प्रति",
+   "३ सबै ढाँचा १५४ अदालती निवेदन फाराम १०६ "
+  ],
+  "dialogs": []
+ },
+ "final": {
+  "inputs": [
+   {
+    "tag": "DIV",
+    "ph": "मस्यौदाको पाठ"
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "के गर्ने? जस्तै: यो बुँदा अझ छोटो र स्पष्ट बनाउनुहोस्"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "मस्यौदा सूचीमा फर्कनुहोस्",
+   "श्री काठमाडौं जिल्ला अदालतमा दायर गरेको",
+   "सुरक्षित",
+   "अवस्था: लेखिँदै",
+   "✦ नीति AI",
+   "सेयर",
+   "छाप्ने / PDF",
+   "दर्ता तयारी",
+   "मुद्दा नं. थप्नुहोस्",
+   "बाँकी काम २७",
+   "स्रोत",
+   "विवरण",
+   "सोध्ने सूची (१६)",
+   "अर्को निवेदन",
+   "पूर्ववत्",
+   "बाक्लो",
+   "छड्के",
+   "रेखाङ्कन",
+   "पङ्क्ति मिलान · Alignment",
+   "छानिएको पाठमा टिप्पणी",
+   "ने",
+   "बोल्ने भाषा",
+   "थप",
+   "​",
+   "वादीको…",
+   "वादीको ठेगाना",
+   "वादीको उमेर",
+   "वादीको नाम",
+   "प्रतिवादीको…",
+   "प्रतिवादीको ठेगाना",
+   "प्रतिवादीको उमेर",
+   "चेक जारी गरेको…",
+   "चेक नम्बर",
+   "ग्राहकसँग…",
+   "कानून व्यवसायीको…",
+   "दस्तुरको विषय",
+   "दस्तुरको रकम",
+   "दस्तुरको रकम…",
+   "बैंकको अनादर…",
+   "बैंकमा रहेको चेक…",
+   "चेक हस्तान्तरण…",
+   "चेक अनादरको अभिलेख…",
+   "यो भाग लुकाउनुहोस् (माथिको \"बाँकी काम\" ल",
+   "१ सेवाग्राहीको कुरासँग मिलाउनुहोस् ९",
+   "(घ) चेकबाट लेनदेन भएको कुरा देखिएमा त्यस",
+   "विनिमेय अधिकारपत्र ऐन २०३४, दफा ६५: \"प्र",
+   "– (अक्षरेपी पन्ध्र लाख रुपैयाँ) भराई पाउ",
+   "– (अक्षरेपी पचहत्तर हजार रुपैयाँ) जरिबान",
+   "(३) यस मुद्दामा लागेको अदालती शुल्क र अन",
+   "५. प्रतिवादीलाई अदालतबाट म्याद तामेल गर्",
+   "हो, सबै ठीक छ",
+   "एक-एक गरी हेर्छु",
+   "तथ्य जाँच्नुहोस्: फिरादपत्र दिने हकदैया:",
+   "ठीक छ",
+   "थाहा छैन: खाली छोड्नुहोस्",
+   "हटाउनुहोस्",
+   "तथ्य जाँच्नुहोस्: (ग) उक्त चेक बैंकमा भु",
+   "माग जाँच्नुहोस्: माग मस्यौदामा छैन",
+   "२ खाली ठाउँ भर्नुहोस् १८",
+   "थप जाँच (९)",
+   "बन्द गर्नुहोस्",
+   "सरल बनाउनुहोस्",
+   "अदालती भाषा",
+   "वरिष्ठ वकिलको भाषा",
+   "छोटो पार्नुहोस्",
+   "जोड दिनुहोस्",
+   "हिज्जे र व्याकरण",
+   "पठाउनुहोस्",
+   "यो मस्यौदाबारे प्रश्न सोध्नुहोस्"
+  ],
+  "dialogs": []
+ },
+ "scroller": {
+  "tag": "DIV",
+  "cls": "draft-editor-column",
+  "sh": 4565,
+  "ch": 792
+ }
+}

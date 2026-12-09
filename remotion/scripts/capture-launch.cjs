@@ -258,6 +258,144 @@ const flows = {
     });
   },
 
+  // Draft v2 (9 Dec): the three ways page, way 2 (the question form), way 3 (a template) and the
+  // list of finished drafts. First pass: screenshots plus what each page offers.
+  async draft2(h) {
+    const { page } = h;
+    await h.go("/drafts/create");
+    await h.shot("three-ways");
+    h.log.create = await h.dump();
+    await h.step("form", async () => {
+      await h.click(page.getByText("फाराम भर्नुहोस्", { exact: false }).first(), "form-open");
+      await h.settle(); await h.shot("form");
+      h.log.form = await h.dump();
+    });
+    await h.step("tpl", async () => {
+      await h.go("/drafts/create");
+      await h.click(page.getByText("ढाँचा हेर्नुहोस्", { exact: false }).first(), "tpl-open");
+      await h.settle(); await h.shot("tpl-list");
+      h.log.tplList = await h.dump();
+      await h.click(page.getByText("तारिख सकार गरिपाऊँ", { exact: false }).first(), "tpl-pick");
+      await h.settle(); await h.shot("tpl");
+      h.log.tpl = await h.dump();
+    });
+    await h.step("mine", async () => {
+      await h.go("/drafts");
+      await h.shot("mine");
+      h.log.mine = await page.evaluate(() => [...document.querySelectorAll("main a[href^='/drafts/'], main [role=button]")].map((a) => ({ href: a.getAttribute("href"), t: a.innerText.slice(0, 100) })));
+    });
+  },
+
+  // Draft v2, second pass: way 2 opened and filled, a template field filled, and the finished
+  // plaint scrolled top to bottom in small steps (for a smooth scroll in the video).
+  async draft3(h) {
+    const { page } = h;
+    await h.step("form", async () => {
+      await h.go("/drafts/create");
+      await h.click(page.locator("main a, main button").filter({ hasText: "फाराम भर्नुहोस्" }).last(), "form-open");
+      await h.settle(); await h.shot("form");
+      h.log.form = await h.dump();
+    });
+    await h.step("final", async () => {
+      await h.go("/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d");
+      await h.shot("final");
+      h.log.final = await h.dump();
+      const sc = await page.evaluateHandle(() => {
+        const all = [...document.querySelectorAll("main *")].filter((e) => e.scrollHeight > e.clientHeight + 200 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
+        all.sort((a, b) => b.scrollHeight - a.scrollHeight);
+        return all[0] || document.scrollingElement;
+      });
+      const info = await sc.evaluate((e) => ({ tag: e.tagName, cls: e.className && String(e.className).slice(0, 80), sh: e.scrollHeight, ch: e.clientHeight }));
+      h.log.scroller = info;
+      for (let i = 1; i <= 40; i++) {
+        const done = await sc.evaluate((e) => { e.scrollTop += 140; return e.scrollTop + e.clientHeight >= e.scrollHeight - 2; });
+        await sleep(250);
+        await h.shot(`scroll-${i}`);
+        if (done) break;
+      }
+    });
+  },
+
+  // Draft v2, way 2: the step-by-step form (/drafts/new), opened with the page's own key "2".
+  async draft4(h) {
+    const { page } = h;
+    await h.go("/drafts/new");
+    await page.waitForFunction(() => document.querySelectorAll("main input, main textarea, main button").length > 3 && !/नेटवर्क ढिलो/.test(document.body.innerText), null, { timeout: 120000 }).catch(() => {});
+    await h.settle();
+    await h.shot("form");
+    h.log.form = await page.evaluate(() => {
+      const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+      const r = (e) => { const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
+      const m = document.querySelector("main") || document.body;
+      return {
+        text: m.innerText.slice(0, 2500),
+        inputs: [...m.querySelectorAll("input,textarea,select,[contenteditable=true]")].filter(vis).map((e) => ({ tag: e.tagName, type: e.type, ph: e.placeholder || e.getAttribute("aria-label") || "", r: r(e) })),
+        buttons: [...m.querySelectorAll("button,[role=radio],[role=tab]")].filter(vis).map((b) => ({ t: (b.innerText || b.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 40), r: r(b) })).slice(0, 60),
+      };
+    });
+  },
+
+  // Way 2 filled: choose फिराद पत्र, answer the court/side question, write the client's story.
+  async draft5(h) {
+    const { page } = h;
+    const dumpForm = () => page.evaluate(() => {
+      const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+      const r = (e) => { const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
+      const m = document.querySelector("main") || document.body;
+      return {
+        text: m.innerText.slice(0, 1800),
+        inputs: [...m.querySelectorAll("input,textarea,select")].filter(vis).map((e) => ({ tag: e.tagName, type: e.type, ph: e.placeholder || "", v: e.value, r: r(e) })),
+        buttons: [...m.querySelectorAll("button,[role=radio]")].filter(vis).map((b) => ({ t: (b.innerText || b.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 40), r: r(b) })).slice(0, 60),
+      };
+    });
+    await h.go("/drafts/new");
+    await page.waitForFunction(() => document.querySelectorAll("main input, main textarea, main button").length > 3 && !/नेटवर्क ढिलो/.test(document.body.innerText), null, { timeout: 120000 }).catch(() => {});
+    await h.settle(4000);
+    await h.shot("form");
+    await h.click(page.getByRole("button", { name: "फिराद पत्र", exact: true }).first(), "pick");
+    await h.settle(4000);
+    await h.shot("picked");
+    h.log.picked = await dumpForm();
+    await h.step("side", async () => {
+      const vadi = page.getByRole("button", { name: /^वादी/ }).or(page.getByRole("radio", { name: /^वादी/ })).first();
+      if (await vadi.count()) { await h.click(vadi, "side"); await h.shot("side"); }
+    });
+    await h.step("story", async () => {
+      const box = page.locator("main textarea").first();
+      await h.type(box, "२०८० साल साउनमा विपक्षी हरि प्रसाद ढकालले रु. ५,००,००० सापटी लिनुभयो। तमसुक छ। म्याद नाघ्दा पनि फिर्ता गर्नुभएन।", "story", 8);
+      await h.settle(4000);
+      await h.shot("story-done");
+      h.log.after = await dumpForm();
+    });
+  },
+
+  // Way 3: a ready template, its first blanks filled.
+  async draft6(h) {
+    const { page } = h;
+    await h.go("/drafts/create");
+    await h.click(page.locator("main a, main button").filter({ hasText: "ढाँचा हेर्नुहोस्" }).last(), "tpl-open");
+    await h.settle(); await h.shot("tpl-list");
+    await h.click(page.getByText("तारिख सकार गरिपाऊँ", { exact: false }).first(), "tpl-pick");
+    await h.settle(); await h.shot("tpl");
+    h.log.fields = await page.evaluate(() => [...document.querySelectorAll("main button")].filter((b) => b.closest("[contenteditable], .ProseMirror, [class*=doc], [class*=page]")).map((b) => { const r = b.getBoundingClientRect(); return { t: b.innerText.trim().slice(0, 30), r: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)] }; }).slice(0, 40));
+    const fills = [["निवेदकको नाम", "गीता देवी अधिकारी"], ["निवेदकको बाबु", "राम प्रसाद अधिकारी"], ["विपक्षीको नाम", "हरि प्रसाद ढकाल"]];
+    for (const [label, value] of fills) {
+      await h.step(label, async () => {
+        const f = page.locator("main button, main [data-field], main [role=button]").filter({ hasText: label }).first();
+        if (!(await f.count())) return;
+        await h.click(f, `field-${label.replace(/\s+/g, "_")}`);
+        await sleep(600);
+        await h.shot(`field-open-${label.replace(/\s+/g, "_")}`);
+        await page.keyboard.type(value, { delay: 30 });
+        await sleep(400);
+        await h.shot(`field-typed-${label.replace(/\s+/g, "_")}`);
+        await page.keyboard.press("Enter");
+        await sleep(800);
+        await h.shot(`field-done-${label.replace(/\s+/g, "_")}`);
+      });
+    }
+  },
+
   // Search, open a matching judgment and walk its reader tabs; then run a real compare.
   async najir2(h) {
     const { page } = h;
