@@ -4,7 +4,7 @@ import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame } from
 import { AlarmScene } from "./AlarmScene";
 import { AppScene } from "./AppScene";
 import { Captions } from "./Captions";
-import { Flash, Grain, Logo, Tag } from "./Chrome";
+import { Flash, Grain, Logo } from "./Chrome";
 import { CityScene, SolutionScene } from "./CityMap";
 import { alarmCues, appCues, cityCues, officeCues, solutionCues } from "./cues";
 import { Cta } from "./Cta";
@@ -18,7 +18,7 @@ import { Problems } from "./Problems";
 import { Reality } from "./Reality";
 import { Chip, MaskWords, Slam, Stamp } from "./Type";
 import { C, F, clamp, useTrafficFonts } from "./theme";
-import { VOICE_END, beats } from "./timing";
+import { VOICE_END, at, beats } from "./timing";
 
 // HelloWokil social-commentary reel: Kathmandu traffic (1080x1920, 30 fps).
 // The owner's script word for word, voice "Aswin - Nepali Young Male" (ElevenLabs eleven_v4).
@@ -105,7 +105,16 @@ export const TrafficJamReel: React.FC<{ cover?: boolean }> = () => {
       </Sequence>
       {/* S9b final question */}
       <Sequence from={b.final} durationInFrames={ctaAt - b.final + 4} name="S9 final question">
-        <Final alarm={b.alarm - b.final} ki={b.ki - b.final} sarkar={b.sarkar - b.final} timing={b.timing2 - b.final} end={ctaAt - b.final + 4} />
+        <Final
+          hamile={at("हामीले मात्रै") - b.final}
+          alarm={b.alarm - b.final}
+          change1={at("change गर्ने कि") - b.final}
+          ki={b.ki - b.final}
+          sarkar={b.sarkar - b.final}
+          timing={b.timing2 - b.final}
+          change2={at("change गरेर हेर्ने") - b.final}
+          end={ctaAt - b.final + 4}
+        />
       </Sequence>
       {/* S10 CTA */}
       <Sequence from={ctaAt} durationInFrames={CTA_FRAMES} name="S10 CTA">
@@ -189,10 +198,10 @@ const CityOverlays: React.FC<{ cues: ReturnType<typeof cityCues>["cues"] }> = ({
         <MaskWords words={[{ t: "PROBLEM", at: 12, color: "#fff" }, { t: "कहाँ छ?", at: 18, color: C.goldHi }]} size={120} />
       </div>
       {/* S4 rhythm: त्यही TIME मा (×2) → सबैको हतार → उही TIME मा! */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", opacity: vis(c.govt + 22, c.parents - 6) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", opacity: vis(c.govt + 22, c.school + 31) }}>
         <Slam text="त्यही TIME मा" at={c.govt + 22} size={104} color="#fff" />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 420, display: "flex", justifyContent: "center", opacity: vis(c.school + 30, c.parents - 6) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", opacity: vis(c.school + 30, c.parents - 6) }}>
         <Slam text="त्यही TIME मा" at={c.school + 30} size={104} color={C.goldHi} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", opacity: vis(c.it + 4, c.uhi) }}>
@@ -205,7 +214,6 @@ const CityOverlays: React.FC<{ cues: ReturnType<typeof cityCues>["cues"] }> = ({
       <div style={{ position: "absolute", left: 0, right: 0, top: 320, display: "flex", justifyContent: "center", opacity: vis(c.evening + 6, c.end) }}>
         <Slam text="EVENING?" at={c.evening + 6} size={140} color={C.goldHi} style={{ letterSpacing: -4 }} />
       </div>
-      <Tag at={c.govt}>उदाहरणका लागि बनाइएको चित्र</Tag>
     </AbsoluteFill>
   );
 };

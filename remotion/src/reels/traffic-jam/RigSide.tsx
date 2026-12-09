@@ -35,6 +35,7 @@ export type Outfit = {
   pack?: { body: string; strap: string; size?: number };
   carry?: "file" | "laptop";
   watch?: boolean;
+  watchFar?: boolean;
   belly?: number;
 };
 
@@ -187,8 +188,8 @@ export const SideHead: React.FC<{ id: string; style: HeadStyle; blink?: number; 
       )}
       {helmet && (
         <g>
-          <path d="M -56 -40 C -64 -86 -36 -126 6 -126 C 44 -126 62 -96 58 -62 L 50 -58 C 40 -60 28 -62 18 -62 L 14 -40 C -10 -36 -36 -36 -56 -40 Z" fill={`url(#${g("hel")})`} />
-          <path d="M 18 -62 C 30 -64 44 -66 58 -64 C 60 -54 58 -46 52 -42 C 40 -44 26 -46 14 -46 Z" fill="#1a2232" opacity={0.92} />
+          <path d={style.hat === "helmetKid" ? "M -56 -40 C -64 -86 -36 -126 6 -126 C 44 -126 60 -98 56 -68 L 46 -66 C 34 -66 26 -66 18 -64 C 10 -58 4 -48 0 -40 C -18 -36 -38 -36 -56 -40 Z" : "M -56 -40 C -64 -86 -36 -126 6 -126 C 44 -126 62 -96 58 -62 L 50 -58 C 40 -60 28 -62 18 -62 L 14 -40 C -10 -36 -36 -36 -56 -40 Z"} fill={`url(#${g("hel")})`} />
+          <path d="M 18 -62 C 30 -64 44 -66 58 -64 C 60 -54 58 -46 52 -42 C 40 -44 26 -46 14 -46 Z" fill="#1a2232" opacity={style.hat === "helmetKid" ? 0 : 0.4} />
           <path d="M 26 -60 C 36 -62 46 -62 54 -60" fill="none" stroke="#9fb6e0" strokeWidth={2} opacity={0.5} />
           <path d="M -50 -48 C -30 -44 -6 -42 14 -44" fill="none" stroke="#000" strokeWidth={2.4} opacity={0.25} />
           <path d="M -34 -104 C -16 -118 12 -120 32 -110" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.5} />
@@ -220,8 +221,10 @@ export const SidePerson: React.FC<{
   blink?: number;
   f?: number;
   holdN?: React.ReactNode; // drawn in the near hand's space
+  underArm?: React.ReactNode; // torso space, between the far arm and the torso
+  carryFront?: React.ReactNode; // torso space, in front of the torso, behind the near arm (a laptop under it)
   mouth?: number;
-}> = ({ id, pose, outfit: o, head, prop = PROP.adult, blink = 0, f = 0, holdN, mouth = 0 }) => {
+}> = ({ id, pose, outfit: o, head, prop = PROP.adult, blink = 0, f = 0, holdN, underArm, carryFront, mouth = 0 }) => {
   const P = prop;
   const W = P.width;
   const g = (n: string) => `${id}-${n}`;
@@ -262,7 +265,7 @@ export const SidePerson: React.FC<{
         <g transform={`translate(0 ${P.upper}) rotate(${-el})`}>
           <path d={capsule(P.fore, 34 * W, 26 * W)} fill={shortS || o.kurta ? skinA : sleeve} />
           {!shortS && !o.kurta && <path d={capsule(18, 38 * W, 36 * W)} transform={`translate(0 ${P.fore - 22})`} fill={dark(sleeve, 0.85)} />}
-          {o.watch && !far && <rect x={-15 * W} y={P.fore - 14} width={30 * W} height={10} rx={3} fill="#1b1f2a" />}
+          {((o.watch && !far) || (o.watchFar && far)) && <rect x={-15 * W} y={P.fore - 14} width={30 * W} height={10} rx={3} fill="#1b1f2a" />}
           <g transform={`translate(0 ${P.fore}) rotate(${-wr})`}>
             {/* hand in profile: palm, four fingers curled together (lines between them), thumb in front */}
             <path d="M -13 -4 C -16 10 -14 26 -6 36 C 0 42 10 40 14 32 C 18 22 16 6 12 -4 Z" fill={skinA} />
@@ -294,7 +297,7 @@ export const SidePerson: React.FC<{
         </linearGradient>
       </defs>
       {/* far arm + far leg */}
-      <g transform={`rotate(${pose.lean})`}>{arm(pose.armF, true)}</g>
+      <g transform={`rotate(${pose.lean})`}>{arm(pose.armF, true)}{underArm}</g>
       {o.shawl && (
         <path d={`M ${-20 * W} ${-T + 10} C ${-70} ${-T * 0.6} ${-90 - Math.sin(f / 5) * 14} ${-T * 0.2} ${-120 - Math.sin(f / 4 + 1) * 18} ${-T * 0.05 + Math.sin(f / 5) * 10} L ${-96 - Math.sin(f / 4) * 10} ${-T * 0.02} C ${-70} ${-T * 0.3} ${-40} ${-T * 0.6} ${-10 * W} ${-T * 0.7} Z`} fill={dark(o.shawl, 0.85)} />
       )}
@@ -332,6 +335,7 @@ export const SidePerson: React.FC<{
         <g transform={`translate(${headChin[0]} ${headChin[1]}) rotate(${pose.head}) scale(${P.head})`}>
           <SideHead id={g("h")} style={head} blink={blink} mouth={mouth} />
         </g>
+        {carryFront}
         {arm(pose.armN, false, holdN)}
       </g>
     </g>
