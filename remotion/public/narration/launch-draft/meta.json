@@ -1,7 +1,7 @@
 {
-  "key": "b50eca85c302d089224d1cccab30237dfeb62bfc77480bbb98a4dd1f16d5c104",
+  "key": "f253c44609434458630d03052c92030b40faa3a6d12cddeb5f50814127d4e93d",
   "audioFile": "audio.mp3",
-  "durationSec": 45.296327,
+  "durationSec": 46.001633,
   "voice": {
     "name": "Ananta - authentic Nepali Narrator",
     "voiceId": "eiNWvXoXBHpg1oOt2CG5",
@@ -20,6 +20,7 @@
   "characterCostHeader": null,
   "createdAt": "2026-12-09T06:30:40.957Z",
   "edits": [
-    "the sentence \"हेलो वकिलमा मस्यौदा बनाउने तीन तरिका छन्।\" replaced by a separate take written \"HelloWokil मा …\" (same voice and settings) so the name is said in one go, owner's request 9 Dec 2026"
+    "the sentence \"हेलो वकिलमा मस्यौदा बनाउने तीन तरिका छन्।\" replaced by a separate take written \"HelloWokil मा …\" (same voice and settings) so the name is said in one go, owner's request 9 Dec 2026",
+    "\"मुद्दाको कुरा लेख्नुहोस् वा कागज राख्नुहोस्,\" replaced by a separate take \"मुद्दाको तथ्य लेख्नुहोस् वा documents राख्नुहोस्,\" (owner, 9 Dec 2026)"
   ]
 }

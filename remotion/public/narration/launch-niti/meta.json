@@ -1,7 +1,7 @@
 {
-  "key": "e4f464fa080a6f44d5e7276a976cd0877e7b992ccad3e895e9d68b9618084270",
+  "key": "0334a8171ee9e7d7b36884629f6394fea67d2c2db99e0cafacf8c08acd40695d",
   "audioFile": "audio.mp3",
-  "durationSec": 46.680816,
+  "durationSec": 47.177143,
   "voice": {
     "name": "Ananta - authentic Nepali Narrator",
     "voiceId": "eiNWvXoXBHpg1oOt2CG5",
@@ -18,5 +18,8 @@
   "characters": 601,
   "requestId": "O2v9kiNNYwSpqBQMRwn7",
   "characterCostHeader": null,
-  "createdAt": "2026-12-08T20:10:52.577Z"
+  "createdAt": "2026-12-08T20:10:52.577Z",
+  "edits": [
+    "\"दुई कागज दाँज्नुपर्यो भने तुलना, अंग्रेजी फैसला भए अनुवाद।\" replaced by a separate take \"दुई documents दाँज्नुपर्यो भने तुलना, अंग्रेजी फैसला भए अनुवाद।\" (owner, 9 Dec 2026)"
+  ]
 }

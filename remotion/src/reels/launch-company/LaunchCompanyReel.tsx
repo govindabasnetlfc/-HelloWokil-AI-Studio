@@ -111,15 +111,15 @@ export const LaunchCompanyReel: React.FC<LaunchProps> = ({ timing, ending, cover
     { at: C.c4.start + 6, sfx: "chime", volume: 0.35 },
     { at: appFrom, sfx: "swoosh", volume: 0.32 },
     { at: w("c5", 1), sfx: "pop", volume: 0.2 },
-    { at: w("c5", 6), sfx: "pop", volume: 0.22 },
+    { at: w("c5", 7), sfx: "pop", volume: 0.22 },
     ...Array.from({ length: 14 }).map((_, i) => ({ at: C.c6.start + 4 + i * 11, sfx: "tick" as const, volume: 0.11 })),
     { at: C.c7.start - 4, sfx: "swoosh", volume: 0.26 },
     { at: w("c7", 1), sfx: "click", volume: 0.42 },
-    { at: w("c7", 3), sfx: "chime", volume: 0.26 },
-    { at: w("c7", 5), sfx: "tick", volume: 0.18 },
+    { at: w("c7", 4), sfx: "chime", volume: 0.26 },
     { at: w("c7", 6), sfx: "tick", volume: 0.18 },
-    { at: w("c7", 7), sfx: "pop", volume: 0.22 },
-    { at: w("c7", 8), sfx: "tick", volume: 0.18 },
+    { at: w("c7", 7), sfx: "tick", volume: 0.18 },
+    { at: w("c7", 8), sfx: "pop", volume: 0.22 },
+    { at: w("c7", 9), sfx: "tick", volume: 0.18 },
     { at: C.c8.start - 4, sfx: "whoosh", volume: 0.26 },
     { at: w("c8", 2), sfx: "pop", volume: 0.22 },
     { at: C.c9.start - 4, sfx: "swoosh", volume: 0.26 },
@@ -141,12 +141,12 @@ export const LaunchCompanyReel: React.FC<LaunchProps> = ({ timing, ending, cover
       <LogoReveal f={f} from={C.c4.start - 2} to={C.c5.start - 2} y={760} width={600} />
       <Phrase f={f} cue={C.c1} exitAt={next("c1")} size={92} top={340} pills={[1, 2]} />
       <Phrase f={f} cue={C.c2} exitAt={next("c2")} size={74} top={280} pills={[0, 4, 8]} />
-      <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={80} top={300} pills={[2, 3]} tone="pain" />
-      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={80} top={1130} display={["HelloWokil मा", "", "भने"]} pills={[0]} />
+      <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={80} top={300} pills={[2, 3, 8]} tone="pain" />
+      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={80} top={1130} pills={[0]} />
       {/* app */}
-      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={64} top={232} align="left" pills={[1, 2, 4, 6]} />
+      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={64} top={232} align="left" pills={[1, 2, 4, 5, 7]} />
       <Phrase f={f} cue={C.c6} exitAt={next("c6")} size={56} top={232} align="left" pills={[0, 1, 7, 8]} />
-      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={60} top={232} align="left" pills={[0, 1, 3, 4]} />
+      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={60} top={232} align="left" pills={[0, 1, 2, 3, 5]} />
       <Phrase f={f} cue={C.c8} exitAt={next("c8")} size={68} top={232} align="left" pills={[2]} />
       <Phrase
         f={f}
@@ -155,8 +155,7 @@ export const LaunchCompanyReel: React.FC<LaunchProps> = ({ timing, ending, cover
         size={52}
         top={232}
         align="left"
-        display={["त्यसपछि", "संस्थापक,", "साक्षी", "र", "सञ्चालकको", "विवरण,", "अनि", "कानूनी", "जाँच।", "तीन", "चरणमै", "प्रबन्धपत्र", "र", "नियमावली", "Word मा।"]}
-        pills={[9, 10, 14]}
+        pills={[9, 10, 14, 15]}
       />
       <Chapter f={f} from={appFrom} to={C.c7.start - 4} text="०१ · एक वाक्यमा भन्नुहोस्" />
       <Chapter f={f} from={C.c7.start} to={C.c8.start - 4} text="०२ · फाराम आफैँ भरिन्छ" />
@@ -194,7 +193,7 @@ export const LaunchCompanyReel: React.FC<LaunchProps> = ({ timing, ending, cover
           { from: appFrom + 8, to: w("c5", 1), r: { x: 356, y: 195, w: 1000, h: 82 } },
           { from: w("c5", 1), to: C.c6.start, r: { x: 378, y: 315, w: 340, h: 24 } },
           { from: w("c5", 4), to: C.c6.start, r: { x: 378, y: 354, w: 322, h: 20 } },
-          { from: w("c5", 6), to: C.c6.start + 6, r: { x: 906, y: 391, w: 32, h: 32 }, kind: "ring" },
+          { from: w("c5", 7), to: C.c6.start + 6, r: { x: 906, y: 391, w: 32, h: 32 }, kind: "ring" },
           { from: C.c6.start, to: C.c7.start, r: { x: 379, y: 385, w: 611, h: 134 }, kind: "ring" },
         ]}
       />
@@ -210,35 +209,35 @@ export const LaunchCompanyReel: React.FC<LaunchProps> = ({ timing, ending, cover
         shots={[
           { f: C.c7.start - 4, src: T(11) },
           { f: w("c7", 1) + 3, src: cap("company/013-filling-1") },
-          { f: w("c7", 3), src: FILLED, fade: 6 },
-          { f: w("c7", 5), src: cap("company/029-filled-2"), fade: 6 },
-          { f: w("c7", 8), src: cap("company/030-filled-3"), fade: 6 },
+          { f: w("c7", 4), src: FILLED, fade: 6 },
+          { f: w("c7", 6), src: cap("company/029-filled-2"), fade: 6 },
+          { f: w("c7", 9), src: cap("company/030-filled-3"), fade: 6 },
         ]}
         cams={[
           { f: C.c7.start - 4, cx: 620, cy: 560, vw: 720 },
-          { f: w("c7", 2), cx: 620, cy: 600, vw: 720 },
-          { f: w("c7", 4), cx: 620, cy: 640, vw: 760 },
-          { f: w("c7", 5), cx: 684, cy: 430, vw: 740 },
-          { f: w("c7", 8), cx: 684, cy: 470, vw: 740 },
+          { f: w("c7", 3), cx: 620, cy: 600, vw: 720 },
+          { f: w("c7", 5), cx: 620, cy: 640, vw: 760 },
+          { f: w("c7", 6), cx: 684, cy: 430, vw: 740 },
+          { f: w("c7", 9), cx: 684, cy: 470, vw: 740 },
         ]}
         marks={[
-          { from: C.c7.start, to: w("c7", 2), r: { x: 379, y: 588, w: 181, h: 38 }, kind: "ring" },
-          { from: w("c7", 3) + 4, to: w("c7", 5), r: { x: 378, y: 637, w: 465, h: 22 } },
-          { from: w("c7", 5), to: w("c7", 8), r: { x: 379, y: 358, w: 298, h: 42 }, kind: "ring" },
-          { from: w("c7", 5) + 4, to: w("c7", 8), r: { x: 691, y: 385, w: 298, h: 42 }, kind: "ring" },
-          { from: w("c7", 6), to: w("c7", 8), r: { x: 379, y: 460, w: 298, h: 42 }, kind: "ring" },
-          { from: w("c7", 6) + 4, to: w("c7", 8), r: { x: 691, y: 492, w: 298, h: 42 }, kind: "ring" },
-          { from: w("c7", 8) + 4, to: C.c8.start, r: { x: 426, y: 236, w: 508, h: 40 } },
-          { from: w("c7", 8) + 8, to: C.c8.start, r: { x: 426, y: 395, w: 508, h: 40 } },
+          { from: C.c7.start, to: w("c7", 3), r: { x: 379, y: 588, w: 181, h: 38 }, kind: "ring" },
+          { from: w("c7", 4) + 4, to: w("c7", 6), r: { x: 378, y: 637, w: 465, h: 22 } },
+          { from: w("c7", 6), to: w("c7", 9), r: { x: 379, y: 358, w: 298, h: 42 }, kind: "ring" },
+          { from: w("c7", 6) + 4, to: w("c7", 9), r: { x: 691, y: 385, w: 298, h: 42 }, kind: "ring" },
+          { from: w("c7", 7), to: w("c7", 9), r: { x: 379, y: 460, w: 298, h: 42 }, kind: "ring" },
+          { from: w("c7", 7) + 4, to: w("c7", 9), r: { x: 691, y: 492, w: 298, h: 42 }, kind: "ring" },
+          { from: w("c7", 9) + 4, to: C.c8.start, r: { x: 426, y: 236, w: 508, h: 40 } },
+          { from: w("c7", 9) + 8, to: C.c8.start, r: { x: 426, y: 395, w: 508, h: 40 } },
         ]}
         cursor={[
           { f: C.c7.start, x: 700, y: 480 },
           { f: w("c7", 1) - 2, x: 470, y: 606 },
-          { f: w("c7", 3), x: 520, y: 640 },
+          { f: w("c7", 4), x: 520, y: 640 },
         ]}
         clicks={[w("c7", 1)]}
       />
-      <PopOut f={f} from={w("c7", 7)} to={w("c7", 8) + 4} src={FILLED} r={{ x: 1037, y: 298, w: 320, h: 246 }} y={1180} width={760} label="पूँजी" />
+      <PopOut f={f} from={w("c7", 8)} to={w("c7", 9) + 4} src={FILLED} r={{ x: 1037, y: 298, w: 320, h: 246 }} y={1180} width={760} label="पूँजी" />
 
       {/* 03 what was not said */}
       <ShotCard

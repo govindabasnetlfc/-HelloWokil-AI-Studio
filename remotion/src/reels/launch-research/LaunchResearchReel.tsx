@@ -89,7 +89,7 @@ export const LaunchResearchReel: React.FC<LaunchProps> = ({ timing, ending, cove
     { at: w("c2", 5), sfx: "pop", volume: 0.22 },
     { at: C.c3.start, sfx: "swoosh", volume: 0.28 },
     ...Array.from({ length: 8 }).map((_, i) => ({ at: C.c3.start + 4 + i * 5, sfx: "tick" as const, volume: 0.12 })),
-    { at: w("c3", 6), sfx: "hit", volume: 0.3 },
+    { at: w("c3", 7), sfx: "hit", volume: 0.3 },
     { at: C.c4.start - 4, sfx: "whoosh", volume: 0.45 },
     { at: C.c4.start + 6, sfx: "chime", volume: 0.35 },
     { at: appFrom, sfx: "swoosh", volume: 0.32 },
@@ -100,7 +100,7 @@ export const LaunchResearchReel: React.FC<LaunchProps> = ({ timing, ending, cove
     { at: w("c6", 8), sfx: "click", volume: 0.4 },
     { at: C.c7.start - 4, sfx: "swoosh", volume: 0.26 },
     { at: w("c7", 9), sfx: "pop", volume: 0.22 },
-    { at: w("c7", 12), sfx: "pop", volume: 0.22 },
+    { at: w("c7", 11), sfx: "pop", volume: 0.22 },
     { at: C.c8.start - 4, sfx: "whoosh", volume: 0.26 },
     { at: w("c8", 1), sfx: "click", volume: 0.42 },
     { at: C.punch.start, sfx: "chime", volume: 0.3 },
@@ -112,17 +112,17 @@ export const LaunchResearchReel: React.FC<LaunchProps> = ({ timing, ending, cove
       <ClockFace f={f} at={C.c1.start} leave={C.c2.start + 6} y={1050} size={380} />
       <StickyNotes f={f} at={C.c2.start} leave={C.c3.start + 4} notes={["त्यो नजिर?", "कुन दफा?", "कुन फोल्डर?"]} y={1000} />
       <BrowserTabs f={f} at={C.c3.start} leave={C.c4.start + 2} y={720} />
-      <PaperStack f={f} at={w("c3", 5)} leave={C.c4.start + 2} y={1330} n={10} />
+      <PaperStack f={f} at={w("c3", 6)} leave={C.c4.start + 2} y={1330} n={10} />
       <GlowRing f={f} at={C.c4.start - 6} />
       <LogoReveal f={f} from={C.c4.start - 2} to={C.c5.start - 2} y={760} width={600} />
       <Phrase f={f} cue={C.c1} exitAt={next("c1")} size={112} top={520} pills={[1]} tone="pain" />
-      <Phrase f={f} cue={C.c2} exitAt={next("c2")} size={80} top={300} pills={[3, 7]} />
-      <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={76} top={300} display={["ब्राउजरमा", "२० वटा", "ट्याब", "खुला", "छन्,", "टेबलमा", "कागजको", "थुप्रो।"]} pills={[1, 2]} tone="pain" />
-      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={80} top={1130} display={["HelloWokil मा", "", "भने"]} pills={[0]} />
+      <Phrase f={f} cue={C.c2} exitAt={next("c2")} size={80} top={300} pills={[3, 5, 6, 10, 11]} />
+      <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={76} top={300} pills={[0, 1, 3, 7, 8]} tone="pain" />
+      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={80} top={1130} pills={[0]} />
       {/* app */}
-      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={58} top={232} align="left" pills={[7, 10]} />
+      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={58} top={232} align="left" pills={[7, 10, 11, 12]} />
       <Phrase f={f} cue={C.c6} exitAt={next("c6")} size={60} top={232} align="left" pills={[3, 6, 7]} />
-      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={56} top={232} align="left" pills={[4, 6, 8, 12]} />
+      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={56} top={232} align="left" pills={[3, 5, 7, 8, 13]} />
       <Phrase f={f} cue={C.c8} exitAt={next("c8")} size={62} top={232} align="left" pills={[1, 4]} />
       <Chapter f={f} from={appFrom} to={C.c6.start - 4} text="०१ · एक थिचाइमा राख्नुहोस्" />
       <Chapter f={f} from={C.c6.start} to={C.c7.start - 4} text="०२ · मुद्दाअनुसार फाइल" />
@@ -190,16 +190,16 @@ export const LaunchResearchReel: React.FC<LaunchProps> = ({ timing, ending, cove
         shots={[{ f: C.c7.start - 4, src: FILE }]}
         cams={[
           { f: C.c7.start - 4, cx: 860, cy: 360, vw: 1080 },
-          { f: w("c7", 4), cx: 760, cy: 360, vw: 880 },
-          { f: w("c7", 12), cx: 1000, cy: 300, vw: 740 },
+          { f: w("c7", 3), cx: 760, cy: 360, vw: 880 },
+          { f: w("c7", 11), cx: 1000, cy: 300, vw: 740 },
         ]}
         marks={[
-          { from: w("c7", 4), to: C.c8.start, r: { x: 376, y: 238, w: 122, h: 26 } },
+          { from: w("c7", 3), to: C.c8.start, r: { x: 376, y: 238, w: 122, h: 26 } },
           { from: w("c7", 9), to: C.c8.start, r: { x: 740, y: 305, w: 614, h: 222 }, kind: "ring" },
-          { from: w("c7", 12), to: C.c8.start, r: { x: 740, y: 204, w: 614, h: 40 }, kind: "ring" },
+          { from: w("c7", 11), to: C.c8.start, r: { x: 740, y: 204, w: 614, h: 40 }, kind: "ring" },
         ]}
       />
-      <PopOut f={f} from={w("c7", 12)} to={C.c8.start - 4} src={FILE} r={{ x: 734, y: 156, w: 626, h: 92 }} y={1320} width={980} label="यसै फाइलभित्र खोज्नुहोस्" />
+      <PopOut f={f} from={w("c7", 11)} to={C.c8.start - 4} src={FILE} r={{ x: 734, y: 156, w: 626, h: 92 }} y={1320} width={980} label="यसै फाइलभित्र खोज्नुहोस्" />
 
       {/* 04 straight into a draft */}
       <ShotCard

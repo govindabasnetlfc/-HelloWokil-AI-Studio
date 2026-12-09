@@ -42,7 +42,7 @@ const ORDER = ["c1", "c2", "c3", "c4", "c5", "f1", "f2", "f3", "f4", "f5", "f6",
 const Audience: React.FC<{ f: number; at: number[]; leave: number }> = ({ f, at, leave }) => {
   if (f < at[0] - 2 || f > leave + 6) return null;
   const o = 1 - ramp(f, leave - 4, leave + 4);
-  const items = ["अधिवक्ता", "ल फर्म", "कानूनका विद्यार्थी"];
+  const items = ["अधिवक्ता", "Law Firm", "Law Students"];
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: 760, display: "flex", flexDirection: "column", alignItems: "center", gap: 28, opacity: o }}>
       {items.map((t, i) => {
@@ -114,19 +114,18 @@ const BEATS: Beat[] = [
     minX: 340,
     shots: (w, from) => [
       { f: from, src: cap("niti/042-answer-final") },
-      { f: w(5), src: cap("doc/016-summary-9"), fade: 4 },
+      { f: w(6), src: cap("doc/016-summary-9"), fade: 4 },
     ],
     cams: (w, from) => [
       { f: from, cx: 890, cy: 300, vw: 820 },
-      { f: w(3), cx: 760, cy: 400, vw: 680 },
-      { f: w(5), cx: 890, cy: 400, vw: 820 },
+      { f: w(4), cx: 760, cy: 400, vw: 680 },
+      { f: w(6), cx: 890, cy: 400, vw: 820 },
     ],
     marks: (w, to) => [
-      { from: w(2), to: w(5), r: { x: 740, y: 455, w: 137, h: 32 }, kind: "ring" },
-      { from: w(6), to, r: { x: 530, y: 362, w: 732, h: 112 } },
+      { from: w(3), to: w(6), r: { x: 740, y: 455, w: 137, h: 32 }, kind: "ring" },
+      { from: w(6) + 4, to, r: { x: 530, y: 362, w: 732, h: 112 } },
     ],
-    pills: [0, 1, 6],
-    display: ["नीति", "AI सँग", "कानूनी", "प्रश्न", "सोध्नुहोस्,", "र", "कागज", "बुझ्नुहोस्,"],
+    pills: [0, 1, 2, 6],
   },
   {
     id: "f3",
@@ -176,7 +175,7 @@ const BEATS: Beat[] = [
       { f: w(1), cx: 1000, cy: 360, vw: 760 },
     ],
     marks: (w, to) => [{ from: w(2), to, r: { x: 740, y: 305, w: 614, h: 222 }, kind: "ring" }],
-    pills: [1, 2, 3],
+    pills: [1, 2, 3, 4],
   },
   {
     id: "f6",
@@ -234,7 +233,7 @@ const BEATS: Beat[] = [
       { from: w(1) + 4, to: w(3), r: { x: 913, y: 582, w: 430, h: 24 } },
       { from: w(3) + 4, to, r: { x: 912, y: 413, w: 420, h: 76 } },
     ],
-    pills: [1, 3, 5, 6],
+    pills: [1, 3, 5, 6, 7],
   },
 ];
 
@@ -284,7 +283,7 @@ export const LaunchTrailerReel: React.FC<LaunchProps> = ({ timing, ending, cover
       <Phrase f={f} cue={C.c2} exitAt={next("c2")} size={100} top={360} pills={[1, 2]} />
       <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={88} top={320} pills={[2, 4, 5, 6]} tone="pain" />
       <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={92} top={360} pills={[1, 2]} tone="pain" />
-      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={80} top={1160} display={["अब", "यो", "सबैको", "एउटै", "जवाफ,", "HelloWokil", ""]} pills={[5]} />
+      <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={80} top={1160} pills={[5]} />
 
       {/* one real app moment per feature */}
       {BEATS.map((b, i) => {

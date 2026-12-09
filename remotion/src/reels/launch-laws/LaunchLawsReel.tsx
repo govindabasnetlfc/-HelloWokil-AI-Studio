@@ -73,10 +73,10 @@ export const LaunchLawsReel: React.FC<LaunchProps> = ({ timing, ending, cover })
     { at: w("c7", 3), sfx: "tick", volume: 0.2 },
     { at: w("c7", 5), sfx: "tick", volume: 0.2 },
     { at: w("c7", 6), sfx: "pop", volume: 0.24 },
-    { at: w("c7", 8), sfx: "chime", volume: 0.22 },
+    { at: w("c7", 9), sfx: "chime", volume: 0.22 },
     { at: C.c8.start - 4, sfx: "whoosh", volume: 0.26 },
     { at: w("c8", 6), sfx: "click", volume: 0.42 },
-    { at: w("c9", 4), sfx: "click", volume: 0.42 },
+    { at: w("c9", 3), sfx: "click", volume: 0.42 },
     { at: C.punch.start, sfx: "whoosh", volume: 0.3 },
   ];
 
@@ -92,13 +92,13 @@ export const LaunchLawsReel: React.FC<LaunchProps> = ({ timing, ending, cover })
       <Phrase f={f} cue={C.c1} exitAt={next("c1")} size={92} top={340} pills={[1, 2]} />
       <Phrase f={f} cue={C.c2} exitAt={next("c2")} size={80} top={300} pills={[1, 5]} />
       <Phrase f={f} cue={C.c3} exitAt={next("c3")} size={76} top={300} pills={[3, 12]} tone="pain" />
-      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={78} top={1130} display={["HelloWokil को", "", "कानून", "खण्डमा"]} pills={[0]} />
+      <Phrase f={f} cue={C.c4} exitAt={next("c4")} size={78} top={1130} pills={[0]} />
       {/* app */}
       <Phrase f={f} cue={C.c5} exitAt={next("c5")} size={58} top={232} align="left" pills={[9, 10]} />
-      <Phrase f={f} cue={C.c6} exitAt={next("c6")} size={62} top={232} align="left" pills={[0, 1, 8]} />
-      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={60} top={232} align="left" pills={[2, 3, 9]} />
-      <Phrase f={f} cue={C.c8} exitAt={next("c8")} size={62} top={232} align="left" display={["नेपाल", "कानून", "आयोगको", "मूल", "PDF", "पनि", "एक", "थिचाइमै।"]} pills={[3, 4]} />
-      <Phrase f={f} cue={C.c9} exitAt={next("c9")} size={62} top={232} align="left" display={["कुरा", "बुझिएन", "भने", "त्यहीँबाट", "नीति", "AI लाई", "सोध्नुहोस्।"]} pills={[4, 5]} />
+      <Phrase f={f} cue={C.c6} exitAt={next("c6")} size={62} top={232} align="left" pills={[0, 1, 7]} />
+      <Phrase f={f} cue={C.c7} exitAt={next("c7")} size={60} top={232} align="left" pills={[2, 3, 6, 10]} />
+      <Phrase f={f} cue={C.c8} exitAt={next("c8")} size={62} top={232} align="left" pills={[3, 4, 7, 8]} />
+      <Phrase f={f} cue={C.c9} exitAt={next("c9")} size={62} top={232} align="left" pills={[3, 4, 5]} />
       <Chapter f={f} from={appFrom} to={C.c6.start - 4} text="०१ · सबै कानून एकै ठाउँमा" />
       <Chapter f={f} from={C.c6.start} to={C.c7.start - 4} text="०२ · प्रचलित पाठ, जाँचेको मिति" />
       <Chapter f={f} from={C.c7.start} to={C.c8.start - 4} text="०३ · सिधै दफामा" />
@@ -159,21 +159,21 @@ export const LaunchLawsReel: React.FC<LaunchProps> = ({ timing, ending, cover })
           { f: w("c7", 3), src: cap("laws/006-type-1") },
           { f: w("c7", 5), src: cap("laws/007-type-2") },
           { f: w("c7", 6), src: cap("laws/008-suggest") },
-          { f: w("c7", 8), src: cap("laws/009-article-20"), fade: 6 },
+          { f: w("c7", 9), src: cap("laws/009-article-20"), fade: 6 },
         ]}
         cams={[
           { f: C.c7.start - 4, cx: 660, cy: 220, vw: 760 },
           { f: w("c7", 6), cx: 660, cy: 220, vw: 700 },
-          { f: w("c7", 8) + 4, cx: 420, cy: 330, vw: 700 },
+          { f: w("c7", 9) + 4, cx: 420, cy: 330, vw: 700 },
         ]}
         marks={[
-          { from: w("c7", 2), to: w("c7", 8), r: { x: 474, y: 120, w: 378, h: 38 }, kind: "ring" },
-          { from: w("c7", 6), to: w("c7", 8), r: { x: 480, y: 172, w: 365, h: 40 }, kind: "ring" },
-          { from: w("c7", 9), to: C.c8.start, r: { x: 92, y: 415, w: 265, h: 34 }, kind: "ring" },
-          { from: w("c7", 9), to: C.c8.start, r: { x: 382, y: 182, w: 290, h: 20 } },
+          { from: w("c7", 2), to: w("c7", 9), r: { x: 474, y: 120, w: 378, h: 38 }, kind: "ring" },
+          { from: w("c7", 6), to: w("c7", 9), r: { x: 480, y: 172, w: 365, h: 40 }, kind: "ring" },
+          { from: w("c7", 10), to: C.c8.start, r: { x: 92, y: 415, w: 265, h: 34 }, kind: "ring" },
+          { from: w("c7", 10), to: C.c8.start, r: { x: 382, y: 182, w: 290, h: 20 } },
         ]}
       />
-      <PopOut f={f} from={w("c7", 6)} to={w("c7", 8)} src={cap("laws/008-suggest")} r={{ x: 470, y: 116, w: 386, h: 102 }} y={1300} width={900} ring={{ x: 480, y: 172, w: 365, h: 40 }} label="२० → धारा २०" />
+      <PopOut f={f} from={w("c7", 6)} to={w("c7", 9)} src={cap("laws/008-suggest")} r={{ x: 470, y: 116, w: 386, h: 102 }} y={1300} width={900} ring={{ x: 480, y: 172, w: 365, h: 40 }} label="२० → धारा २०" />
 
       {/* 04 the official PDF, 05 ask Niti AI */}
       <ShotCard
@@ -189,20 +189,20 @@ export const LaunchLawsReel: React.FC<LaunchProps> = ({ timing, ending, cover })
           { f: C.c8.start - 4, cx: 1000, cy: 250, vw: 840 },
           { f: w("c8", 3), cx: 1150, cy: 220, vw: 600 },
           { f: C.c9.start, cx: 1150, cy: 220, vw: 600 },
-          { f: w("c9", 3), cx: 1000, cy: 380, vw: 900 },
+          { f: w("c9", 2), cx: 1000, cy: 380, vw: 900 },
         ]}
         marks={[
           { from: w("c8", 0), to: C.c9.start, r: { x: 182, y: 140, w: 138, h: 20 } },
           { from: w("c8", 3), to: C.c9.start, r: { x: 1055, y: 120, w: 130, h: 38 }, kind: "ring" },
-          { from: w("c9", 4), to: appTo, r: { x: 1200, y: 120, w: 165, h: 38 }, kind: "ring" },
-          { from: w("c9", 1), to: appTo, r: { x: 570, y: 410, w: 665, h: 205 } },
+          { from: w("c9", 3), to: appTo, r: { x: 1200, y: 120, w: 165, h: 38 }, kind: "ring" },
+          { from: w("c9", 0), to: appTo, r: { x: 570, y: 410, w: 665, h: 205 } },
         ]}
         cursor={[
           { f: C.c8.start + 2, x: 900, y: 400 },
           { f: w("c8", 6) - 2, x: 1120, y: 140 },
-          { f: w("c9", 4) - 2, x: 1282, y: 140 },
+          { f: w("c9", 3) - 2, x: 1282, y: 140 },
         ]}
-        clicks={[w("c8", 6), w("c9", 4)]}
+        clicks={[w("c8", 6), w("c9", 3)]}
       />
       <PopOut f={f} from={w("c8", 3)} to={appTo} src={CONST} r={{ x: 1050, y: 114, w: 378, h: 50 }} y={1330} width={900} ring={{ x: 1055, y: 120, w: 130, h: 38 }} label="मूल PDF · नीति AI" />
 

@@ -1,7 +1,7 @@
 {
-  "key": "e868769bcb4ca6413a76ab6b5b8a5d20529878412a3c67811193f03c6c9daec9",
+  "key": "d553b52e7af370bd335a02e01e3124298a2fdcfc7c583b4e9a4c4c4a77b39904",
   "audioFile": "audio.mp3",
-  "durationSec": 46.28898,
+  "durationSec": 45.87102,
   "voice": {
     "name": "Ananta - authentic Nepali Narrator",
     "voiceId": "eiNWvXoXBHpg1oOt2CG5",
@@ -16,7 +16,7 @@
     }
   },
   "characters": 548,
-  "requestId": "mpHvpztOLnde4EQ54O4v",
+  "requestId": "NOFToWDqRBeDmrnkbTP8",
   "characterCostHeader": null,
-  "createdAt": "2026-12-08T20:31:45.595Z"
+  "createdAt": "2026-12-09T08:42:37.497Z"
 }
