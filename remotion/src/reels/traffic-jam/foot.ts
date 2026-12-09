@@ -5,7 +5,9 @@
 type Shot = { name: string; from?: number; rate?: number; objectPosition?: string };
 
 export const FOOT: Record<string, Shot> = {
-  hook: { name: "kathmandu-unpaved-street-motorbikes-jeeps", from: 0 },
+  // supplied by the owner (TikTok @ashmi_gaire, 0–5 s, cropped below the TikTok mark); needs the
+  // creator's permission before publishing, and the on-screen credit stays (see Hook.tsx)
+  hook: { name: "kathmandu-jam-overhead-ashmi-gaire", from: 0 },
   rushA: { name: "kathmandu-unpaved-street-motorbikes-jeeps", from: 4.3 },
   rushB: { name: "kathmandu-rooftops-skyline-establishing", from: 0 },
   rushC: { name: "kathmandu-unpaved-street-motorbikes-jeeps", from: 7.0 },

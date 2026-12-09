@@ -46,7 +46,7 @@ Every beat is looked up by its spoken words in `words.json` (`timing.ts`, `cues.
 
 | # | Time | Picture |
 | --- | --- | --- |
-| S1 | 0–4.1 s | Real Kathmandu street footage with a push-in and kinetic "काठमाडौंको TRAFFIC JAM", then "एउटै OPTION" and a glass "?". |
+| S1 | 0–4.1 s | Your overhead jam clip (TikTok @ashmi_gaire, cropped below the TikTok mark, credited top-left) with a push-in and kinetic "काठमाडौंको TRAFFIC JAM", then "एउटै OPTION" and a glass "?". |
 | S1b | 4.1–7.5 s | Illustrated office: he sleeps under the desk, the 6:00 phone alarm goes off, he bumps his head, then a whip pan to him typing at sunrise. |
 | S2 | 7.5–12.1 s | Three real footage cuts with "दशैंपछि", "LAST 1 WEEK?" and "के भइरहेको छ?", then a freeze. |
 | S3–S5 | 12.1–28.3 s | 2.5D Kathmandu chowk animation. The week calendar marks Saturday and Sunday as holidays. Each group appears when it is named: सरकारी कार्यालय, स्कूल बस, अभिभावक, निजी कार्यालय, IT कम्पनी. All arms turn red with "उही TIME मा!", then dusk, the evening footage and "SAME STORY!". |
@@ -73,7 +73,8 @@ The small logo stays at the top right until the end card. The app scene now play
 
 | Asset | Licence |
 | --- | --- |
-| Footage (4 clips, all from Pexels) | Pexels Licence (https://www.pexels.com/license/): commercial use and editing allowed, no attribution required. Identifiable people must not be shown in a bad light, so no rider or worker is labelled as "the problem". Clip details: see the table below and `traffic-jam-footage-log.md`. |
+| Hook jam clip (S1, 0–4.1 s), supplied by you | ⚠️ **No licence.** It is a TikTok video by @ashmi_gaire. You asked for it in place of an illustration. The TikTok mark is cropped out, and the creator's credit "Video: @ashmi_gaire" stays on screen. **Get the creator's written permission (ideally with the original, unwatermarked file) before posting.** If they say no, I can swap in an illustrated jam. Its location is not confirmed; please ask the creator. |
+| Footage (3 clips used, all from Pexels) | Pexels Licence (https://www.pexels.com/license/): commercial use and editing allowed, no attribution required. Identifiable people must not be shown in a bad light, so no rider or worker is labelled as "the problem". Clip details: see the table below and `traffic-jam-footage-log.md`. |
 | Sound effects (29 files, `remotion/public/reels/traffic-jam/sfx/`) | Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree): commercial use, no attribution. Clean, non-musical effects (whooshes, clicks, clock ticks, horns, typing, marker, impact, city ambience). No music is used. |
 | Voice | ElevenLabs Starter plan (commercial use included on paid plans). Voice: Aswin – Nepali Young Male. |
 | Fonts | Mukta, Manrope and Noto Sans Devanagari, all under the SIL Open Font License. They are bundled in `remotion/public/fonts/`. |
@@ -84,12 +85,13 @@ Footage used:
 
 | File | Source page | Creator | Where it appears |
 | --- | --- | --- | --- |
-| kathmandu-unpaved-street-motorbikes-jeeps | https://www.pexels.com/video/bikeb-20665789/ | Peter Smit | S1 hook and S2 cuts 1 and 3 |
+| kathmandu-jam-overhead-ashmi-gaire | TikTok, @ashmi_gaire (file supplied by you; 0–5 s used, cropped to remove the TikTok mark, original audio removed) | @ashmi_gaire | S1 hook. ⚠️ Permission needed before posting. |
+| kathmandu-unpaved-street-motorbikes-jeeps | https://www.pexels.com/video/bikeb-20665789/ | Peter Smit | S2 cuts 1 and 3 |
 | kathmandu-rooftops-skyline-establishing | https://www.pexels.com/video/kathmandu-city-view-nepal-15318696/ | "Ray" (not confirmed on the page itself) | S2 cut 2, and the evening shot, graded for dusk |
 | kathmandu-roadside-construction-workers | https://www.pexels.com/video/footage-19832481/ | CP Khanal | S6 construction |
 | kathmandu-aerial-wide-road-light-traffic | https://www.pexels.com/video/streets-of-kathmandu-12879747/ | Span Dan | Not used. It shows an almost empty road. |
 
-**About the footage share:** you asked for about 40% real footage. Only four authentic, commercially licensed Kathmandu clips could be sourced from this session: Pexels newer uploads and Pixabay block downloads here, and Commons has almost nothing. Real footage is therefore about 12 s (about 21%). Parking and the bus beat are illustrated and tagged "उदाहरणका लागि बनाइएको चित्र" instead of showing unrelated footage. If you add Kathmandu clips (jam, evening headlights, bus stop) to Google Drive, I can swap them in.
+**About the footage share:** you asked for about 40% real footage. Only four authentic, commercially licensed Kathmandu clips could be sourced from this session: Pexels newer uploads and Pixabay block downloads here, and Commons has almost nothing. Real footage is therefore about 12 s (about 21%), including your 4 s jam clip at the start. Parking and the bus beat are illustrated and tagged "उदाहरणका लागि बनाइएको चित्र" instead of showing unrelated footage. If you add Kathmandu clips (jam, evening headlights, bus stop) to Google Drive, I can swap them in.
 
 ## Caption (Facebook / Instagram)
 
@@ -119,9 +121,10 @@ HelloWokil · Launching December 16 · 14 Days Free Trial · hellowokil.com
 
 ## Open questions for you
 
-1. **More real footage:** add your own or downloaded Kathmandu clips to Drive?
-2. **CTA:** are "Launching December 16" and "14 Days Free Trial" final?
-3. **App quirk:** in app.hellowokil.com, pressing Enter on "१२१" inside the Act jumps to about दफा ११८–११९, not to १२१, so the recording scrolls down to it by hand. You may want to report this to the app team.
+1. **Hook jam clip:** get written permission from @ashmi_gaire (and the original file without the TikTok mark) before posting. Where was it filmed?
+2. **More real footage:** add your own or downloaded Kathmandu clips to Drive?
+3. **CTA:** are "Launching December 16" and "14 Days Free Trial" final?
+4. **App quirk:** in app.hellowokil.com, pressing Enter on "१२१" inside the Act jumps to about दफा ११८–११९, not to १२१, so the recording scrolls down to it by hand. You may want to report this to the app team.
 
 ## QC (brief section 13)
 

@@ -8,6 +8,12 @@ Collected 9 Dec 2026 for the Kathmandu traffic-congestion reel. A clip is kept o
 
 **Result: only 3 traffic-related clips and 1 establishing shot.** The target was 10 to 16 clips. See "Why so few" below.
 
+## Owner-supplied clip (added 9 Dec 2026)
+
+| filename | what it shows | source | licence | how it was processed | where used |
+| --- | --- | --- | --- | --- | --- |
+| `kathmandu-jam-overhead-ashmi-gaire.mp4` | A high view from above a wide divided road, packed bumper to bumper in both directions: motorbikes, cars, a microbus, tourist and city buses. Trees on the left and brick buildings on the right. | A TikTok video by **@ashmi_gaire**, sent by the HelloWokil owner on 9 Dec 2026 (576×1024, 21 fps, 13.9 s, with a TikTok mark and an end card). Location not stated; Nepali plates and buses suggest Kathmandu Valley, but this is not confirmed. | **None.** No licence or permission yet. The owner chose to use it; the creator's permission is needed before publishing. | 0–5.0 s only, cropped to 520×924 from (28, 100) to cut off the TikTok mark (top left), scaled to 1080×1920, 30 fps, original audio removed. The on-screen credit "Video: @ashmi_gaire" is kept in the hook. | S1 hook (0–4.1 s) |
+
 ## Kept clips
 
 | filename | what it shows | location as stated by source | source URL (file page) | direct file URL | creator | licence | attribution required | original duration / resolution | trimmed section used |

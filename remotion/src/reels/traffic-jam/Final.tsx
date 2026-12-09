@@ -4,7 +4,7 @@ import { C, F, clamp, ease, ramp } from "./theme";
 import { Stamp } from "./Type";
 
 // S9b — the final question as the strongest type moment, each word landing as it is spoken:
-// "हरेक दिन हामीले मात्रै ALARM [CHANGE?]" … "कि सरकारले पनि TIMING [CHANGE?]". Clean navy, one
+// "हरेक दिन हामीले मात्रै ALARM [CHANGE?]" … "कि अब सरकारले पनि TIMING [CHANGE?]". Clean navy, one
 // gold clock that ticks from the first frame, rings on ALARM and swings on TIMING.
 // Local cues (0 = "हरेक दिन").
 export const Final: React.FC<{
@@ -87,7 +87,7 @@ export const Final: React.FC<{
       {/* line 2 */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", opacity: ramp(f, ki + 4, ki + 9) }}>
         <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 110, color: C.text, opacity: Math.min(1, k * 1.5), transform: `translateY(${(1 - k) * 40}px)` }}>
-          कि <span style={{ color: "#fff", opacity: Math.min(1, g * 1.5) }}>सरकारले पनि</span>
+          कि अब <span style={{ color: "#fff", opacity: Math.min(1, g * 1.5) }}>सरकारले पनि</span>
         </div>
         <div
           style={{
