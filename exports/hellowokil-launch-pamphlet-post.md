@@ -51,6 +51,45 @@ Source for all of these: hellowokil.com, checked 9 Dec 2026.
 4. "वकिल नोट्स" is from the old pamphlet; I could not see it on the public site.
 5. The PDF is exact A5 with no bleed. If the press asks for 3 mm bleed, tell me and I'll make that version.
 
+## Facebook caption and comments, short (v3, the ones to use)
+
+The user's feedback on v2: too long. Make them short and catchy, based on the pamphlet: hook, features, CTA, contact details. The v2 long versions are kept below for reference.
+
+Caption:
+```
+कानुनी काम जटिल होला, गर्ने तरिका किन जटिल बनाउने? ⚖️
+घण्टौँको नजिर खोज, अब मिनेटमै।
+
+✅ मस्यौदा तयारी: लेख्नुहोस् वा बोल्नुहोस्, जाँचेर Word मा
+✅ ११,०६७ ने.का.प. नजिर र ७४६ ऐन-नियम एकै ठाउँमा
+✅ Niti AI: स्रोतसहित उत्तर
+✅ पेशी मिति र आदेश आफैँ आउँछ
+🔒 फर्मको डेटा गोप्य
+
+🚀 लन्च हुन ७ दिन मात्र बाँकी! आजै निःशुल्क डेमो वा Free Trial सुरु गर्नुहोस्।
+
+📲 WhatsApp: +977 9823946988
+👉 https://wa.me/9779823946988
+🌐 https://hellowokil.com
+
+#HelloWokil #LegalAI #NepalLaw #अधिवक्ता #वकिल
+```
+
+Comment (under our own post or any law post):
+```
+नजिर खोज्न घण्टौँ, मस्यौदा लेख्न रातभरि? 😓
+HelloWokil मा अब मिनेटमै ⚡
+✅ मस्यौदा सिधै Word मा ✅ ११,०६७ नजिर ✅ Niti AI ✅ पेशी व्यवस्थापन
+🚀 लन्च हुन ७ दिन बाँकी, आजै निःशुल्क डेमो!
+📲 https://wa.me/9779823946988
+🌐 https://hellowokil.com
+```
+
+Comment, extra short (a reply in a thread):
+```
+वकालत अब अझ स्मार्ट ⚖️ नजिर, मस्यौदा र पेशी एकै ठाउँमा। आजै निःशुल्क डेमो 👉 https://wa.me/9779823946988 · https://hellowokil.com
+```
+
 ## Facebook group post (v2: problem hook → services and features in order → contact and website)
 
 ```
