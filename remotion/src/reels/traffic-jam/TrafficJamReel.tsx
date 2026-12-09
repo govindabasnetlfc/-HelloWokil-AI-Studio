@@ -156,7 +156,10 @@ export const TrafficJamReel: React.FC<{ cover?: boolean }> = () => {
       <Sfx at={b.sameStory} src="mixkit-772-quick-zoom-impact" volume={0.3} />
       <Sfx at={b.problems - 2} src="mixkit-1490-fast-whoosh" volume={0.25} />
       <Sfx at={b.construction + 10} src="mixkit-1117-classic-click" volume={0.3} />
-      <Sfx at={b.parking - 4} src="mixkit-1530-paper-slide" volume={0.35} />
+      <Sfx at={b.parking - 4} src="mixkit-1490-fast-whoosh" volume={0.22} />
+      <Sfx at={b.parking + 2} src="mixkit-2356-dry-pop" volume={0.22} />
+      <Sfx at={b.passenger + 12} src="mixkit-717-small-car-horn" volume={0.08} />
+      <Sfx at={b.passenger + 30} src="mixkit-718-car-horn" volume={0.06} />
       <Sfx at={b.busStop - 4} src="mixkit-1489-air-woosh" volume={0.2} />
       <Sfx at={b.busStop + 4} src="mixkit-3031-city-bus-pass-by" volume={0.12} len={70} trim={60} />
       <Sfx at={app.from - 2} src="mixkit-1492-cinematic-whoosh-fast" volume={0.22} />
@@ -178,7 +181,9 @@ export const TrafficJamReel: React.FC<{ cover?: boolean }> = () => {
       <Sfx at={b.final - 2} src="mixkit-1492-cinematic-whoosh-fast" volume={0.2} />
       <Sfx at={b.alarm} src="mixkit-989-alarm-digital-beep" volume={0.14} len={20} />
       <Sfx at={b.alarm} src="mixkit-772-quick-zoom-impact" volume={0.22} />
+      <Sfx at={at("change गर्ने कि")} src="mixkit-2356-dry-pop" volume={0.26} />
       <Sfx at={b.timing2} src="mixkit-2902-movie-impact-intro" volume={0.22} len={60} />
+      <Sfx at={at("change गरेर हेर्ने")} src="mixkit-2356-dry-pop" volume={0.26} />
       <Sfx at={ctaAt} src="mixkit-3005-pops-whoosh-light-pop" volume={0.3} />
       <Sfx at={ctaAt + 44} src="mixkit-2867-confirmation-tone" volume={0.16} />
       {f < 0 ? <span /> : null}

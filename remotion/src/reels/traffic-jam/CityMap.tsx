@@ -15,7 +15,7 @@ import {
 } from "./CityScenarios";
 import { congColor, Stage } from "./CityStage";
 import {
-  AnalogClock, devNum, glass, GROUPS, GroupWindow, LoadCurve, loadSame, loadSpread, Pill, RoadChip, tickSec, WeekCalendar,
+  AnalogClock, glass, GROUPS, GroupWindow, LoadCurve, loadSame, loadSpread, Pill, RoadChip, tickSec, WeekCalendar,
   type GroupInfo,
 } from "./CityUI";
 import { ARM_GROUP, armOf, armPt, LANE_OFF, type GroupKey } from "./CityWorld";
@@ -129,8 +129,11 @@ export const CityScene: React.FC<{ cues: CityCues }> = ({ cues }) => {
   const lensRim = lensIn * (1 - ramp(f, 58, 76));
 
   // ---- clock ----
-  const clockMin = interpolate(f, [0, c.evening], [8 * 60 + 47, 8 * 60 + 58], clamp) +
-    interpolate(f, [c.evening + 2, c.evening + 26], [0, 17 * 60 + 2 - (8 * 60 + 58)], { ...clamp, easing: ease.inOut });
+  // the hands keep running the whole time (no exact time is shown as a claim): a loose
+  // "morning" drift, a sweep forward at `evening`, then a loose "evening" drift
+  const RUN = 0.2; // clock minutes per frame
+  const eveJump = 16 * 60 + 40 - (7 * 60 + 55 + RUN * (c.evening + 26));
+  const clockMin = 7 * 60 + 55 + RUN * f + eveJump * ramp(f, c.evening + 2, c.evening + 26, ease.inOut);
   const sec = f < c.evening ? tickSec(f, 15, 20) : tickSec(f, 15, 20) + 60 * 8 * ramp(f, c.evening + 2, c.evening + 26, ease.inOut);
   const clkIn = ramp(f, 4, 18, ease.snap);
   const clkDock = ramp(f, 44, 70, ease.inOut);
@@ -257,8 +260,8 @@ export const CityScene: React.FC<{ cues: CityCues }> = ({ cues }) => {
       }}>
         <AnalogClock minutes={clockMin} sec={sec} size={clkSize} label={clkLabel} glow={clkPop} />
       </div>
-      <div style={{ position: "absolute", left: 224, top: 92, opacity: rushIn * (1 - ramp(f, c.evening, c.evening + 8)) + ramp(f, c.evening + 26, c.evening + 36) }}>
-        <Pill size={26} color={C.goldHi}>{f < c.evening + 20 ? `${devNum("८:३०")} – ${devNum("९:३०")} · बिहान` : `${devNum("५:००")} – ${devNum("६:३०")} · बेलुका`}</Pill>
+      <div style={{ position: "absolute", left: 224, top: 92, opacity: rushIn * (1 - ramp(f, c.evening, c.evening + 8)) + ramp(f, c.evening + 34, c.evening + 44) }}>
+        <Pill size={26} color={C.goldHi}>{f < c.evening + 20 ? "बिहान" : "बेलुका"}</Pill>
       </div>
       <div style={{ position: "absolute", left: 226, top: 150, opacity: tagIn }}>
         <Pill size={19} color={C.text} bg="rgba(6,11,24,0.6)">उदाहरणका लागि · Illustration</Pill>

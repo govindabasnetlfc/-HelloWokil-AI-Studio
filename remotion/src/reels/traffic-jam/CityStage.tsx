@@ -3,7 +3,7 @@
 // posts, temple, island, vehicles) back-to-front, then haze, dusk grading and a light layer.
 import React from "react";
 import { makeProj, mix, pathD, type Cam, type Proj, type Pt } from "./CityProj";
-import { drawBuilding, drawIsland, drawPole, drawTemple, drawTree, newLayers } from "./CityDraw";
+import { drawBuilding, drawIsland, drawPole, drawTemple, drawTree, newLayers, type Layers } from "./CityDraw";
 import {
   armPt, HALF, LANE_OFF, R_ISLAND, R_PLAZA, R_RING, R_YIELD, R_ZEBRA, RING_ROAD_R, RIVER, RIVER_HALF, TEMPLE, WALK, world,
 } from "./CityWorld";
@@ -33,6 +33,8 @@ export type StageProps = {
   jam?: number;
   laneFlow?: number; // extra glow streaks (time-lapse) 0..1
   idp?: string; // SVG id prefix, so two stages on one page keep their own gradients
+  groundExtra?: (P: Proj) => React.ReactNode; // drawn on the road, under every prop
+  propsExtra?: (P: Proj, L: Layers) => void; // extra depth-sorted props (people, signs)
 };
 
 const LAND = "#b7ab95";
@@ -281,6 +283,7 @@ export const Stage: React.FC<StageProps> = (props) => {
   if (roadsIn > 0.6) Wd.poles.forEach((p, i) => drawPole(P, p, i, dusk, L, cull));
   drawTemple(P, TEMPLE.x, TEMPLE.y, growOf(TEMPLE.x, TEMPLE.y), dusk, frame, L);
   drawIsland(P, frame, jam, L, R_ISLAND);
+  if (props.propsExtra) props.propsExtra(P, L);
   const layers: { snap: Snap; alpha: number }[] = [];
   if (snap && vehAlpha > 0.01) layers.push({ snap, alpha: vehAlpha });
   if (props.extra && props.extra.alpha > 0.01) layers.push(props.extra);
@@ -390,6 +393,7 @@ export const Stage: React.FC<StageProps> = (props) => {
         <g opacity={roadsIn}>{marks}</g>
         <g fill="#1b2030" opacity={0.3 * (1 - dusk * 0.5)}>{L.shadow}</g>
         <g>{ov}</g>
+        {props.groundExtra ? <g>{props.groundExtra(P)}</g> : null}
         <g>{rimFog}</g>
         <g>{L.props.map((p) => p.el)}</g>
         <g>{cables}</g>

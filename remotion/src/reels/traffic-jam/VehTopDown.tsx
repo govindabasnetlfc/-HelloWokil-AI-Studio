@@ -152,7 +152,7 @@ export const drawVehicle = (P: Proj, v: VSnap, frame: number, dusk: number, L: L
   switch (v.kind) {
     case "bus": {
       const sajha = v.tint < 0.5;
-      look = { body: sajha ? "#2f8a5a" : "#2f62a8", roof: "#ecebe4", z0: 3, z1: 31, glassBand: [17, 27], stripe: [12, 15, sajha ? "#f3e6b0" : "#f4f4f0"] };
+      look = { body: sajha ? "#2f8a5a" : "#2f62a8", roof: sajha ? "#ecebe4" : "#3b72bd", z0: 3, z1: 31, glassBand: [17, 27], stripe: [12, 15, sajha ? "#f3e6b0" : "#f4f4f0"] };
       top = cham(-L2 + 0.5, L2 - 0.5, W2 - 0.5, 3);
       break;
     }

@@ -5,6 +5,7 @@ import { AppScene } from "./AppScene";
 import { Cta } from "./Cta";
 import { Vignette, type CastKind } from "./Cast";
 import { CityScene, SolutionScene } from "./CityMap";
+import { RoadProblems } from "./CityProblems";
 import { OfficeScene } from "./OfficeScene";
 import { FPS, H, W, useTrafficFonts } from "./theme";
 import { alarmCues, appCues, cityCues, officeCues, solutionCues } from "./cues";
@@ -40,6 +41,7 @@ const AppPreview: React.FC = () => <Fonts><AppScene cues={appCues().cues} /></Fo
 const CtaPreview: React.FC = () => <Fonts><Cta /></Fonts>;
 const CityPreview: React.FC = () => <Fonts><CityScene cues={cityCues().cues} /></Fonts>;
 const SolutionPreview: React.FC = () => <Fonts><SolutionScene cues={solutionCues().cues} /></Fonts>;
+const ProblemsPreview: React.FC = () => <Fonts><RoadProblems cues={{ parking: 4, bus: 32, passenger: 81, end: 124 }} /></Fonts>;
 
 export const TrafficJamCompositions: React.FC = () => {
   const base = { fps: FPS, width: W, height: H };
@@ -53,6 +55,7 @@ export const TrafficJamCompositions: React.FC = () => {
       <Composition id="TJCta" component={CtaPreview} durationInFrames={105} {...base} />
       <Composition id="TJCity" component={CityPreview} durationInFrames={cityCues().dur} {...base} />
       <Composition id="TJSolution" component={SolutionPreview} durationInFrames={solutionCues().dur} {...base} />
+      <Composition id="TJProblems" component={ProblemsPreview} durationInFrames={124} {...base} />
     </>
   );
 };
