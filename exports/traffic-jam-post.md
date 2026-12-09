@@ -144,5 +144,5 @@ Final render, 9 Dec 2026.
 | 14 | Black or frozen frames | ✅ None (blackdetect d≥0.1 s, freezedetect d≥2.5 s) |
 | 15 | Clipping | ✅ True peak −2.6 dBTP; no flat-topped samples |
 | 16 | Loudness | ✅ −14.2 LUFS integrated |
-| 17 | Duration | ✅ 58.67 s (1,760 frames at 30 fps), 1080×1920, H.264 High yuv420p (tv range) + AAC 192k |
+| 17 | Duration | ⚠️ 60.3 s (1,809 frames at 30 fps), 1.3 s over the 59 s limit after the Monday line, 1080×1920, H.264 High yuv420p (tv range) + AAC 192k |
 | 18 | Weak scenes improved | ✅ The hook now uses a real jam in place of the cart on an unpaved road; the final question shows the full spoken line |
