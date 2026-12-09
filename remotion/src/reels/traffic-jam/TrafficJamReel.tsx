@@ -23,8 +23,8 @@ import { VOICE_END, at, beats } from "./timing";
 // HelloWokil social-commentary reel: Kathmandu traffic (1080x1920, 30 fps).
 // The owner's script word for word, voice "Aswin - Nepali Young Male" (ElevenLabs eleven_v4).
 // Every beat is placed on a word timestamp from words.json.
-export const NARRATION = staticFile("narration/traffic-jam/take-final/audio.wav");
-const TAIL = -8; // the end card starts on the last syllable of "हेर्ने?" so the reel stays under 59 s
+export const NARRATION = staticFile("narration/traffic-jam/take-final2/audio.wav");
+const TAIL = -14; // the end card starts on the last syllable of "हेर्ने?" so the reel stays under 59 s
 export const reelDuration = () => VOICE_END + TAIL + CTA_FRAMES;
 
 const SFX = (n: string) => staticFile(`reels/traffic-jam/sfx/${n}.mp3`);
@@ -142,8 +142,8 @@ export const TrafficJamReel: React.FC<{ cover?: boolean }> = () => {
       <Sfx at={b.think} src="mixkit-1063-fast-wall-clock-ticking" volume={0.18} len={60} />
       <Sfx at={b.sat} src="mixkit-2356-dry-pop" volume={0.3} />
       <Sfx at={b.sun} src="mixkit-2356-dry-pop" volume={0.3} />
-      <Sfx at={city.from + city.cues.mon} src="mixkit-1064-watch-knob-spin" volume={0.22} len={18} />
-      <Sfx at={city.from + city.cues.mon + 16} src="mixkit-1061-clock-ticker-single" volume={0.35} len={20} />
+      <Sfx at={city.from + city.cues.nine - 14} src="mixkit-1064-watch-knob-spin" volume={0.22} len={18} />
+      <Sfx at={city.from + city.cues.nine + 2} src="mixkit-1061-clock-ticker-single" volume={0.35} len={20} />
       <Sfx at={b.govt} src="mixkit-2577-interface-device-click" volume={0.22} />
       <Sfx at={b.same1} src="mixkit-1061-clock-ticker-single" volume={0.3} />
       <Sfx at={b.school} src="mixkit-2577-interface-device-click" volume={0.22} />
@@ -205,12 +205,12 @@ const CityOverlays: React.FC<{ cues: ReturnType<typeof cityCues>["cues"] }> = ({
         <MaskWords words={[{ t: "PROBLEM", at: 12, color: "#fff" }, { t: "कहाँ छ?", at: 18, color: C.goldHi }]} size={120} />
       </div>
       {/* bridge: weekend over → Monday 9 AM, so "त्यही time मा" has its time */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 290, display: "flex", flexDirection: "column", alignItems: "center", opacity: vis(c.mon + 2, c.govt + 23) }}>
-        <Slam text="सोमबार बिहान" at={c.mon + 2} size={86} color={C.goldHi} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 290, display: "flex", flexDirection: "column", alignItems: "center", opacity: vis(c.mon, c.govt + 23) }}>
+        <Slam text="सोमबारदेखि सबै काम" at={c.mon} size={78} color={C.goldHi} />
         <div style={{ marginTop: -4 }}>
-          <Slam text="९ बजे" at={c.mon + 12} size={160} color="#fff" />
+          <Slam text="९ बजे" at={c.nine} size={160} color="#fff" />
         </div>
-        <div style={{ marginTop: 6, opacity: interpolate(f, [c.mon + 16, c.mon + 24], [0, 1], clamp), fontFamily: F.dev, fontWeight: 700, fontSize: 28, color: C.cream, background: "rgba(6,11,24,0.55)", padding: "4px 18px 6px", borderRadius: 999 }}>
+        <div style={{ marginTop: 6, opacity: interpolate(f, [c.nine + 8, c.nine + 16], [0, 1], clamp), fontFamily: F.dev, fontWeight: 700, fontSize: 28, color: C.cream, background: "rgba(6,11,24,0.55)", padding: "4px 18px 6px", borderRadius: 999 }}>
           २ नोभेम्बरदेखि सरकारी कार्यालय बिहान ९ बजेबाट
         </div>
       </div>

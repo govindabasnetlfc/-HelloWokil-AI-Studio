@@ -24,7 +24,7 @@ export const cityCues = () => {
     from,
     dur: b.sameStory - from + 12,
     cues: {
-      sat: L(b.sat), sun: L(b.sun), bida: L(b.bida), mon: L(b.bida) + 12, govt: L(b.govt), school: L(b.school), parents: L(b.parents),
+      sat: L(b.sat), sun: L(b.sun), bida: L(b.bida), mon: L(b.monday), nine: L(b.nine), govt: L(b.govt), school: L(b.school), parents: L(b.parents),
       priv: L(b.priv), it: L(b.it), uhi: L(b.uhi), hatar: L(b.hatar), evening: L(b.evening), sameStory: L(b.sameStory),
       end: L(b.sameStory) + 12,
     },

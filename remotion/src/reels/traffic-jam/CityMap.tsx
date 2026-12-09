@@ -23,7 +23,7 @@ import { makeProj } from "./CityProj";
 import { C, clamp, ease, F, ramp } from "./theme";
 
 export type CityCues = {
-  sat: number; sun: number; bida: number; mon: number; govt: number; school: number; parents: number;
+  sat: number; sun: number; bida: number; mon: number; nine: number; govt: number; school: number; parents: number;
   priv: number; it: number; uhi: number; hatar: number; evening: number; sameStory: number; end: number;
 };
 export type SolutionCues = { schedule: [number, number, number, number]; split: number; flex: number; end: number };
@@ -133,15 +133,15 @@ export const CityScene: React.FC<{ cues: CityCues }> = ({ cues }) => {
   // "morning" drift, a sweep forward at `evening`, then a loose "evening" drift
   const RUN = 0.2; // clock minutes per frame
   // Monday morning: the hands sweep to 9:00 (government offices open at 9, see the post notes)
-  const monJump = 9 * 60 - (7 * 60 + 55 + RUN * (c.mon + 16));
-  const monK = ramp(f, c.mon, c.mon + 16, ease.inOut);
+  const monJump = 9 * 60 - (7 * 60 + 55 + RUN * (c.nine + 2));
+  const monK = ramp(f, c.nine - 14, c.nine + 2, ease.inOut);
   const eveJump = 16 * 60 + 40 - (7 * 60 + 55 + RUN * (c.evening + 26) + monJump);
   const clockMin = 7 * 60 + 55 + RUN * f + monJump * monK + eveJump * ramp(f, c.evening + 2, c.evening + 26, ease.inOut);
   const sec = f < c.evening ? tickSec(f, 15, 20) : tickSec(f, 15, 20) + 60 * 8 * ramp(f, c.evening + 2, c.evening + 26, ease.inOut);
   const clkIn = ramp(f, 4, 18, ease.snap);
   const clkDock = ramp(f, 44, 70, ease.inOut);
   const clkPop = interpolate(f, [c.evening - 2, c.evening + 8, c.evening + 28, c.evening + 40], [0, 1, 1, 0], { ...clamp, easing: ease.inOut })
-    + 0.55 * interpolate(f, [c.mon + 10, c.mon + 18, c.mon + 34, c.mon + 46], [0, 1, 1, 0], { ...clamp, easing: ease.inOut });
+    + 0.55 * interpolate(f, [c.nine - 4, c.nine + 4, c.nine + 30, c.nine + 42], [0, 1, 1, 0], { ...clamp, easing: ease.inOut });
   const clkSize = interpolate(clkDock, [0, 1], [360, 176]) * (0.7 + 0.3 * clkIn) * (1 + 0.45 * clkPop);
   const clkX = interpolate(clkDock, [0, 1], [540, 120]) + 30 * clkPop;
   const clkY = interpolate(clkDock, [0, 1], [870, 150]) + 30 * clkPop;
