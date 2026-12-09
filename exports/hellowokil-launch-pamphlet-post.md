@@ -51,7 +51,43 @@ Source for all of these: hellowokil.com, checked 9 Dec 2026.
 4. "वकिल नोट्स" is from the old pamphlet; I could not see it on the public site.
 5. The PDF is exact A5 with no bleed. If the press asks for 3 mm bleed, tell me and I'll make that version.
 
-## Facebook caption and comments, short (v3, the ones to use)
+## Facebook caption and comment, clean (v4, the ones to use)
+
+The user's feedback on v3: make it clean and clear, with no emoji and no em dash, but keep all the context (hook, features, CTA, contact).
+
+Caption:
+```
+कानुनी काम जटिल होला, गर्ने तरिका किन जटिल बनाउने?
+
+नजिर खोज्न घण्टौँ, मस्यौदा लेख्न रातभरि, पेशीको तारेख सम्झन छुट्टै डायरी। अब यी सबै एउटै ठाउँमा: HelloWokil, नेपालको Legal AI।
+
+मस्यौदा तयारी: मुद्दाको कुरा लेख्नुहोस् वा बोलेर भन्नुहोस्। Niti AI ले नजिर र कानून खोज्छ, तपाईं जाँचेर Word मा निकाल्नुहोस्।
+नजिर खोज: ११,०६७ ने.का.प. नजिर, सर्वोच्च अदालत बुलेटिनका ११,१२२ फैसला र ७४६ ऐन-नियमका ३४,०८७ दफा।
+Niti AI: कानुनी प्रश्नको स्रोतसहित उत्तर, कागजको सार र दुई नजिरको तुलना।
+मुद्दा व्यवस्थापन: पेशी, तारेख र म्याद वि.सं. पात्रोमा। पेशी मिति र आदेश आफैँ आउँछ।
+थप सुविधा: वकिल नोट्स, अदालती शुल्क क्याल्कुलेटर, हदम्याद तालिका, वि.सं. र ई.सं. मिति र कम्पनी दर्ता।
+सुरक्षा: फर्मको डेटा गोप्य रहन्छ। स्रोत नेपाल कानून पत्रिका र नेपाल राजपत्र।
+
+घण्टौँको नजिर खोज, अब मिनेटमै।
+
+लन्च हुन ७ दिन मात्र बाँकी। लन्चअघि नै आजै निःशुल्क डेमो बुक गर्नुहोस् वा Free Trial सुरु गर्नुहोस्। डेमो १० मिनेटको हुन्छ, Online वा तपाईंकै कार्यालयमा, कुनै भुक्तानी चाहिँदैन।
+
+थप जानकारीका लागि +977 9823946988 मा WhatsApp गर्नुहोस्।
+WhatsApp: https://wa.me/9779823946988
+वेबसाइट: https://hellowokil.com
+इमेल: info@zoteva.com
+
+#HelloWokil #LegalAI #NepalLaw #अधिवक्ता #वकिल
+```
+
+Comment:
+```
+नजिर खोज्न घण्टौँ, मस्यौदा लेख्न रातभरि? HelloWokil मा मस्यौदा तयारी, ११,०६७ ने.का.प. नजिर, Niti AI र पेशी व्यवस्थापन एकै ठाउँमा। लन्च हुन ७ दिन मात्र बाँकी, आजै निःशुल्क डेमो वा Free Trial सुरु गर्नुहोस्।
+WhatsApp: https://wa.me/9779823946988
+वेबसाइट: https://hellowokil.com
+```
+
+## Facebook caption and comments, short (v3, replaced by v4)
 
 The user's feedback on v2: too long. Make them short and catchy, based on the pamphlet: hook, features, CTA, contact details. The v2 long versions are kept below for reference.
 
