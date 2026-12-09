@@ -23,7 +23,7 @@ import { VOICE_END, beats } from "./timing";
 // HelloWokil social-commentary reel: Kathmandu traffic (1080x1920, 30 fps).
 // The owner's script word for word, voice "Aswin - Nepali Young Male" (ElevenLabs eleven_v4).
 // Every beat is placed on a word timestamp from words.json.
-export const NARRATION = staticFile("narration/traffic-jam/take-fast/audio.mp3");
+export const NARRATION = staticFile("narration/traffic-jam/take-fast-fix/audio.wav");
 const TAIL = 14; // frames after the last word before the end card
 export const reelDuration = () => VOICE_END + TAIL + CTA_FRAMES;
 
