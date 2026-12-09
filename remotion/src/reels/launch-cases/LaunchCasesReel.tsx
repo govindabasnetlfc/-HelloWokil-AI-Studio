@@ -137,7 +137,7 @@ export const LaunchCasesReel: React.FC<LaunchProps> = ({ timing, ending, cover }
       <StickyNotes f={f} at={w("c1", 2)} leave={C.c2.start + 4} notes={["पेशी: मंसिर २५", "तारेख?"]} y={900} />
       <BrowserTabs f={f} at={w("c1", 7)} leave={C.c2.start + 4} y={1250} max={10} />
       <ClockFace f={f} at={C.c2.start} leave={C.c3.start} y={1120} size={360} />
-      <StampMark f={f} at={w("c2", 3)} leave={C.c3.start + 2} text="म्याद गुज्रियो!" y={1150} />
+      <StampMark f={f} at={w("c2", 3)} leave={C.c3.start + 2} text="म्याद छुट्यो!" y={1150} />
       <GlowRing f={f} at={C.c3.start - 6} />
       <LogoReveal f={f} from={C.c3.start - 2} to={appFrom + 8} y={900} width={600} />
       <Phrase f={f} cue={C.c1} exitAt={next("c1")} size={70} top={300} pills={[0, 1, 2, 3, 8, 9, 10]} />

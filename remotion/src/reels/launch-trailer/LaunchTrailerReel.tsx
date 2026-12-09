@@ -276,7 +276,7 @@ export const LaunchTrailerReel: React.FC<LaunchProps> = ({ timing, ending, cover
       <LawBook f={f} at={w("c1", 3)} leave={C.c2.start + 2} title="ने.का.प. २०८०" x={780} y={1170} rot={9} />
       <ClockFace f={f} at={C.c2.start} leave={C.c3.start + 2} y={1120} size={420} />
       <LawBook f={f} at={C.c3.start} leave={C.c4.start + 2} title="डायरी २०८३" x={420} y={1150} color="#22396a" rot={-6} />
-      <StampMark f={f} at={w("c3", 4)} leave={C.c4.start + 2} text="म्याद गुज्रियो!" x={600} y={1060} />
+      <StampMark f={f} at={w("c3", 4)} leave={C.c4.start + 2} text="म्याद छुट्यो!" x={600} y={1060} />
       <PaperStack f={f} at={C.c4.start} leave={C.c5.start + 2} y={1200} n={10} dim={0.3} />
       <GlowRing f={f} at={C.c5.start - 6} />
       <LogoReveal f={f} from={w("c5", 3)} to={C.f1.start - 2} y={760} width={640} />
