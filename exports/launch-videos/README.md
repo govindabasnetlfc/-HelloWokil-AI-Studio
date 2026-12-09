@@ -7,7 +7,7 @@ App का दृश्यहरू सबै असली HelloWokil app (demo 
 | # | विषय | भिडियो | Cover | लम्बाइ |
 | --- | --- | --- | --- | --- |
 | 01 | नजिर खोज | `01-najir-khoj.mp4` | `01-najir-khoj-cover.png` | 59.97 s |
-| 02 | मस्यौदा | `02-masyauda.mp4` | `02-masyauda-cover.png` | 59.97 s |
+| 02 | मस्यौदा (v2) | `02-masyauda.mp4` | `02-masyauda-cover.png` | 54.90 s |
 | 03 | नीति AI र कागजात | `03-niti-ai-kagajat.mp4` | `03-niti-ai-kagajat-cover.png` | 55.97 s |
 | 04 | मुद्दा र पेशी | `04-mudda-peshi.mp4` | `04-mudda-peshi-cover.png` | 53.57 s |
 | 05 | अनुसन्धान (बहसको तयारी) | `05-anusandhan.mp4` | `05-anusandhan-cover.png` | 46.67 s |
