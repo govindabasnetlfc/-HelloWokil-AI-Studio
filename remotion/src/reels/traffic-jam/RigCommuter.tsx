@@ -72,6 +72,36 @@ export type Pose = {
   behindR?: boolean; // draw this arm behind the torso
   behindL?: boolean;
   shoulderUp?: number; // shrug (units)
+  ikR?: [number, number, number]; // hand target (torso-local units) + bend side (±1); overrides armR[0..1]
+  ikL?: [number, number, number];
+  ikLegR?: [number, number, number]; // ankle target (root units) + bend side; overrides legR[0..1]
+  ikLegL?: [number, number, number];
+  handAbsR?: number; // hand direction in torso space (deg), overrides the wrist angle
+  handAbsL?: number;
+};
+
+// Two-bone IK in this rig's angle convention (a bone at angle θ points along (−sin θ, cos θ)).
+export const ik2 = (sx: number, sy: number, tx: number, ty: number, l1: number, l2: number, bend: number): [number, number] => {
+  let dx = tx - sx, dy = ty - sy;
+  let d = Math.hypot(dx, dy);
+  const maxD = (l1 + l2) * 0.999;
+  if (d > maxD) {
+    dx *= maxD / d;
+    dy *= maxD / d;
+    d = maxD;
+  }
+  d = Math.max(d, Math.abs(l1 - l2) + 0.01);
+  const a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+  const base = Math.atan2(dy, dx);
+  const ua = base + bend * a;
+  const ex = sx + Math.cos(ua) * l1, ey = sy + Math.sin(ua) * l1;
+  const fa = Math.atan2(sy + dy - ey, sx + dx - ex);
+  const toDeg = (r: number) => ((r - Math.PI / 2) * 180) / Math.PI; // direction → rig angle
+  const t1 = toDeg(ua);
+  let t2 = toDeg(fa) - t1;
+  while (t2 > 180) t2 -= 360;
+  while (t2 < -180) t2 += 360;
+  return [t1, t2];
 };
 
 export type CommuterProps = {
@@ -93,6 +123,8 @@ export type CommuterProps = {
   watch?: boolean;
   extraFront?: React.ReactNode; // drawn in the hand space of the screen-left hand (e.g. a phone)
   extraFrontL?: React.ReactNode;
+  only?: "body" | "arms" | "legs";
+  hideEar?: number;
 };
 
 const limb = (l: number, w0: number, w1: number, bulge = 0) => {
@@ -101,8 +133,11 @@ const limb = (l: number, w0: number, w1: number, bulge = 0) => {
 };
 
 export const Commuter: React.FC<CommuterProps> = ({
-  id, pose, e, f, breath = 1, mess = 0, crease = 0, light = 1, rim = "#ffd9a8", glow = 0, glowColor, shoes = false, hideLegs = false, hairLag = 0, watch = true, extraFront, extraFrontL,
+  id, pose, e, f, breath = 1, mess = 0, crease = 0, light = 1, rim = "#ffd9a8", glow = 0, glowColor, shoes = false, hideLegs = false, hairLag = 0, watch = true, extraFront, extraFrontL, only, hideEar = 0,
 }) => {
+  const showLegs = !hideLegs && (only === undefined || only === "legs");
+  const showBody = only === undefined || only === "body";
+  const showArms = only === undefined || only === "arms";
   const g = (n: string) => `${id}-${n}`;
   const th = pose.yaw * 0.85;
   const s = Math.sin(th), c = Math.cos(th);
@@ -123,9 +158,14 @@ export const Commuter: React.FC<CommuterProps> = ({
   const neckY = -263 - br * 1.2;
 
   const arm = (side: "R" | "L") => {
-    const [a1, a2, a3] = side === "R" ? pose.armR : pose.armL;
+    let [a1, a2] = side === "R" ? pose.armR : pose.armL;
+    let a3 = (side === "R" ? pose.armR : pose.armL)[2];
     const [fu, ff] = (side === "R" ? pose.foreR : pose.foreL) ?? [1, 1];
     const at = side === "R" ? shR : shL;
+    const ikT = side === "R" ? pose.ikR : pose.ikL;
+    if (ikT) [a1, a2] = ik2(at[0], at[1], ikT[0], ikT[1], 140 * fu, 120 * ff, ikT[2]);
+    const abs = side === "R" ? pose.handAbsR : pose.handAbsL;
+    if (abs !== undefined) a3 = abs - a1 - a2;
     const m = side === "R" ? 1 : -1;
     const UA = 140 * fu;
     const FA = 120 * ff;
@@ -152,16 +192,16 @@ export const Commuter: React.FC<CommuterProps> = ({
           </g>
           {/* rolled cuff just below the elbow */}
           <g transform={`scale(1 ${Math.max(0.6, ff)})`}>
-            <path d="M -23 -6 C -24 6 -23 16 -21 25 C -8 29 8 29 21 25 C 23 16 24 6 23 -6 C 8 -9 -8 -9 -23 -6 Z" fill={`url(#${g("sleeve")})`} />
+            <path d="M -21 -6 C -22 6 -21 16 -19.5 25 C -8 29 8 29 19.5 25 C 21 16 22 6 21 -6 C 8 -9 -8 -9 -21 -6 Z" fill={`url(#${g("sleeve")})`} />
             <path d="M -22 7 C -8 10 8 10 22 7 M -21 17 C -8 20 8 20 21 17" fill="none" stroke={CL.shirtDp} strokeWidth={1.4} opacity={0.55} />
             <path d="M -21 25 C -8 29 8 29 21 25" fill="none" stroke={CL.shirtDp} strokeWidth={1.6} opacity={0.6} />
           </g>
         </g>
         {/* upper arm in the sleeve, with the deltoid cap */}
         <g transform={`scale(1 ${fu})`}>
-          <path d="M -25 6 C -25 -6 -14 -13 0 -13 C 14 -13 25 -6 25 6 C 26 50 23 100 20 146 A 20 20 0 0 1 -20 146 C -23 100 -26 50 -25 6 Z" fill={`url(#${g("sleeve")})`} />
-          <path d={`M ${-14 * m} 80 C ${-6 * m} 100 ${4 * m} 118 ${10 * m} 132`} fill="none" stroke={CL.shirtSh} strokeWidth={2} opacity={0.5} />
-          <path d={`M ${12 * m} 112 C ${6 * m} 120 ${-2 * m} 128 ${-12 * m} 134`} fill="none" stroke={CL.shirtSh} strokeWidth={1.6} opacity={0.45} />
+          <path d="M -21 6 C -21 -5 -12 -12 0 -12 C 12 -12 21 -5 21 6 C 21.5 50 18.5 100 16.5 146 A 16.5 16.5 0 0 1 -16.5 146 C -18.5 100 -21.5 50 -21 6 Z" fill={`url(#${g("sleeve")})`} />
+          <path d={`M ${-13 * m} 98 C ${-6 * m} 108 ${3 * m} 118 ${10 * m} 124`} fill="none" stroke={CL.shirtSh} strokeWidth={2} opacity={0.5} />
+          <path d={`M ${-11 * m} 120 C ${-4 * m} 127 ${3 * m} 134 ${9 * m} 139`} fill="none" stroke={CL.shirtSh} strokeWidth={1.6} opacity={0.42} />
           <path d={`M -20 4 C -10 -6 10 -6 20 4`} fill="none" stroke={CL.shirtDp} strokeWidth={1.2} opacity={0.35} />
         </g>
       </g>
@@ -169,9 +209,12 @@ export const Commuter: React.FC<CommuterProps> = ({
   };
 
   const leg = (side: "R" | "L") => {
-    const [h, k, a] = side === "R" ? pose.legR : pose.legL;
+    let [h, k] = side === "R" ? pose.legR : pose.legL;
+    const a = (side === "R" ? pose.legR : pose.legL)[2];
     const [ft, fsh] = (side === "R" ? pose.foreLegR : pose.foreLegL) ?? [1, 1];
     const hx = X(side === "R" ? -34 : 34, 0);
+    const ikT = side === "R" ? pose.ikLegR : pose.ikLegL;
+    if (ikT) [h, k] = ik2(hx, 4, ikT[0], ikT[1], 192 * ft, 182 * fsh, ikT[2]);
     const TL = 192 * ft, SL = 182 * fsh;
     const m = side === "R" ? 1 : -1;
     return (
@@ -255,23 +298,23 @@ export const Commuter: React.FC<CommuterProps> = ({
         </radialGradient>
       </defs>
 
-      {!hideLegs && (
+      {showLegs && (
         <g>
           {leg("R")}
           {leg("L")}
         </g>
       )}
 
-      {!hideLegs && (
+      {showLegs && (
         <path
           d={`M ${X(-62, 0)} -24 L ${X(62, 0)} -24 C ${X(64, 0)} -4 ${X(64, 0)} 12 ${X(60, 0)} 26 C ${X(40, 30)} 32 ${X(14, 34)} 36 ${X(0, 36)} 44 C ${X(-14, 34)} 36 ${X(-40, 30)} 32 ${X(-60, 0)} 26 C ${X(-64, 0)} 12 ${X(-64, 0)} -4 ${X(-62, 0)} -24 Z`}
           fill={`url(#${g("chinoH")})`}
         />
       )}
       <g transform={`rotate(${pose.spine})`}>
-        {pose.behindR && arm("R")}
-        {pose.behindL && arm("L")}
-        <g transform={`translate(0 -55) scale(${1 + br * 0.006} ${1 + br * 0.01}) translate(0 55)`}>
+        {showArms && pose.behindR && arm("R")}
+        {showArms && pose.behindL && arm("L")}
+        {showBody && <g transform={`translate(0 -55) scale(${1 + br * 0.006} ${1 + br * 0.01}) translate(0 55)`}>
           <path d={torso} fill={`url(#${g("shirt")})`} />
           {/* belt + chinos hips */}
           <clipPath id={g("tclip")}>
@@ -308,7 +351,7 @@ export const Commuter: React.FC<CommuterProps> = ({
           {/* head on the neck */}
           <g transform={`translate(${X(0, -2)} ${neckY + nod * 0.5}) rotate(${pose.head} 0 -24)`}>
             <g transform={`translate(0 ${nod * 0.2}) scale(1 ${1 - Math.abs(nod) * 0.004})`}>
-              <Head id={g("head")} e={e} yaw={pose.headYaw} mess={mess} crease={crease} light={light} rim={rim} glow={glow} glowColor={glowColor} hairLag={hairLag} f={f} />
+              <Head id={g("head")} hideEar={hideEar} e={e} yaw={pose.headYaw} mess={mess} crease={crease} light={light} rim={rim} glow={glow} glowColor={glowColor} hairLag={hairLag} f={f} />
             </g>
           </g>
           {/* collar over the neck: band, open V, collar points */}
@@ -316,10 +359,53 @@ export const Commuter: React.FC<CommuterProps> = ({
           <path d={`M ${FP(23, -252)} C ${FP(30, -240)} ${FP(32, -226)} ${FP(30, -212)} L ${FP(6, -222)} C ${FP(12, -232)} ${FP(18, -242)} ${FP(19, -254)} Z`} fill={CL.shirt} />
           <path d={`M ${FP(-30, -212)} L ${FP(-6, -222)} M ${FP(30, -212)} L ${FP(6, -222)}`} stroke={CL.shirtDp} strokeWidth={1.2} opacity={0.6} />
           <path d={`M ${FP(-6, -222)} L ${FP(0, -206)} L ${FP(6, -222)}`} fill={SKIN.shade} opacity={0.9} />
-        </g>
-        {!pose.behindR && arm("R")}
-        {!pose.behindL && arm("L")}
+        </g>}
+        {showArms && !pose.behindR && arm("R")}
+        {showArms && !pose.behindL && arm("L")}
       </g>
     </g>
   );
+};
+
+const lerpN = (a: number, b: number, t: number) => a + (b - a) * t;
+const lerp3 = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] => [lerpN(a[0], b[0], t), lerpN(a[1], b[1], t), lerpN(a[2], b[2], t)];
+const lerp2 = (a: [number, number] | undefined, b: [number, number] | undefined, t: number): [number, number] => {
+  const A = a ?? [1, 1], B = b ?? [1, 1];
+  return [lerpN(A[0], B[0], t), lerpN(A[1], B[1], t)];
+};
+export const mixPose = (a: Pose, b: Pose, t: number): Pose => ({
+  yaw: lerpN(a.yaw, b.yaw, t),
+  spine: lerpN(a.spine, b.spine, t),
+  head: lerpN(a.head, b.head, t),
+  headYaw: lerpN(a.headYaw, b.headYaw, t),
+  nod: lerpN(a.nod ?? 0, b.nod ?? 0, t),
+  armR: lerp3(a.armR, b.armR, t),
+  armL: lerp3(a.armL, b.armL, t),
+  foreR: lerp2(a.foreR, b.foreR, t),
+  foreL: lerp2(a.foreL, b.foreL, t),
+  handR: t < 0.5 ? a.handR : b.handR,
+  handL: t < 0.5 ? a.handL : b.handL,
+  legR: lerp3(a.legR, b.legR, t),
+  legL: lerp3(a.legL, b.legL, t),
+  foreLegR: lerp2(a.foreLegR, b.foreLegR, t),
+  foreLegL: lerp2(a.foreLegL, b.foreLegL, t),
+  behindR: t < 0.5 ? a.behindR : b.behindR,
+  behindL: t < 0.5 ? a.behindL : b.behindL,
+  shoulderUp: lerpN(a.shoulderUp ?? 0, b.shoulderUp ?? 0, t),
+  handAbsR: t < 0.5 ? a.handAbsR : b.handAbsR,
+  handAbsL: t < 0.5 ? a.handAbsL : b.handAbsL,
+  ikR: a.ikR && b.ikR ? lerp3(a.ikR, b.ikR, t) : t < 0.5 ? a.ikR : b.ikR,
+  ikL: a.ikL && b.ikL ? lerp3(a.ikL, b.ikL, t) : t < 0.5 ? a.ikL : b.ikL,
+  ikLegR: a.ikLegR && b.ikLegR ? lerp3(a.ikLegR, b.ikLegR, t) : t < 0.5 ? a.ikLegR : b.ikLegR,
+  ikLegL: a.ikLegL && b.ikLegL ? lerp3(a.ikLegL, b.ikLegL, t) : t < 0.5 ? a.ikLegL : b.ikLegL,
+});
+
+// Shoulder positions (torso-local, units) for a given yaw, so scenes can aim IK targets.
+export const shoulderAt = (yaw: number, side: "R" | "L") => [Math.cos(yaw * 0.85) * (side === "R" ? -66 : 66), -207] as [number, number];
+// World (parent) point → rig-local point for a rig placed with translate(x,y) rotate(rot) scale(sc), then an
+// optional inner rotation (the spine).
+export const toLocal = (px: number, py: number, x: number, y: number, rot: number, sc: number, inner = 0): [number, number] => {
+  const dx = (px - x) / sc, dy = (py - y) / sc;
+  const r = (-(rot + inner) * Math.PI) / 180;
+  return [dx * Math.cos(r) - dy * Math.sin(r), dx * Math.sin(r) + dy * Math.cos(r)];
 };

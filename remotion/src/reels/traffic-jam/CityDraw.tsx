@@ -243,46 +243,65 @@ export const drawPole = (P: Proj, p: Pole, i: number, dusk: number, L: Layers, c
 export const drawTemple = (P: Proj, x: number, y: number, grow: number, dusk: number, frame: number, L: Layers) => {
   if (grow <= 0.01) return;
   const g = Math.min(1, grow);
-  const sq = (s: number): Pt[] => rectFoot(x, y, s, s, 0);
   const els: React.ReactNode[] = [];
-  const block = (k: string, s0: number, s1: number, z0: number, z1: number, col: string, roof = false) => {
-    const pr = prism(P, sq(s0), z0 * g, z1 * g, sq(s1));
+  const sc = P.scaleAt(x, y, 0);
+  const GOLD = "#E8B954";
+  // a straight-walled block, or a sloping pagoda roof (s0 at the eave -> s1 at the top)
+  const block = (k: string, s0: number, s1: number, z0: number, z1: number, col: string, roof = false, rot = Math.PI / 4) => {
+    const pr = prism(P, rectFoot(x, y, s0, s0, rot), z0 * g, z1 * g, rectFoot(x, y, s1, s1, rot));
     pr.faces.forEach((F, i) => {
       els.push(<path key={`${k}${i}`} d={pathD(F.pts)} fill={faceCol(col, F.lit)} />);
       if (roof) {
-        // tile ribs
-        for (let r = 1; r < 4; r++) {
-          const t = r / 4;
-          const a = [F.pts[0][0] + (F.pts[3][0] - F.pts[0][0]) * t, F.pts[0][1] + (F.pts[3][1] - F.pts[0][1]) * t];
-          const bq = [F.pts[1][0] + (F.pts[2][0] - F.pts[1][0]) * t, F.pts[1][1] + (F.pts[2][1] - F.pts[1][1]) * t];
-          els.push(<line key={`${k}r${i}-${r}`} x1={a[0]} y1={a[1]} x2={bq[0]} y2={bq[1]} stroke="#2e1a12" strokeOpacity={0.35} strokeWidth={0.8} />);
-        }
-      } else if (s0 === s1 && z1 - z0 > 20) {
-        // carved wooden doors / windows
-        const q = quad(P, F.a, F.b, 0.36, 0.64, z0 * g + 4, z1 * g - 6);
+        // a few tile rows down the slope on the faces turned to us, gilded eave
+        if (F.lit > 0.25)
+          for (let r = 1; r < 6; r++) {
+            const t = r / 6;
+            const a = [F.pts[0][0] + (F.pts[1][0] - F.pts[0][0]) * t, F.pts[0][1] + (F.pts[1][1] - F.pts[0][1]) * t];
+            const bq = [F.pts[3][0] + (F.pts[2][0] - F.pts[3][0]) * t, F.pts[3][1] + (F.pts[2][1] - F.pts[3][1]) * t];
+            els.push(<line key={`${k}r${i}-${r}`} x1={a[0]} y1={a[1]} x2={bq[0]} y2={bq[1]} stroke="#1e100b" strokeOpacity={0.16} strokeWidth={Math.max(0.5, sc * 0.7)} />);
+          }
+        if (k.endsWith("a")) els.push(<line key={`${k}g${i}`} x1={F.pts[0][0]} y1={F.pts[0][1]} x2={F.pts[1][0]} y2={F.pts[1][1]} stroke={GOLD} strokeWidth={Math.max(0.6, sc * 1.8)} strokeLinecap="round" />);
+      } else if (s0 === s1 && z1 - z0 > 14) {
+        // carved wooden window on each wall
+        const q = quad(P, F.a, F.b, 0.3, 0.7, z0 * g + 4, z1 * g - 4);
         els.push(<path key={`${k}d${i}`} d={pathD(q)} fill="#3a2117" />);
-        const q2 = quad(P, F.a, F.b, 0.33, 0.67, z1 * g - 6, z1 * g - 2);
-        els.push(<path key={`${k}e${i}`} d={pathD(q2)} fill="#5a3324" />);
+        const q2 = quad(P, F.a, F.b, 0.27, 0.73, z1 * g - 4, z1 * g - 1.5);
+        els.push(<path key={`${k}e${i}`} d={pathD(q2)} fill="#6b3c26" />);
       }
     });
     els.push(<path key={`${k}t`} d={pathD(pr.top)} fill={shade(col, roof ? -0.05 : 0.06)} />);
   };
-  L.shadow.push(<path key="tmpS" d={pathD(shadowPoly(P, sq(96), 150 * g, 0.9))} />);
-  block("p1", 100, 100, 0, 7, "#a65a3f");
-  block("p2", 86, 86, 7, 14, "#9b5038");
-  block("p3", 72, 72, 14, 21, "#a65a3f");
-  block("b1", 50, 50, 21, 58, "#8f4430");
-  block("r1", 92, 30, 58, 82, "#5e3426", true);
-  block("b2", 38, 38, 82, 102, "#8f4430");
-  block("r2", 70, 12, 102, 128, "#5e3426", true);
-  block("gj", 10, 2, 128, 150, "#E8B954");
-  const tip = P.p(x, y, 150 * g);
-  els.push(<circle key="gjb" cx={tip[0]} cy={tip[1]} r={P.scaleAt(x, y, 150) * 3} fill="#FFE2A0" />);
+  L.shadow.push(<path key="tmpS" d={pathD(shadowPoly(P, rectFoot(x, y, 84, 84, Math.PI / 4), 170 * g, 0.9))} />);
+  // stepped brick plinth
+  block("p1", 84, 84, 0, 5, "#b0603f");
+  block("p2", 72, 72, 5, 10, "#a65a3f");
+  block("p3", 60, 60, 10, 15, "#9b5038");
+  // three tiers, each a carved brick storey under a flared roof (the top one gilded)
+  block("b1", 50, 50, 15, 52, "#8f4430");
+  block("r1a", 86, 74, 52, 56, "#4a2a1d", true);
+  block("r1b", 74, 40, 56, 72, "#4a2a1d", true);
+  block("b2", 40, 40, 68, 98, "#8f4430");
+  block("r2a", 70, 60, 98, 102, "#4a2a1d", true);
+  block("r2b", 60, 30, 102, 116, "#4a2a1d", true);
+  block("b3", 30, 30, 112, 138, "#8f4430");
+  block("r3a", 54, 44, 138, 141, "#c9973b", true);
+  block("r3b", 44, 6, 141, 158, "#c9973b", true);
+  // golden pinnacle (gajur): bell, stem, finial
+  block("gj1", 12, 8, 158, 164, GOLD);
+  block("gj2", 5, 3, 164, 178, GOLD);
+  const tip = P.p(x, y, 180 * g);
+  els.push(<circle key="gjb" cx={tip[0]} cy={tip[1]} r={P.scaleAt(x, y, 150) * 3.4} fill="#FFE2A0" />);
+  // small bells hanging at the eave corners
+  for (const [hs, z] of [[43, 52], [35, 98], [27, 138]] as const)
+    for (const [sx, sy] of [[-1.414, 0], [1.414, 0], [0, 1.414], [0, -1.414]]) {
+      const b = P.p(x + sx * hs, y + sy * hs, (z - 3) * g);
+      els.push(<circle key={`bl${hs}${sx}${sy}`} cx={b[0]} cy={b[1]} r={Math.max(0.6, sc * 1.6)} fill={GOLD} />);
+    }
   // prayer flags from the pinnacle to two plinth corners
   if (g > 0.98) {
     const flagCols = ["#2f62a8", "#f4f1e8", "#c8372d", "#2f8a5a", "#e2b23a"];
-    [[-50, 50], [50, 50], [-50, -50]].forEach(([dx, dy], j) => {
-      const a = P.p(x, y, 132), b = P.p(x + dx, y + dy, 8);
+    [[-60, 0], [60, 0]].forEach(([dx, dy], j) => {
+      const a = P.p(x, y, 160), b = P.p(x + dx, y + dy, 6);
       const n = 9;
       for (let i = 1; i < n; i++) {
         const t = i / n;

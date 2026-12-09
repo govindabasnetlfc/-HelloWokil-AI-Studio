@@ -7,10 +7,12 @@ import { rand } from "./theme";
 export const LANE_W = 34;
 export const HALF = 72; // carriageway half width (2 lanes each way + median)
 export const WALK = 26; // footpath width
-export const R_PLAZA = 170; // asphalt disc of the chowk
+export const R_PLAZA = 176; // asphalt disc of the chowk
 export const R_ISLAND = 56; // central island
-export const R_RING = 104; // circulating path radius
-export const R_YIELD = 182; // give-way line on each arm
+export const R_ZEBRA = [180, 206]; // zebra crossing band on each arm
+export const R_YIELD = 214; // give-way line on each arm
+export const R_RING = 118; // middle of the circulating carriageway (lane divider)
+export const R_RINGS = [141, 95]; // circulating lanes: outer (fed by kerb lanes), inner (clockwise)
 export const R_FAR = 1500; // lanes start/end this far out (off screen in the chowk view)
 export const LANE_OFF = [55, 21]; // kerb lane, inner lane (distance from the arm axis)
 const ENTRY_DEG = [27, 15];
@@ -32,52 +34,65 @@ export const armPt = (a: number, r: number, off = 0): Pt => {
   const A = ARMS[a];
   return [A.ux * r + A.nx * off, A.uy * r + A.ny * off];
 };
-const ringPt = (phi: number, r = R_RING): Pt => [Math.cos(phi) * r, Math.sin(phi) * r];
+const ringPt = (phi: number, r: number): Pt => [Math.cos(phi) * r, Math.sin(phi) * r];
 
 export const entryPhi = (a: number, k: number) => ARMS[a].t + deg(ENTRY_DEG[k]);
 export const exitPhi = (a: number, k: number) => ARMS[a].t - deg(ENTRY_DEG[k]);
-export const RING_C = 2 * Math.PI * R_RING;
-export const normPos = (p: number) => ((p % RING_C) + RING_C) % RING_C;
-export const ringPosOf = (phi: number) => normPos(phi * R_RING);
-export const ringAt = (pos: number) => {
-  const phi = pos / R_RING;
-  return { x: Math.cos(phi) * R_RING, y: Math.sin(phi) * R_RING, h: phi + Math.PI / 2 };
+// positions on circulating lane k are arc lengths along that lane's circle
+export const RING_CS = R_RINGS.map((r) => 2 * Math.PI * r);
+export const normPos = (p: number, k: number) => ((p % RING_CS[k]) + RING_CS[k]) % RING_CS[k];
+export const ringPosOf = (phi: number, k: number) => normPos(phi * R_RINGS[k], k);
+export const ringAt = (pos: number, k: number) => {
+  const phi = pos / R_RINGS[k];
+  return { x: Math.cos(phi) * R_RINGS[k], y: Math.sin(phi) * R_RINGS[k], h: phi + Math.PI / 2 };
 };
 
-// Inbound lane: far end -> give-way line (straight), then a merge curve onto the ring.
-export type Lane = { path: Path; yieldS: number; arm: number; k: number };
+// Inbound lane (left-hand traffic: clockwise side of the arm): far end -> give-way line, then a
+// left-turning merge curve onto the clockwise ring.
+// Inner-lane paths cross the outer circulating lane: `cross` is where (path s, outer-lane pos).
+export type Lane = { path: Path; yieldS: number; arm: number; k: number; cross?: { s: number; pos: number } };
+const crossOuter = (path: Path, inbound: boolean) => {
+  const R = R_RINGS[0];
+  for (let i = 1; i < path.xs.length; i++) {
+    const r0 = Math.hypot(path.xs[i - 1], path.ys[i - 1]), r1 = Math.hypot(path.xs[i], path.ys[i]);
+    if (inbound ? r0 >= R && r1 < R : r0 <= R && r1 > R) {
+      const t = (R - r0) / (r1 - r0);
+      const x = path.xs[i - 1] + (path.xs[i] - path.xs[i - 1]) * t, y = path.ys[i - 1] + (path.ys[i] - path.ys[i - 1]) * t;
+      return { s: path.cum[i - 1] + (path.cum[i] - path.cum[i - 1]) * t, pos: ringPosOf(Math.atan2(y, x), 0) };
+    }
+  }
+  return undefined;
+};
 const mkIn = (a: number, k: number): Lane => {
   const A = ARMS[a];
   const off = LANE_OFF[k];
   const y0 = armPt(a, R_YIELD, off);
   const phi = entryPhi(a, k);
-  const end = ringPt(phi);
+  const end = ringPt(phi, R_RINGS[k]);
   const tan: Pt = [-Math.sin(phi), Math.cos(phi)];
-  const c1: Pt = [y0[0] - A.ux * 34, y0[1] - A.uy * 34];
-  const c2: Pt = [end[0] - tan[0] * 34, end[1] - tan[1] * 34];
+  const c1: Pt = [y0[0] - A.ux * 40, y0[1] - A.uy * 40];
+  const c2: Pt = [end[0] - tan[0] * 30, end[1] - tan[1] * 30];
   const straight: Pt[] = [];
-  for (let i = 0; i <= 24; i++) {
-    const r = R_FAR + ((R_YIELD - R_FAR) * i) / 24;
-    straight.push(armPt(a, r, off));
-  }
+  for (let i = 0; i <= 24; i++) straight.push(armPt(a, R_FAR + ((R_YIELD - R_FAR) * i) / 24, off));
   const curve = bezier(y0, c1, c2, end, 14).slice(1);
   const path = makePath([...straight, ...curve]);
-  return { path, yieldS: R_FAR - R_YIELD, arm: a, k };
+  return { path, yieldS: R_FAR - R_YIELD, arm: a, k, cross: k === 1 ? crossOuter(path, true) : undefined };
 };
-// Outbound lane: leaves the ring, curves onto the arm and runs out.
+// Outbound lane: leaves the ring with a left turn, runs out on the counter-clockwise side.
 const mkOut = (a: number, k: number): Lane => {
   const A = ARMS[a];
   const off = -LANE_OFF[k];
   const phi = exitPhi(a, k);
-  const st = ringPt(phi);
+  const st = ringPt(phi, R_RINGS[k]);
   const tan: Pt = [-Math.sin(phi), Math.cos(phi)];
   const y0 = armPt(a, R_YIELD, off);
-  const c1: Pt = [st[0] + tan[0] * 34, st[1] + tan[1] * 34];
-  const c2: Pt = [y0[0] - A.ux * 34, y0[1] - A.uy * 34];
+  const c1: Pt = [st[0] + tan[0] * 30, st[1] + tan[1] * 30];
+  const c2: Pt = [y0[0] - A.ux * 40, y0[1] - A.uy * 40];
   const curve = bezier(st, c1, c2, y0, 14);
   const straight: Pt[] = [];
   for (let i = 1; i <= 24; i++) straight.push(armPt(a, R_YIELD + ((R_FAR - R_YIELD) * i) / 24, off));
-  return { path: makePath([...curve, ...straight]), yieldS: 0, arm: a, k };
+  const path = makePath([...curve, ...straight]);
+  return { path, yieldS: 0, arm: a, k, cross: k === 1 ? crossOuter(path, false) : undefined };
 };
 
 // ---------- static scenery ----------

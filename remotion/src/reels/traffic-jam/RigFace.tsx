@@ -59,7 +59,7 @@ const ex = (o: Partial<Expr>): Expr => ({ ...base, ...o });
 export const EX = {
   neutral: ex({}),
   asleep: ex({ lid: 0, bL: -0.2, bR: -0.2, kL: 0.1, kR: 0.1, mo: 1.6, mw: 0.85, mcL: 1, mcR: 1, tired: 0.5 }),
-  startle: ex({ lid: 1.3, bL: 1.4, bR: 1.4, kL: 0.3, kR: 0.3, mo: 6, mr: 0.75, mw: 0.9, gy: -0.1 }),
+  startle: ex({ lid: 1.42, bL: 1.6, bR: 1.5, kL: 0.45, kR: 0.4, mo: 7.5, mr: 0.8, mw: 0.92, gy: -0.1, tired: 0.2 }),
   wince: ex({ lid: 0.05, sq: 1, bL: -0.9, bR: -0.6, kL: 0.8, kR: 0.8, mo: 4.5, mt: 1, mw: 1.12, mcL: 1.5, mcR: -1.5 }),
   grumpy: ex({ lid: 0.62, sq: 0.35, bL: -0.5, bR: -0.35, kL: -0.4, kR: -0.3, mcL: 1.4, mcR: 1.2, mw: 0.9, tired: 0.8 }),
   deadpan: ex({ lid: 0.66, lidL: 1, lidR: 0.97, bL: -0.15, bR: 0.05, mw: 0.92, mcL: 0.4, mcR: 0.2, gy: 0.35, tired: 0.75 }),
@@ -146,10 +146,11 @@ export type HeadProps = {
   hairLag?: number; // follow-through angle (deg) for the fringe
   f?: number; // frame, for the hair's idle motion
   neck?: boolean;
+  hideEar?: number; // −1 / 1: hide that ear (pressed into a pillow)
 };
 
 export const Head: React.FC<HeadProps> = ({
-  id, e, yaw = 0, mess = 0, stubble = 0.35, crease = 0, light = 1, rim = "#ffd9a8", rimAmt = 1, glow = 0, glowColor = "#cfe3ff", hairLag = 0, f = 0, neck = true,
+  id, e, yaw = 0, mess = 0, stubble = 0.35, crease = 0, light = 1, rim = "#ffd9a8", rimAmt = 1, glow = 0, glowColor = "#cfe3ff", hairLag = 0, f = 0, neck = true, hideEar = 0,
 }) => {
   const th = yaw * 0.95;
   const s = Math.sin(th);
@@ -250,6 +251,7 @@ export const Head: React.FC<HeadProps> = ({
   ];
 
   const ear = (m: number) => {
+    if (m === hideEar) return null;
     const vis = clamp01((0.42 - m * s) / 0.16);
     if (vis <= 0) return null;
     const ex0 = X(m * 33, -3);
@@ -505,9 +507,9 @@ const Eye: React.FC<{ id: string; x: number; y: number; m: number; sx: number; l
       <path d={`M ${-8 * m} 4.6 Q ${-1 * m} ${9 + tired * 1.2} ${7 * m} 4.6`} fill="none" stroke={SKIN.deep} strokeWidth={1} opacity={0.12 + tired * 0.25} />
       <g clipPath={`url(#${id}-c)`}>
         <rect x={-12} y={-12} width={24} height={20} fill="#efe7dc" />
-        <circle cx={ix} cy={iy} r={4.7} fill={`url(#${id}-i)`} />
-        <circle cx={ix} cy={iy} r={4.7} fill="none" stroke="#1a0f09" strokeWidth={0.8} />
-        <circle cx={ix} cy={iy} r={2.15} fill="#0b0605" />
+        <circle cx={ix} cy={iy} r={4.7 - Math.max(0, L - 1) * 2.2} fill={`url(#${id}-i)`} />
+        <circle cx={ix} cy={iy} r={4.7 - Math.max(0, L - 1) * 2.2} fill="none" stroke="#1a0f09" strokeWidth={0.8} />
+        <circle cx={ix} cy={iy} r={2.15 - Math.max(0, L - 1) * 1.6} fill="#0b0605" />
         <circle cx={ix + 1.6} cy={iy - 1.9} r={1.25} fill="#fff" opacity={0.92} />
         <circle cx={ix - 1.6} cy={iy + 1.6} r={0.55} fill="#fff" opacity={0.5} />
         {/* the upper lid's soft shadow on the eyeball */}

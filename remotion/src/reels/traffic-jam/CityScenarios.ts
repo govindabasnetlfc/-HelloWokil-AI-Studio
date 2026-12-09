@@ -8,12 +8,12 @@ import { clamp } from "./theme";
 
 type Mix = [VKind, number][];
 const MIX: Record<GroupKey | "ambient", Mix> = {
-  govt: [["bike", 0.42], ["car", 0.26], ["suv", 0.1], ["micro", 0.12], ["bus", 0.1]],
-  school: [["school", 0.3], ["bike", 0.34], ["scooter", 0.14], ["micro", 0.12], ["car", 0.1]],
-  parents: [["kid", 0.46], ["scooter", 0.18], ["bike", 0.12], ["car", 0.2], ["tempo", 0.04]],
-  private: [["bike", 0.5], ["car", 0.2], ["micro", 0.14], ["bus", 0.1], ["tempo", 0.06]],
-  it: [["bike", 0.56], ["scooter", 0.12], ["car", 0.24], ["suv", 0.08]],
-  ambient: [["bike", 0.48], ["scooter", 0.12], ["car", 0.22], ["micro", 0.08], ["tempo", 0.06], ["bus", 0.04]],
+  govt: [["bike2", 0.22], ["bike", 0.2], ["car", 0.24], ["suv", 0.1], ["micro", 0.14], ["bus", 0.1]],
+  school: [["school", 0.28], ["bike2", 0.2], ["bike", 0.14], ["scooter", 0.12], ["micro", 0.14], ["car", 0.12]],
+  parents: [["kid", 0.42], ["scooter", 0.18], ["bike2", 0.12], ["car", 0.24], ["tempo", 0.04]],
+  private: [["bike2", 0.3], ["bike", 0.2], ["car", 0.2], ["micro", 0.14], ["bus", 0.1], ["tempo", 0.06]],
+  it: [["bike2", 0.32], ["bike", 0.24], ["scooter", 0.1], ["car", 0.26], ["suv", 0.08]],
+  ambient: [["bike2", 0.22], ["bike", 0.26], ["scooter", 0.12], ["car", 0.22], ["micro", 0.08], ["tempo", 0.06], ["bus", 0.04]],
 };
 const pickMix = (m: Mix, r: number): VKind => {
   let acc = 0;
@@ -36,7 +36,7 @@ export const armCues = (c: CityCuesLike) =>
 
 // overall congestion of the morning (0 free .. 1 gridlock), scripted from the cues
 export const morningJam = (c: CityCuesLike, f: number) =>
-  interpolate(f, [c.govt + 20, c.school, c.parents, c.priv, c.it, c.uhi], [0, 0.18, 0.45, 0.62, 0.8, 1], clamp);
+  interpolate(f, [c.govt + 25, c.school, c.parents, c.priv, c.it, c.uhi], [0, 0.4, 0.72, 0.84, 0.93, 1], clamp);
 
 export const morningScenario = (c: CityCuesLike): Scenario => {
   const cues = armCues(c);
@@ -46,34 +46,46 @@ export const morningScenario = (c: CityCuesLike): Scenario => {
     pre: 240,
     seed: 11,
     rate: (a, k, f) => {
-      const amb = 0.016;
+      const amb = 0.012;
       const t = f - cues[a];
       if (t < 0) return amb;
-      const on = Math.min(1, t / 10);
-      return amb + (k === 0 ? 0.06 : 0.05) * on;
+      const on = Math.min(1, t / 8);
+      const g = 0.11;
+      return amb + g * (k === 0 ? 1 : 0.88) * on;
     },
     mix: (a, f, r) => (f >= cues[a] - 2 ? mixFor(ARM_GROUP[a])(r) : mixFor("ambient")(r)),
-    ringV: (f) => 2.8 * (1 - 0.82 * morningJam(c, f)),
-    outV: (f) => 4.8 * (1 - 0.5 * morningJam(c, f)),
+    ringV: (f) => 4.6 * (1 - 0.85 * morningJam(c, f)),
+    outV: (f) => 4.8 * (1 - 0.97 * Math.pow(morningJam(c, f), 2)),
+    push: (f) => morningJam(c, f),
+    // long trips round the chowk (most people cross the city to work): fuller ring
+    exitPick: (a, r) => (a + 2 + Math.floor(r * 2.999)) % 5,
+    outStop: (f) => interpolate(f, [c.priv, c.uhi], [400, 40], clamp),
   };
 };
 
 export const eveningJam = (c: CityCuesLike, f: number) =>
   interpolate(f, [c.evening + 14, c.sameStory - 6], [0.18, 1], clamp);
 
-// Evening: the flow reverses. Outbound lanes start busy and clog from their far ends.
-export const eveningScenario = (c: CityCuesLike): Scenario => ({
-  key: `pm-${Object.values(c).join(",")}`,
-  frames: c.end - c.evening + 30,
-  pre: 70,
-  seed: 23,
-  rate: (a, k) => (a === 0 ? 0.03 : 0.016) + (k === 0 ? 0.004 : 0),
-  mix: (a, f, r) => mixFor(ARM_GROUP[a])(r),
-  ringV: () => 2.6,
-  outV: (f) => 4.8 * (1 - 0.94 * eveningJam(c, f + c.evening)),
-  seedOut: 34,
-  seedOutMix: (a, r) => mixFor(ARM_GROUP[(a + 2) % 5])(r),
-});
+// Evening: the flow reverses. Departure roads start busy and clog from their far ends inward,
+// the chowk fills up again and locks by `sameStory`.
+export const eveningScenario = (c: CityCuesLike): Scenario => {
+  const EJ = (f: number) => eveningJam(c, f + c.evening);
+  return {
+    key: `pm-${Object.values(c).join(",")}`,
+    frames: c.end - c.evening + 30,
+    pre: 170,
+    seed: 23,
+    rate: (a, k) => (a === 0 ? 0.075 : 0.06) * (k === 0 ? 1 : 0.85),
+    mix: (a, f, r) => mixFor(ARM_GROUP[(a + 2) % 5])(r),
+    ringV: (f) => 4.4 * (1 - 0.8 * EJ(f)),
+    outV: (f) => 4.8 * (1 - 0.94 * EJ(f)),
+    push: (f) => EJ(f),
+    outStop: (f) => interpolate(f, [-60, c.sameStory - c.evening], [520, 70], clamp),
+    exitPick: (a, r) => (a + 2 + Math.floor(r * 2.999)) % 5,
+    seedOut: 26,
+    seedOutMix: (a, r) => mixFor(ARM_GROUP[(a + 2) % 5])(r),
+  };
+};
 
 export type SolutionCuesLike = { schedule: [number, number, number, number]; split: number; flex: number; end: number };
 
@@ -92,17 +104,18 @@ export const solutionScenario = (c: SolutionCuesLike): Scenario => {
     seed: 5,
     rate: (a, k, f) => {
       const g = ARM_GROUP[a];
-      const amb = 0.005;
+      const amb = 0.012;
       const lane = k === 0 ? 1 : 0.85;
-      if (g === "school") return amb + 0.03 * lane * wave(f, s0 - 6, 70);
-      if (g === "parents") return amb + 0.022 * lane * wave(f, s0 - 2, 70);
-      if (g === "govt") return amb + 0.03 * lane * wave(f, s1 + 10, 70);
-      if (g === "private") return amb + 0.03 * lane * wave(f, s2 + 22, 80);
-      return amb + 0.009 * lane; // IT: flexible, a steady trickle
+      if (g === "school") return amb + 0.05 * lane * wave(f, s0 - 6, 70);
+      if (g === "parents") return amb + 0.04 * lane * wave(f, s0 - 2, 70);
+      if (g === "govt") return amb + 0.05 * lane * wave(f, s1 + 10, 70);
+      if (g === "private") return amb + 0.05 * lane * wave(f, s2 + 22, 80);
+      return amb + 0.018 * lane; // IT: flexible, a steady trickle
     },
     mix: (a, f, r) => mixFor(ARM_GROUP[a])(r),
-    ringV: () => 2.8,
+    ringV: () => 3.4,
     outV: () => 4.8,
+    push: () => 0.35,
   };
 };
 
@@ -114,6 +127,6 @@ export const sameTimeScenario = (c: SolutionCuesLike): Scenario => ({
   seed: 31,
   rate: (_a, k, f) => 0.006 + (f > -60 ? (k === 0 ? 0.034 : 0.03) : 0),
   mix: (a, f, r) => mixFor(ARM_GROUP[a])(r),
-  ringV: (f) => 2.8 * (1 - 0.82 * interpolate(f, [-40, 60], [0.3, 1], clamp)),
-  outV: (f) => 4.8 * (1 - 0.5 * interpolate(f, [-40, 60], [0.3, 1], clamp)),
+  ringV: (f) => 3.2 * (1 - 0.82 * interpolate(f, [-40, 80], [0.2, 1], clamp)),
+  outV: (f) => 4.8 * (1 - 0.75 * interpolate(f, [-40, 80], [0.2, 1], clamp)),
 });

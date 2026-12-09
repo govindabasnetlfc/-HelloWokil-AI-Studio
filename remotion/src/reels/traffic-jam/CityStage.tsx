@@ -3,9 +3,9 @@
 // posts, temple, island, vehicles) back-to-front, then haze, dusk grading and a light layer.
 import React from "react";
 import { makeProj, mix, pathD, type Cam, type Proj, type Pt } from "./CityProj";
-import { drawBuilding, drawIsland, drawPole, drawTemple, drawTree, newLayers, SHADOW_VEC } from "./CityDraw";
+import { drawBuilding, drawIsland, drawPole, drawTemple, drawTree, newLayers } from "./CityDraw";
 import {
-  ARMS, armPt, HALF, LANE_OFF, R_FAR, R_ISLAND, R_PLAZA, R_RING, R_YIELD, RING_ROAD_R, RIVER, RIVER_HALF, TEMPLE, WALK, world,
+  armPt, HALF, LANE_OFF, R_ISLAND, R_PLAZA, R_RING, R_YIELD, R_ZEBRA, RING_ROAD_R, RIVER, RIVER_HALF, TEMPLE, WALK, world,
 } from "./CityWorld";
 import { type Snap } from "./CitySim";
 import { drawVehicle } from "./VehTopDown";
@@ -16,6 +16,7 @@ export type StageProps = {
   cam: Cam;
   frame: number;
   snap?: Snap | null;
+  extra?: { snap: Snap; alpha: number } | null; // a second traffic layer (cross-fades)
   dusk?: number;
   growR?: number; // city build-up wave radius (world units)
   roadsIn?: number; // 0..1 roads/markings fade-in
@@ -31,9 +32,11 @@ export type StageProps = {
   haze?: number;
   jam?: number;
   laneFlow?: number; // extra glow streaks (time-lapse) 0..1
+  idp?: string; // SVG id prefix, so two stages on one page keep their own gradients
 };
 
 const LAND = "#b7ab95";
+const FOG = "#15213d";
 const WALKC = "#cbc3b3";
 const ASPH = "#41454d";
 const MARK = "#f2f0e6";
@@ -92,6 +95,8 @@ export const Stage: React.FC<StageProps> = (props) => {
 
   // ---------------- ground ----------------
   const ground: React.ReactNode[] = [];
+  // the city sits on a land disc that dissolves into navy fog at its rim
+  ground.push(<path key="land" d={pathD(circlePts(P, 3900, 96))} fill={LAND} />);
   // river with stone embankments and drifting ripples
   ground.push(<path key="rvE" d={pathD(band(P, RIVER, -RIVER_HALF - 16, RIVER_HALF + 16))} fill="#a59d8d" />);
   ground.push(<path key="rv" d={pathD(band(P, RIVER, -RIVER_HALF, RIVER_HALF))} fill="#5f8ea6" />);
@@ -189,14 +194,14 @@ export const Stage: React.FC<StageProps> = (props) => {
     }
     // zebra crossing
     for (let k = -HALF + 6; k < HALF - 6; k += 12) {
-      marks.push(<path key={`zb${a}-${k}`} d={pathD(armQuad(P, a, R_YIELD + 26, R_YIELD + 56, k, k + 6.5))} fill={MARK} opacity={0.9} />);
+      marks.push(<path key={`zb${a}-${k}`} d={pathD(armQuad(P, a, R_ZEBRA[0], R_ZEBRA[1], k, k + 6.5))} fill={MARK} opacity={0.9} />);
     }
     // give-way dashes + triangles on the inbound side
     for (let k = 6; k < HALF - 4; k += 10) {
       marks.push(<path key={`gw${a}-${k}`} d={pathD(armQuad(P, a, R_YIELD - 1, R_YIELD + 3, k, k + 6))} fill={MARK} />);
     }
     for (const off of LANE_OFF) {
-      const tip = armPt(a, R_YIELD + 12, off), l = armPt(a, R_YIELD + 24, off - 6), rr = armPt(a, R_YIELD + 24, off + 6);
+      const tip = armPt(a, R_YIELD + 10, off), l = armPt(a, R_YIELD + 26, off - 7), rr = armPt(a, R_YIELD + 26, off + 7);
       marks.push(<path key={`tr${a}-${off}`} d={pathD([P.p(tip[0], tip[1]), P.p(l[0], l[1]), P.p(rr[0], rr[1])])} fill={MARK} opacity={0.8} />);
     }
   }
@@ -204,7 +209,7 @@ export const Stage: React.FC<StageProps> = (props) => {
   const dashC: React.ReactNode[] = [];
   for (let i = 0; i < 36; i++) {
     const a0 = (i / 36) * Math.PI * 2, a1 = a0 + 0.08;
-    const r0 = R_RING + 34, r1 = R_RING + 37;
+    const r0 = R_RING - 1.5, r1 = R_RING + 1.5;
     const q: Pt[] = [P.p(Math.cos(a0) * r0, Math.sin(a0) * r0), P.p(Math.cos(a1) * r0, Math.sin(a1) * r0), P.p(Math.cos(a1) * r1, Math.sin(a1) * r1), P.p(Math.cos(a0) * r1, Math.sin(a0) * r1)];
     dashC.push(<path key={`rc${i}`} d={pathD(q)} />);
   }
@@ -232,7 +237,7 @@ export const Stage: React.FC<StageProps> = (props) => {
         const col = congColor(c);
         const near = armPt(a, R_YIELD + 4, sg * 38), far = armPt(a, 1150, sg * 38);
         const pn = P.p(near[0], near[1]), pf = P.p(far[0], far[1]);
-        const gid = `cg${a}${isOut ? "o" : "i"}`;
+        const gid = `${props.idp ?? ""}cg${a}${isOut ? "o" : "i"}`;
         defs.push(
           <linearGradient key={gid} id={gid} gradientUnits="userSpaceOnUse" x1={pn[0]} y1={pn[1]} x2={pf[0]} y2={pf[1]}>
             <stop offset="0" stopColor={col} stopOpacity={0.62} />
@@ -276,14 +281,15 @@ export const Stage: React.FC<StageProps> = (props) => {
   if (roadsIn > 0.6) Wd.poles.forEach((p, i) => drawPole(P, p, i, dusk, L, cull));
   drawTemple(P, TEMPLE.x, TEMPLE.y, growOf(TEMPLE.x, TEMPLE.y), dusk, frame, L);
   drawIsland(P, frame, jam, L, R_ISLAND);
-  let nVeh = 0;
-  if (snap && vehAlpha > 0.01) {
-    for (const v of snap.vs) {
+  const layers: { snap: Snap; alpha: number }[] = [];
+  if (snap && vehAlpha > 0.01) layers.push({ snap, alpha: vehAlpha });
+  if (props.extra && props.extra.alpha > 0.01) layers.push(props.extra);
+  for (const ly of layers) {
+    for (const v of ly.snap.vs) {
       const q = P.p(v.x, v.y, 0);
       if (!cull(q)) continue;
       if (P.scaleAt(v.x, v.y, 0) < 0.22) continue;
-      drawVehicle(P, v, frame, dusk, L, vehAlpha);
-      nVeh++;
+      drawVehicle(P, v, frame, dusk, L, ly.alpha);
     }
   }
   L.props.sort((p, q) => q.d - p.d);
@@ -345,16 +351,28 @@ export const Stage: React.FC<StageProps> = (props) => {
             ps.push(P.p(P0.xs[i], P0.ys[i], 6));
           }
           const d = "M" + ps.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("L");
-          streaks.push(<path key={`sk${a}${col}${ln.k}`} d={d} stroke={col} strokeWidth={zs * 9} strokeDasharray={`${zs * 90} ${zs * 60}`} strokeDashoffset={-frame * zs * 26 * (col === "#ff4b3e" ? -1 : 1)} fill="none" opacity={laneFlow * 0.9} strokeLinecap="round" />);
+          streaks.push(<path key={`sk${a}${col}${ln.k}`} d={d} stroke={col} strokeWidth={Math.max(1, zs * 3.2)} strokeDasharray={`${zs * 46} ${zs * 150}`} strokeDashoffset={-frame * zs * 30 * (col === "#ff4b3e" ? -1 : 1)} fill="none" opacity={laneFlow * 0.7} strokeLinecap="round" />);
         }
       }
   }
 
-  const fogTop = mix("#1a2c4f", "#ef9a62", dusk * 0.85);
-  void nVeh;
-  void R_FAR;
-  void SHADOW_VEC;
-  void ARMS;
+  const fogTop = mix("#1a2c4f", "#ef9a62", dusk * 0.6);
+  // congestion strips again in the screen-blended light layer, so at dusk they glow
+  const ovGlow = ov.filter((e) => React.isValidElement(e) && String(e.key ?? "").startsWith("ov")).map((e) =>
+    React.cloneElement(e as React.ReactElement, { key: `g${(e as React.ReactElement).key}` }),
+  );
+  // rim fog: stacked rings in navy (each from its inner radius out past the land) so the far edge
+  // of the city melts away without seams
+  const rimFog: React.ReactNode[] = [];
+  let prev = 0;
+  for (let i = 0; i < 14; i++) {
+    const t = (i + 1) / 14;
+    const cum = i === 13 ? 1 : t * t * (3 - 2 * t);
+    const o = 1 - (1 - cum) / (1 - prev);
+    prev = cum;
+    const d = pathD(circlePts(P, 3980, 96)) + pathD(circlePts(P, 2280 + i * 55, 96).reverse());
+    rimFog.push(<path key={`rf${i}`} d={d} fill={FOG} fillRule="evenodd" opacity={o} />);
+  }
   return (
     <>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0 }}>
@@ -367,11 +385,12 @@ export const Stage: React.FC<StageProps> = (props) => {
             <stop offset="0.6" stopColor={fogTop} stopOpacity={0} />
           </linearGradient>
         </defs>
-        <rect width={1080} height={1920} fill={LAND} />
+        <rect width={1080} height={1920} fill={FOG} />
         <g opacity={Math.min(1, roadsIn * 1.5)}>{ground}</g>
         <g opacity={roadsIn}>{marks}</g>
         <g fill="#1b2030" opacity={0.3 * (1 - dusk * 0.5)}>{L.shadow}</g>
         <g>{ov}</g>
+        <g>{rimFog}</g>
         <g>{L.props.map((p) => p.el)}</g>
         <g>{cables}</g>
         <g>{hornEls}</g>
@@ -381,7 +400,7 @@ export const Stage: React.FC<StageProps> = (props) => {
         <div
           style={{
             position: "absolute", inset: 0, mixBlendMode: "multiply", opacity: dusk,
-            background: "linear-gradient(180deg, #e98a5a 0%, #b86a7a 22%, #4b4f86 48%, #2a3263 100%)",
+            background: "linear-gradient(180deg, #e9a47e 0%, #c79aa8 24%, #8d92c4 50%, #6d76b0 100%)",
           }}
         />
       ) : null}
@@ -389,7 +408,7 @@ export const Stage: React.FC<StageProps> = (props) => {
         <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "screen" }}>
           <defs>
             <radialGradient id="headPool">
-              <stop offset="0" stopColor="#fff4d0" stopOpacity={0.55} />
+              <stop offset="0" stopColor="#fff4d0" stopOpacity={0.32} />
               <stop offset="1" stopColor="#fff4d0" stopOpacity={0} />
             </radialGradient>
             <radialGradient id="headGlow">
@@ -412,6 +431,7 @@ export const Stage: React.FC<StageProps> = (props) => {
               <stop offset="1" stopColor="#ffb347" stopOpacity={0} />
             </radialGradient>
           </defs>
+          {dusk > 0.01 ? <g opacity={dusk * 0.5}>{ovGlow}</g> : null}
           <g>{L.light}</g>
           <g>{streaks}</g>
         </svg>

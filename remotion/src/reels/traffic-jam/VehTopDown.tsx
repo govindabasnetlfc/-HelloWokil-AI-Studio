@@ -22,7 +22,7 @@ const cham = (x0: number, x1: number, hw: number, c: number, hwFront = hw): Pt[]
 
 export const drawVehicle = (P: Proj, v: VSnap, frame: number, dusk: number, L: Layers, alpha: number) => {
   const sp = VSPEC[v.kind];
-  const isBike = sp.len < 22;
+  const isBike = sp.len < 22 || v.kind === "bike2";
   const sway = isBike ? Math.sin(frame * 0.21 + v.id * 1.3) * 0.04 * Math.min(1, v.v / 1.2) : 0;
   const h = v.h + sway;
   const ch = Math.cos(h), sh = Math.sin(h);
@@ -50,83 +50,95 @@ export const drawVehicle = (P: Proj, v: VSnap, frame: number, dusk: number, L: L
   };
 
   if (isBike) {
-    const body = pick(BIKE_COLS, v.tint);
-    const jacket = pick(JACKETS, (v.tint * 7.3) % 1);
-    const helmet = pick(HELMETS, (v.tint * 13.7) % 1);
-    const A0 = P.affine(v.x, v.y, h, 1);
-    const A1 = P.affine(v.x, v.y, h, 7);
-    const A2 = P.affine(v.x, v.y, h, 12);
-    const A3 = P.affine(v.x, v.y, h, 16.5);
-    const scooter = v.kind !== "bike";
-    els.push(
-      <g key="t" transform={A0}>
-        <rect x={L2 - 7} y={-1.3} width={7} height={2.6} rx={1.2} fill="#15161a" />
-        <rect x={-L2} y={-1.4} width={7} height={2.8} rx={1.2} fill="#15161a" />
-      </g>,
-    );
-    els.push(
-      <g key="b" transform={A1}>
-        {scooter ? (
-          <path d={`M${-L2 + 2} -3.6 L${L2 - 6} -2.6 Q${L2 - 1} -2 ${L2 - 1} 0 Q${L2 - 1} 2 ${L2 - 6} 2.6 L${-L2 + 2} 3.6 Q${-L2} 3.6 ${-L2} 0 Q${-L2} -3.6 ${-L2 + 2} -3.6Z`} fill={body} />
-        ) : (
-          <>
-            <path d={`M${-L2 + 3} -2.4 L${L2 - 3} -2 Q${L2} 0 ${L2 - 3} 2 L${-L2 + 3} 2.4Z`} fill={shade(body, -0.25)} />
-            <ellipse cx={2.5} cy={0} rx={4.6} ry={3} fill={body} />
-            <ellipse cx={1.5} cy={-1} rx={2.4} ry={1} fill="#fff" opacity={0.35} />
-          </>
-        )}
-        <rect x={-8.5} y={-2.7} width={7} height={5.4} rx={2} fill="#1d1d20" />
-        <line x1={L2 - 4.5} y1={-5.6} x2={L2 - 4.5} y2={5.6} stroke="#26272b" strokeWidth={1.1} strokeLinecap="round" />
-      </g>,
-    );
-    // pillion / child
-    const pillion = v.kind === "scooter" && v.tint > 0.55;
-    if (pillion) {
-      const jk2 = pick(JACKETS, (v.tint * 3.1) % 1);
+    // one bike, or two riding side by side (bike2), slightly staggered
+    const riders = v.kind === "bike2"
+      ? [
+          { dx: 2, dy: -5.2, tint: v.tint, kind: "bike" as const, k: "a" },
+          { dx: -2.5, dy: 5.2, tint: (v.tint * 5.31 + 0.37) % 1, kind: (v.tint * 5.31 + 0.37) % 1 > 0.5 ? ("scooter" as const) : ("bike" as const), k: "b" },
+        ]
+      : [{ dx: 0, dy: 0, tint: v.tint, kind: v.kind, k: "a" }];
+    const BL2 = 10;
+    for (const rd of riders) {
+      const c = lp(rd.dx, rd.dy);
+      const tint = rd.tint;
+      const body = pick(BIKE_COLS, tint);
+      const jacket = pick(JACKETS, (tint * 7.3) % 1);
+      const helmet = pick(HELMETS, (tint * 13.7) % 1);
+      const A0 = P.affine(c[0], c[1], h, 1);
+      const A1 = P.affine(c[0], c[1], h, 7);
+      const A2 = P.affine(c[0], c[1], h, 12);
+      const A3 = P.affine(c[0], c[1], h, 16.5);
+      const scooter = rd.kind !== "bike";
+      const k = rd.k;
       els.push(
-        <g key="p" transform={A2}>
-          <ellipse cx={-7.5} cy={0} rx={3.6} ry={5} fill={jk2} />
+        <g key={`t${k}`} transform={A0}>
+          <rect x={BL2 - 7} y={-1.3} width={7} height={2.6} rx={1.2} fill="#15161a" />
+          <rect x={-BL2} y={-1.4} width={7} height={2.8} rx={1.2} fill="#15161a" />
         </g>,
       );
       els.push(
-        <g key="ph" transform={P.affine(v.x, v.y, h, 15.5)}>
-          <circle cx={-7.5} cy={0} r={3.2} fill={pick(HELMETS, (v.tint * 5.7) % 1)} />
+        <g key={`b${k}`} transform={A1}>
+          {scooter ? (
+            <path d={`M${-BL2 + 2} -3.6 L${BL2 - 6} -2.6 Q${BL2 - 1} -2 ${BL2 - 1} 0 Q${BL2 - 1} 2 ${BL2 - 6} 2.6 L${-BL2 + 2} 3.6 Q${-BL2} 3.6 ${-BL2} 0 Q${-BL2} -3.6 ${-BL2 + 2} -3.6Z`} fill={body} />
+          ) : (
+            <>
+              <path d={`M${-BL2 + 3} -2.4 L${BL2 - 3} -2 Q${BL2} 0 ${BL2 - 3} 2 L${-BL2 + 3} 2.4Z`} fill={shade(body, -0.25)} />
+              <ellipse cx={2.5} cy={0} rx={4.6} ry={3} fill={body} />
+              <ellipse cx={1.5} cy={-1} rx={2.4} ry={1} fill="#fff" opacity={0.35} />
+            </>
+          )}
+          <rect x={-8.5} y={-2.7} width={7} height={5.4} rx={2} fill="#1d1d20" />
+          <line x1={BL2 - 4.5} y1={-5.6} x2={BL2 - 4.5} y2={5.6} stroke="#26272b" strokeWidth={1.1} strokeLinecap="round" />
         </g>,
       );
-    }
-    els.push(
-      <g key="r" transform={A2}>
-        <line x1={-1} y1={-4.6} x2={L2 - 4.5} y2={-5.2} stroke={jacket} strokeWidth={2.2} strokeLinecap="round" />
-        <line x1={-1} y1={4.6} x2={L2 - 4.5} y2={5.2} stroke={jacket} strokeWidth={2.2} strokeLinecap="round" />
-        <ellipse cx={-2.6} cy={0} rx={4.4} ry={5.8} fill={jacket} />
-        <ellipse cx={-3.6} cy={-1.8} rx={2.2} ry={2.4} fill="#fff" opacity={0.12} />
-      </g>,
-    );
-    if (v.kind === "kid") {
-      // child standing in front of the parent, small helmet + school-bag colour
+      // pillion / child
+      if (rd.kind === "scooter" && tint > 0.55) {
+        const jk2 = pick(JACKETS, (tint * 3.1) % 1);
+        els.push(
+          <g key={`p${k}`} transform={A2}>
+            <ellipse cx={-7.5} cy={0} rx={3.6} ry={5} fill={jk2} />
+          </g>,
+        );
+        els.push(
+          <g key={`ph${k}`} transform={P.affine(c[0], c[1], h, 15.5)}>
+            <circle cx={-7.5} cy={0} r={3.2} fill={pick(HELMETS, (tint * 5.7) % 1)} />
+          </g>,
+        );
+      }
       els.push(
-        <g key="k" transform={P.affine(v.x, v.y, h, 13)}>
-          <ellipse cx={3.2} cy={0} rx={2.6} ry={3.4} fill="#2f62a8" />
-          <circle cx={3.4} cy={0} r={2.4} fill={pick(["#e2b23a", "#c8372d", "#f4f4f0"], v.tint)} />
+        <g key={`r${k}`} transform={A2}>
+          <line x1={-1} y1={-4.6} x2={BL2 - 4.5} y2={-5.2} stroke={jacket} strokeWidth={2.2} strokeLinecap="round" />
+          <line x1={-1} y1={4.6} x2={BL2 - 4.5} y2={5.2} stroke={jacket} strokeWidth={2.2} strokeLinecap="round" />
+          <ellipse cx={-2.6} cy={0} rx={4.4} ry={5.8} fill={jacket} />
+          <ellipse cx={-3.6} cy={-1.8} rx={2.2} ry={2.4} fill="#fff" opacity={0.12} />
         </g>,
       );
-    }
-    els.push(
-      <g key="h" transform={A3}>
-        <circle cx={-1.8} cy={0} r={3.6} fill={helmet} />
-        <path d="M0.2 -2.6 Q2.4 0 0.2 2.6" stroke="#20252d" strokeWidth={1.3} fill="none" />
-        <circle cx={-2.8} cy={-1.3} r={1.2} fill="#fff" opacity={0.45} />
-      </g>,
-    );
-    // lamps
-    const head = lamp(L2 - 1, 0, 8, lightsOn ? "#fff7d8" : "#dfe6ea", 1.1, "hl");
-    const tail = lamp(-L2 + 0.5, 0, 8, brakeOn ? "#ff2a2a" : "#9a1f1f", brakeOn ? 1.2 : 0.8, "tl");
-    if (lightsOn) {
-      L.light.push(<ellipse key={`${key}hp`} cx={0} cy={0} rx={26} ry={9} transform={`${P.affine(v.x, v.y, h, 0.3)} translate(${L2 + 18} 0)`} fill="url(#headPool)" opacity={dusk * 0.9 * op} />);
-      L.light.push(<circle key={`${key}hg`} cx={head[0]} cy={head[1]} r={sc * 7} fill="url(#headGlow)" opacity={dusk * op} />);
-      L.light.push(<circle key={`${key}tg`} cx={tail[0]} cy={tail[1]} r={sc * (brakeOn ? 7 : 5)} fill="url(#tailGlow)" opacity={(dusk * 0.9 + (brakeOn ? 0.2 : 0)) * op} />);
-    } else if (brakeOn) {
-      L.light.push(<circle key={`${key}tg`} cx={tail[0]} cy={tail[1]} r={sc * 4} fill="url(#tailGlow)" opacity={0.55 * op} />);
+      if (rd.kind === "kid") {
+        // child standing in front of the parent, small helmet + school-bag colour
+        els.push(
+          <g key={`k${k}`} transform={P.affine(c[0], c[1], h, 13)}>
+            <ellipse cx={3.2} cy={0} rx={2.6} ry={3.4} fill="#2f62a8" />
+            <circle cx={3.4} cy={0} r={2.4} fill={pick(["#e2b23a", "#c8372d", "#f4f4f0"], tint)} />
+          </g>,
+        );
+      }
+      els.push(
+        <g key={`h${k}`} transform={A3}>
+          <circle cx={-1.8} cy={0} r={3.6} fill={helmet} />
+          <path d="M0.2 -2.6 Q2.4 0 0.2 2.6" stroke="#20252d" strokeWidth={1.3} fill="none" />
+          <circle cx={-2.8} cy={-1.3} r={1.2} fill="#fff" opacity={0.45} />
+        </g>,
+      );
+      // lamps
+      const head = lamp(rd.dx + BL2 - 1, rd.dy, 8, lightsOn ? "#fff7d8" : "#dfe6ea", 1.1, `hl${k}`);
+      const tail = lamp(rd.dx - BL2 + 0.5, rd.dy, 8, brakeOn ? "#ff2a2a" : "#9a1f1f", brakeOn ? 1.2 : 0.8, `tl${k}`);
+      if (lightsOn) {
+        L.light.push(<ellipse key={`${key}hp${k}`} cx={0} cy={0} rx={26} ry={9} transform={`${P.affine(c[0], c[1], h, 0.3)} translate(${BL2 + 18} 0)`} fill="url(#headPool)" opacity={dusk * 0.9 * op} />);
+        L.light.push(<circle key={`${key}hg${k}`} cx={head[0]} cy={head[1]} r={sc * 7} fill="url(#headGlow)" opacity={dusk * op} />);
+        L.light.push(<circle key={`${key}tg${k}`} cx={tail[0]} cy={tail[1]} r={sc * (brakeOn ? 7 : 5)} fill="url(#tailGlow)" opacity={(dusk * 0.9 + (brakeOn ? 0.2 : 0)) * op} />);
+      } else if (brakeOn) {
+        L.light.push(<circle key={`${key}tg${k}`} cx={tail[0]} cy={tail[1]} r={sc * 4} fill="url(#tailGlow)" opacity={0.55 * op} />);
+      }
     }
     L.props.push({ d: P.depth(v.x, v.y, 0), el: <g key={key} opacity={op}>{els}</g> });
     return;

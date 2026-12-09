@@ -18,6 +18,8 @@ export type HandPose = {
   thumbCurl?: number;
   side?: 1 | -1; // which side the thumb is on (back/palm views) or which way the palm faces (side view)
   scale?: number;
+  squash?: number; // vertical foreshortening (hand pointing toward the camera)
+  hideThumb?: boolean; // thumb hidden (e.g. wrapped round to the far side of a phone)
 };
 
 const FINGERS = [
@@ -34,7 +36,7 @@ const cap = (l: number, w0: number, w1: number) => {
   return `M ${-a} 0 C ${-a} ${l * 0.45} ${-b} ${l * 0.7} ${-b} ${l} A ${b} ${b} 0 0 0 ${b} ${l} C ${b} ${l * 0.7} ${a} ${l * 0.45} ${a} 0 A ${a} ${a} 0 0 0 ${-a} 0 Z`;
 };
 
-export const Hand: React.FC<HandPose & { id: string; light?: number }> = ({ id, view, curl, tip, spread = 4, thumb = 0, thumbCurl = 0.2, side = 1, scale = 1, light = 1 }) => {
+export const Hand: React.FC<HandPose & { id: string; light?: number }> = ({ id, view, curl, tip, spread = 4, thumb = 0, thumbCurl = 0.2, side = 1, scale = 1, light = 1, squash = 1, hideThumb = false }) => {
   const g = (n: string) => `${id}-${n}`;
   const defs = (
     <defs>
@@ -90,10 +92,10 @@ export const Hand: React.FC<HandPose & { id: string; light?: number }> = ({ id, 
   // back / palm view
   const palmView = view === "palm";
   return (
-    <g transform={`scale(${side * scale} ${scale})`}>
+    <g transform={`scale(${side * scale} ${scale * squash})`}>
       {defs}
       {/* thumb (behind the palm edge in the back view, in front in the palm view) */}
-      {!palmView && <Thumb g={g} thumb={thumb} thumbCurl={thumbCurl} />}
+      {!palmView && !hideThumb && <Thumb g={g} thumb={thumb} thumbCurl={thumbCurl} />}
       {FINGERS.map((F, i) => {
         const c = curl[i];
         const ang = (i - 1.2) * -spread;
