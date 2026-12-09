@@ -96,27 +96,27 @@ Footage used:
 ## Caption (Facebook / Instagram)
 
 ```
-दशैंपछि काठमाडौंको traffic notice गर्नुभयो?
+काठमाडौंको traffic बाट बच्ने एउटै उपाय: office मै सुत्ने? 😅
 
-सरकारी कार्यालय, school bus, अभिभावक, private office, IT company — सबै उही time मा बाटोमा। अनि बेलुका फेरि same story!
+सबै एउटै time मा निस्कन्छौँ, अनि सबै एउटै jam मा फस्छौँ।
+Timing आधा–एक घण्टा फरक भए कस्तो होला? Comment मा भन्नुस् 👇
 
-सवारी तथा यातायात व्यवस्था ऐन, २०४९ को दफा १२१ अनुसार पार्किङ्गस्थल र बस बिसौनी "मूल सडकको आवागमनमा प्रतिकूल असर नपर्ने गरी" निर्धारण गर्नुपर्छ।
+Office जाने साथीलाई पठाउनुस् 📩
 
-School, government office र private sector को timing आधा–एक घण्टा फरक गर्दा के होला? Comment मा भन्नुस् 👇
-Office जाने साथीलाई पठाउनुस्।
+HelloWokil · December 16 मा लन्च · 14 दिन Free Trial
+hellowokil.com
 
-(सामान्य जानकारी, कानुनी सल्लाह होइन। Flexible working hours हाम्रो सुझाव हो, कानुनी व्यवस्था होइन।)
-
-HelloWokil · Launching December 16 · 14 Days Free Trial · hellowokil.com
-
-#KathmanduTraffic #TrafficJam #HelloWokil #नेपालकानुन
+🎥 सुरुको भिडियो: @ashmi_gaire
+#KathmanduTraffic #TrafficJam #HelloWokil
 ```
 
 ### Pinned comment
 
 ```
-तपाईं कुन time मा office/school निस्कनुहुन्छ? 👇
-स्रोत: सवारी तथा यातायात व्यवस्था ऐन, २०४९, दफा १२१ (नेपाल कानून आयोग)। सामान्य जानकारी, कानुनी सल्लाह होइन।
+तपाईं कति बजे घरबाट निस्कनुहुन्छ? 👇
+
+स्रोत: सवारी तथा यातायात व्यवस्था ऐन, २०४९, दफा १२१ (नेपाल कानून आयोग)।
+Flexible timing हाम्रो सुझाव हो, कानुनी व्यवस्था होइन। सामान्य जानकारी, कानुनी सल्लाह होइन।
 ```
 
 ## Open questions for you
