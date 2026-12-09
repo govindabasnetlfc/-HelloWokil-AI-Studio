@@ -67,7 +67,7 @@ The small logo stays at the top right until the end card. The app scene now play
 | "Saturday र Sunday दुई दिन बिदा" | Khabarhub, 2 Nov 2026: https://english.khabarhub.com/2026/26/577155/. It says the government made Saturday and Sunday public holidays, and that government offices run 9 am–4 pm from 2 Nov 2026 to 29 Jan 2027, per a Nepal Gazette notice. | Current arrangement, from news reporting. I did not open the Gazette notice itself. |
 | Office hours and traffic timing (background only, not shown on screen) | Onlinekhabar, 2026/04: https://www.onlinekhabar.com/2026/04/1907800/with-the-shift-in-office-hours-traffic-jam-times-have-also-changed | Used only to check that the idea is reasonable. No number from it appears in the reel. |
 | School 8:30, government office 9:00, private office 10:00, IT flexible | The illustrative "सम्भावित समयतालिका" from your brief | Labelled "उदाहरण मात्र". It is not a real schedule. |
-| CTA: Launching December 16, 14 Days Free Trial, Book a Free Demo | Your brief | ⚠️ Please confirm that these offers are final before posting. |
+| CTA: Launching December 16, 14 Days Free Trial, Book a Free Demo | Your brief | ✅ Confirmed by you on 9 Dec 2026. |
 
 ## Licences
 
@@ -103,11 +103,8 @@ Timing आधा–एक घण्टा फरक भए कस्तो ह�
 
 Office जाने साथीलाई पठाउनुस् 📩
 
-HelloWokil · December 16 मा लन्च · 14 दिन Free Trial
-hellowokil.com
-
 🎥 सुरुको भिडियो: @ashmi_gaire
-#KathmanduTraffic #TrafficJam #HelloWokil
+#KathmanduTraffic #TrafficJam #Kathmandu
 ```
 
 ### Pinned comment
@@ -123,8 +120,7 @@ Flexible timing हाम्रो सुझाव हो, कानुनी �
 
 1. **Hook jam clip:** get written permission from @ashmi_gaire (and the original file without the TikTok mark) before posting. Where was it filmed?
 2. **More real footage:** add your own or downloaded Kathmandu clips to Drive?
-3. **CTA:** are "Launching December 16" and "14 Days Free Trial" final?
-4. **App quirk:** in app.hellowokil.com, pressing Enter on "१२१" inside the Act jumps to about दफा ११८–११९, not to १२१, so the recording scrolls down to it by hand. You may want to report this to the app team.
+3. **App quirk:** in app.hellowokil.com, pressing Enter on "१२१" inside the Act jumps to about दफा ११८–११९, not to १२१, so the recording scrolls down to it by hand. You may want to report this to the app team.
 
 ## QC (brief section 13)
 
