@@ -29,6 +29,17 @@ async function openApp(contextOptions = {}) {
       localStorage.setItem("refresh_token", "proxy-injected");
     }
   });
+  // The app's document watermark (.fsg-watermark-stamp) reads "name · email · date". The owner asked
+  // to keep the email out of footage: drop the part with "@" every time the app writes the stamp.
+  await context.addInitScript(() => {
+    const strip = () =>
+      document.querySelectorAll(".fsg-watermark-stamp").forEach((s) => {
+        const t = s.textContent || "";
+        const n = t.split(" · ").filter((p) => !p.includes("@")).join(" · ");
+        if (n !== t) s.textContent = n;
+      });
+    new MutationObserver(strip).observe(document, { childList: true, subtree: true, characterData: true });
+  });
   const page = await context.newPage();
   return { browser, context, page };
 }
