@@ -23,8 +23,8 @@ import { VOICE_END, at, beats } from "./timing";
 // HelloWokil social-commentary reel: Kathmandu traffic (1080x1920, 30 fps).
 // The owner's script word for word, voice "Aswin - Nepali Young Male" (ElevenLabs eleven_v4).
 // Every beat is placed on a word timestamp from words.json.
-export const NARRATION = staticFile("narration/traffic-jam/take-fast-fix/audio.wav");
-const TAIL = 14; // frames after the last word before the end card
+export const NARRATION = staticFile("narration/traffic-jam/take-final/audio.wav");
+const TAIL = -8; // the end card starts on the last syllable of "हेर्ने?" so the reel stays under 59 s
 export const reelDuration = () => VOICE_END + TAIL + CTA_FRAMES;
 
 const SFX = (n: string) => staticFile(`reels/traffic-jam/sfx/${n}.mp3`);
@@ -164,8 +164,8 @@ export const TrafficJamReel: React.FC<{ cover?: boolean }> = () => {
       <Sfx at={b.busStop + 4} src="mixkit-3031-city-bus-pass-by" volume={0.12} len={70} trim={60} />
       <Sfx at={app.from - 2} src="mixkit-1492-cinematic-whoosh-fast" volume={0.22} />
       <Sfx at={app.from + app.cues.typeStart} src="mixkit-2531-laptop-typing" volume={0.12} len={app.cues.typeEnd - app.cues.typeStart} trim={90} />
-      <Sfx at={app.from + app.cues.dafa + 3} src="mixkit-2577-interface-device-click" volume={0.22} />
-      <Sfx at={app.from + app.cues.dafa + 27} src="mixkit-1120-click-box-check" volume={0.25} />
+      <Sfx at={app.from + app.cues.dafa + Math.round(3 * (app.cues.flow ?? 1))} src="mixkit-2577-interface-device-click" volume={0.22} />
+      <Sfx at={app.from + app.cues.dafa + Math.round(27 * (app.cues.flow ?? 1))} src="mixkit-1120-click-box-check" volume={0.25} />
       <Sfx at={app.from + app.cues.mark1} src="mixkit-2998-pen-marker-line" volume={0.35} />
       <Sfx at={app.from + app.cues.mark2} src="mixkit-2998-pen-marker-line" volume={0.35} />
       <Sfx at={sol.from - 2} src="mixkit-1490-fast-whoosh" volume={0.22} />

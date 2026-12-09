@@ -23,7 +23,7 @@ const ACT_HIT = stepRect("03-suggest.png", "hit") ?? { x: 30, y: 370, w: 330, h:
 const IN_ACT = stepRect("04-act-top.png", "box") ?? { x: 46, y: 174, w: 321, h: 42 };
 const SEC_HIT = stepRect("06-sec-suggest.png", "hit") ?? { x: 19, y: 224, w: 352, h: 45 };
 
-export type AppCues = { typeStart: number; typeEnd: number; dafa: number; mark1: number; mark1End: number; mark2: number; mark2End: number; end: number };
+export type AppCues = { typeStart: number; typeEnd: number; dafa: number; flow?: number; mark1: number; mark1End: number; mark2: number; mark2End: number; end: number };
 
 // Phone screen: 390 css px wide → PHONE_W on screen.
 const PHONE_W = 600;
@@ -37,14 +37,17 @@ export const AppScene: React.FC<{ cues: AppCues }> = ({ cues }) => {
   // timeline of real screens
   const typeFiles = ["02-type-1.png", "02-type-2.png", "02-type-3.png", "02-type-4.png", "02-type-5.png", "02-type-6.png", "02-type-7.png"];
   const tSuggest = c.typeEnd - 4;
-  const tTapAct = c.dafa - 6;
-  const tActTop = c.dafa - 2;
-  const tTapIn = c.dafa + 3;
-  const tSec = [c.dafa + 7, c.dafa + 12, c.dafa + 17];
-  const tSecSuggest = c.dafa + 21;
-  const tEnter = c.dafa + 27;
-  const tScroll = tEnter + 15;
-  const tSection = tScroll + 16;
+  // screen flow after the Act opens; `flow` < 1 plays the same real screens a little faster
+  const k0 = c.flow ?? 1;
+  const d = (n: number) => c.dafa + Math.round(n * k0);
+  const tTapAct = d(-6);
+  const tActTop = d(-2);
+  const tTapIn = d(3);
+  const tSec = [d(7), d(12), d(17)];
+  const tSecSuggest = d(21);
+  const tEnter = d(27);
+  const tScroll = d(42);
+  const tSection = d(58);
   let file = "01-acts-tab.png";
   if (f >= c.typeStart) {
     const k = Math.min(typeFiles.length - 1, Math.floor(interpolate(f, [c.typeStart, tSuggest], [0, typeFiles.length], clamp)));
@@ -56,8 +59,8 @@ export const AppScene: React.FC<{ cues: AppCues }> = ({ cues }) => {
   if (f >= tSec[1]) file = "05-sec-2.png";
   if (f >= tSec[2]) file = "05-sec-3.png";
   if (f >= tSecSuggest) file = "06-sec-suggest.png";
-  if (f >= tEnter) file = `06-enter-${Math.min(6, 1 + Math.floor((f - tEnter) / 2.5))}.png`;
-  if (f >= tScroll) file = `07-scroll-${String(Math.min(6, 1 + Math.floor((f - tScroll) / 2.6))).padStart(2, "0")}.png`;
+  if (f >= tEnter) file = `06-enter-${Math.min(6, 1 + Math.floor((f - tEnter) / (2.5 * k0)))}.png`;
+  if (f >= tScroll) file = `07-scroll-${String(Math.min(6, 1 + Math.floor((f - tScroll) / (2.6 * k0)))).padStart(2, "0")}.png`;
   if (f >= tSection) file = "08-section.png";
 
   // phone entrance + camera keyframes: whole phone → closer on the search area while typing →

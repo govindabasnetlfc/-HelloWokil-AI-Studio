@@ -7,7 +7,7 @@
 | File | What it is |
 | --- | --- |
 | `exports/HelloWokil-Traffic-Jam-Final.mp4` | The reel: 1080×1920, 30 fps, H.264 + AAC, mastered to about −14 LUFS with a true peak at or below −1 dBTP. The exact length and measurements are in the QC table below. |
-| `exports/HelloWokil-Traffic-Jam-Voiceover.mp3` | Voice only: ElevenLabs, Aswin – Nepali Young Male (voice ID `9P6nFewEyR3y0aY0G6Bs`), model eleven_v4. The same take, with its word timestamps, is in `remotion/public/narration/traffic-jam/take-fast-fix/`. |
+| `exports/HelloWokil-Traffic-Jam-Voiceover.mp3` | Voice only (55.9 s): ElevenLabs, Aswin – Nepali Young Male (voice ID `9P6nFewEyR3y0aY0G6Bs`), model eleven_v4. The same take, as WAV with its word timestamps, is in `remotion/public/narration/traffic-jam/take-final/`. |
 | `exports/HelloWokil-Traffic-Jam-Thumbnail.png` | Cover (Remotion composition `TJCover`). |
 | `exports/HelloWokil-Traffic-Jam-Captions.srt` | Captions built from the voice's word timestamps. Your script is used word for word. |
 | `exports/traffic-jam-footage-log.md` | Full footage asset log: sources, licences, and every clip that was rejected and why. |
@@ -23,33 +23,41 @@ Every beat is looked up by its spoken words in `words.json` (`timing.ts`, `cues.
 
 ## Voice
 
-- **Script:** used exactly as you wrote it.
-- **Delivery:** ElevenLabs audio tags set the delivery line by line, for example `[energetic, fast-paced]`, `[deadpan]`, `[ironic, frustrated]`, `[clear, authoritative, brisk]` and `[strong, frustrated]`. The tags are not spoken.
-- **Speed:** not altered after generation.
-- **One fix:** the take read "आधा–एक" as "आधा**देखि** एक". The extra "देखि" (0.36 s) was cut out of the audio with a 12 ms crossfade, and ElevenLabs Scribe now hears "आधा एक घण्टा". No other edit was made.
-- **Length:** the voice is 61.9 s. With the 3.5 s end card, the reel is about 66 s, over your 59 s limit. I have not cut any words without your approval. These five cuts would save about 6.6 s:
-  - "सवारी तथा यातायात व्यवस्था ऐनको" (2.0 s). The Act's name is still on screen in the app recording.
-  - "सबैलाई एउटै time मा बाटोमा निकाल्ने अनि" (2.4 s).
-  - "जहाँ possible छ," (1.1 s).
-  - "त्यसमाथि" (0.5 s).
-  - "काठमाडौंको" in "दशैंपछि काठमाडौंको" (0.6 s).
+- **Script:** the approved version with your 5 cuts (option A), used word for word. It is in `remotion/public/narration/traffic-jam/script-exact-A.txt`, and the captions and SRT match it word for word (159 words). These were cut:
+  - "काठमाडौंको" in "दशैंपछि काठमाडौंको"
+  - "त्यसमाथि"
+  - "सवारी तथा यातायात व्यवस्था ऐनको"
+  - "जहाँ possible छ,"
+  - "सबैलाई एउटै time मा बाटोमा निकाल्ने अनि"
+- **Generation:**
+  - ElevenLabs Aswin – Nepali Young Male, eleven_v4, speed setting 1.06, stability 0.35, style 0.5, seed 777.
+  - Audio tags set the delivery line by line, for example `[energetic, fast-paced]`, `[deadpan]`, `[ironic, frustrated]`, `[clear, authoritative, brisk]` and `[strong, frustrated]`. The tags are not spoken.
+  - The input text read "आधा, एक" so the voice says "आधा एक" without adding "देखि". ElevenLabs Scribe confirms every word.
+- **Edit:** the voice was not sped up or time-stretched. The only edit shortens the pauses between sentences to 0.18 s, using 10 ms crossfades. The pause before the deadpan line stays at 0.30 s. This saved 1.3 s, and the voice is now 55.9 s.
+- **Fitting under 59 s:** the 3 s end card starts on the last syllable of "हेर्ने?", so the reel is 58.7 s in total.
+- **Credits:** three generations were used for this reel's final voice:
+  - the full-script take
+  - take A at speed 1.0, 57.6 s
+  - take A at speed 1.06, 57.3 s, which is the one used
+
+  The speed setting changed the length very little.
 
 ## Scenes
 
 | # | Time | Picture |
 | --- | --- | --- |
-| S1 | 0–4.4 s | Real Kathmandu street footage with a push-in and kinetic "काठमाडौंको TRAFFIC JAM", then "एउटै OPTION" and a glass "?". |
-| S1b | 4.4–7.7 s | Illustrated office: he sleeps under the desk, the 6:00 phone alarm goes off, he bumps his head, then a whip pan to him typing at sunrise. |
-| S2 | 7.7–13 s | Three real footage cuts with "दशैंपछि", "LAST 1 WEEK?" and "के भइरहेको छ?", then a freeze. |
-| S3–S5 | 13–28 s | 2.5D Kathmandu chowk animation. The week calendar marks Saturday and Sunday as holidays. Each group appears when it is named: सरकारी कार्यालय, स्कूल बस, अभिभावक, निजी कार्यालय, IT कम्पनी. All arms turn red with "उही TIME मा!", then dusk, the evening footage and "SAME STORY!". |
-| S6 | 28.8–34.8 s | Real roadside-construction clip with a freeze and a "बाटो साँघुरो" outline. Then an illustrated street: parked cars take a whole lane ("RANDOM PARKING · एउटा lane नै गायब"), a bus stops in the running lane past the bus-stop sign, passengers board and the queue behind turns red. |
-| S7 | 34.8–42.8 s | The real app.hellowokil.com, recorded on 9 Dec 2026 with the demo account. It searches सवारी तथा यातायात व्यवस्था ऐन, २०४९, opens परिच्छेद ७ दफा १२१, and puts yellow markers on "मूल सडकको आवागमनमा प्रतिकूल असर नपर्ने गरी" and "पार्किङ्गस्थल तथा बस बिसौनीहरू निर्धारण गर्नु पर्छ". |
-| S8 | 42.9–51.7 s | The chowk again with a "सम्भावित समयतालिका" card marked "उदाहरण मात्र", and the chip "हाम्रो सुझाव · कानुनी व्यवस्था होइन". A split screen compares Same Timing and Different Timing with load curves only (no percentages), then "FLEXIBLE WORKING HOURS". |
-| S9 | 51.7–56.5 s | Bedroom at dawn: he keeps moving his alarm earlier (8:00 → 7:30 → 7:00 → 6:30), then turns and stares at the camera. |
-| S9b | 56.5–62 s | The final question, word by word: "हरेक दिन हामीले मात्रै ALARM CHANGE?" … "कि सरकारले पनि TIMING CHANGE?", with a gold clock that rings, then swings. |
-| S10 | 62.4–66 s | End card: the logo springs in, with the chips नजिर खोज, कानुनी अनुसन्धान, मस्यौदा and मुद्दा व्यवस्थापन, then "Launching December 16", "14 Days Free Trial", "Book a Free Demo" and hellowokil.com. |
+| S1 | 0–4.1 s | Real Kathmandu street footage with a push-in and kinetic "काठमाडौंको TRAFFIC JAM", then "एउटै OPTION" and a glass "?". |
+| S1b | 4.1–7.5 s | Illustrated office: he sleeps under the desk, the 6:00 phone alarm goes off, he bumps his head, then a whip pan to him typing at sunrise. |
+| S2 | 7.5–12.1 s | Three real footage cuts with "दशैंपछि", "LAST 1 WEEK?" and "के भइरहेको छ?", then a freeze. |
+| S3–S5 | 12.1–28.3 s | 2.5D Kathmandu chowk animation. The week calendar marks Saturday and Sunday as holidays. Each group appears when it is named: सरकारी कार्यालय, स्कूल बस, अभिभावक, निजी कार्यालय, IT कम्पनी. All arms turn red with "उही TIME मा!", then dusk, the evening footage and "SAME STORY!". |
+| S6 | 28.3–33.5 s | Real roadside-construction clip with a freeze and a "बाटो साँघुरो" outline. Then an illustrated street: parked cars take a whole lane ("RANDOM PARKING · एउटा lane नै गायब"), a bus stops in the running lane past the bus-stop sign, passengers board and the queue behind turns red. |
+| S7 | 33.5–40 s | The real app.hellowokil.com, recorded on 9 Dec 2026 with the demo account. It searches सवारी तथा यातायात व्यवस्था ऐन, २०४९, opens परिच्छेद ७ दफा १२१, and puts yellow markers on "मूल सडकको आवागमनमा प्रतिकूल असर नपर्ने गरी" and "पार्किङ्गस्थल तथा बस बिसौनीहरू निर्धारण गर्नु पर्छ". |
+| S8 | 40–47.5 s | The chowk again with a "सम्भावित समयतालिका" card marked "उदाहरण मात्र", and the chip "हाम्रो सुझाव · कानुनी व्यवस्था होइन". On "फरक गरेर", a split screen compares Same Timing and Different Timing with load curves only (no percentages), then "FLEXIBLE WORKING HOURS". |
+| S9 | 47.5–50 s | Bedroom at dawn: he keeps moving his alarm earlier (8:00 → 7:30 → 7:00 → 6:30), then turns and stares at the camera. |
+| S9b | 50–55.7 s | The final question, word by word: "हरेक दिन हामीले मात्रै ALARM CHANGE?" … "कि सरकारले पनि TIMING CHANGE?", with a gold clock that rings, then swings. |
+| S10 | 55.7–58.7 s | End card: the logo springs in, with the chips नजिर खोज, कानुनी अनुसन्धान, मस्यौदा and मुद्दा व्यवस्थापन, then "Launching December 16", "14 Days Free Trial", "Book a Free Demo" and hellowokil.com. |
 
-The small logo stays at the top right until the end card.
+The small logo stays at the top right until the end card. The app scene now plays its real screens about 30% faster, because the Act's name is no longer spoken; दफा १२१ is on screen before "असर नपर्ने".
 
 ## Sources (legal and factual claims)
 
@@ -81,7 +89,7 @@ Footage used:
 | kathmandu-roadside-construction-workers | https://www.pexels.com/video/footage-19832481/ | CP Khanal | S6 construction |
 | kathmandu-aerial-wide-road-light-traffic | https://www.pexels.com/video/streets-of-kathmandu-12879747/ | Span Dan | Not used. It shows an almost empty road. |
 
-**About the footage share:** you asked for about 40% real footage. Only four authentic, commercially licensed Kathmandu clips could be sourced from this session: Pexels newer uploads and Pixabay block downloads here, and Commons has almost nothing. Real footage is therefore about 14 s (about 21%). Parking and the bus beat are illustrated and tagged "उदाहरणका लागि बनाइएको चित्र" instead of showing unrelated footage. If you add Kathmandu clips (jam, evening headlights, bus stop) to Google Drive, I can swap them in.
+**About the footage share:** you asked for about 40% real footage. Only four authentic, commercially licensed Kathmandu clips could be sourced from this session: Pexels newer uploads and Pixabay block downloads here, and Commons has almost nothing. Real footage is therefore about 12 s (about 21%). Parking and the bus beat are illustrated and tagged "उदाहरणका लागि बनाइएको चित्र" instead of showing unrelated footage. If you add Kathmandu clips (jam, evening headlights, bus stop) to Google Drive, I can swap them in.
 
 ## Caption (Facebook / Instagram)
 
@@ -111,10 +119,9 @@ HelloWokil · Launching December 16 · 14 Days Free Trial · hellowokil.com
 
 ## Open questions for you
 
-1. **Length:** cut to 59 s with the 5 cuts above (A), keep every word at about 66 s (B), or choose your own cuts (C)?
-2. **More real footage:** add your own or downloaded Kathmandu clips to Drive?
-3. **CTA:** are "Launching December 16" and "14 Days Free Trial" final?
-4. **App quirk:** in app.hellowokil.com, pressing Enter on "१२१" inside the Act jumps to about दफा ११८–११९, not to १२१, so the recording scrolls down to it by hand. You may want to report this to the app team.
+1. **More real footage:** add your own or downloaded Kathmandu clips to Drive?
+2. **CTA:** are "Launching December 16" and "14 Days Free Trial" final?
+3. **App quirk:** in app.hellowokil.com, pressing Enter on "१२१" inside the Act jumps to about दफा ११८–११९, not to १२१, so the recording scrolls down to it by hand. You may want to report this to the app team.
 
 ## QC (brief section 13)
 

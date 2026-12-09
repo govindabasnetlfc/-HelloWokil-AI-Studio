@@ -29,7 +29,7 @@ export const Cta: React.FC = () => {
       </div>
       <div style={{ position: "absolute", left: 60, right: 60, top: 760, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 18 }}>
         {CHIPS.map((c, i) => {
-          const p = spring({ frame: f - 14 - i * 4, fps, config: { damping: 15, stiffness: 200 } });
+          const p = spring({ frame: f - 10 - i * 3, fps, config: { damping: 15, stiffness: 200 } });
           return (
             <div
               key={c}
@@ -51,14 +51,14 @@ export const Cta: React.FC = () => {
         })}
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1010, textAlign: "center" }}>
-        <Line at={30} text="Launching December 16" size={58} color="#fff" font={F.en} weight={800} />
-        <Line at={36} text="14 Days Free Trial" size={52} color={C.goldHi} font={F.en} weight={800} />
+        <Line at={22} text="Launching December 16" size={58} color="#fff" font={F.en} weight={800} />
+        <Line at={27} text="14 Days Free Trial" size={52} color={C.goldHi} font={F.en} weight={800} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1250, display: "flex", justifyContent: "center" }}>
-        <Btn at={44} />
+        <Btn at={33} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1410, textAlign: "center" }}>
-        <Line at={50} text="hellowokil.com" size={56} color="#fff" font={F.en} weight={800} />
+        <Line at={38} text="hellowokil.com" size={56} color="#fff" font={F.en} weight={800} />
       </div>
     </AbsoluteFill>
   );
