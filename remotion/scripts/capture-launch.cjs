@@ -396,6 +396,112 @@ const flows = {
     }
   },
 
+  // Cases v2 (9 Dec 2026, owner's request): add four clearly fictional "नमुना" demo cases with dates
+  // this week so the list and the B.S. calendar look like a working practice, then record the flow:
+  // the add dialog finding a public court case (not added), the list, a case's court history, the
+  // calendar with a day open, the reminder, "सेवाग्राहीलाई पठाउनुहोस्" (never sent) and the documents.
+  async cases2(h) {
+    const { page } = h;
+    const dlgInfo = () => page.evaluate(() => {
+      const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+      return { url: location.pathname, buttons: [...document.querySelectorAll("button")].filter(vis).map((b) => (b.innerText || b.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 30)).filter(Boolean).slice(-40) };
+    });
+    const demo = [
+      ["082", "DEMO", "0002", "सीता नमुना", "सीता नमुना वि. नमुना फाइनान्स लिमिटेड", "वादी / निवेदक", [["अर्को तारेख", "2026-12-10"], ["म्याद", "2026-12-14"]]],
+      ["082", "DEMO", "0003", "हरि नमुना", "नेपाल सरकार वि. हरि नमुना", "प्रतिवादी / विपक्षी", [["पेशी", "2026-12-11"], ["अर्को तारेख", "2026-12-15"]]],
+      ["082", "DEMO", "0004", "गीता नमुना", "गीता नमुना वि. राम नमुना (अंश)", "वादी / निवेदक", [["पेशी", "2026-12-13"]]],
+      ["082", "DEMO", "0005", "श्याम नमुना", "श्याम नमुना वि. नमुना कन्स्ट्रक्सन प्रा.लि.", "वादी / निवेदक", [["अर्को तारेख", "2026-12-12"]]],
+    ];
+    h.log.demo = [];
+    for (const [y, t, n, client, title, side, dates] of demo) {
+      await h.step(`add-${n}`, async () => {
+        await h.go("/cases/all");
+        const tip = page.getByRole("button", { name: "बुझें" }).first(); if (await tip.count()) await tip.click().catch(() => {});
+        await page.getByRole("button", { name: /मुद्दा थप्नुहोस्/ }).first().click(); await sleep(1500);
+        await page.getByRole("combobox").first().click(); await sleep(700);
+        await page.keyboard.type("काठमाडौं जिल्ला", { delay: 25 }); await sleep(1000);
+        await page.getByRole("option").filter({ hasText: "काठमाडौं जिल्ला अदालत" }).first().click(); await sleep(700);
+        await page.getByPlaceholder("०८१").fill(y); await page.getByPlaceholder("CI").fill(t); await page.getByPlaceholder("१२३४").fill(n);
+        await sleep(5000);
+        await page.getByText(side, { exact: true }).first().click(); await sleep(400);
+        const cl = page.getByPlaceholder("नाम लेख्नुहोस् वा छान्नुहोस्…").first();
+        await cl.fill(client); await sleep(1200); await page.keyboard.press("Enter"); await sleep(800);
+        const more = page.getByText("थप विवरण", { exact: true }).first(); if (await more.count()) { await more.click(); await sleep(700); }
+        const tb = page.getByText("मुद्दाको शीर्षक", { exact: true }).first().locator("xpath=following::input[1]");
+        if (await tb.count()) await tb.fill(title);
+        await h.shot(`add-${n}-ready`);
+        await page.getByRole("button", { name: /मुद्दा थप्नुहोस्/ }).last().click(); await sleep(3500); await h.settle(20000);
+        let url = page.url();
+        if (!/\/cases\/[0-9a-f-]{20,}/.test(url)) {
+          await h.go("/cases/all");
+          const card = page.locator("main a[href^='/cases/']").filter({ hasText: n.replace(/\d/g, (d) => "०१२३४५६७८९"[d]) }).first();
+          if (await card.count()) { await card.click(); await h.settle(20000); }
+          url = page.url();
+        }
+        h.log.demo.push({ n, url });
+        for (const [kind, ad] of dates) {
+          await h.step(`date-${n}-${ad}`, async () => {
+            await page.getByRole("button", { name: /मिति \/ म्याद/ }).first().click(); await sleep(1200);
+            await page.getByRole("button").filter({ hasText: kind }).first().click(); await sleep(1000);
+            const pick = page.locator("[aria-haspopup]").filter({ hasText: /मिति|छान्नुहोस्|Pick|२०८/ }).first();
+            if (await pick.count()) await pick.click(); else await page.locator("button[aria-haspopup]").last().click();
+            await sleep(800);
+            let cell = page.locator(`[data-ad="${ad}"]`).first();
+            if (!(await cell.isVisible().catch(() => false))) { await page.getByRole("button", { name: /Next month|अर्को महिना/ }).first().click().catch(() => {}); await sleep(600); cell = page.locator(`[data-ad="${ad}"]`).first(); }
+            await cell.click(); await sleep(700);
+            await h.shot(`date-${n}-${ad}`);
+            h.log[`dlg-${n}-${ad}`] = await dlgInfo();
+            await page.getByRole("button", { name: /^राख्नुहोस्$/ }).last().click(); await sleep(2500);
+          });
+        }
+      });
+    }
+    // the recording
+    await h.step("list", async () => { await h.go("/cases/all"); const tip = page.getByRole("button", { name: "बुझें" }).first(); if (await tip.count()) await tip.click().catch(() => {}); await sleep(600); await h.shot("list"); await page.mouse.wheel(0, 500); await sleep(800); await h.shot("list-2"); });
+    await h.step("lookup", async () => {
+      await h.go("/cases/all");
+      await h.click(page.getByRole("button", { name: /मुद्दा थप्नुहोस्/ }).first(), "add-open"); await sleep(800);
+      await h.shot("add-dialog");
+      await page.getByRole("combobox").first().click(); await sleep(600);
+      await page.keyboard.type("सर्वोच्च", { delay: 60 }); await sleep(800); await h.shot("court-typed");
+      await page.getByRole("option").filter({ hasText: "सर्वोच्च अदालत" }).first().click(); await sleep(800); await h.shot("court-picked");
+      await h.type(page.getByPlaceholder("०८१"), "079", "num-y", 3);
+      await h.type(page.getByPlaceholder("CI"), "RF", "num-t", 2);
+      await h.type(page.getByPlaceholder("१२३४"), "0010", "num-n", 4);
+      for (let i = 1; i <= 5; i++) { await sleep(2000); await h.shot(`found-${i}`); }
+      h.log.found = await page.evaluate(() => document.body.innerText.match(/अदालतमा भेटियो[\s\S]{0,400}/)?.[0] || "not found");
+      await page.keyboard.press("Escape"); await sleep(600);
+    });
+    await h.step("history", async () => {
+      await h.go("/cases/all");
+      const card = page.locator("main a[href^='/cases/']").filter({ hasText: "RF-" }).first();
+      await h.click(card, "open-case"); await h.settle(30000);
+      await h.shot("case-top");
+      const tl = page.getByText("पेशी र तारेख", { exact: true }).first(); await tl.scrollIntoViewIfNeeded().catch(() => {}); await sleep(900);
+      await h.shot("case-history");
+      await page.mouse.wheel(0, 500); await sleep(900); await h.shot("case-history-2");
+    });
+    await h.step("calendar", async () => {
+      await h.go("/cases/calendar"); await sleep(1500); await h.shot("calendar");
+      const chip = page.locator("main").getByText(/DEMO|CP-/).first();
+      if (await chip.count()) { await h.click(chip, "day"); await sleep(1200); await h.shot("calendar-day"); }
+    });
+    await h.step("today", async () => { await h.go("/"); await sleep(1500); await h.shot("today"); });
+    await h.step("send", async () => {
+      await h.go("/cases/all");
+      await page.locator("main a[href^='/cases/']").filter({ hasText: "CP-" }).first().click(); await h.settle(30000);
+      await h.click(page.getByRole("button", { name: "सेवाग्राहीलाई पठाउनुहोस्" }).first(), "send-open"); await sleep(1500);
+      await h.shot("send-dialog");
+      await page.keyboard.press("Escape"); await sleep(600);
+    });
+    await h.step("docs", async () => {
+      await h.go("/cases/documents"); await sleep(1200); await h.shot("documents");
+      await h.click(page.getByRole("button", { name: "कागजात थप्नुहोस्" }).first(), "doc-add"); await sleep(1500);
+      await h.shot("doc-dialog");
+      await page.keyboard.press("Escape");
+    });
+  },
+
   // Search, open a matching judgment and walk its reader tabs; then run a real compare.
   async najir2(h) {
     const { page } = h;
