@@ -421,7 +421,7 @@ const flows = {
         await page.getByRole("combobox").first().click(); await sleep(700);
         await page.keyboard.type("काठमाडौं जिल्ला", { delay: 25 }); await sleep(1000);
         await page.getByRole("option").filter({ hasText: "काठमाडौं जिल्ला अदालत" }).first().click(); await sleep(700);
-        await page.getByPlaceholder("०८१").fill(y); await page.getByPlaceholder("CI").fill(t); await page.getByPlaceholder("१२३४").fill(n);
+        await page.getByPlaceholder("०८१").first().fill(y); await page.getByPlaceholder("CI").first().fill(t); await page.getByPlaceholder("१२३४").first().fill(n);
         await sleep(5000);
         await page.getByText(side, { exact: true }).first().click(); await sleep(400);
         const cl = page.getByPlaceholder("नाम लेख्नुहोस् वा छान्नुहोस्…").first();
@@ -465,9 +465,9 @@ const flows = {
       await page.getByRole("combobox").first().click(); await sleep(600);
       await page.keyboard.type("सर्वोच्च", { delay: 60 }); await sleep(800); await h.shot("court-typed");
       await page.getByRole("option").filter({ hasText: "सर्वोच्च अदालत" }).first().click(); await sleep(800); await h.shot("court-picked");
-      await h.type(page.getByPlaceholder("०८१"), "079", "num-y", 3);
-      await h.type(page.getByPlaceholder("CI"), "RF", "num-t", 2);
-      await h.type(page.getByPlaceholder("१२३४"), "0010", "num-n", 4);
+      await h.type(page.getByPlaceholder("०८१").first(), "079", "num-y", 3);
+      await h.type(page.getByPlaceholder("CI").first(), "RF", "num-t", 2);
+      await h.type(page.getByPlaceholder("१२३४").first(), "0010", "num-n", 4);
       for (let i = 1; i <= 5; i++) { await sleep(2000); await h.shot(`found-${i}`); }
       h.log.found = await page.evaluate(() => document.body.innerText.match(/अदालतमा भेटियो[\s\S]{0,400}/)?.[0] || "not found");
       await page.keyboard.press("Escape"); await sleep(600);
@@ -500,6 +500,20 @@ const flows = {
       await h.shot("doc-dialog");
       await page.keyboard.press("Escape");
     });
+  },
+
+  // Cases v2, after the demo dates were added: the list, the calendar with a day open, आज.
+  async cases3(h) {
+    const { page } = h;
+    await h.step("list", async () => { await h.go("/cases/all"); const tip = page.getByRole("button", { name: "बुझें" }).first(); if (await tip.count()) await tip.click().catch(() => {}); await sleep(800); await h.shot("list"); await page.mouse.wheel(0, 560); await sleep(900); await h.shot("list-2"); await page.mouse.wheel(0, 560); await sleep(900); await h.shot("list-3"); });
+    await h.step("calendar", async () => {
+      await h.go("/cases/calendar"); await sleep(1500); await h.shot("calendar");
+      for (const t of ["DEMO-०००२", "CP-७२२५"]) {
+        const chip = page.locator("main").getByText(t).first();
+        if (await chip.count()) { await h.click(chip, `day-${t.slice(-4)}`); await sleep(1300); await h.shot(`calendar-day-${t.slice(-4)}`); await page.keyboard.press("Escape"); await sleep(500); }
+      }
+    });
+    await h.step("today", async () => { await h.go("/"); await sleep(1800); await h.shot("today"); await page.mouse.wheel(0, 500); await sleep(900); await h.shot("today-2"); });
   },
 
   // Search, open a matching judgment and walk its reader tabs; then run a real compare.

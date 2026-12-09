@@ -1,0 +1,327 @@
+{
+ "flow": "cases2",
+ "viewport": {
+  "w": 1440,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-add-0002-ready.png",
+   "sec": 47.01,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "002-error-add-0002.png",
+   "sec": 77.14,
+   "url": "https://app.hellowokil.com/cases/811009e6-d8e2-46c8-9366-82c89410e86b"
+  },
+  {
+   "file": "003-add-0003-ready.png",
+   "sec": 96.03,
+   "url": "https://app.hellowokil.com/cases/73c4fba1-14f4-4548-a755-e7899c7ce21c"
+  },
+  {
+   "file": "004-error-add-0003.png",
+   "sec": 126.16,
+   "url": "https://app.hellowokil.com/cases/73c4fba1-14f4-4548-a755-e7899c7ce21c"
+  },
+  {
+   "file": "005-add-0004-ready.png",
+   "sec": 145.4,
+   "url": "https://app.hellowokil.com/cases/cd8de1ab-143f-45eb-962e-4787201bbb0f"
+  },
+  {
+   "file": "006-error-add-0004.png",
+   "sec": 175.62,
+   "url": "https://app.hellowokil.com/cases/cd8de1ab-143f-45eb-962e-4787201bbb0f"
+  },
+  {
+   "file": "007-add-0005-ready.png",
+   "sec": 194.08,
+   "url": "https://app.hellowokil.com/cases/ff6ea928-e3db-4d89-a142-9a3adc8d2626"
+  },
+  {
+   "file": "008-error-add-0005.png",
+   "sec": 224.2,
+   "url": "https://app.hellowokil.com/cases/ff6ea928-e3db-4d89-a142-9a3adc8d2626"
+  },
+  {
+   "file": "009-list.png",
+   "sec": 231.11,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "010-list-2.png",
+   "sec": 232.07,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "011-add-open-before.png",
+   "sec": 237.62,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 1267,
+    "y": 179,
+    "w": 113,
+    "h": 40
+   }
+  },
+  {
+   "file": "012-add-dialog.png",
+   "sec": 240.37,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "013-court-typed.png",
+   "sec": 243.52,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "014-court-picked.png",
+   "sec": 245.38,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "015-num-y-1.png",
+   "sec": 246.68,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "0",
+   "box": {
+    "x": 470,
+    "y": 292,
+    "w": 107,
+    "h": 47
+   }
+  },
+  {
+   "file": "016-num-y-2.png",
+   "sec": 247.27,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "07",
+   "box": {
+    "x": 470,
+    "y": 292,
+    "w": 107,
+    "h": 47
+   }
+  },
+  {
+   "file": "017-num-y-3.png",
+   "sec": 248.02,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "079",
+   "box": {
+    "x": 470,
+    "y": 292,
+    "w": 107,
+    "h": 47
+   }
+  },
+  {
+   "file": "018-num-t-1.png",
+   "sec": 249.52,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "R",
+   "box": {
+    "x": 601,
+    "y": 292,
+    "w": 107,
+    "h": 47
+   }
+  },
+  {
+   "file": "019-num-t-2.png",
+   "sec": 250.14,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "RF",
+   "box": {
+    "x": 601,
+    "y": 292,
+    "w": 107,
+    "h": 47
+   }
+  },
+  {
+   "file": "020-num-n-1.png",
+   "sec": 251.2,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "0",
+   "box": {
+    "x": 731,
+    "y": 292,
+    "w": 238,
+    "h": 47
+   }
+  },
+  {
+   "file": "021-num-n-2.png",
+   "sec": 251.77,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "00",
+   "box": {
+    "x": 731,
+    "y": 292,
+    "w": 238,
+    "h": 47
+   }
+  },
+  {
+   "file": "022-num-n-3.png",
+   "sec": 252.47,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "001",
+   "box": {
+    "x": 731,
+    "y": 292,
+    "w": 238,
+    "h": 47
+   }
+  },
+  {
+   "file": "023-num-n-4.png",
+   "sec": 253.4,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "0010",
+   "box": {
+    "x": 731,
+    "y": 292,
+    "w": 238,
+    "h": 47
+   }
+  },
+  {
+   "file": "024-found-1.png",
+   "sec": 255.75,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "025-found-2.png",
+   "sec": 258.11,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "026-found-3.png",
+   "sec": 261.06,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "027-found-4.png",
+   "sec": 263.72,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "028-found-5.png",
+   "sec": 266.37,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "029-open-case-before.png",
+   "sec": 272.54,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 685,
+    "y": 424,
+    "w": 342,
+    "h": 340
+   }
+  },
+  {
+   "file": "030-case-top.png",
+   "sec": 276.06,
+   "url": "https://app.hellowokil.com/cases/2e16b66c-fa9c-47a4-acd7-ca47467ccf34"
+  },
+  {
+   "file": "031-case-history.png",
+   "sec": 277.14,
+   "url": "https://app.hellowokil.com/cases/2e16b66c-fa9c-47a4-acd7-ca47467ccf34"
+  },
+  {
+   "file": "032-case-history-2.png",
+   "sec": 278.21,
+   "url": "https://app.hellowokil.com/cases/2e16b66c-fa9c-47a4-acd7-ca47467ccf34"
+  },
+  {
+   "file": "033-calendar.png",
+   "sec": 285.13,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "034-day-before.png",
+   "sec": 285.31,
+   "url": "https://app.hellowokil.com/cases/calendar",
+   "click": {
+    "x": 850,
+    "y": 739,
+    "w": 52,
+    "h": 23
+   }
+  },
+  {
+   "file": "035-calendar-day.png",
+   "sec": 287.64,
+   "url": "https://app.hellowokil.com/cases/76f2a105-2c4c-43b3-a4f0-e70bbe47f80c"
+  },
+  {
+   "file": "036-today.png",
+   "sec": 299.34,
+   "url": "https://app.hellowokil.com/"
+  },
+  {
+   "file": "037-send-open-before.png",
+   "sec": 305.83,
+   "url": "https://app.hellowokil.com/cases/76f2a105-2c4c-43b3-a4f0-e70bbe47f80c",
+   "click": {
+    "x": 1112,
+    "y": 569,
+    "w": 171,
+    "h": 40
+   }
+  },
+  {
+   "file": "038-send-dialog.png",
+   "sec": 308.42,
+   "url": "https://app.hellowokil.com/cases/76f2a105-2c4c-43b3-a4f0-e70bbe47f80c"
+  },
+  {
+   "file": "039-documents.png",
+   "sec": 316.05,
+   "url": "https://app.hellowokil.com/cases/documents"
+  },
+  {
+   "file": "040-doc-add-before.png",
+   "sec": 316.23,
+   "url": "https://app.hellowokil.com/cases/documents",
+   "click": {
+    "x": 1225,
+    "y": 179,
+    "w": 156,
+    "h": 40
+   }
+  },
+  {
+   "file": "041-doc-dialog.png",
+   "sec": 318.83,
+   "url": "https://app.hellowokil.com/cases/documents"
+  }
+ ],
+ "errors": [
+  "add-0002: locator.click: Timeout 30000ms exceeded.",
+  "add-0003: locator.click: Timeout 30000ms exceeded.",
+  "add-0004: locator.click: Timeout 30000ms exceeded.",
+  "add-0005: locator.click: Timeout 30000ms exceeded."
+ ],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh",
+  "404 /api/v1/cases/811009e6-d8e2-46c8-9366-82c89410e86b/court-detail",
+  "404 /api/v1/cases/811009e6-d8e2-46c8-9366-82c89410e86b/court-detail",
+  "404 /api/v1/cases/73c4fba1-14f4-4548-a755-e7899c7ce21c/court-detail",
+  "404 /api/v1/cases/73c4fba1-14f4-4548-a755-e7899c7ce21c/court-detail",
+  "404 /api/v1/cases/cd8de1ab-143f-45eb-962e-4787201bbb0f/court-detail",
+  "404 /api/v1/cases/cd8de1ab-143f-45eb-962e-4787201bbb0f/court-detail",
+  "404 /api/v1/cases/ff6ea928-e3db-4d89-a142-9a3adc8d2626/court-detail",
+  "404 /api/v1/cases/ff6ea928-e3db-4d89-a142-9a3adc8d2626/court-detail"
+ ],
+ "demo": [],
+ "found": "अदालतमा भेटियो\n\nनेपाल सरकार विरुद्ध सुमन वज्राचार्य , भोगेन्द्रमान मास्के , शिवहरी पौडेल , नुतनानन्द वैद्य , रामप्रसाद हाडा , रामचन्द्र यादव , दिव्यकुमार श्रेष्ठ , अन्जुदेवी श्रेष्ठ , अल्पना श्रेष्ठ , आभिश्कारकुमार नाथ शाह , नविनचन्द्र बज्राचार्य , रितेश हाडा , तनोजराज जोशी , अमरकुमार नाथ शाह / धिरेन्द्र मैनाली\n\nबैंकिङ्ग कसुर\n\nफौजदारी · फैसला मिती: २०८०।०३।२४ · दर्ता नं. ०१-०७२-०५२६४ (२०७९-१२-२७) · लगाउ मुद्दा "
+}
