@@ -1,5 +1,8 @@
 import React from "react";
-import { AbsoluteFill, Composition, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Composition, Freeze, useCurrentFrame } from "remotion";
+import { Logo } from "./Chrome";
+import { Slam, Stamp, Underline } from "./Type";
+import { C } from "./theme";
 import { AlarmScene } from "./AlarmScene";
 import { AppScene } from "./AppScene";
 import { Cta } from "./Cta";
@@ -43,6 +46,30 @@ const CityPreview: React.FC = () => <Fonts><CityScene cues={cityCues().cues} /><
 const SolutionPreview: React.FC = () => <Fonts><SolutionScene cues={solutionCues().cues} /></Fonts>;
 const ProblemsPreview: React.FC = () => <Fonts><RoadProblems cues={{ parking: 4, bus: 32, passenger: 81, end: 124 }} /></Fonts>;
 
+// Thumbnail: the hook's joke on the office scene (he sleeps under the desk), title type landed.
+const CoverStill: React.FC = () => {
+  const c = officeCues();
+  return (
+    <Fonts>
+      <Freeze frame={24}>
+        <OfficeScene wake={c.wake} work={c.work} />
+      </Freeze>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,11,24,.86) 0%, rgba(6,11,24,.55) 34%, rgba(6,11,24,0) 55%, rgba(6,11,24,.2) 80%, rgba(6,11,24,.75) 100%)" }} />
+      <div style={{ position: "absolute", left: 60, top: 250, right: 60 }}>
+        <Slam text="काठमाडौंको" at={-40} size={96} color={C.goldHi} />
+        <Slam text="TRAFFIC JAM" at={-40} size={158} style={{ letterSpacing: -5 }} />
+        <div style={{ marginTop: 8 }}>
+          <Underline at={-40} width={660} />
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 60, top: 1430 }}>
+        <Stamp text="OFFICE मै सुत्ने?" at={-40} size={104} color={C.redSoft} rotate={-4} />
+      </div>
+      <Logo />
+    </Fonts>
+  );
+};
+
 export const TrafficJamCompositions: React.FC = () => {
   const base = { fps: FPS, width: W, height: H };
   return (
@@ -55,6 +82,7 @@ export const TrafficJamCompositions: React.FC = () => {
       <Composition id="TJCta" component={CtaPreview} durationInFrames={105} {...base} />
       <Composition id="TJCity" component={CityPreview} durationInFrames={cityCues().dur} {...base} />
       <Composition id="TJSolution" component={SolutionPreview} durationInFrames={solutionCues().dur} {...base} />
+      <Composition id="TJCover" component={CoverStill} durationInFrames={1} {...base} />
       <Composition id="TJProblems" component={ProblemsPreview} durationInFrames={124} {...base} />
     </>
   );

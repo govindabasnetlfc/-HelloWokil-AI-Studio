@@ -8,7 +8,7 @@ export const LOGO_SRC = staticFile("brand/hello-wokil-logo.png"); // 1320x798, t
 
 export const Logo: React.FC<{ hideFrom?: number }> = ({ hideFrom = Infinity }) => {
   const f = useCurrentFrame();
-  const out = interpolate(f, [hideFrom, hideFrom + 8], [1, 0], clamp);
+  const out = Number.isFinite(hideFrom) ? interpolate(f, [hideFrom, hideFrom + 8], [1, 0], clamp) : 1;
   if (out <= 0) return null;
   return (
     <div style={{ position: "absolute", top: 118, right: 44, width: 112, opacity: out }}>
