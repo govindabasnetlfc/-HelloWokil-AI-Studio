@@ -93,25 +93,23 @@ Footage used:
 
 **About the footage share:** you asked for about 40% real footage. Only four authentic, commercially licensed Kathmandu clips could be sourced from this session: Pexels newer uploads and Pixabay block downloads here, and Commons has almost nothing. Real footage is therefore about 12 s (about 21%), including your 4 s jam clip at the start. Parking and the bus beat are illustrated and tagged "उदाहरणका लागि बनाइएको चित्र" instead of showing unrelated footage. If you add Kathmandu clips (jam, evening headlights, bus stop) to Google Drive, I can swap them in.
 
-## Caption (Facebook / Instagram)
+## Caption (Facebook / Instagram), your final wording
 
 ```
-काठमाडौंको traffic बाट बच्ने एउटै उपाय: office मै सुत्ने? 😅
+काठमाडौंको traffic बाट बच्ने एउटै उपाय: office मै सुत्ने?
 
 सबै एउटै time मा निस्कन्छौँ, अनि सबै एउटै jam मा फस्छौँ।
-Timing आधा–एक घण्टा फरक भए कस्तो होला? Comment मा भन्नुस् 👇
-
-Office जाने साथीलाई पठाउनुस् 📩
+Timing आधा–एक घण्टा फरक भए कस्तो होला? तपाईं कति बजे घरबाट निस्कनुहुन्छ? Comment मा भन्नुस्।
 
 🎥 सुरुको भिडियो: @ashmi_gaire
 #KathmanduTraffic #TrafficJam #Kathmandu
 ```
 
+The last two lines (credit and hashtags) are my suggestion; the credit should stay while the creator's clip is in the reel.
+
 ### Pinned comment
 
 ```
-तपाईं कति बजे घरबाट निस्कनुहुन्छ? 👇
-
 स्रोत: सवारी तथा यातायात व्यवस्था ऐन, २०४९, दफा १२१ (नेपाल कानून आयोग)।
 Flexible timing हाम्रो सुझाव हो, कानुनी व्यवस्था होइन। सामान्य जानकारी, कानुनी सल्लाह होइन।
 ```
