@@ -1,7 +1,7 @@
 {
   "key": "b50eca85c302d089224d1cccab30237dfeb62bfc77480bbb98a4dd1f16d5c104",
   "audioFile": "audio.mp3",
-  "durationSec": 45.635918,
+  "durationSec": 45.36,
   "voice": {
     "name": "Ananta - authentic Nepali Narrator",
     "voiceId": "eiNWvXoXBHpg1oOt2CG5",
@@ -18,5 +18,8 @@
   "characters": 541,
   "requestId": "B3WwvRcPqZMrlSKwzqBu",
   "characterCostHeader": null,
-  "createdAt": "2026-12-09T06:30:40.957Z"
+  "createdAt": "2026-12-09T06:30:40.957Z",
+  "edits": [
+    "closed the silent gap 13.87-14.11s (0.24s) on the owner's request"
+  ]
 }
