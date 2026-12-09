@@ -1,0 +1,309 @@
+{
+ "act": "सवारी तथा यातायात व्यवस्था ऐन, २०४९",
+ "section": "१२१",
+ "phrases": [
+  "मूल सडकको आवागमनमा प्रतिकूल असर नपर्ने गरी",
+  "पार्किङ्गस्थल तथा बस बिसौनीहरू निर्धारण गर्नु पर्छ"
+ ],
+ "steps": [
+  {
+   "file": "00-laws.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0
+  },
+  {
+   "file": "01-acts-tab.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "tab": {
+    "x": 92.515625,
+    "y": 66.625,
+    "w": 44,
+    "h": 48
+   },
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-1.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "text": "सवारी",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-2.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "text": "सवारी तथा ",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-3.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "text": "सवारी तथा याताया",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-4.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "text": "सवारी तथा यातायात व्यव",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-5.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "text": "सवारी तथा यातायात व्यवस्था ऐ",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-6.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "text": "सवारी तथा यातायात व्यवस्था ऐन, २",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-type-7.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "text": "सवारी तथा यातायात व्यवस्था ऐन, २०४९",
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "03-suggest.png",
+   "url": "https://app.hellowokil.com/laws",
+   "scrollY": 0,
+   "box": {
+    "x": 68.125,
+    "y": 202.9375,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 399.375,
+    "w": 335.75,
+    "h": 59.4375
+   }
+  },
+  {
+   "file": "04-act-top.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-1",
+   "scrollY": 0,
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   }
+  },
+  {
+   "file": "05-sec-1.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-1",
+   "scrollY": 0,
+   "text": "१",
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   }
+  },
+  {
+   "file": "05-sec-2.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-1",
+   "scrollY": 0,
+   "text": "१२",
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   }
+  },
+  {
+   "file": "05-sec-3.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-1",
+   "scrollY": 0,
+   "text": "१२१",
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   }
+  },
+  {
+   "file": "06-sec-suggest.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-1",
+   "scrollY": 0,
+   "box": {
+    "x": 45.875,
+    "y": 174.5,
+    "w": 321.125,
+    "h": 42
+   },
+   "hit": {
+    "x": 19,
+    "y": 224.5,
+    "w": 352,
+    "h": 44.71875
+   }
+  },
+  {
+   "file": "06-enter-1.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "06-enter-2.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "06-enter-3.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "06-enter-4.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "06-enter-5.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "06-enter-6.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "07-arrive.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "07-scroll-01.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-121",
+   "scrollY": 0
+  },
+  {
+   "file": "07-scroll-02.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-119",
+   "scrollY": 0
+  },
+  {
+   "file": "07-scroll-03.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-119",
+   "scrollY": 0
+  },
+  {
+   "file": "07-scroll-04.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-119",
+   "scrollY": 0
+  },
+  {
+   "file": "07-scroll-05.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-119",
+   "scrollY": 0
+  },
+  {
+   "file": "07-scroll-06.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-120",
+   "scrollY": 0
+  },
+  {
+   "file": "08-section.png",
+   "url": "https://app.hellowokil.com/laws/17f6b4bc-7174-5cfa-8232-faef6f1ad8c7#dafa-120",
+   "scrollY": 0,
+   "head": {
+    "x": 25,
+    "y": 447.8125,
+    "w": 68.078125,
+    "h": 26.765625
+   },
+   "marks": {
+    "मूल सडकको आवागमनमा प्रतिकूल असर नपर्ने गरी": [
+     {
+      "x": 139.1875,
+      "y": 582.328125,
+      "w": 209.390625,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 614.625,
+      "w": 89.734375,
+      "h": 22
+     }
+    ],
+    "पार्किङ्गस्थल तथा बस बिसौनीहरू निर्धारण गर्नु पर्छ": [
+     {
+      "x": 160.84375,
+      "y": 614.625,
+      "w": 196.453125,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 646.921875,
+      "w": 97.359375,
+      "h": 22
+     }
+    ]
+   }
+  }
+ ],
+ "arriveHead": {
+  "x": 25,
+  "y": 1032.203125,
+  "width": 68.078125,
+  "height": 26.765625
+ }
+}

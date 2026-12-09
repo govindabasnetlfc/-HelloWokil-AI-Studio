@@ -29,6 +29,7 @@ import {
   BirPharmacyReel,
   calculateBirPharmacyMetadata,
 } from "./reels/bir-pharmacy/BirPharmacyReel";
+import { TrafficJamCompositions } from "./reels/traffic-jam/Compositions";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -199,6 +200,7 @@ export const RemotionRoot: React.FC = () => {
           },
         }}
       />
+      <TrafficJamCompositions />
     </>
   );
 };
