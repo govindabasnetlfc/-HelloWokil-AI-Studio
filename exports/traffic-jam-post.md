@@ -128,4 +128,25 @@ HelloWokil · Launching December 16 · 14 Days Free Trial · hellowokil.com
 
 ## QC (brief section 13)
 
-Filled in after the final render. See the table below.
+Final render, 9 Dec 2026.
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Whole video watched (1 fps contact sheets plus key frames at full size) | ✅ No overlaps after the fixes below |
+| 2 | First 3 s | ✅ A real overhead jam from frame 0, "काठमाडौंको TRAFFIC JAM" by 1.5 s, "एउटै OPTION ?" by 3.3 s |
+| 3 | Nepali spelling | ✅ Captions come from `script-exact-A.txt` word for word. Fixed: the final kinetic line now reads "कि **अब** सरकारले पनि", as spoken |
+| 4 | Voice | ✅ Aswin – Nepali Young Male (eleven_v4), speed 1.06; pauses shortened only, no word sped up |
+| 5 | Sync | ✅ Spot checks at 0.5, 1.5, 3.3, 9.2, 12.3, 26.5, 36.5, 44, 48.5, 49.5 and 53.5 s: the highlighted caption word matches the timestamp of the word spoken. ⚠️ I can't listen to the audio, so please check by ear. |
+| 6 | Footage licences | ✅ Pexels clips. ⚠️ The hook clip (@ashmi_gaire) has no licence: permission needed before posting |
+| 7 | Anatomy (hands, faces) | ✅ No extra or missing fingers in the office, alarm and bedroom scenes |
+| 8 | Vehicle logic | ✅ Left-hand traffic; the bus stops in the running lane past its sign; the queue builds behind it |
+| 9 | Real app | ✅ app.hellowokil.com, सवारी तथा यातायात व्यवस्था ऐन, २०४९, दफा १२१, recorded on the demo account |
+| 10 | Section 121 | ✅ Described only as parking places and bus stops; the solution chip says "हाम्रो सुझाव · कानुनी व्यवस्था होइन" |
+| 11 | Logo position | ✅ Small at top right throughout; large in the centre on the end card |
+| 12 | Phone readability | ✅ Captions on one line; titles 90–230 px; the hook's bright sky is darkened behind the titles |
+| 13 | Fonts | ✅ Mukta / Manrope / Noto Sans Devanagari; conjuncts render correctly |
+| 14 | Black or frozen frames | ✅ None (blackdetect d≥0.1 s, freezedetect d≥2.5 s) |
+| 15 | Clipping | ✅ True peak −2.6 dBTP; no flat-topped samples |
+| 16 | Loudness | ✅ −14.2 LUFS integrated |
+| 17 | Duration | ✅ 58.67 s (1,760 frames at 30 fps), 1080×1920, H.264 High yuv420p (tv range) + AAC 192k |
+| 18 | Weak scenes improved | ✅ The hook now uses a real jam in place of the cart on an unpaved road; the final question shows the full spoken line |
