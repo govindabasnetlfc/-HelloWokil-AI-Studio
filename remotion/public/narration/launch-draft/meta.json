@@ -1,7 +1,7 @@
 {
   "key": "b50eca85c302d089224d1cccab30237dfeb62bfc77480bbb98a4dd1f16d5c104",
   "audioFile": "audio.mp3",
-  "durationSec": 45.36,
+  "durationSec": 45.296327,
   "voice": {
     "name": "Ananta - authentic Nepali Narrator",
     "voiceId": "eiNWvXoXBHpg1oOt2CG5",
@@ -20,6 +20,6 @@
   "characterCostHeader": null,
   "createdAt": "2026-12-09T06:30:40.957Z",
   "edits": [
-    "closed the silent gap 13.87-14.11s (0.24s) on the owner's request"
+    "the sentence \"हेलो वकिलमा मस्यौदा बनाउने तीन तरिका छन्।\" replaced by a separate take written \"HelloWokil मा …\" (same voice and settings) so the name is said in one go, owner's request 9 Dec 2026"
   ]
 }
