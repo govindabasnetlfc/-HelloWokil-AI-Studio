@@ -1,0 +1,630 @@
+{
+ "aakriti-shah": {
+  "file": "reels/women-safety/hook-cases/aakriti-shah.png",
+  "url": "https://www.ratopati.com/story/610765/attention-drawn-to-complaints-of-lack-of-coordination-in-search-for-missing-girl-nepal-police",
+  "outlet": "रातोपाटी (Ratopati)",
+  "date": "बिहीबार, २४ मङ्सिर २०८३, ०९ : ५०",
+  "dateAD": "2026-12-10",
+  "eventDate": "२३ मङ्सिर २०८३ (2026-12-09)",
+  "headline": "सम्पर्कविहीन युवतीको खोजीमा समन्वय नभएको गुनासोप्रति ध्यानाकर्षण भएको छ : नेपाल प्रहरी",
+  "width": 1280,
+  "height": 410,
+  "boxes": {
+   "सम्पर्कविहीन युवतीको खोजीमा": [
+    [
+     40,
+     16,
+     1047,
+     160
+    ]
+   ],
+   "समन्वय नभएको गुनासो": [
+    [
+     40,
+     122,
+     811,
+     160
+    ]
+   ]
+  },
+  "imageBox": [
+   40,
+   646,
+   1200,
+   589
+  ],
+  "photoSize": [
+   1100,
+   540
+  ],
+  "photoSource": "https://npcdn.ratopati.com/media/news/nepal-police_r9l1xJcdWc.jpg",
+  "imageType": "Nepal Police logo over the Police HQ (Naxal) gate; file image, no victim or accused",
+  "faces": [
+   {
+    "box": [
+     528,
+     340,
+     30,
+     32
+    ],
+    "who": "police",
+    "minor": false,
+    "note": "tiny uniformed guard at Police HQ gate"
+   },
+   {
+    "box": [
+     682,
+     340,
+     30,
+     32
+    ],
+    "who": "police",
+    "minor": false,
+    "note": "tiny uniformed guard"
+   }
+  ],
+  "victimAge": "19 (Ratopati 610719) / 20 (Kathmandu Post)",
+  "minor": false,
+  "sexualOffence": false,
+  "familyCampaignedPublicly": true,
+  "priorComplaint": "Before she was found dead, her family asked police to help find her when she could not be contacted; the family says police showed no interest in the search, police say they got the request around 3:30 and reached the hotel at 3:40 (Ratopati 610810, Ratopati 610765, Onlinekhabar 2074233). Kathmandu Post (English) reports threats to circulate AI-made videos.",
+  "oneLine": "खोजिदिन गुहारे, तर…",
+  "sources": [
+   "https://www.ratopati.com/story/610765/attention-drawn-to-complaints-of-lack-of-coordination-in-search-for-missing-girl-nepal-police",
+   "https://www.ratopati.com/story/610810/family-complains-that-aakriti-died-due-to-lack-of-interest-in-the-search",
+   "https://www.ratopati.com/story/610719/teenager-murdered-at-sundhara-hotel-young-man-arrested",
+   "https://www.onlinekhabar.com/2026/12/2074233",
+   "https://kathmandupost.com/valley/2026/12/10/woman-found-dead-in-kathmandu-hotel-man-detained"
+  ],
+  "photoSafe": "reels/women-safety/hook-cases/aakriti-shah-photo-safe.jpg",
+  "marks": {
+   "सम्पर्कविहीन युवतीको खोजीमा": [
+    [
+     40,
+     38,
+     1047,
+     88
+    ]
+   ],
+   "समन्वय नभएको गुनासो": [
+    [
+     40,
+     140,
+     811,
+     88
+    ]
+   ]
+  },
+  "headCrop": 350,
+  "note_crop": "capture cropped to the headline strip; the lead photo is only used as the face-safe photoSafe file"
+ },
+ "ishwari-bhujel": {
+  "file": "reels/women-safety/hook-cases/ishwari-bhujel.png",
+  "url": "https://www.ratopati.com/story/569681/wife-murdered-after-marital-rape-and-divorce-case-goes-to-mediation",
+  "outlet": "रातोपाटी (Ratopati)",
+  "date": "शुक्रबार, २९ जेठ २०८३, १३ : २१",
+  "dateAD": "2026-06-12",
+  "eventDate": "२२ जेठ २०८३ राति (2026-06-05)",
+  "headline": "वैवाहिक बलात्कार र डिभोर्स मुद्दा मेलमिलापमा गएपछि बाटो ढुकेर पत्नीको हत्या",
+  "width": 1272,
+  "height": 420,
+  "boxes": {
+   "वैवाहिक बलात्कार": [
+    [
+     36,
+     2,
+     621,
+     160
+    ]
+   ],
+   "डिभोर्स मुद्दा": [
+    [
+     744,
+     2,
+     393,
+     160
+    ]
+   ],
+   "पत्नीको हत्या": [
+    [
+     36,
+     213,
+     420,
+     160
+    ]
+   ]
+  },
+  "imageBox": [
+   36,
+   632,
+   1200,
+   633
+  ],
+  "photoSize": [
+   1100,
+   580
+  ],
+  "photoSource": "https://npcdn.ratopati.com/media/news/nepali-bro-murder-case_vWfgavfEwy.jpg",
+  "imageType": "Composite published by Ratopati: victim's b/w portrait inset + photo of the adult accused (eyes barred). Not a police mugshot.",
+  "faces": [
+   {
+    "box": [
+     240,
+     145,
+     72,
+     95
+    ],
+    "who": "victim",
+    "minor": false,
+    "note": "Ishwari Bhujel in army uniform, b/w inset"
+   },
+   {
+    "box": [
+     605,
+     130,
+     195,
+     175
+    ],
+    "who": "accused",
+    "minor": false,
+    "note": "adult accused (husband); outlet already covers his eyes with a black bar; blur fully or crop out"
+   }
+  ],
+  "victimAge": "42",
+  "minor": false,
+  "sexualOffence": false,
+  "familyCampaignedPublicly": false,
+  "priorComplaint": "She had filed a marital-rape complaint (the government attorney filed a charge, 10 Bhadau 2082) and a divorce case (14 Mangsir 2082); Onlinekhabar also reports a domestic-violence complaint at Police Circle Balaju (23 Bhadau). On 20 Jestha 2083 the court sent both cases to mediation; she was killed two days later (Ratopati 569681, Onlinekhabar 1949361).",
+  "oneLine": "बलात्कारको उजुरी दिएकी थिइन्, तर…",
+  "sources": [
+   "https://www.ratopati.com/story/569681/wife-murdered-after-marital-rape-and-divorce-case-goes-to-mediation",
+   "https://www.onlinekhabar.com/2026/06/1949361",
+   "https://www.onlinekhabar.com/2026/06/1947761",
+   "https://www.ratopati.com/story/568357/ishwari-bhujel-murder-case-former-home-minister-gurung-reaches-balaju-police-station-demands-strict-action-against-culprits"
+  ],
+  "photoSafe": "reels/women-safety/hook-cases/ishwari-bhujel-photo-safe.jpg",
+  "marks": {
+   "वैवाहिक बलात्कार": [
+    [
+     36,
+     21,
+     621,
+     89
+    ]
+   ],
+   "डिभोर्स मुद्दा": [
+    [
+     744,
+     21,
+     393,
+     89
+    ]
+   ],
+   "पत्नीको हत्या": [
+    [
+     36,
+     227,
+     420,
+     89
+    ]
+   ]
+  },
+  "headCrop": 360,
+  "note_crop": "capture cropped to the headline strip; the lead photo is only used as the face-safe photoSafe file"
+ },
+ "nirmala-pant": {
+  "file": "reels/women-safety/hook-cases/nirmala-pant.png",
+  "url": "https://www.ratopati.com/story/580112/eight-years-have-passed-since-the-nirmala-pant-case-investigation-incomplete",
+  "outlet": "रातोपाटी (Ratopati)",
+  "date": "आइतबार, १० साउन २०८३, २१ : ५७",
+  "dateAD": "2026-07-26",
+  "eventDate": "१० साउन २०७५ (2018-07-26)",
+  "headline": "निर्मला पन्त प्रकरणका आठ वर्ष पूराः अनुसन्धान अधुरै",
+  "width": 1280,
+  "height": 322,
+  "boxes": {
+   "आठ वर्ष": [
+    [
+     811,
+     16,
+     279,
+     160
+    ]
+   ],
+   "अनुसन्धान अधुरै": [
+    [
+     199,
+     122,
+     543,
+     160
+    ]
+   ]
+  },
+  "imageBox": [
+   40,
+   499,
+   1200,
+   633
+  ],
+  "photoSize": [
+   1100,
+   580
+  ],
+  "photoSource": "https://npcdn.ratopati.com/media/news/nirmala-panta_MyYWPkxhvS.jpg",
+  "imageType": "Protest photo: placard with Nirmala's portrait ('Justice Delayed is Justice Denied', #Impunity)",
+  "faces": [
+   {
+    "box": [
+     425,
+     95,
+     160,
+     210
+    ],
+    "who": "victim",
+    "minor": true,
+    "note": "drawn portrait of Nirmala on a protest placard"
+   },
+   {
+    "box": [
+     0,
+     235,
+     75,
+     95
+    ],
+    "who": "victim",
+    "minor": true,
+    "note": "small photo of Nirmala on a second placard, left edge"
+   },
+   {
+    "box": [
+     800,
+     420,
+     105,
+     125
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "protester, bottom right"
+   }
+  ],
+  "victimAge": "13",
+  "minor": true,
+  "sexualOffence": true,
+  "familyCampaignedPublicly": null,
+  "priorComplaint": "None verified in this session. What is sourced: rape and murder of a 13-year-old, body found in a sugarcane field, killer still not identified after eight years (Ratopati 580112; Onlinekhabar 1822023 cites the police failure to identify the accused).",
+  "oneLine": "आठ वर्ष बित्यो, हत्यारा भेटिएनन्",
+  "sources": [
+   "https://www.ratopati.com/story/580112/eight-years-have-passed-since-the-nirmala-pant-case-investigation-incomplete",
+   "https://www.onlinekhabar.com/2025/12/1822023",
+   "https://kathmandupost.com/sudurpaschim-province/2026/07/27/eight-years-on-nirmala-case-still-without-answers"
+  ],
+  "photoSafe": "reels/women-safety/hook-cases/nirmala-pant-photo-safe.jpg",
+  "marks": {
+   "आठ वर्ष": [
+    [
+     811,
+     37,
+     279,
+     88
+    ]
+   ],
+   "अनुसन्धान अधुरै": [
+    [
+     199,
+     168,
+     543,
+     88
+    ]
+   ]
+  },
+  "headCrop": 262,
+  "note_crop": "capture cropped to the headline strip; the lead photo is only used as the face-safe photoSafe file"
+ },
+ "anshu-gautam": {
+  "file": "reels/women-safety/hook-cases/anshu-gautam.png",
+  "url": "https://www.onlinekhabar.com/2025/11/1797941/anshu-gautam-murder-case-body-in-hospital-investigation-complicated",
+  "outlet": "अनलाइनखबर (Onlinekhabar)",
+  "date": "२०८२ कात्तिक २० गते २१:५१",
+  "dateAD": "2025-11-06",
+  "eventDate": "२१ असोज २०८२ (2025-10-07; missing), body found ७ कात्तिक",
+  "headline": "अंशु गौतम हत्या प्रकरण : शव अस्पतालमा, अनुसन्धान जटिल",
+  "width": 1272,
+  "height": 310,
+  "boxes": {
+   "हत्या प्रकरण": [
+    [
+     334,
+     26,
+     337,
+     132
+    ]
+   ],
+   "अनुसन्धान जटिल": [
+    [
+     36,
+     122,
+     471,
+     132
+    ]
+   ]
+  },
+  "imageBox": [
+   36,
+   862,
+   1200,
+   586
+  ],
+  "photoSize": [
+   1248,
+   609
+  ],
+  "photoSource": "https://www.onlinekhabar.com/wp-content/uploads/2025/11/ansu-gautam-1024x500.jpg",
+  "imageType": "Composite: victim's school portrait inset over police at the forest scene. No accused shown.",
+  "faces": [
+   {
+    "box": [
+     135,
+     180,
+     245,
+     275
+    ],
+    "who": "victim",
+    "minor": true,
+    "note": "Anshu's b/w school portrait inset"
+   },
+   {
+    "box": [
+     865,
+     85,
+     120,
+     160
+    ],
+    "who": "police",
+    "minor": false,
+    "note": "masked officer"
+   },
+   {
+    "box": [
+     500,
+     105,
+     110,
+     130
+    ],
+    "who": "police",
+    "minor": false,
+    "note": "masked officer"
+   },
+   {
+    "box": [
+     595,
+     145,
+     60,
+     85
+    ],
+    "who": "police",
+    "minor": false
+   },
+   {
+    "box": [
+     720,
+     170,
+     90,
+     115
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "man in white shirt, face partly turned"
+   }
+  ],
+  "victimAge": "13",
+  "minor": true,
+  "sexualOffence": true,
+  "familyCampaignedPublicly": true,
+  "priorComplaint": "When she did not come home on 21 Asoj, locals searched that night and relatives went to the police (Onlinekhabar 1797941 only); her body was found in a forest 18 days later (Onlinekhabar; Ratopati 519691 headline says 13 days). Family refused to take the body for weeks demanding justice (Onlinekhabar 1797941, Ratopati 521591). Police arrested a 59-year-old neighbour about two months after she went missing.",
+  "oneLine": "आफन्त प्रहरीसम्म पुगे, शव १८ दिनपछि भेटियो",
+  "sources": [
+   "https://www.onlinekhabar.com/2025/11/1797941/anshu-gautam-murder-case-body-in-hospital-investigation-complicated",
+   "https://www.onlinekhabar.com/2025/12/1829945",
+   "https://www.onlinekhabar.com/2025/12/1822023",
+   "https://www.ratopati.com/story/519691/girl-missing-for-13-days-found-dead",
+   "https://www.ratopati.com/story/521591/13-year-old-anshu-gautam-murder-case-family-did-not-receive-the-body-for-27-days"
+  ],
+  "photoSafe": "reels/women-safety/hook-cases/anshu-gautam-photo-safe.jpg",
+  "marks": {
+   "हत्या प्रकरण": [
+    [
+     334,
+     65,
+     337,
+     71
+    ]
+   ],
+   "अनुसन्धान जटिल": [
+    [
+     36,
+     145,
+     471,
+     72
+    ]
+   ]
+  },
+  "headCrop": 250,
+  "note_crop": "capture cropped to the headline strip; the lead photo is only used as the face-safe photoSafe file"
+ },
+ "inisha-bk": {
+  "file": "reels/women-safety/hook-cases/inisha-bk.png",
+  "url": "https://www.onlinekhabar.com/2026/03/1888936/inisha-death-case-protest-in-surkhet-demanding-justice",
+  "outlet": "अनलाइनखबर (Onlinekhabar)",
+  "date": "२०८२ फागुन २७ गते १३:१६",
+  "dateAD": "2026-03-11",
+  "eventDate": "२३ फागुन २०८२ (2026-03-07)",
+  "headline": "इनिसा मृत्यु प्रकरण : न्याय माग्दै सुर्खेतमा प्रदर्शन",
+  "width": 1272,
+  "height": 310,
+  "boxes": {
+   "न्याय माग्दै": [
+    [
+     604,
+     26,
+     282,
+     132
+    ]
+   ],
+   "प्रदर्शन": [
+    [
+     36,
+     122,
+     179,
+     132
+    ]
+   ]
+  },
+  "imageBox": [
+   36,
+   592,
+   1200,
+   702
+  ],
+  "photoSize": [
+   1248,
+   730
+  ],
+  "photoSource": "https://www.onlinekhabar.com/wp-content/uploads/2026/03/Inisha-protest-2-1024x599.jpeg",
+  "imageType": "Protest photo ('खबरदारी र्‍याली' banner with Inisha's photo), Birendranagar. No accused shown (the four accused are minors).",
+  "faces": [
+   {
+    "box": [
+     145,
+     572,
+     78,
+     85
+    ],
+    "who": "victim",
+    "minor": true,
+    "note": "Inisha's photo printed on the protest banner"
+   },
+   {
+    "box": [
+     170,
+     325,
+     55,
+     65
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "protester; age unknown"
+   },
+   {
+    "box": [
+     335,
+     340,
+     55,
+     65
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "protester"
+   },
+   {
+    "box": [
+     490,
+     318,
+     55,
+     68
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "protester"
+   },
+   {
+    "box": [
+     585,
+     325,
+     55,
+     65
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "protester"
+   },
+   {
+    "box": [
+     690,
+     315,
+     60,
+     72
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "young protester; could be a teenager, age unknown"
+   },
+   {
+    "box": [
+     795,
+     350,
+     50,
+     60
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "young protester; age unknown"
+   },
+   {
+    "box": [
+     915,
+     362,
+     55,
+     65
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "masked"
+   },
+   {
+    "box": [
+     1040,
+     362,
+     65,
+     78
+    ],
+    "who": "other",
+    "minor": false,
+    "note": "sunglasses and mask"
+   }
+  ],
+  "victimAge": "16",
+  "minor": true,
+  "sexualOffence": true,
+  "familyCampaignedPublicly": true,
+  "priorComplaint": "None before her death: she left home for tuition and was found unconscious in a community forest the same morning. Relatives filed a complaint with Surkhet police on 25 Fagun, after her death (Onlinekhabar 1888936). Family met the Home Minister and refused the body until justice (Onlinekhabar 1891685, Ratopati 550117). Note: police later concluded there was no gang rape and recommended rape and murder charges against one 16-year-old (Ratopati 552710); the court sent all four minor accused to a reform home (Ratopati 554537).",
+  "oneLine": "ट्युसन पढ्न निस्किइन्, फर्किइनन्",
+  "sources": [
+   "https://www.onlinekhabar.com/2026/03/1888936/inisha-death-case-protest-in-surkhet-demanding-justice",
+   "https://www.onlinekhabar.com/2026/03/1891685",
+   "https://www.ratopati.com/story/550117/inisha-death-case-family-declares-they-will-not-accept-the-body-if-justice-is-not-served",
+   "https://www.ratopati.com/story/552710/inisha-death-case-conclusion-that-there-was-no-gang-rape-demand-for-life-imprisonment-in-the-case-of-coercion-and-manslaughter-against-the-lover",
+   "https://www.ratopati.com/story/554537/inishas-cremation-takes-place-after-twenty-seven-days"
+  ],
+  "photoSafe": "reels/women-safety/hook-cases/inisha-bk-photo-safe.jpg",
+  "marks": {
+   "न्याय माग्दै": [
+    [
+     604,
+     44,
+     282,
+     93
+    ]
+   ],
+   "प्रदर्शन": [
+    [
+     36,
+     161,
+     179,
+     51
+    ]
+   ]
+  },
+  "headCrop": 250,
+  "note_crop": "capture cropped to the headline strip; the lead photo is only used as the face-safe photoSafe file"
+ }
+}

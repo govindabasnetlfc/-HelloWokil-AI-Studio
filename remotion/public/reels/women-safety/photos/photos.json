@@ -1,0 +1,49 @@
+{
+  "notes": [
+    "Photos used in the women's-safety reel. Faces of minors who were victims of sexual offences are softly blurred in the file; the arrested man's face is heavily blurred with an eye bar. The unblurred originals are not kept in the repository.",
+    "No published photo of Aakriti Shah was found (Onlinekhabar, Ratopati, Setopati, Kantipur, Nagarik, Kathmandu Post, 10 Dec 2026). The reel uses a labelled silhouette in a condolence frame until a family-approved photo is supplied."
+  ],
+  "photos": [
+    {
+      "file": "reels/women-safety/photos/accused-safe.jpg",
+      "shows": "The man arrested in the Aakriti Shah case (police handout). Face heavily blurred and eyes barred by us. Never named.",
+      "source_page": "https://www.onlinekhabar.com/2026/12/2074198",
+      "outlet": "अनलाइनखबर (Nepal Police handout)",
+      "date": "२०८३ मंसिर २४",
+      "on_screen_credit": "फोटो: नेपाल प्रहरी / अनलाइनखबर"
+    },
+    {
+      "file": "reels/women-safety/photos/nirmala-safe.jpg",
+      "shows": "Nirmala Pant's black-and-white portrait over a 2018 Kanchanpur protest, with two #Impunity posters (Onlinekhabar composite). Her face is softly blurred (minor victim).",
+      "source_page": "https://www.onlinekhabar.com/2024/07/1514422/6-years-of-nirmala-pant-murder-expensive-investigation-zero-results",
+      "image_url": "https://www.onlinekhabar.com/wp-content/uploads/2021/07/Nirmala-panta-1230.jpg",
+      "outlet": "अनलाइनखबर",
+      "on_screen_credit": "फोटो: अनलाइनखबर"
+    },
+    {
+      "file": "reels/women-safety/photos/nirmala-mother.jpg",
+      "shows": "Durga Devi Pant, Nirmala's mother. Kantipur's caption: 'निर्मला पन्तकी आमा दुर्गादेवी । तस्बिरः भवानी भट्ट/कान्तिपुर'.",
+      "source_page": "https://ekantipur.com/news/2026/07/26/nirmala-pant-murder-case-eight-years-of-waiting-for-justice-where-has-the-new-committees-investigation-reached-43-31.html",
+      "outlet": "कान्तिपुर",
+      "date": "१० साउन २०८३ (2026-07-26)",
+      "on_screen_credit": "तस्बिर: भवानी भट्ट / कान्तिपुर"
+    },
+    {
+      "file": "reels/women-safety/photos/garima-safe.jpg",
+      "shows": "Kathmandu protest: a placard with Garima Chaudhary's photo ('गरिमा चौधरीलाई न्याय दे !') beside 'महिला बालबालिका आयोग कहाँ छ।'. Her face is softly blurred (3-year-old victim). Only protesters' hands are visible.",
+      "source_page": "https://www.onlinekhabar.com/2026/08/2000291/protests-also-held-in-kathmandu-demanding-justice-for-garima-photos",
+      "outlet": "अनलाइनखबर",
+      "date": "४ भदौ २०८३ (2026-08-20)",
+      "on_screen_credit": "फोटो: अनलाइनखबर"
+    },
+    {
+      "file": "reels/women-safety/photos/home-minister.jpg",
+      "shows": "Home Minister Sudhan Gurung chairing a programme at the Office of the Prime Minister, Singha Durbar (International Anti-Corruption Day), with the national flag and emblem. Cropped.",
+      "source_page": "https://www.onlinekhabar.com/2026/12/2073944/home-minister-says-we-should-not-open-corruption-files-lets-not-let-them-become-files",
+      "outlet": "अनलाइनखबर",
+      "date": "२३ मंसिर २०८३ (2026-12-09)",
+      "role_check": "Still Home Minister on 3 Dec 2026 (Ratopati story 609439) and 9 Dec 2026 (this report). Spelling 'सुधन गुरुङ' as both outlets print it.",
+      "on_screen_credit": "फोटो: अनलाइनखबर"
+    }
+  ]
+}

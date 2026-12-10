@@ -116,13 +116,85 @@ const PatrolCar: React.FC<{ x: number; y: number; rot: number; lit: number; f: n
   );
 };
 
-const Post: React.FC<{ x: number; y: number; label: string; hi: number; dim?: boolean }> = ({ x, y, label, hi, dim }) => (
-  <g transform={`translate(${x} ${y}) scale(1.45)`} opacity={dim ? 0.6 : 1}>
-    <circle r={30 + hi * 8} fill={C.gold} opacity={0.18 * hi} />
-    <rect x={-20} y={-18} width={40} height={30} rx={4} fill="#2a3d6b" stroke={hi > 0.5 ? C.goldHi : "#8fa3c8"} strokeWidth={2} />
-    <path d="M -24 -16 L 0 -32 L 24 -16 Z" fill="#203566" stroke={hi > 0.5 ? C.goldHi : "#8fa3c8"} strokeWidth={2} />
-    <rect x={-5} y={0} width={10} height={12} fill="#0b1428" />
-    <text x={0} y={42} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={24} fill={hi > 0.5 ? C.goldHi : "#c9d3e6"}>
+// Nepal's flag (two stacked pennants, crimson with a blue border, moon above, sun below). Hoist on the left.
+export const NepalFlag: React.FC<{ x: number; y: number; h: number; wave?: number }> = ({ x, y, h, wave = 0 }) => {
+  const k = h / 100;
+  const w = (n: number) => n + Math.sin(wave + n / 30) * 1.2;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      <path d={`M 0 0 L ${w(68)} 44 L 28 44 L ${w(66)} 100 L 0 100 Z`} fill="#003893" />
+      <path d={`M 5 9.2 L ${w(51.8)} 39.5 L 18.9 39.5 L ${w(56.6)} 95 L 5 95 Z`} fill="#DC143C" />
+      <path d="M 10 27 A 8.5 8.5 0 0 0 27 27 A 8.5 5.5 0 0 1 10 27 Z" fill="#fff" />
+      <circle cx={18.5} cy={28.4} r={3} fill="#fff" />
+      <circle cx={21} cy={74} r={7} fill="#fff" />
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        return <path key={i} d={`M ${21 + Math.cos(a) * 7} ${74 + Math.sin(a) * 7} L ${21 + Math.cos(a + 0.26) * 11} ${74 + Math.sin(a + 0.26) * 11} L ${21 + Math.cos(a + 0.52) * 7} ${74 + Math.sin(a + 0.52) * 7} Z`} fill="#fff" />;
+      })}
+    </g>
+  );
+};
+
+const FLAG_COLORS = ["#2f6fd6", "#f2f2ea", "#d63a32", "#2f9a5a", "#e8c23a"];
+const PrayerFlags: React.FC<{ x0: number; y0: number; x1: number; y1: number; sag: number; f: number }> = ({ x0, y0, x1, y1, sag, f }) => {
+  const n = Math.floor(Math.hypot(x1 - x0, y1 - y0) / 22);
+  const pt = (t: number) => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + Math.sin(Math.PI * t) * sag];
+  const pts = Array.from({ length: 21 }, (_, i) => pt(i / 20));
+  return (
+    <g opacity={0.95}>
+      <path d={`M ${pts.map((p) => p.join(" ")).join(" L ")}`} fill="none" stroke="#c9b98f" strokeWidth={1.4} />
+      {Array.from({ length: n }, (_, i) => {
+        const t = (i + 0.5) / n;
+        const [x, y] = pt(t);
+        const flut = Math.sin(f / 7 + i) * 2;
+        return <rect key={i} x={x - 6} y={y} width={12} height={14 + flut * 0.4} fill={FLAG_COLORS[i % 5]} transform={`rotate(${flut} ${x} ${y})`} />;
+      })}
+    </g>
+  );
+};
+
+// a small Kathmandu pagoda temple (top view, slightly tilted) and a stupa, as map landmarks
+const Pagoda: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={0} cy={30} rx={46} ry={10} fill="#000" opacity={0.25} />
+    <rect x={-36} y={8} width={72} height={22} fill="#8a3a26" />
+    <path d="M -50 10 L 0 -8 L 50 10 Z" fill="#5a2a1c" />
+    <rect x={-26} y={-10} width={52} height={14} fill="#9a4630" />
+    <path d="M -38 -8 L 0 -26 L 38 -8 Z" fill="#5a2a1c" />
+    <rect x={-16} y={-28} width={32} height={10} fill="#9a4630" />
+    <path d="M -26 -26 L 0 -42 L 26 -26 Z" fill="#5a2a1c" />
+    <path d="M 0 -42 L 0 -56" stroke="#e8b954" strokeWidth={4} strokeLinecap="round" />
+    <circle cx={0} cy={-58} r={4} fill="#ffe2a0" />
+  </g>
+);
+const Stupa: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={0} cy={22} rx={50} ry={10} fill="#000" opacity={0.25} />
+    <rect x={-46} y={12} width={92} height={10} rx={3} fill="#d9d2c2" />
+    <path d="M -38 14 A 38 30 0 0 1 38 14 Z" fill="#f2efe6" />
+    <rect x={-12} y={-24} width={24} height={12} fill="#e8b954" />
+    <path d="M -9 -24 L 0 -58 L 9 -24 Z" fill="#e8b954" />
+    <path d="M -6 -16 Q -3 -19 0 -16 M 2 -16 Q 5 -19 8 -16" fill="none" stroke="#1c2340" strokeWidth={1.6} />
+  </g>
+);
+
+// police post: building with a blue "प्रहरी चौकी" signboard and the national flag on a pole
+const Post: React.FC<{ x: number; y: number; label: string; hi: number; dim?: boolean; f: number }> = ({ x, y, label, hi, dim, f }) => (
+  <g transform={`translate(${x} ${y}) scale(1.45)`} opacity={dim ? 0.62 : 1}>
+    <circle r={34 + hi * 8} fill={C.gold} opacity={0.18 * hi} />
+    <rect x={-24} y={-14} width={48} height={28} rx={3} fill="#e9dcc4" stroke={hi > 0.5 ? C.goldHi : "#b9ab90"} strokeWidth={1.6} />
+    <rect x={-6} y={0} width={12} height={14} fill="#203566" />
+    <rect x={-19} y={-4} width={9} height={8} fill="#5a7fb0" />
+    <rect x={10} y={-4} width={9} height={8} fill="#5a7fb0" />
+    {/* signboard */}
+    <rect x={-34} y={-36} width={68} height={20} rx={3} fill="#1f4fb4" stroke="#fff" strokeWidth={1.2} />
+    <text x={0} y={-21} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={13} fill="#fff">
+      प्रहरी चौकी
+    </text>
+    {/* flag pole */}
+    <path d="M 28 -14 L 28 -62" stroke="#d9d2c2" strokeWidth={1.6} />
+    <NepalFlag x={28} y={-62} h={22} wave={f / 6} />
+    <text x={0} y={36} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={22} fill={hi > 0.5 ? C.goldHi : "#e6ecf7"} stroke="#0b1428" strokeWidth={4} paintOrder="stroke">
       {label}
     </text>
   </g>
@@ -178,9 +250,14 @@ const OperatorMap: React.FC<{ c: DispatchCues; f: number; np: boolean }> = ({ c,
       )}
       {np && (
         <>
-          <Post x={POST1.x} y={POST1.y - 60} label="चौकी" hi={0} dim />
+          <Pagoda x={640} y={250} />
+          <Stupa x={120} y={420} />
+          <PrayerFlags x0={250} y0={300} x1={482} y1={300} sag={16} f={f} />
+          <PrayerFlags x0={518} y0={110} x1={742} y1={120} sag={14} f={f + 20} />
+          <PrayerFlags x0={780} y0={300} x1={950} y1={296} sag={12} f={f + 40} />
+          <Post x={POST1.x} y={POST1.y - 60} label="चौकी" hi={0} dim f={f} />
           <path d={otherPath} fill="none" stroke={C.goldHi} strokeWidth={5} strokeDasharray="14 14" strokeDashoffset={-f * 1.2} opacity={otherLine} pathLength={1000} />
-          <Post x={POST2.x + 22} y={POST2.y + 4} label="अर्को चौकी" hi={other} />
+          <Post x={POST2.x + 22} y={POST2.y + 16} label="अर्को चौकी" hi={other} f={f} />
         </>
       )}
       <Pin x={HOME.x} y={HOME.y - 18} p={pinP} f={f} color={np ? C.red : C.red} />
@@ -189,7 +266,7 @@ const OperatorMap: React.FC<{ c: DispatchCues; f: number; np: boolean }> = ({ c,
 };
 
 // ---------- the operator at the console (side view, faces left toward the monitor) ----------
-const seatPose = (P: Prop, lean: number, foot: [number, number], grip: [number, number], head: number): SidePose => {
+export const seatPose = (P: Prop, lean: number, foot: [number, number], grip: [number, number], head: number): SidePose => {
   const ft: [number, number] = [foot[0], foot[1] - P.ankle];
   const [th, fl] = ikSide(ft[0], ft[1], P.thigh, P.shin, 1);
   const r = (-lean * Math.PI) / 180;
@@ -204,7 +281,7 @@ const Operator: React.FC<{ f: number; np: boolean; live: number; typing: number;
   const tap = typing > 0 ? Math.sin(f * 1.7) * 6 * typing : 0;
   const pose = seatPose(P, 4 + look * 4, [196, 200], [236 + tap * 0.3, -96 + Math.abs(tap) * -0.6], 9 + look * 3);
   const outfit = np
-    ? { top: "#7fa6d6", topSh: "#5a7fb0", bottom: "#1d2a46", bottomSh: "#141d33", shoes: "#16171b" }
+    ? { top: "#7fa6d6", topSh: "#5a7fb0", bottom: "#1d2a46", bottomSh: "#141d33", shoes: "#16171b", tie: "#1b2a52" }
     : { top: "#26324f", topSh: "#1a2338", bottom: "#2b2f38", bottomSh: "#1e2128", shoes: "#16171b" };
   const headStyle = np ? { hair: "short" as const, mustache: true } : { hair: "ponytail" as const };
   // head transform inside SidePerson: rotate(lean) · translate(16, −T−neck) · rotate(head)
@@ -220,6 +297,16 @@ const Operator: React.FC<{ f: number; np: boolean; live: number; typing: number;
       {/* headset over the head: band, ear cup, mic boom toward the mouth */}
       <g transform={`rotate(${pose.lean}) translate(16 ${-T - P.neck}) rotate(${pose.head})`}>
         <path d="M -46 -54 C -40 -112 38 -118 52 -70" fill="none" stroke="#11151f" strokeWidth={9} strokeLinecap="round" />
+        {np && (
+          <g>
+            {/* Nepal Police peak cap */}
+            <path d="M -50 -82 C -52 -104 -40 -126 -6 -130 C 26 -132 46 -118 46 -96 L 44 -82 Z" fill="#1b2a52" />
+            <rect x={-50} y={-90} width={96} height={12} rx={3} fill="#0f1a36" />
+            <path d="M 40 -84 C 54 -84 66 -80 70 -74 C 58 -72 46 -74 36 -78 Z" fill="#0a1022" />
+            <circle cx={24} cy={-104} r={7} fill="#e8b954" stroke="#fff3c9" strokeWidth={1.4} />
+            <path d="M -40 -116 C -20 -126 10 -128 30 -120" fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.18} />
+          </g>
+        )}
         <rect x={-34} y={-62} width={26} height={34} rx={10} fill="#11151f" />
         <rect x={-30} y={-58} width={18} height={26} rx={8} fill={live > 0.5 ? C.flow : "#3a4256"} opacity={0.9} />
         <path d="M -20 -32 C -12 -6 14 4 40 0" fill="none" stroke="#11151f" strokeWidth={5} strokeLinecap="round" />
@@ -264,7 +351,7 @@ export const Dispatch: React.FC<{ c: DispatchCues }> = ({ c }) => {
   const buzz = ring > 0 ? Math.sin(f * 2.9) * 1.6 * (Math.floor(f / 20) % 2) : 0;
   // camera: slow push; in Nepal, push in on the ringing phone until it is answered
   const push = interpolate(f, [0, c.end], [1, 1.04], clamp);
-  const zIn = np ? ramp(f, c.ringing - 2, c.ringing + 12, ease.inOut) * (1 - ramp(f, c.pickup, c.pickup + 14, ease.inOut)) : 0;
+  const zIn = 0; // the redials now play in the street story (Street.tsx)
   const zoom = push * (1 + zIn * 0.62);
   const live = !np ? ramp(f, c.connect, c.connect + 6) : ramp(f, c.pickup + 4, c.pickup + 10);
   const typing = !np ? (f >= c.danger && f < c.ifNeeded + 4 ? 1 : 0) : 0;
@@ -296,6 +383,32 @@ export const Dispatch: React.FC<{ c: DispatchCues }> = ({ c }) => {
           </div>
           <div style={{ padding: "4px 22px 8px", borderRadius: 18, background: np ? "linear-gradient(135deg,#ff6b5e,#E3141F)" : "linear-gradient(135deg,#5aa0ff,#2a5fd0)", fontFamily: np ? F.dev : F.en, fontWeight: 800, fontSize: 56, color: "#fff", boxShadow: "0 12px 30px -10px rgba(0,0,0,.6)" }}>
             {np ? "१००" : "911"}
+          </div>
+        </div>
+        {/* Nepal: the police control room board with the national flag */}
+        <div
+          style={{
+            position: "absolute",
+            right: 60,
+            top: 240,
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            padding: "10px 20px 12px 16px",
+            borderRadius: 16,
+            background: "linear-gradient(180deg,#2457c5,#163a8c)",
+            border: "2px solid rgba(255,255,255,.85)",
+            boxShadow: "0 14px 34px -12px rgba(0,0,0,.7)",
+            opacity: swap,
+            transform: `translateY(${(1 - swap) * -16}px)`,
+          }}
+        >
+          <svg width={40} height={56} viewBox="0 0 72 102">
+            <NepalFlag x={2} y={1} h={100} wave={f / 6} />
+          </svg>
+          <div style={{ fontFamily: F.dev, color: "#fff", lineHeight: 1.05 }}>
+            <div style={{ fontWeight: 800, fontSize: 32 }}>प्रहरी नियन्त्रण कक्ष</div>
+            <div style={{ fontWeight: 600, fontSize: 22, opacity: 0.85 }}>आपतकालीन नम्बर १००</div>
           </div>
         </div>
         <div style={{ position: "absolute", left: 60, top: 330 }}>
@@ -367,6 +480,13 @@ export const Dispatch: React.FC<{ c: DispatchCues }> = ({ c }) => {
               <Operator f={f} np={np} live={live} typing={typing} look={look} />
             </g>
           </g>
+          {np && (
+            <g opacity={swap}>
+              <path d="M 612 262 L 612 196" stroke="#cfc7b4" strokeWidth={3} />
+              <rect x={600} y={258} width={24} height={8} rx={3} fill="#2a3048" />
+              <NepalFlag x={612} y={194} h={44} wave={f / 6} />
+            </g>
+          )}
           {/* signal: phone → headset */}
           <path d="M 360 140 C 520 30 660 10 800 96" fill="none" stroke={C.goldHi} strokeWidth={3} strokeDasharray="6 12" strokeDashoffset={-f * 2} opacity={0.75 * sig} />
           {sig > 0 && <circle cx={360 + ((f * 9) % 440)} cy={140 - ((f * 9) % 440) / 440 * 44 - Math.sin((((f * 9) % 440) / 440) * Math.PI) * 84} r={7} fill={C.goldHi} opacity={0.9 * sig} />}
@@ -378,6 +498,24 @@ export const Dispatch: React.FC<{ c: DispatchCues }> = ({ c }) => {
           </g>
         </svg>
       </AbsoluteFill>
+      {/* Nepal: what the operator says */}
+      {np && (
+        <div
+          style={{
+            position: "absolute",
+            right: 70,
+            top: STAGE_Y - 120,
+            opacity: ramp(f, c.other - 4, c.other + 6),
+            transform: `scale(${0.85 + 0.15 * ramp(f, c.other - 4, c.other + 8, ease.snap)})`,
+            transformOrigin: "80% 100%",
+          }}
+        >
+          <div style={{ padding: "16px 26px 18px", borderRadius: 26, background: "rgba(255,253,248,.96)", color: "#0e1a33", fontFamily: F.dev, fontWeight: 800, fontSize: 40, boxShadow: "0 20px 50px -20px rgba(0,0,0,.7)" }}>
+            “अर्को चौकीमा फोन गर्नुस्”
+          </div>
+          <div style={{ marginLeft: "auto", marginRight: 90, width: 0, height: 0, borderLeft: "16px solid transparent", borderRight: "16px solid transparent", borderTop: "22px solid rgba(255,253,248,.96)" }} />
+        </div>
+      )}
       {/* "EMERGENCY RESPONSE खै?" */}
       <AbsoluteFill style={{ background: `rgba(4,7,15,${0.62 * where})`, pointerEvents: "none" }} />
       {where > 0 && (

@@ -2,11 +2,13 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { NewsCard, SRC } from "./News";
+import { PhotoCard } from "./Photo";
 import { at } from "./timing";
 import { Backdrop } from "./ui";
 
-// Nirmala (8 years, dated reports) and Garima (the court's order on the two minors). No faces,
-// no names of minors. Frames ABSOLUTE.
+// Nirmala (her photo, her mother, 8 years of dated reports) and Garima (the placard photo, then the
+// court's order on the two minors). Both victims were children: their faces are softly blurred in the
+// files (photos/*-safe.jpg). Never the accused minors. Frames ABSOLUTE.
 const YEARS = ["२०७५", "२०७६", "२०७७", "२०७८", "२०७९", "२०८०", "२०८१", "२०८२", "२०८३"];
 
 const Timeline: React.FC<{ at0: number; run: [number, number]; out: number }> = ({ at0, run, out }) => {
@@ -50,6 +52,9 @@ const Timeline: React.FC<{ at0: number; run: [number, number]; out: number }> = 
 export const Cases: React.FC<{ from: number; end: number }> = ({ from, end }) => {
   const f = useCurrentFrame();
   const nirmala = at("निर्मला");
+  const family = at("परिवारले");
+  const kasle = at("कसले");
+  const maryo = at("मार्‍यो?”");
   const aath = at("आठ");
   const chhori = at("छोरीलाई");
   const jawaf = at("जवाफ");
@@ -69,11 +74,50 @@ export const Cases: React.FC<{ from: number; end: number }> = ({ from, end }) =>
           <div style={{ position: "absolute", left: 70, top: 200 }}>
             <NewsCard slug="ratopati-nirmala" src={SRC.ratopatiNirmala} at={from + 2} width={940} marks={[["आठ वर्ष", aath], ["अनुसन्धान अधुरै", jawaf]]} maxH={280} />
           </div>
-          <div style={{ position: "absolute", left: 50, top: 620 }}>
-            <Timeline at0={nirmala + 8} run={[aath - 6, chhori + 4]} out={G + 6} />
+          {/* निर्मला: her photo (Onlinekhabar's composite, face softly blurred) */}
+          <div style={{ position: "absolute", left: 70, top: 530 }}>
+            <PhotoCard
+              src="reels/women-safety/photos/nirmala-safe.jpg"
+              at={nirmala - 2}
+              out={family + 10}
+              width={940}
+              height={470}
+              pos="30% 45%"
+              zoom={[1.05, 1.16]}
+              name="निर्मला पन्त"
+              sub="१३ वर्ष · कञ्चनपुर · साउन २०७५"
+              credit="फोटो: अनलाइनखबर"
+              tilt={-1}
+              dimAt={family}
+            />
           </div>
-          <div style={{ position: "absolute", left: 70, top: 1000 }}>
-            <NewsCard slug="kp-nirmala" src={SRC.kpNirmala} at={chhori + 6} width={940} marks={[["Eight years on", chhori + 14], ["still without answers", jawaf]]} maxH={400} />
+          {/* परिवारले: her mother, Durga Devi Pant (Kantipur, 10 Saun 2083) */}
+          <div style={{ position: "absolute", left: 90, top: 560 }}>
+            <PhotoCard
+              src="reels/women-safety/photos/nirmala-mother.jpg"
+              at={family - 2}
+              out={G + 4}
+              width={910}
+              height={470}
+              pos="50% 22%"
+              zoom={[1.04, 1.12]}
+              pan={[0, -12]}
+              name="आमा दुर्गादेवी पन्त"
+              sub="कान्तिपुर · १० साउन २०८३"
+              credit="तस्बिर: भवानी भट्ट / कान्तिपुर"
+              tilt={1.2}
+            />
+          </div>
+          {/* the family's question, word by word, over the mother's photo */}
+          <div style={{ position: "absolute", left: 120, right: 120, top: 880, fontFamily: F.dev, fontWeight: 800, fontSize: 70, lineHeight: 1.2, color: "#fff", textShadow: "0 6px 30px rgba(0,0,0,.85)", transform: `rotate(1.2deg)`, opacity: interpolate(f, [G - 6, G + 2], [1, 0], clamp) }}>
+            {([["“छोरीलाई", chhori], ["कसले", kasle], ["मार्‍यो?”", maryo]] as [string, number][]).map(([w, a]) => (
+              <span key={w} style={{ display: "inline-block", marginRight: 18, opacity: ramp(f, a - 2, a + 6), transform: `translateY(${(1 - ramp(f, a - 2, a + 8, ease.out)) * 24}px)`, color: w === "कसले" ? C.goldHi : "#fff" }}>
+                {w}
+              </span>
+            ))}
+          </div>
+          <div style={{ position: "absolute", left: 50, top: 1170 }}>
+            <Timeline at0={aath - 10} run={[aath - 6, jawaf]} out={G + 6} />
           </div>
         </AbsoluteFill>
       )}
@@ -81,10 +125,27 @@ export const Cases: React.FC<{ from: number; end: number }> = ({ from, end }) =>
       {/* Garima: the court's order */}
       {f >= G - 4 && (
         <AbsoluteFill style={{ opacity: ramp(f, G - 4, G + 8) * interpolate(f, [end - 6, end], [1, 0], clamp) }}>
-          <div style={{ position: "absolute", left: 70, top: 200 }}>
-            <NewsCard slug="nagarik-garima" src={SRC.nagarikGarima} at={G} width={940} dark marks={[["दुई नाबालकलाई बाल सुधार गृह", dui], ["अदालतको आदेश", nabalak + 8]]} />
+          {/* गरिमा: the protest placard (Onlinekhabar, Kathmandu, 4 Bhadau 2083), her face softly blurred */}
+          <div style={{ position: "absolute", left: 70, top: 190 }}>
+            <PhotoCard
+              src="reels/women-safety/photos/garima-safe.jpg"
+              at={G - 4}
+              out={dui - 2}
+              width={940}
+              height={470}
+              pos="50% 50%"
+              zoom={[1.03, 1.12]}
+              pan={[10, -10]}
+              name="गरिमा चौधरी"
+              sub="३ वर्ष · जितपुर–सिमरा, बारा · भदौ २०८३"
+              credit="फोटो: अनलाइनखबर"
+              tilt={-0.8}
+            />
           </div>
-          <div style={{ position: "absolute", left: 80, right: 80, top: 640, opacity: ramp(f, jaghanya - 4, jaghanya + 8) }}>
+          <div style={{ position: "absolute", left: 70, top: 200 }}>
+            <NewsCard slug="nagarik-garima" src={SRC.nagarikGarima} at={dui - 6} width={940} dark marks={[["दुई नाबालकलाई बाल सुधार गृह", dui], ["अदालतको आदेश", nabalak + 8]]} />
+          </div>
+          <div style={{ position: "absolute", left: 80, right: 80, top: interpolate(f, [dui - 8, dui + 4], [800, 640], { ...clamp, easing: ease.inOut }), opacity: ramp(f, jaghanya - 4, jaghanya + 8) }}>
             <span style={{ display: "inline-block", padding: "6px 18px 8px", borderRadius: 999, border: "2px solid #ff8a80", color: "#ff8a80", fontFamily: F.dev, fontWeight: 800, fontSize: 32, background: "rgba(6,11,24,.5)" }}>
               आरोप · मुद्दा चलिरहेको
             </span>

@@ -4,11 +4,13 @@ import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { NewsCard, SRC } from "./News";
 import { at } from "./timing";
 import { Backdrop } from "./ui";
+import { Blackmailer } from "./Blackmailer";
 
 // "पहिलो धम्कीमै action देखियोस्": the law already exists. A real search in the HelloWokil app
 // (app.hellowokil.com, demo account, recorded with Playwright on 10 Dec 2026): "धम्की दिएर रकम माग्नु"
 // → दफा २५३, मुलुकी अपराध संहिता, २०७४. Shown as an example of the law, not as the charge in any case.
-// Then "पुराना केस" (the same dated reports, small) and the attitude line, as type only.
+// Then "पुराना केस" (the same dated reports, small) and the attitude line over an anonymous,
+// faceless silhouette scrolling those old cases (Blackmailer.tsx).
 const APP = (n: string) => staticFile(`reels/women-safety/app/${n}.png`);
 const SHOT_W = 390; // CSS px of the capture (1170 px @3x)
 const SHOT_H = 844;
@@ -171,12 +173,15 @@ export const Threat: React.FC<{ from: number; end: number }> = ({ from, end }) =
       {/* the attitude (type only, no face, no chat) */}
       {f >= aaja - 6 && (
         <AbsoluteFill style={{ transform: `scale(${interpolate(f, [aaja - 6, end], [1, 1.05], clamp)}) translateY(${interpolate(f, [aaja - 6, end], [10, -10], clamp)}px)`, transformOrigin: "40% 45%" }}>
-          <div style={{ position: "absolute", left: 80, right: 80, top: 330, fontFamily: F.dev, opacity: quoteMode }}>
+          <div style={{ position: "absolute", left: 0, top: 790, width: 1080, height: 640, opacity: quoteMode }}>
+            <Blackmailer f={f} from={aaja - 6} ke={ke} scroll0={aaja - 6} />
+          </div>
+          <div style={{ position: "absolute", left: 80, right: 80, top: 280, fontFamily: F.dev, opacity: quoteMode }}>
             <div style={{ fontWeight: 700, fontSize: 40, color: C.text }}>
               आज <span style={{ fontFamily: F.en, fontWeight: 800, color: "#ff8a80" }}>blackmail</span> गर्नेले पनि:
             </div>
           </div>
-          <div style={{ position: "absolute", left: 80, right: 80, top: 520, fontFamily: F.dev }}>
+          <div style={{ position: "absolute", left: 80, right: 80, top: 420, fontFamily: F.dev }}>
             <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 130, lineHeight: 0.6, color: "#8f9bb8", opacity: ramp(f, ujuri - 4, ujuri + 4) }}>“</div>
             {[
               ["उजुरी गरे गरोस्,", ujuri],
@@ -190,7 +195,7 @@ export const Threat: React.FC<{ from: number; end: number }> = ({ from, end }) =
               );
             })}
           </div>
-          <div style={{ position: "absolute", left: 80, right: 80, top: 1060, fontFamily: F.dev, opacity: ramp(f, himmat - 4, himmat + 8) }}>
+          <div style={{ position: "absolute", left: 80, right: 80, top: 1450, fontFamily: F.dev, opacity: ramp(f, himmat - 4, himmat + 8) }}>
             <div style={{ height: 4, width: 220, background: C.gold, marginBottom: 30, transformOrigin: "left", transform: `scaleX(${ramp(f, himmat - 4, himmat + 12, ease.inOut)})` }} />
             <div style={{ fontWeight: 800, fontSize: 84, lineHeight: 1.2, color: "#fff" }}>
               भनेर <span style={{ color: C.goldHi }}>हिम्मत</span> पाउँदैन र?

@@ -1,5 +1,6 @@
 # HelloWokil reel: blackmail, women's safety and emergency response (review draft, 10 Dec 2026)
 
+- **Version:** v3 (10 Dec 2026): hook of five real cases, the 911 vs 100 street story, case photos (Nirmala, her mother, Garima, the arrested man blurred), Aakriti's condolence frame, Nepali news only, the Home Minister at "सरकार,".
 - **Video:** `exports/women-safety-reel.mp4`. Vertical 1080×1920, 30 fps, H.264 + AAC, **87.9 s**: voice 85.8 s, then 0.5 s of silence and a 1.6 s silent logo.
 - **Voice:** `exports/women-safety-voiceover.mp3`. ElevenLabs voice Aswin (`9P6nFewEyR3y0aY0G6Bs`, the traffic reel's voice), eleven_v4, speed 1.0. The voice is not sped up and no pauses are cut.
 - **Subtitles:** `exports/women-safety-reel.srt`.
@@ -16,26 +17,43 @@ The line "कतिले समयमै सुरक्षा पाए, त�
 
 ## Facts on screen and their sources
 
+### Hook: five real cases (each headline slams in on a word, then all turn grey at "headline कुर्नुपर्ने हो?")
+
+| Word | Case and headline on screen | Source |
+| --- | --- | --- |
+| भन्दा | Nirmala Pant: "निर्मला पन्त प्रकरणका आठ वर्ष पूराः अनुसन्धान अधुरै", chip "आठ वर्ष बित्यो, हत्यारा भेटिएनन्" | रातोपाटी, आइतबार १० साउन २०८३. https://www.ratopati.com/story/580112 |
+| उनको | Anshu Gautam (13): "अंशु गौतम हत्या प्रकरण : शव अस्पतालमा, अनुसन्धान जटिल" | अनलाइनखबर, २०८२ कात्तिक २०. https://www.onlinekhabar.com/2025/11/1797941 |
+| serious | Inisha BK (16): "इनिसा मृत्यु प्रकरण : न्याय माग्दै सुर्खेतमा प्रदर्शन" | अनलाइनखबर, २०८२ फागुन २७. https://www.onlinekhabar.com/2026/03/1888936 |
+| उनकै | Ishwari Bhujel (42): "वैवाहिक बलात्कार र डिभोर्स मुद्दा मेलमिलापमा गएपछि बाटो ढुकेर पत्नीको हत्या", chip "बलात्कारको उजुरी दिएकी थिइन्, तर…" | रातोपाटी, २९ जेठ २०८३. https://www.ratopati.com/story/569681 |
+| मृत्युको | Aakriti Shah: "सम्पर्कविहीन युवतीको खोजीमा समन्वय नभएको गुनासोप्रति ध्यानाकर्षण भएको छ : नेपाल प्रहरी", chip "परिवारले खोजिदिन गुहारे, तर…" | रातोपाटी, २४ मङ्सिर २०८३. https://www.ratopati.com/story/610765 |
+
+### Aakriti, Nirmala, Garima and the rest
+
 | What is on screen | Source (outlet, date as printed, link) |
 | --- | --- |
 | Headline "सुन्धाराको होटलमा किशोरीको हत्या, युवक पक्राउ" and "सुर्खेत घर भएकी १९ वर्षीय आकृति शाह" | रातोपाटी, बुधबार २३ मङ्सिर २०८३. https://www.ratopati.com/story/610719 |
-| "परिवारका अनुसार … नक्कली भिडियो सार्वजनिक गर्ने धम्की"; the sister's TikTok post ("threatened to circulate AI-generated videos") | The Kathmandu Post, 10 Dec 2026. https://kathmandupost.com/valley/2026/12/10/woman-found-dead-in-kathmandu-hotel-man-detained |
-| "man arrested on suspicion of murder" | Same Kathmandu Post report |
+| Aakriti in a श्रद्धाञ्जलि frame (marigold garland, diyo), "आकृति शाह · १९ वर्ष · सुर्खेत". **No published photo of her exists**, so the frame holds a silhouette labelled "प्रतीकात्मक चित्र". | Name, age and home town from Ratopati above |
+| "परिवारका अनुसार … नक्कली भिडियो सार्वजनिक गर्ने धम्की"; the sister's claim in Setopati: "…एआईबाट बनाइएका भिडिओ आफन्तलाई पठाएर बहिनीलाई ब्ल्याकमेल गर्दै आएको दाबी…" (**the accused's name is covered with dark bars**) | सेतोपाटी, बिहीबार २४ मंसिर २०८३. https://www.setopati.com/social/404462 |
+| "एक युवक पक्राउ परे": the Ratopati headline with "युवक पक्राउ" marked, then the police handout photo of the arrested man (**face blurred, eyes barred, never named**), labelled "पक्राउ परेका युवक · आरोपित" | Photo: Nepal Police via अनलाइनखबर, २०८३ मंसिर २४. https://www.onlinekhabar.com/2026/12/2074198 |
 | "परिवारको गुनासो": "खोजी कार्यमा चासो नदेखाउँदा आकृतिको मृत्यु भएको परिवारको गुनासो" | रातोपाटी, बिहीबार २४ मङ्सिर २०८३. https://www.ratopati.com/story/610810 |
 | The relatives' complaint (the phone wasn't answered) **and** the police's claim (the team reached the scene as soon as they were told), in one real paragraph | अनलाइनखबर, २०८३ मंसिर २४. https://www.onlinekhabar.com/2026/12/2074233 |
-| Nirmala: "आठ वर्ष पूराः अनुसन्धान अधुरै" | रातोपाटी, आइतबार १० साउन २०८३. https://www.ratopati.com/story/580112 |
-| Nirmala: "Eight years on, Nirmala case still without answers" ("investigators have yet to identify the killer") | The Kathmandu Post, 27 Jul 2026. https://kathmandupost.com/sudurpaschim-province/2026/07/27/eight-years-on-nirmala-case-still-without-answers |
-| Garima: "दुई नाबालकलाई बाल सुधार गृह पठाउन अदालतको आदेश" and the court-fact card "मुद्दा चल्दासम्म दुई नाबालक आरोपितलाई बाल सुधार गृहमा राख्ने आदेश" (बारा जिल्ला अदालत) | नागरिक, २५ भदौ २०८३ (the link you gave). Also अनलाइनखबर, २०८३ भदौ २६. https://www.onlinekhabar.com/2026/09/2015341 |
+| निर्मला: her photo (Onlinekhabar composite, face softly blurred), "निर्मला पन्त · १३ वर्ष · कञ्चनपुर · साउन २०७५" | अनलाइनखबर. https://www.onlinekhabar.com/2024/07/1514422 |
+| परिवारले: her mother, "आमा दुर्गादेवी पन्त" (Kantipur's own caption: "निर्मला पन्तकी आमा दुर्गादेवी । तस्बिरः भवानी भट्ट/कान्तिपुर") | कान्तिपुर, १० साउन २०८३. https://ekantipur.com/news/2026/07/26/nirmala-pant-murder-case-eight-years-of-waiting-for-justice-where-has-the-new-committees-investigation-reached-43-31.html |
+| Nirmala: "आठ वर्ष पूराः अनुसन्धान अधुरै"; the 8-year timeline "हत्यारा अझै पहिचान भएको छैन" | रातोपाटी, १० साउन २०८३ (above); The Kathmandu Post, 27 Jul 2026 |
+| गरिमा: the protest placard "गरिमा चौधरीलाई न्याय दे !" (face softly blurred), "गरिमा चौधरी · ३ वर्ष · जितपुर–सिमरा, बारा · भदौ २०८३" | अनलाइनखबर, ४ भदौ २०८३ (photo). https://www.onlinekhabar.com/2026/08/2000291 · age and place: अनलाइनखबर, २ भदौ २०८३. https://www.onlinekhabar.com/2026/08/1999149 |
+| Garima: "दुई नाबालकलाई बाल सुधार गृह पठाउन अदालतको आदेश" and the court-fact card "मुद्दा चल्दासम्म दुई नाबालक आरोपितलाई बाल सुधार गृहमा राख्ने आदेश" (बारा जिल्ला अदालत) | नागरिक, २५ भदौ २०८३. Also अनलाइनखबर, २०८३ भदौ २६. https://www.onlinekhabar.com/2026/09/2015341 |
 | "४ महिना … करिब २,८०० उजुरी … महिलासँग सम्बन्धित डिजिटल हिंसा" (2,800 dots, one dot per complaint) | ABC News Nepal, about 6 Dec 2026, quoting "official data" for the first four months of the current fiscal year. See flag 2. |
-| 911: the operator takes the location and the nature of the emergency, then sends help if needed | 911.gov FAQ (the link you gave), https://www.911.gov/calling-911/frequently-asked-questions/. The scene is labelled "Illustrative demo". |
+| "सरकार,": Home Minister **सुधन गुरुङ** (photo at a Singha Durbar programme, with the flag and emblem), "नेपाल प्रहरी गृह मन्त्रालयअन्तर्गत" | Photo: अनलाइनखबर, २३ मंसिर २०८३. https://www.onlinekhabar.com/2026/12/2073944 · still Home Minister: रातोपाटी, 3 Dec 2026. https://www.ratopati.com/story/609439 |
+| 911: the operator takes the location and the nature of the emergency, then sends help if needed | 911.gov FAQ (the link you gave), https://www.911.gov/calling-911/frequently-asked-questions/. The street story is labelled "उदाहरणका लागि बनाइएको दृश्य · वास्तविक घटना होइन". |
 | Law example: "धम्की दिएर रकम माग्नु" → मुलुकी अपराध संहिता, २०७४, दफा २५३ (आपराधिक लाभ (एक्सटर्सन) लिन नहुने) | A real search in the HelloWokil app (demo account, recorded 10 Dec 2026). The text is the app's current version, whose source is नेपाल कानून आयोग. It is shown as an example of the law, not as the charge in any case. |
 
-**Not shown:**
-- the accused's name (his surname in the Kathmandu Post paragraph is covered with a dark bar)
-- any photo of a person
-- the minors' identities
+**Never shown:**
+- the accused's name (covered in the Setopati paragraph; the Ratopati headline doesn't name him)
+- the accused's face (heavily blurred, with an eye bar)
+- the minors accused in the Garima case, or any minor's unblurred face
+- English news cards (all replaced with Nepali outlets)
 
-Stock footage is labelled "फाइल फुटेज, घटनाको दृश्य होइन".
+Stock footage is labelled "फाइल फुटेज, घटनाको दृश्य होइन". The street story (911 vs 100), the hooded blackmailer and the message pop-ups are illustrations, labelled as such.
 
 ## ⚠️ Flags: please check before publishing
 
@@ -44,17 +62,30 @@ Stock footage is labelled "फाइल फुटेज, घटनाको द�
    - The screen shows that court fact under the line, so viewers see where they are.
 2. **The 2,800 figure**
    - Only ABC News Nepal reports it. Its site can't be opened from here, so I could not capture it, check the exact sentence, or confirm whether it comes from the Cyber Bureau.
-   - A similar figure (about 2,900) appeared in a 2025 Kathmandu Post editorial, so check that this is this year's number.
+   - Kantipur (मंसिर १८, २०८३) gives different Cyber Bureau figures: 20,526 complaints in FY 2082/83, 8,726 of them from women. That is a full year, not "four months".
+   - The label "चालु आर्थिक वर्ष २०८३/८४ का पहिला चार महिना" is my reading of ABC's "first four months of the current fiscal year".
    - The screen says "सबै उजुरी blackmail का होइनन्" and does not say any were ignored.
 3. **Age:** Ratopati says 19 (as in your script); the Kathmandu Post says 20.
 4. **Timeline dispute:** the police say they had the request around 3:30 and reached the hotel at 3:40. The family says help was late. Both sides are on screen.
 5. **Pronunciation:** please listen to "नाबालक". The speech checker heard "नाबालिग" both times, which may just be the checker.
 6. **Length:** 87.9 s. That is over your usual 60 s, but within the brief ("render a longer cut if needed").
-7. **Your photo (Aakriti b/w + the man in a suit):**
-   - It did not reach me as a file; I can't see images that are only pasted into chat.
-   - Send it from Google Drive or as an attached file. I will add it with his face lightly blurred and his eyes covered, labelled "पक्राउ परेका युवक (आरोपित)", never "अपराधी".
-   - Before posting, also confirm that he is the arrested man and that the photo may be used.
-8. **"छोरीलाई कसले मार्‍यो?"** is in your script as the family's question. No source quotes it word for word, so it is not shown as a quote from a news report.
+7. **Aakriti's photo:**
+   - No Nepali outlet has published a photo of her (checked Onlinekhabar, Ratopati, Setopati, Kantipur, Nagarik and the Kathmandu Post on 10 Dec). The frame shows a silhouette labelled "प्रतीकात्मक चित्र".
+   - The photo you pasted in chat did not reach me as a file. Send it as an attached file; it drops straight into the frame (black and white), and the man's face stays blurred with his eyes covered.
+   - Before posting, confirm the family is comfortable with her photo being used.
+8. **Child victims' photos (Nirmala 13, Garima 3, and in the hook Anshu 13 and Inisha 16):**
+   - Their families campaigned publicly with these photos, but they were children in sexual-offence cases. I softly blurred their faces, following the rule against identifying such victims.
+   - If you want any face unblurred, tell me which one; I would still advise against it for Garima.
+9. **Home Minister at "सरकार,":**
+   - The photo is a neutral news photo from a government programme, not from a controversy. The screen names him only as the minister responsible for police; it does not accuse him of anything.
+   - Outlets now spell his name "सुधन गुरुङ" (Ratopati, Onlinekhabar, Dec 2026); earlier reports wrote "सुदन". I used "सुधन".
+   - A political face can bring political comments. Your choice to keep it.
+10. **Hook cases:**
+    - Anshu: one report says the body was found after 18 days, another says 13. Only the headline is shown, not the number.
+    - Ishwari: the dates of the earlier charge differ between reports (10 vs 23 Bhadau). Not shown on screen.
+    - Inisha: police later concluded there was no gang rape; the headline shown is the protest one, with no claim about the cause.
+11. **"छोरीलाई कसले मार्‍यो?"** is in your script as the family's question. No source quotes it word for word, so it is shown as your narration over the mother's photo, not as a quote from a report.
+12. **News photos:** all are from Nepali outlets and credited on screen. Using them in a promo needs the outlets' permission or a fair-use judgement; please decide before posting.
 
 ## Footage credits (Pexels Licence, commercial use and editing allowed, no attribution required)
 
@@ -80,7 +111,7 @@ The map is Nepal's official "चुच्चे" map (2077), including Limpiyadh
 सुर्खेतकी आकृति शाहको परिवारले गुहार माग्दा समयमै मद्दत नपाएको गुनासो गरेको छ; प्रहरीले खबर पाउनासाथ पुगेको दाबी गरेको छ।
 पहिलो धम्कीमै action किन हुँदैन? तपाईंको अनुभव comment मा लेख्नुहोस्।
 
-स्रोत: रातोपाटी, The Kathmandu Post, अनलाइनखबर, नागरिक, ABC News Nepal (मिति video मै छ)।
+स्रोत: रातोपाटी, सेतोपाटी, अनलाइनखबर, कान्तिपुर, नागरिक, The Kathmandu Post, ABC News Nepal (मिति video मै छ)। फोटो: सम्बन्धित समाचार संस्था।
 सामान्य जानकारी, कानुनी सल्लाह होइन। आवाज: AI voice।
 
 #WomenSafety #JusticeForAakriti #Nepal #HelloWokil

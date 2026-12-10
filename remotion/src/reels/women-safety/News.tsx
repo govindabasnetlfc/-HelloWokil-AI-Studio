@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import caps from "../../../public/reels/women-safety/news/captures.json";
+import capsNp from "../../../public/reels/women-safety/news-np/captures.json";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { fontFor } from "../traffic-jam/Type";
 import { SourceCard, type Source } from "./ui";
@@ -9,7 +10,12 @@ import { SourceCard, type Source } from "./ui";
 // pages, photos excluded) shown on a paper card with the outlet and date above, and highlights that
 // sweep over the exact words (boxes measured on the page) when the narration reaches them.
 type Cap = { file: string; url: string; outlet?: string; headline?: string; date?: string; width: number; height: number; boxes?: Record<string, number[][]> };
-const CAPS = caps as unknown as Record<string, Cap>;
+// news-np: Nepali captures (Setopati, Onlinekhabar, Ratopati) keyed by file name; names of accused
+// people are covered in the image file itself.
+const CAPS: Record<string, Cap> = {
+  ...(caps as unknown as Record<string, Cap>),
+  ...Object.fromEntries((capsNp as unknown as Cap[]).map((c) => [c.file.split("/").pop()!.replace(/\.png$/, ""), c])),
+};
 export const hasCap = (slug: string) => Boolean(CAPS[slug]?.file);
 
 export const NewsCard: React.FC<{
@@ -95,5 +101,7 @@ export const SRC: Record<string, Source> = {
   ratopatiNirmala: { outlet: "रातोपाटी", date: "१० साउन २०८३", headline: "निर्मला पन्त प्रकरणका आठ वर्ष पूराः अनुसन्धान अधुरै", url: "ratopati.com/story/580112" },
   nagarikGarima: { outlet: "नागरिक", date: "२५ भदौ २०८३", headline: "गरिमा ह*त्या प्रकरण : दुई नाबालकलाई बाल सुधार गृह पठाउन अदालतको आदेश", url: "nagariknews.nagariknetwork.com" },
   okGarima: { outlet: "अनलाइनखबर", date: "२६ भदौ २०८३", headline: "गरिमा हत्या प्रकरण : दुई बालकलाई सुधार गृह, १० प्रतिवादीलाई तारिखमा रिहा गर्न आदेश", url: "onlinekhabar.com/2026/09/2015341" },
+  spAakriti: { outlet: "सेतोपाटी", date: "२४ मंसिर २०८३", kind: "दिदीको दाबी", headline: "बाइक फिर्ता लिन फोन गरेपछि खुलेको थियो सुन्धारामा आकृतिको हत्या भएको घटना", url: "setopati.com/social/404462" },
+  okArrest: { outlet: "अनलाइनखबर", date: "२४ मंसिर २०८३", headline: "सुन्धाराको होटलमा युवतीको हत्या … युवक पक्राउ", url: "onlinekhabar.com/2026/12/2074198" },
   abc2800: { outlet: "ABC News Nepal", date: "Dec 2026", headline: "Nepal Grapples with Surge in Digital Violence Against Women as AI-Fueled Abuse Escalates", url: "abcnews.com.np" },
 };

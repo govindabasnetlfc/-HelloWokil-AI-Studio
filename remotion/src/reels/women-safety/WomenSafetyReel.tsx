@@ -8,6 +8,7 @@ import { Captions } from "./Captions";
 import { Cases } from "./Cases";
 import { dispatchCues } from "./cues";
 import { Dispatch } from "./Dispatch";
+import { Street } from "./Street";
 import { Ending, LogoReveal } from "./Ending";
 import { Hook } from "./Hook";
 import { Stats } from "./Stats";
@@ -68,6 +69,19 @@ export const WomenSafetyReel: React.FC = () => {
       <Sequence from={d.from} durationInFrames={d.dur + 2} name="911 vs 100">
         <Dispatch c={d.c} />
       </Sequence>
+      {/* the 911 / 100 story on the street, cut in around the operator's console */}
+      <Range a={s.us - 2} b={at("operator") - 18}>
+        <Street kind="us" />
+      </Range>
+      <Range a={at("तुरुन्त police") + 3} b={at("हाम्रोमा") - 6}>
+        <Street kind="us" />
+      </Range>
+      <Range a={at("हाम्रोमा") - 6} b={at("उठेर पनि")}>
+        <Street kind="np" />
+      </Range>
+      <Range a={at("सुन्नुपर्‍यो भने")} b={s.cases + 2}>
+        <Street kind="np" />
+      </Range>
       <Range a={s.cases - 2} b={s.stats + 2}>
         <Cases from={s.cases} end={s.stats + 2} />
       </Range>
@@ -101,9 +115,18 @@ export const WomenSafetyReel: React.FC = () => {
       <Sfx at={d.from + d.c.connect} src="mixkit-1117-classic-click.mp3" volume={0.1} len={15} />
       <Sfx at={d.from + d.c.location} src="mixkit-2577-interface-device-click.mp3" volume={0.08} len={15} />
       <Sfx at={d.from + d.c.danger} src="mixkit-2577-interface-device-click.mp3" volume={0.08} len={15} />
-      <Sfx at={d.from + d.c.dial100 + 2} src="phone-buzz.wav" volume={0.32} len={30} />
-      <Sfx at={d.from + d.c.ringing} src="phone-buzz.wav" volume={0.3} len={30} />
+      <Sfx at={d.from + d.c.dial100 + 2} src="phone-buzz.wav" volume={0.3} len={20} />
+      {/* Nepal: three tries — a buzz for each ring, a muted click when it drops, a click when answered */}
+      <Sfx at={at("फोन उठ्ला")} src="phone-buzz.wav" volume={0.3} len={24} />
+      <Sfx at={at("नउठ्ला") + 2} src="mixkit-1117-classic-click.mp3" volume={0.09} len={12} />
+      <Sfx at={at("भन्ने") + 2} src="phone-buzz.wav" volume={0.28} len={12} />
+      <Sfx at={at("पिर।") + 2} src="mixkit-1117-classic-click.mp3" volume={0.09} len={12} />
+      <Sfx at={at("पिर।") + 8} src="phone-buzz.wav" volume={0.28} len={10} />
       <Sfx at={d.from + d.c.pickup} src="mixkit-1117-classic-click.mp3" volume={0.1} len={15} />
+      {/* soft whooshes on the street / console cuts */}
+      {[at("operator") - 18, at("तुरुन्त police") + 3, at("सुन्नुपर्‍यो भने")].map((x) => (
+        <Sfx key={x} at={x - 3} src="mixkit-1489-air-woosh.mp3" volume={0.05} len={20} />
+      ))}
       {/* the app: one tap */}
       <Sfx at={s.threat + 39} src="mixkit-2577-interface-device-click.mp3" volume={0.12} len={15} />
     </AbsoluteFill>

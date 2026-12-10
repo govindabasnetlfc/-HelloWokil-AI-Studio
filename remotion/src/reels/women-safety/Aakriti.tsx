@@ -4,10 +4,12 @@ import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { Shot } from "./Footage";
 import nepal from "./nepal-outline.json";
 import { NewsCard, SRC } from "./News";
+import { MemorialFrame, PhotoCard } from "./Photo";
 import { at } from "./timing";
 import { AttrRow, Backdrop, DemoTag, Hi } from "./ui";
 
-// Aakriti: the verified reports (Ratopati, Kathmandu Post, Onlinekhabar), a real Nepal map
+// Aakriti: the verified Nepali reports (Ratopati, Setopati, Onlinekhabar), a श्रद्धाञ्जलि frame, the
+// police handout photo of the arrested man (face blurred, eyes barred, never his name), a real Nepal map
 // (Natural Earth outline) from Surkhet to Sundhara, the family's words always labelled as theirs,
 // and "सहयोग मागेको त…" alone on a steady frame. Frames are ABSOLUTE (the parent passes no offset).
 type P = { from: number; end: number };
@@ -120,10 +122,15 @@ export const Aakriti: React.FC<P> = ({ from, end }) => {
             <NewsCard slug="ratopati-hatya" src={SRC.ratopatiHatya} at={A + 2} out={B + 2} width={940} marks={[["सुन्धाराको होटलमा", sundhara]]} maxH={330} />
           </div>
           <div style={{ position: "absolute", left: 70, top: 640 }}>
-            <NewsCard slug="ratopati-hatya-line" src={SRC.ratopatiHatya} label={false} at={surkhet - 4} out={ktm - 2} width={940} marks={[["सुर्खेत", surkhet], ["१९ वर्षीय आकृति शाह", age]]} maxH={300} />
+            <NewsCard slug="ratopati-hatya-line" src={SRC.ratopatiHatya} label={false} at={surkhet - 4} out={age + 14} width={940} marks={[["सुर्खेत", surkhet], ["१९ वर्षीय आकृति शाह", age]]} maxH={300} />
           </div>
           <div style={{ position: "absolute", left: 70, top: 640 }}>
             <NepalMap at0={ktm - 8} surkhet={ktm - 6} ktm={ktm} sundhara={sundhara} dead={dead} out={B + 2} />
+          </div>
+          {/* Aakriti: a श्रद्धाञ्जलि frame (no published photo of her yet: a plain silhouette, labelled),
+              which then sits small in the map's empty top-right corner */}
+          <div style={{ position: "absolute", left: 280, top: 600 }}>
+            <MemorialFrame at={age + 8} out={B + 2} width={520} name="आकृति शाह" sub="१९ वर्ष · सुर्खेत" shrinkAt={ktm - 10} thumb={{ x: 470, y: 120, scale: 0.4 }} />
           </div>
         </AbsoluteFill>
       )}
@@ -143,12 +150,29 @@ export const Aakriti: React.FC<P> = ({ from, end }) => {
               उनलाई <Hi at={fake}>नक्कली भिडियो</Hi> सार्वजनिक गर्ने <Hi at={threat} color="rgba(227,20,31,.45)">धम्की</Hi> आइरहेको थियो
             </AttrRow>
           </div>
-          <div style={{ position: "absolute", left: 70, top: 760 }}>
-            <NewsCard slug="kp-aakriti-line" src={SRC.kpAakriti} at={fake + 6} out={arrest} width={940} marks={[["threatened to circulate AI-generated videos", threat]]} />
+          {/* the sister's claim, as Setopati reported it (the accused's name is covered in the file) */}
+          <div style={{ position: "absolute", left: 70, top: 740 }}>
+            <NewsCard slug="sp-aakriti-ai-video-line" src={SRC.spAakriti} at={fake + 6} out={arrest} width={940} marks={[["एआईबाट बनाइएका भिडिओ", fake + 10], ["ब्ल्याकमेल", threat]]} />
           </div>
-          {/* "एक युवक पक्राउ परे" */}
-          <div style={{ position: "absolute", left: 70, top: 300 }}>
-            <NewsCard slug="kp-aakriti" src={SRC.kpAakriti} at={arrest - 2} out={Cc + 4} width={940} marks={[["man arrested", pakrau]]} maxH={590} />
+          {/* "एक युवक पक्राउ परे": the headline, then the police handout photo (face blurred, eyes barred) */}
+          <div style={{ position: "absolute", left: 70, top: 230 }}>
+            <NewsCard slug="ratopati-hatya" src={SRC.ratopatiHatya} at={arrest - 4} out={Cc + 4} width={940} marks={[["युवक पक्राउ", pakrau]]} maxH={330} />
+          </div>
+          <div style={{ position: "absolute", left: 170, top: 700 }}>
+            <PhotoCard
+              src="reels/women-safety/photos/accused-safe.jpg"
+              at={arrest + 4}
+              out={Cc + 4}
+              width={740}
+              height={390}
+              pos="50% 30%"
+              zoom={[1.02, 1.08]}
+              name="पक्राउ परेका युवक"
+              sub="आरोपित · अनुहार छोपिएको"
+              credit="फोटो: नेपाल प्रहरी / अनलाइनखबर"
+              tone="red"
+              tilt={-1.2}
+            />
           </div>
         </AbsoluteFill>
       )}
