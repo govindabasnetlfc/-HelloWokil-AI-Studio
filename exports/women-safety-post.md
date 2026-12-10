@@ -72,7 +72,11 @@ Stock footage is labelled "फाइल फुटेज, घटनाको द�
   - Sajal Niraula: https://www.pexels.com/video/dramatic-skyline-of-kathmandu-with-tower-36753546/
 - Full log: `exports/women-safety-footage-log.md`.
 
-The map is the Nepal outline from Natural Earth (public domain). Sound effects are Mixkit (free licence) plus a synthesized phone vibration. There is no music.
+The map is Nepal's official "चुच्चे" map (2077), including Limpiyadhura, Lipulekh and Kalapani.
+- The outline comes from Natural Earth (public domain).
+- The Lipulekh–Kalapani area uses Natural Earth's own polygon for it.
+- The spike to Limpiyadhura is drawn from known points (the Kuti Yankti river and the China border), so its exact line is approximate at this small scale.
+- If you have the Survey Department's official vector file, I can swap it in. Sound effects are Mixkit (free licence) plus a synthesized phone vibration. There is no music.
 
 ## Caption (draft)
 
@@ -86,6 +90,13 @@ The map is the Nepal outline from Natural Earth (public domain). Sound effects a
 #WomenSafety #JusticeForAakriti #Nepal #HelloWokil
 
 ## Sync and QC
+
+- Loudness: about −14 LUFS, true peak −3 dB. The voice sits well above the light ambience and clicks, with no music.
+- Black frames: none.
+- Long still frames: these are on purpose, as the brief asked for steady frames.
+  - "सहयोग मागेको त…" (27.8–31.2 s)
+  - the last line "यहाँ खुलेर बाँच्ने त…" (83.0–85.9 s)
+  - The "उजुरी गरे गरोस्…" frame now has a slow push-in.
 
 - Every cut, caption, highlight and map move is placed on the word timings of the final voice (`remotion/src/reels/women-safety/words.json`).
 - Subtitles are at most two lines.

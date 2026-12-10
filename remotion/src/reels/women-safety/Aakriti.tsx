@@ -49,7 +49,7 @@ const NepalMap: React.FC<{ at0: number; surkhet: number; ktm: number; sundhara: 
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: F.dev, marginBottom: 6 }}>
         <div style={{ fontWeight: 800, fontSize: 32, color: C.goldHi }}>नेपाल</div>
-        <div style={{ fontWeight: 600, fontSize: 22, color: C.textDim }}>नक्सा: Natural Earth</div>
+        <div style={{ fontWeight: 600, fontSize: 22, color: C.textDim }}>लिम्पियाधुरा, लिपुलेक, कालापानीसहित</div>
       </div>
       <svg width={width - 60} height={h} viewBox={`0 0 ${nepal.w} ${nepal.h}`} style={{ overflow: "visible" }}>
         <defs>
@@ -58,7 +58,12 @@ const NepalMap: React.FC<{ at0: number; surkhet: number; ktm: number; sundhara: 
             <stop offset="1" stopColor="#101d3b" />
           </linearGradient>
         </defs>
-        <path d={nepal.path} fill="url(#np-fill)" stroke="rgba(255,226,160,.75)" strokeWidth={2.2} strokeLinejoin="round" />
+        {/* Nepal's official map (2077): Limpiyadhura–Lipulekh–Kalapani included. Strokes first, fills
+            on top, so the seam between the two shapes is hidden and only the outer border shows. */}
+        <path d={nepal.path} fill="none" stroke="rgba(255,226,160,.75)" strokeWidth={4.4} strokeLinejoin="round" />
+        <path d={nepal.claim} fill="none" stroke="rgba(255,226,160,.75)" strokeWidth={4.4} strokeLinejoin="round" />
+        <path d={nepal.path} fill="url(#np-fill)" />
+        <path d={nepal.claim} fill="url(#np-fill)" />
         {arc > 0 && <path d={d} fill="none" stroke={C.goldHi} strokeWidth={4} strokeDasharray="10 9" strokeLinecap="round" />}
         {/* Surkhet */}
         <g opacity={sP} transform={`translate(${sx} ${sy})`}>

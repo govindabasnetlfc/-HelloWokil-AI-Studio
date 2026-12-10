@@ -170,7 +170,7 @@ export const Threat: React.FC<{ from: number; end: number }> = ({ from, end }) =
 
       {/* the attitude (type only, no face, no chat) */}
       {f >= aaja - 6 && (
-        <AbsoluteFill>
+        <AbsoluteFill style={{ transform: `scale(${interpolate(f, [aaja - 6, end], [1, 1.05], clamp)}) translateY(${interpolate(f, [aaja - 6, end], [10, -10], clamp)}px)`, transformOrigin: "40% 45%" }}>
           <div style={{ position: "absolute", left: 80, right: 80, top: 330, fontFamily: F.dev, opacity: quoteMode }}>
             <div style={{ fontWeight: 700, fontSize: 40, color: C.text }}>
               आज <span style={{ fontFamily: F.en, fontWeight: 800, color: "#ff8a80" }}>blackmail</span> गर्नेले पनि:
