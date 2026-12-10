@@ -39,13 +39,9 @@ Stock footage is labelled "फाइल फुटेज, घटनाको द�
 
 ## ⚠️ Flags: please check before publishing
 
-1. **Garima: "अहिले jail मै छैनन्"**
-   - The court order (Nagarik 25 Bhadau, Onlinekhabar 26 Bhadau 2083) put the two minors in a **juvenile reform home** until the case is decided.
-   - So "jail मा छैनन्" is technically true. But it can sound as if they were set free.
-   - I found no later report that changes this.
-   - The screen shows the court fact ("बाल सुधार गृहमा राख्ने आदेश") under that line.
-   - Safer wording, if you want it: "जेलमा होइन, बाल सुधार गृहमा छन्".
-   - The recording is unchanged. I will ask you before re-recording it.
+1. **Garima: "अहिले jail मै छैनन्"** — decided 10 Dec 2026: keep the line as recorded.
+   - It is true: the court sent the two minors to a juvenile reform home (बाल सुधार गृह), not jail, until the case is decided (Nagarik 25 Bhadau, Onlinekhabar 26 Bhadau 2083).
+   - The screen shows that court fact under the line, so viewers see where they are.
 2. **The 2,800 figure**
    - Only ABC News Nepal reports it. Its site can't be opened from here, so I could not capture it, check the exact sentence, or confirm whether it comes from the Cyber Bureau.
    - A similar figure (about 2,900) appeared in a 2025 Kathmandu Post editorial, so check that this is this year's number.
