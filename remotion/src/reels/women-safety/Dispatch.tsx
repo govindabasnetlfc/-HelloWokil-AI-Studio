@@ -21,9 +21,9 @@ export type DispatchCues = {
   np: number; // "हाम्रो नेपालमा" — switch to Nepal
   dial100: number;
   ringing: number; // "फोन"
-  pickup: number; // "उठ्यो भने पनि"
+  pickup: number; // "उठिहाल्यो भने पनि"
   other: number; // "अर्को चौकीमा"
-  condition: number; // "सुन्नुपर्‍यो भने"
+  condition: number; // "भन्छन्।"
   where: number; // "emergency response खै?"
   end: number;
 };
@@ -516,13 +516,13 @@ export const Dispatch: React.FC<{ c: DispatchCues }> = ({ c }) => {
           <div style={{ marginLeft: "auto", marginRight: 90, width: 0, height: 0, borderLeft: "16px solid transparent", borderRight: "16px solid transparent", borderTop: "22px solid rgba(255,253,248,.96)" }} />
         </div>
       )}
-      {/* "EMERGENCY RESPONSE खै?" */}
+      {/* "EMERGENCY RESPONSE भन्ने?" */}
       <AbsoluteFill style={{ background: `rgba(4,7,15,${0.62 * where})`, pointerEvents: "none" }} />
       {where > 0 && (
         <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center", opacity: where, transform: `scale(${1.12 - 0.12 * where})` }}>
           <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 100, letterSpacing: -3, color: "#fff", lineHeight: 1.02 }}>EMERGENCY</div>
           <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 100, letterSpacing: -3, color: "#fff", lineHeight: 1.02 }}>RESPONSE</div>
-          <div style={{ marginTop: 10, fontFamily: F.dev, fontWeight: 800, fontSize: 170, color: C.goldHi, lineHeight: 1, textShadow: "0 0 40px rgba(232,185,84,.35)" }}>खै?</div>
+          <div style={{ marginTop: 10, fontFamily: F.dev, fontWeight: 800, fontSize: 150, color: C.goldHi, lineHeight: 1, textShadow: "0 0 40px rgba(232,185,84,.35)" }}>भन्ने?</div>
         </div>
       )}
     </AbsoluteFill>

@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, F, clamp, ease, ramp, rand } from "../traffic-jam/theme";
 import { ikSide, legReach, Limb3, Outfit, PROP, Prop, SidePerson, SidePose, walkPose } from "../traffic-jam/RigSide";
 import { NepalFlag } from "./Dispatch";
-import { at } from "./timing";
+import { at, endOf } from "./timing";
 import { DemoTag } from "./ui";
 
 // The 911 / 100 comparison as one short story, told twice on the same street layout:
@@ -247,17 +247,26 @@ const PoliceCar: React.FC<{ x: number; f: number; lit: number; dash?: boolean }>
   );
 };
 
-export const WhereOverlay: React.FC<{ p: number }> = ({ p }) =>
-  p <= 0 ? null : (
+export const WhereOverlay: React.FC<{ p: number }> = ({ p }) => {
+  // "अनि यसैलाई हामीले emergency response भन्ने?" — each part lands on its word
+  const f = useCurrentFrame();
+  const em = ramp(f, at("emergency") - 2, at("emergency") + 7, ease.out);
+  const bh = ramp(f, endOf("response") - 1, endOf("response") + 7, ease.out);
+  if (p <= 0) return null;
+  return (
     <>
       <AbsoluteFill style={{ background: `rgba(4,7,15,${0.62 * p})`, pointerEvents: "none" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center", opacity: p, transform: `scale(${1.12 - 0.12 * p})` }}>
-        <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 100, letterSpacing: -3, color: "#fff", lineHeight: 1.02 }}>EMERGENCY</div>
-        <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 100, letterSpacing: -3, color: "#fff", lineHeight: 1.02 }}>RESPONSE</div>
-        <div style={{ marginTop: 10, fontFamily: F.dev, fontWeight: 800, fontSize: 170, color: C.goldHi, lineHeight: 1, textShadow: "0 0 40px rgba(232,185,84,.35)" }}>खै?</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 600, textAlign: "center", opacity: p, transform: `scale(${1.12 - 0.12 * p})` }}>
+        <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 70, color: C.text, lineHeight: 1.2, marginBottom: 10 }}>अनि यसैलाई</div>
+        <div style={{ opacity: em, transform: `scale(${1.15 - 0.15 * em})` }}>
+          <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 100, letterSpacing: -3, color: "#fff", lineHeight: 1.02 }}>EMERGENCY</div>
+          <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 100, letterSpacing: -3, color: "#fff", lineHeight: 1.02 }}>RESPONSE</div>
+        </div>
+        <div style={{ marginTop: 10, fontFamily: F.dev, fontWeight: 800, fontSize: 150, color: C.goldHi, lineHeight: 1.05, opacity: bh, transform: `translateY(${(1 - bh) * 30}px)`, textShadow: "0 0 40px rgba(232,185,84,.35)" }}>भन्ने?</div>
       </div>
     </>
   );
+};
 
 const Header: React.FC<{ np: boolean; f: number; from: number }> = ({ np, f, from }) => (
   <>
@@ -383,8 +392,8 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
   const inside = ramp(f, T0 + walkFrames + 8, T0 + walkFrames + 14);
 
   // the call: phone at the ear from the dial; Nepal: down to look at it after each failed ring, then up again
-  const att = np ? [at("फोन उठ्छ"), at("ग्यारेन्टी") + 2, at("भन्ने") + 2, at("छैन।") + 2, at("छैन।") + 8] : [];
-  const pickup = np ? at("उठ्यो भने पनि") : at("911") + 16;
+  const att = np ? [at("फोन उठ्छ"), at("भन्ने") + 2, at("ग्यारेन्टी") + 2, at("छैन।") + 2, at("छैन।") + 8] : [];
+  const pickup = np ? at("उठिहाल्यो भने पनि") : at("911") + 16;
   let earK = ramp(f, dial - 8, dial + 2, ease.inOut);
   if (np) {
     for (const [d0, d1] of [
@@ -393,8 +402,8 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
     ]) {
       earK *= 1 - ramp(f, d0, d0 + 4, ease.inOut) * (1 - ramp(f, d1 - 3, d1 + 1, ease.inOut));
     }
-    // after "सुन्नुपर्‍यो भने" the phone comes down for good
-    earK *= 1 - ramp(f, at("सुन्नुपर्‍यो भने") + 2, at("सुन्नुपर्‍यो भने") + 14, ease.inOut);
+    // after "भन्छन्।" the phone comes down for good
+    earK *= 1 - ramp(f, at("भन्छन्।") + 2, at("भन्छन्।") + 14, ease.inOut);
   }
   const fleeAt = np ? 1e9 : at("police") + 2;
   const carIn = np ? 1e9 : at("तुरुन्त police") - 2;
@@ -436,7 +445,7 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
   const arrived = np ? 0 : ramp(f, carStop - 2, carStop + 8);
 
   // camera push on her window during the Nepal redials
-  const push = np ? ramp(f, att[0] - 4, att[0] + 14, ease.inOut) * (1 - ramp(f, at("उठ्यो भने पनि") - 4, at("उठ्यो भने पनि") + 4, ease.inOut)) : 0;
+  const push = np ? ramp(f, att[0] - 4, att[0] + 14, ease.inOut) * (1 - ramp(f, at("उठिहाल्यो भने पनि") - 4, at("उठिहाल्यो भने पनि") + 4, ease.inOut)) : 0;
   const zoom = 1 + push * 0.42;
   const winSX = 1291 - CAM_END;
   const winSY = WORLD_TOP + 700;
@@ -445,9 +454,9 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
   const lblMan = ramp(f, at("धम्की दिने मान्छे") - 2, at("धम्की दिने मान्छे") + 10) * (1 - ramp(f, at("operator") - 20, at("operator") - 12));
   const lblManNp = 0;
   const same = np ? ramp(f, T0 + 2, T0 + 10) * (1 - ramp(f, att[0] - 8, att[0] - 2)) : 0;
-  const bubble = np ? ramp(f, at("सुन्नुपर्‍यो भने") - 4, at("सुन्नुपर्‍यो भने") + 6) * (1 - ramp(f, at("emergency response") - 8, at("emergency response"))) : 0;
-  const dash = np ? ramp(f, at("सुन्नुपर्‍यो भने") + 6, at("सुन्नुपर्‍यो भने") + 18) : 0;
-  const where = np ? ramp(f, at("emergency response") - 2, at("emergency response") + 8) : 0;
+  const bubble = np ? ramp(f, at("भन्छन्।") - 4, at("भन्छन्।") + 6) * (1 - ramp(f, at("यसैलाई") - 6, at("यसैलाई") + 2)) : 0;
+  const dash = np ? ramp(f, at("भन्छन्।") + 6, at("भन्छन्।") + 18) : 0;
+  const where = np ? ramp(f, at("यसैलाई") - 2, at("यसैलाई") + 8) : 0;
   const callChip = !np ? ramp(f, dial - 4, dial + 4) * (1 - ramp(f, T0 + walkFrames + 4, T0 + walkFrames + 10)) : ramp(f, dial - 4, dial + 4) * (1 - ramp(f, att[0] - 4, att[0]));
   const connected = f >= pickup;
 
@@ -618,7 +627,7 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
           </div>
         </div>
       )}
-      {np && f >= att[0] - 4 && f < at("उठ्यो भने पनि") + 6 && <CallCard f={f} a={att} ok={pickup} dialed={att[0] - 4} />}
+      {np && f >= att[0] - 4 && f < at("उठिहाल्यो भने पनि") + 6 && <CallCard f={f} a={att} ok={pickup} dialed={att[0] - 4} />}
       {bubble > 0 && (
         <div style={{ position: "absolute", left: 500, top: 820, opacity: bubble, transform: `scale(${0.9 + 0.1 * bubble})`, transformOrigin: "20% 100%" }}>
           <div style={{ padding: "16px 26px 18px", borderRadius: 26, background: "rgba(255,253,248,.95)", color: "#0e1a33", fontFamily: F.dev, fontWeight: 800, fontSize: 36, boxShadow: "0 20px 50px -20px rgba(0,0,0,.7)" }}>

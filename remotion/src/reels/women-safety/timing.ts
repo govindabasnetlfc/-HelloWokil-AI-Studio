@@ -2,7 +2,7 @@ import data from "./words.json";
 import { FPS } from "../traffic-jam/theme";
 
 // Word timings of the locked narration (seconds). Built from the ElevenLabs character timestamps of
-// public/narration/women-safety/take-final3 by scripts/tools/display-words.py (numerals and quotes
+// public/narration/women-safety/take-final4 by scripts/tools/display-words.py (numerals and quotes
 // as shown on screen). Every beat is looked up here by its spoken words.
 export type Word = { w: string; s: number; e: number };
 export const WORDS: Word[] = (data as { words: Word[] }).words;
@@ -39,7 +39,7 @@ export const endOf = (phrase: string, nth = 1): number => {
 
 export const VOICE_END = toFrame(WORDS[WORDS.length - 1].e);
 export const SILENCE = 15; // half a second of silence after the last word
-export const LOGO_FRAMES = 48; // short silent logo reveal
+export const LOGO_FRAMES = 72; // silent logo reveal with "Justice for Aakriti Shah"
 export const reelDuration = () => VOICE_END + SILENCE + LOGO_FRAMES;
 
 // Scene boundaries (absolute frames), each on a spoken word.

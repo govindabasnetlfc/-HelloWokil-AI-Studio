@@ -19,7 +19,7 @@ import { LOGO_FRAMES, SILENCE, VOICE_END, at, reelDuration, scenes } from "./tim
 // The owner's locked script word for word, voice "Aswin" (ElevenLabs eleven_v4, the traffic reel's
 // voice). Every beat sits on a word timestamp from words.json. No music: voice, light street
 // ambience, a phone vibration and muted clicks only.
-export const NARRATION = staticFile("narration/women-safety/take-final3/audio.wav");
+export const NARRATION = staticFile("narration/women-safety/take-final4/audio.wav");
 export { reelDuration };
 
 const SFX = (n: string) => staticFile(`reels/women-safety/sfx/${n}`);
@@ -76,10 +76,10 @@ export const WomenSafetyReel: React.FC = () => {
       <Range a={at("तुरुन्त police") + 3} b={at("हाम्रो नेपालमा") - 6}>
         <Street kind="us" />
       </Range>
-      <Range a={at("हाम्रो नेपालमा") - 6} b={at("उठ्यो भने पनि")}>
+      <Range a={at("हाम्रो नेपालमा") - 6} b={at("उठिहाल्यो भने पनि")}>
         <Street kind="np" />
       </Range>
-      <Range a={at("सुन्नुपर्‍यो भने")} b={s.cases + 2}>
+      <Range a={at("भन्छन्।")} b={s.cases + 2}>
         <Street kind="np" />
       </Range>
       <Range a={s.cases - 2} b={s.stats + 2}>
@@ -124,7 +124,7 @@ export const WomenSafetyReel: React.FC = () => {
       <Sfx at={at("छैन।") + 8} src="phone-buzz.wav" volume={0.28} len={10} />
       <Sfx at={d.from + d.c.pickup} src="mixkit-1117-classic-click.mp3" volume={0.1} len={15} />
       {/* soft whooshes on the street / console cuts */}
-      {[at("operator") - 18, at("तुरुन्त police") + 3, at("सुन्नुपर्‍यो भने")].map((x) => (
+      {[at("operator") - 18, at("तुरुन्त police") + 3, at("भन्छन्।")].map((x) => (
         <Sfx key={x} at={x - 3} src="mixkit-1489-air-woosh.mp3" volume={0.05} len={20} />
       ))}
       {/* the app: one tap */}
