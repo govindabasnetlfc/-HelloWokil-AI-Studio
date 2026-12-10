@@ -107,16 +107,48 @@ The map is Nepal's official "चुच्चे" map (2077), including Limpiyadh
 - The spike to Limpiyadhura is drawn from known points (the Kuti Yankti river and the China border), so its exact line is approximate at this small scale.
 - If you have the Survey Department's official vector file, I can swap it in. Sound effects are Mixkit (free licence) plus a synthesized phone vibration. There is no music.
 
-## Caption (draft)
+## Caption (v6, final draft)
 
-महिलाले "मलाई डर लाग्यो" भन्दा कारबाही सुरु हुन उनको मृत्युको खबर कुर्नुपर्ने?
-सुर्खेतकी आकृति शाहको परिवारले गुहार माग्दा समयमै मद्दत नपाएको गुनासो गरेको छ; प्रहरीले खबर पाउनासाथ पुगेको दाबी गरेको छ।
-पहिलो धम्कीमै action किन हुँदैन? तपाईंको अनुभव comment मा लेख्नुहोस्।
+```
+"मलाई डर लागिराको छ" भन्दा पनि सुनिँदैन भने, कारबाही सुरु हुन कसको headline कुर्नुपर्ने हो? 🕯️
 
-स्रोत: रातोपाटी, सेतोपाटी, अनलाइनखबर, कान्तिपुर, नागरिक, The Kathmandu Post, ABC News Nepal (मिति video मै छ)। फोटो: सम्बन्धित समाचार संस्था।
+सुर्खेतकी आकृति शाहलाई नक्कली भिडियो सार्वजनिक गर्ने धम्की दिइँदै थियो भन्ने परिवारको दाबी छ। उनी सम्पर्कविहीन हुँदा परिवारले गुहार मागे। परिवारले खोजीमा चासो नदेखाइएको गुनासो गरेको छ; प्रहरीले खबर पाउनासाथ टोली पुगेको दाबी गरेको छ। एक युवक पक्राउ परेका छन्।
+
+निर्मला पन्तको हत्या भएको ८ वर्ष बित्यो, हत्यारा अझै पहिचान भएका छैनन्।
+
+कसैले धम्की दिइरहेको छ भने:
+• Screenshot, नम्बर र मिति नमेटी राख्नुहोस्
+• घर वा भरोसाको मान्छेलाई तुरुन्त भन्नुहोस्
+• प्रहरीलाई १०० मा खबर गर्नुहोस्
+
+पहिलो उजुरीमै action होस् भन्न के बदलिनुपर्छ? Comment मा लेख्नुहोस्।
+यो भिडियो आफ्नी दिदीबहिनी र साथीलाई पठाउनुहोस्।
+
+Justice for Aakriti Shah.
+
+स्रोत: रातोपाटी, सेतोपाटी, अनलाइनखबर, कान्तिपुर, नागरिक, The Kathmandu Post, ABC News Nepal (मिति भिडियोमै छ)। फोटो: सम्बन्धित समाचार संस्था र सामाजिक सञ्जाल।
 सामान्य जानकारी, कानुनी सल्लाह होइन। आवाज: AI voice।
 
-#WomenSafety #JusticeForAakriti #Nepal #HelloWokil
+#JusticeForAakritiShah #JusticeForAakriti #WomenSafety #Nepal #HelloWokil
+```
+
+Notes on the caption:
+- No age (Ratopati 19, the Kathmandu Post 20), no accused's name and no 2,800 figure (single source).
+- Both sides of the timeline dispute are stated (family: Ratopati 24 मङ्सिर; police: Onlinekhabar 24 मंसिर).
+- The blackmail claim is attributed to the family (Setopati 24 मंसिर).
+- Nirmala: "हत्यारा अझै पहिचान भएको छैन" (Ratopati 10 साउन 2083; the Kathmandu Post 27 Jul 2026).
+- The three steps are general safety advice, not legal advice. Only 100 is given as a number; other helplines were not verified.
+
+## Pinned comment (draft)
+
+```
+प्रहरी: १०० । धम्की आएमा प्रमाण (screenshot, नम्बर, मिति) नमेटी राख्नुहोस्।
+आकृति शाह प्रकरणका समाचार:
+रातोपाटी: https://www.ratopati.com/story/610719
+सेतोपाटी: https://www.setopati.com/social/404462
+अनलाइनखबर: https://www.onlinekhabar.com/2026/12/2074233
+सामान्य जानकारी, कानुनी सल्लाह होइन।
+```
 
 ## Sync and QC
 
