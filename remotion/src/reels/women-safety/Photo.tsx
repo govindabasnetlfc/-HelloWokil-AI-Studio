@@ -85,7 +85,8 @@ export const MemorialFrame: React.FC<{
   credit?: string;
   shrinkAt?: number; // move into a corner thumbnail from this frame
   thumb?: { x: number; y: number; scale: number }; // target (left/top in px, relative to the start)
-}> = ({ at, out = Infinity, width = 540, name, sub, photo, credit, shrinkAt, thumb }) => {
+  garland?: boolean; // false: no marigold string across the photo (the cover)
+}> = ({ at, out = Infinity, width = 540, name, sub, photo, credit, shrinkAt, thumb, garland = true }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < at - 1) return null;
@@ -158,7 +159,7 @@ export const MemorialFrame: React.FC<{
         <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           <path d={`M${W - 92} 0 L${W - 58} 0 L${W} 58 L${W} 92 Z`} fill="#0b0b0d" opacity={0.92} />
           {Array.from({ length: N }, (_, i) => {
-            if (!shown(i)) return null;
+            if (!garland || !shown(i)) return null;
             const [x, y] = bead(i / (N - 1));
             const r = W * 0.034;
             const c = MARIGOLD[i % MARIGOLD.length];

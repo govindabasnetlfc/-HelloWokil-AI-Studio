@@ -4,6 +4,7 @@
 - **Video:** `exports/women-safety-reel.mp4`. Vertical 1080×1920, 30 fps, H.264 + AAC, **87.1 s**: voice 84.2 s, then 0.5 s of silence and a 2.4 s silent logo with "Justice for Aakriti Shah".
 - **Voice:** `exports/women-safety-voiceover.mp3`. ElevenLabs voice Aswin (`9P6nFewEyR3y0aY0G6Bs`, the traffic reel's voice), eleven_v4, speed 1.0. v6 is **one full take with no splices** (`remotion/public/narration/women-safety/take-final4/`): tag "[clear, confident, steady]" on the opening paragraph (your feedback on v5: the start was too angry), "[firm, steady, quietly angry]" on the rest, stability 0.75, style 0, seed 777. Sentence loudness varies 4.2 dB (v3: 10.8 dB); the opening is about 2.5 dB softer than in v5. The voice is not sped up. Credits: about 1,490 for v6 (v5 about 1,480, v4 about 1,650).
 - **Subtitles:** `exports/women-safety-reel.srt`.
+- **Cover:** `exports/women-safety-cover.png` (v6, composition `WomenSafetyCover`): "“मलाई डर लागिराको छ”", Aakriti's photo in the memorial frame without the garland, "कारबाही सुरु हुन headline कुर्नुपर्ने?" and "Justice for Aakriti Shah". All text sits inside the 4:5 profile-grid crop.
 - **Remotion source:** `remotion/src/reels/women-safety/` (composition `WomenSafetyReel`).
 - **Status:** draft for your review. Don't publish yet.
 
