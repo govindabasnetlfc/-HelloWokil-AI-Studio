@@ -130,7 +130,7 @@ export const Aakriti: React.FC<P> = ({ from, end }) => {
           {/* Aakriti: a श्रद्धाञ्जलि frame (no published photo of her yet: a plain silhouette, labelled),
               which then sits small in the map's empty top-right corner */}
           <div style={{ position: "absolute", left: 280, top: 600 }}>
-            <MemorialFrame at={age + 8} out={B + 2} width={520} name="आकृति शाह" sub="१९ वर्ष · सुर्खेत" shrinkAt={ktm - 10} thumb={{ x: 470, y: 120, scale: 0.4 }} />
+            <MemorialFrame at={age + 8} out={B + 2} width={520} name="आकृति शाह" sub="१९ वर्ष · सुर्खेत" photo="reels/women-safety/photos/aakriti.jpg" credit="फोटो: सामाजिक सञ्जाल" shrinkAt={ktm - 10} thumb={{ x: 470, y: 120, scale: 0.4 }} />
           </div>
         </AbsoluteFill>
       )}
@@ -154,22 +154,22 @@ export const Aakriti: React.FC<P> = ({ from, end }) => {
           <div style={{ position: "absolute", left: 70, top: 740 }}>
             <NewsCard slug="sp-aakriti-ai-video-line" src={SRC.spAakriti} at={fake + 6} out={arrest} width={940} marks={[["एआईबाट बनाइएका भिडिओ", fake + 10], ["ब्ल्याकमेल", threat]]} />
           </div>
-          {/* "एक युवक पक्राउ परे": the headline, then the police handout photo (face blurred, eyes barred) */}
+          {/* "एक युवक पक्राउ परे": the headline, then his photo from social media (eyes covered by a bar baked into the file) */}
           <div style={{ position: "absolute", left: 70, top: 230 }}>
             <NewsCard slug="ratopati-hatya" src={SRC.ratopatiHatya} at={arrest - 4} out={Cc + 4} width={940} marks={[["युवक पक्राउ", pakrau]]} maxH={330} />
           </div>
-          <div style={{ position: "absolute", left: 170, top: 700 }}>
+          <div style={{ position: "absolute", left: 260, top: 620 }}>
             <PhotoCard
-              src="reels/women-safety/photos/accused-safe.jpg"
+              src="reels/women-safety/photos/accused-eyes-covered.jpg"
               at={arrest + 4}
               out={Cc + 4}
-              width={740}
-              height={390}
-              pos="50% 30%"
+              width={560}
+              height={600}
+              pos="50% 22%"
               zoom={[1.02, 1.08]}
               name="पक्राउ परेका युवक"
-              sub="आरोपित · अनुहार छोपिएको"
-              credit="फोटो: नेपाल प्रहरी / अनलाइनखबर"
+              sub="आरोपित · आँखा छोपिएको"
+              credit="फोटो: सामाजिक सञ्जाल"
               tone="red"
               tilt={-1.2}
             />

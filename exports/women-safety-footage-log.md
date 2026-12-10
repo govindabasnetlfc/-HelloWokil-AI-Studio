@@ -98,3 +98,15 @@ Each of these was downloaded and inspected. They passed the licence and location
 ## Found but not downloadable
 
 None. Every candidate above could be downloaded this time. Only the Commons API was blocked, and its search page showed nothing new.
+
+## Opening recordings (v4, from the user)
+
+`remotion/public/footage/women-safety/hook-symbolic-recordings.mp4` (1080×1920, 30 fps, 332 frames, no audio) is cut from four screen recordings the user sent on 10 Dec 2026. Source and licence: unknown, to be confirmed by the user. Labelled on screen "प्रतीकात्मक भिडियो · घटनाको दृश्य होइन". Player icons and the burnt-in "YOU'RE" text were cut out.
+
+| Frames | Narration | Recording | Part used | Crop |
+| --- | --- | --- | --- | --- |
+| 0–57 | "नेपालमा एउटी महिलाले" | 16.47.05 (woman covering her face) | 0.0–1.93 s | centre 9:16 |
+| 58–111 | "मलाई blackmail गरिरहेको छ" | 16.53.49 ("Unknown" WhatsApp messages, girl with phone) | 1.6–3.4 s | top band, on black |
+| 112–154 | "मलाई डर लागिराको छ" | 16.56.25 (eyes, a tear) | 1.73–3.17 s | wide band on a blurred copy |
+| 155–171 | "कोही व्यक्ति" | 16.57.58 (woman walking at night) | 1.1–1.67 s | centre 9:16 |
+| 172–331 | "पछ्याइराको छ" … "headline" (frozen) | 16.57.58 (a man walking behind) | 4.2–9.53 s | centre 9:16 |

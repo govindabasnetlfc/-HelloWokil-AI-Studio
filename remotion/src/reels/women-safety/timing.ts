@@ -2,7 +2,7 @@ import data from "./words.json";
 import { FPS } from "../traffic-jam/theme";
 
 // Word timings of the locked narration (seconds). Built from the ElevenLabs character timestamps of
-// public/narration/women-safety/take-final by scripts/tools/display-words.py (numerals and quotes
+// public/narration/women-safety/take-final2 by scripts/tools/display-words.py (numerals and quotes
 // as shown on screen). Every beat is looked up here by its spoken words.
 export type Word = { w: string; s: number; e: number };
 export const WORDS: Word[] = (data as { words: Word[] }).words;

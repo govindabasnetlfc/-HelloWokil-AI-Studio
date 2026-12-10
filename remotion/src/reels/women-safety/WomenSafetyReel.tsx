@@ -19,7 +19,7 @@ import { LOGO_FRAMES, SILENCE, VOICE_END, at, reelDuration, scenes } from "./tim
 // The owner's locked script word for word, voice "Aswin" (ElevenLabs eleven_v4, the traffic reel's
 // voice). Every beat sits on a word timestamp from words.json. No music: voice, light street
 // ambience, a phone vibration and muted clicks only.
-export const NARRATION = staticFile("narration/women-safety/take-final/audio.wav");
+export const NARRATION = staticFile("narration/women-safety/take-final2/audio.wav");
 export { reelDuration };
 
 const SFX = (n: string) => staticFile(`reels/women-safety/sfx/${n}`);

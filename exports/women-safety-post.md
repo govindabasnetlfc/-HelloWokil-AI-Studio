@@ -1,8 +1,8 @@
 # HelloWokil reel: blackmail, women's safety and emergency response (review draft, 10 Dec 2026)
 
-- **Version:** v3 (10 Dec 2026): hook of five real cases, the 911 vs 100 street story, case photos (Nirmala, her mother, Garima, the arrested man blurred), Aakriti's condolence frame, Nepali news only, the Home Minister at "सरकार,".
-- **Video:** `exports/women-safety-reel.mp4`. Vertical 1080×1920, 30 fps, H.264 + AAC, **87.9 s**: voice 85.8 s, then 0.5 s of silence and a 1.6 s silent logo.
-- **Voice:** `exports/women-safety-voiceover.mp3`. ElevenLabs voice Aswin (`9P6nFewEyR3y0aY0G6Bs`, the traffic reel's voice), eleven_v4, speed 1.0. The voice is not sped up and no pauses are cut.
+- **Version:** v4 (10 Dec 2026): your four recordings in the opening; your photo of Aakriti in the condolence frame and of the arrested man with his eyes covered; a new, steadier take of the voice. v3 had: hook of five real cases, the 911 vs 100 street story, case photos (Nirmala, her mother, Garima, the arrested man blurred), Aakriti's condolence frame, Nepali news only, the Home Minister at "सरकार,".
+- **Video:** `exports/women-safety-reel.mp4`. Vertical 1080×1920, 30 fps, H.264 + AAC, **84.3 s**: voice 82.6 s, then 0.5 s of silence and a 1.6 s silent logo.
+- **Voice:** `exports/women-safety-voiceover.mp3`. ElevenLabs voice Aswin (`9P6nFewEyR3y0aY0G6Bs`, the traffic reel's voice), eleven_v4, speed 1.0. v4 is a new take for one steady, controlled-angry tone (your feedback: not loud one moment and slow the next, not dramatic): one tag "[firm, steady, quietly angry]" on every paragraph, no other emotion or pause tags, stability 0.75, style 0 (v3: 0.35 / 0.45 with mixed tags). Sentence loudness now varies 3.7 dB instead of 10.8 dB, and the slowest sentence is 9.7 instead of 8.5 characters a second. "सरकार … सुनौँ न।" and the last two sentences come from short re-takes with the same settings (`take-final2/alignment.json` has the edit note). The voice is not sped up. About 1,650 credits used.
 - **Subtitles:** `exports/women-safety-reel.srt`.
 - **Remotion source:** `remotion/src/reels/women-safety/` (composition `WomenSafetyReel`).
 - **Status:** draft for your review. Don't publish yet.
@@ -32,7 +32,7 @@ The line "कतिले समयमै सुरक्षा पाए, त�
 | What is on screen | Source (outlet, date as printed, link) |
 | --- | --- |
 | Headline "सुन्धाराको होटलमा किशोरीको हत्या, युवक पक्राउ" and "सुर्खेत घर भएकी १९ वर्षीय आकृति शाह" | रातोपाटी, बुधबार २३ मङ्सिर २०८३. https://www.ratopati.com/story/610719 |
-| Aakriti in a श्रद्धाञ्जलि frame (marigold garland, diyo), "आकृति शाह · १९ वर्ष · सुर्खेत". **No published photo of her exists**, so the frame holds a silhouette labelled "प्रतीकात्मक चित्र". | Name, age and home town from Ratopati above |
+| Aakriti in a श्रद्धाञ्जलि frame (marigold garland, diyo), "आकृति शाह · १९ वर्ष · सुर्खेत", with **the photo you sent** (left half, black and white), credited "फोटो: सामाजिक सञ्जाल". | Name, age and home town from Ratopati above; photo from you |
 | "परिवारका अनुसार … नक्कली भिडियो सार्वजनिक गर्ने धम्की"; the sister's claim in Setopati: "…एआईबाट बनाइएका भिडिओ आफन्तलाई पठाएर बहिनीलाई ब्ल्याकमेल गर्दै आएको दाबी…" (**the accused's name is covered with dark bars**) | सेतोपाटी, बिहीबार २४ मंसिर २०८३. https://www.setopati.com/social/404462 |
 | "एक युवक पक्राउ परे": the Ratopati headline with "युवक पक्राउ" marked, then the police handout photo of the arrested man (**face blurred, eyes barred, never named**), labelled "पक्राउ परेका युवक · आरोपित" | Photo: Nepal Police via अनलाइनखबर, २०८३ मंसिर २४. https://www.onlinekhabar.com/2026/12/2074198 |
 | "परिवारको गुनासो": "खोजी कार्यमा चासो नदेखाउँदा आकृतिको मृत्यु भएको परिवारको गुनासो" | रातोपाटी, बिहीबार २४ मङ्सिर २०८३. https://www.ratopati.com/story/610810 |
@@ -49,7 +49,7 @@ The line "कतिले समयमै सुरक्षा पाए, त�
 
 **Never shown:**
 - the accused's name (covered in the Setopati paragraph; the Ratopati headline doesn't name him)
-- the accused's face (heavily blurred, with an eye bar)
+- the accused's eyes (a black bar over them in your photo; the file in the repo has the bar burnt in)
 - the minors accused in the Garima case, or any minor's unblurred face
 - English news cards (all replaced with Nepali outlets)
 
@@ -67,12 +67,12 @@ Stock footage is labelled "फाइल फुटेज, घटनाको द�
    - The screen says "सबै उजुरी blackmail का होइनन्" and does not say any were ignored.
 3. **Age:** Ratopati says 19 (as in your script); the Kathmandu Post says 20.
 4. **Timeline dispute:** the police say they had the request around 3:30 and reached the hotel at 3:40. The family says help was late. Both sides are on screen.
-5. **Pronunciation:** please listen to "नाबालक". The speech checker heard "नाबालिग" both times, which may just be the checker.
-6. **Length:** 87.9 s. That is over your usual 60 s, but within the brief ("render a longer cut if needed").
-7. **Aakriti's photo:**
-   - No Nepali outlet has published a photo of her (checked Onlinekhabar, Ratopati, Setopati, Kantipur, Nagarik and the Kathmandu Post on 10 Dec). The frame shows a silhouette labelled "प्रतीकात्मक चित्र".
-   - The photo you pasted in chat did not reach me as a file. Send it as an attached file; it drops straight into the frame (black and white), and the man's face stays blurred with his eyes covered.
+5. **Pronunciation (new take):** please listen to "नाबालक" and "सुनौँ न". In the full take the speech checker heard "नाबालिग" and "सुनाउन"; the short re-take of "सुनौँ न" alone was heard correctly, so it may just be the checker.
+6. **Length:** 84.3 s. That is over your usual 60 s, but within the brief ("render a longer cut if needed").
+7. **Your photo (Aakriti and the arrested man):**
+   - Credited on screen as "फोटो: सामाजिक सञ्जाल". Tell me if you want a different credit.
    - Before posting, confirm the family is comfortable with her photo being used.
+   - **The man:** please confirm he is the man police arrested. He is accused, not convicted. With only his eyes covered he is still recognisable, which carries legal risk if the charge doesn't hold. The screen calls him "पक्राउ परेका युवक · आरोपित" and never names him. I can add a blur in one minute if you want.
 8. **Child victims' photos (Nirmala 13, Garima 3, and in the hook Anshu 13 and Inisha 16):**
    - Their families campaigned publicly with these photos, but they were children in sexual-offence cases. I softly blurred their faces, following the rule against identifying such victims.
    - If you want any face unblurred, tell me which one; I would still advise against it for Garima.
@@ -86,6 +86,7 @@ Stock footage is labelled "फाइल फुटेज, घटनाको द�
     - Inisha: police later concluded there was no gang rape; the headline shown is the protest one, with no claim about the cause.
 11. **"छोरीलाई कसले मार्‍यो?"** is in your script as the family's question. No source quotes it word for word, so it is shown as your narration over the mother's photo, not as a quote from a report.
 12. **News photos:** all are from Nepali outlets and credited on screen. Using them in a promo needs the outlets' permission or a fair-use judgement; please decide before posting.
+13. **Opening recordings:** the four screen recordings you sent (crying woman, "Unknown" WhatsApp messages, a tear, a woman followed at night) are labelled "प्रतीकात्मक भिडियो · घटनाको दृश्य होइन". Their source and licence are unknown to me; please confirm you may use them.
 
 ## Footage credits (Pexels Licence, commercial use and editing allowed, no attribution required)
 
@@ -118,11 +119,11 @@ The map is Nepal's official "चुच्चे" map (2077), including Limpiyadh
 
 ## Sync and QC
 
-- Loudness: about −14 LUFS, true peak −3 dB. The voice sits well above the light ambience and clicks, with no music.
+- Loudness: about −13.7 LUFS, peak −2.7 dBFS (v4). The voice sits well above the light ambience and clicks, with no music.
 - Black frames: none.
 - Long still frames: these are on purpose, as the brief asked for steady frames.
   - "सहयोग मागेको त…" (27.8–31.2 s)
-  - the last line "यहाँ खुलेर बाँच्ने त…" (83.0–85.9 s)
+  - the last line "यहाँ खुलेर बाँच्ने त…" (end of the voice)
   - The "उजुरी गरे गरोस्…" frame now has a slow push-in.
 
 - Every cut, caption, highlight and map move is placed on the word timings of the final voice (`remotion/src/reels/women-safety/words.json`).

@@ -3,11 +3,12 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { Shot } from "./Footage";
 import { at } from "./timing";
-import { SpokenLine } from "./ui";
+import { DemoTag, SpokenLine } from "./ui";
 import { HOOK_ORDER, HookCases } from "./HookCases";
 
-// Opening: real Kathmandu evening street (licensed stock, crowd from behind, no faces), voice from
-// frame 1. The threat is shown as typed words, not as a chat. At "headline" the street freezes and
+// Opening: the user's four symbolic recordings, cut to the quote (crying woman → "Unknown" messages at
+// "blackmail" → a tear at "डर" → a woman walking, then a man behind her at "पछ्याइराको"), voice from
+// frame 1. Cuts in hook-symbolic-recordings.mp4: 58, 112, 155, 172 (fitted to take-final2). The threat is shown as typed words, not as a chat. At "headline" the footage freezes and
 // only "headline कुर्नुपर्ने हो?" stays, big. Frames are absolute (this scene starts at 0).
 const w = (phrase: string, nth = 1): [string, number] => [phrase.split(" ").pop()!, at(phrase, nth)];
 
@@ -29,12 +30,17 @@ export const Hook: React.FC<{ end: number }> = ({ end }) => {
   return (
     <AbsoluteFill style={{ background: C.ink950 }}>
       <AbsoluteFill style={{ filter: `saturate(${1 - 0.85 * frz}) brightness(${1 - 0.25 * frz})` }}>
-        <Shot name="kathmandu-night-street-lights-crowd-from-behind" dur={head} rate={0.82} zoom={[1.0, 1.1]} freezeAt={head} grade="contrast(1.06) saturate(.92) brightness(.82)" />
+        <Shot name="hook-symbolic-recordings" dur={head} zoom={[1.0, 1.06]} freezeAt={head} grade="contrast(1.05) saturate(.9) brightness(.9)" />
       </AbsoluteFill>
       {/* readability: dark top and middle band */}
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(2,5,11,.72) 0%, rgba(2,5,11,.35) 30%, rgba(2,5,11,.45) 60%, rgba(2,5,11,.8) 100%)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(2,5,11,.78) 0%, rgba(2,5,11,.6) 30%, rgba(2,5,11,.28) 52%, rgba(2,5,11,.22) 82%, rgba(2,5,11,.55) 100%)" }} />
       <AbsoluteFill style={{ background: "#02050b", opacity: darkDar + 0.5 * frz }} />
 
+      {/* a soft flash on each cut of the recordings */}
+      <AbsoluteFill style={{ background: "#fff", opacity: [58, 112, 155, 172].reduce((m, c) => Math.max(m, interpolate(f, [c - 1, c, c + 4], [0, 0.22, 0], clamp)), 0) }} />
+      <div style={{ position: "absolute", left: 44, top: 1740, opacity: quoteOut }}>
+        <DemoTag at={4}>प्रतीकात्मक भिडियो · घटनाको दृश्य होइन</DemoTag>
+      </div>
       <AbsoluteFill style={{ background: "#02050b", opacity: 0.45 * caseDim }} />
       <HookCases times={times} freeze={head} out={end} />
       <div style={{ position: "absolute", left: 70, right: 70, top: 300, opacity: allOut * quoteOut }}>
