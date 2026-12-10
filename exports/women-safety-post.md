@@ -31,7 +31,7 @@ The line "कतिले समयमै सुरक्षा पाए, त�
 | Law example: "धम्की दिएर रकम माग्नु" → मुलुकी अपराध संहिता, २०७४, दफा २५३ (आपराधिक लाभ (एक्सटर्सन) लिन नहुने) | A real search in the HelloWokil app (demo account, recorded 10 Dec 2026). The text is the app's current version, whose source is नेपाल कानून आयोग. It is shown as an example of the law, not as the charge in any case. |
 
 **Not shown:**
-- the accused's name
+- the accused's name (his surname in the Kathmandu Post paragraph is covered with a dark bar)
 - any photo of a person
 - the minors' identities
 
