@@ -99,14 +99,14 @@ Each of these was downloaded and inspected. They passed the licence and location
 
 None. Every candidate above could be downloaded this time. Only the Commons API was blocked, and its search page showed nothing new.
 
-## Opening recordings (v4, from the user)
+## Opening recordings (v5, from the user)
 
-`remotion/public/footage/women-safety/hook-symbolic-recordings.mp4` (1080×1920, 30 fps, 332 frames, no audio) is cut from four screen recordings the user sent on 10 Dec 2026. Source and licence: unknown, to be confirmed by the user. Labelled on screen "प्रतीकात्मक भिडियो · घटनाको दृश्य होइन". Player icons and the burnt-in "YOU'RE" text were cut out.
+Five clips cut from four screen recordings the user sent on 10 Dec 2026, in `remotion/public/footage/women-safety/` (1080×1920, 30 fps, no audio). Source and licence: unknown, to be confirmed by the user. Labelled on screen "प्रतीकात्मक भिडियो · घटनाको दृश्य होइन". Player icons, the mouse pointer and the burnt-in "YOU'RE" text were cut out. The cuts are placed on the spoken words in `Hook.tsx` (`hookCuts`), so they follow the voice.
 
-| Frames | Narration | Recording | Part used | Crop |
+| File | Narration | Recording | Part used | Crop |
 | --- | --- | --- | --- | --- |
-| 0–57 | "नेपालमा एउटी महिलाले" | 16.47.05 (woman covering her face) | 0.0–1.93 s | centre 9:16 |
-| 58–111 | "मलाई blackmail गरिरहेको छ" | 16.53.49 ("Unknown" WhatsApp messages, girl with phone) | 1.6–3.4 s | top band, on black |
-| 112–154 | "मलाई डर लागिराको छ" | 16.56.25 (eyes, a tear) | 1.73–3.17 s | wide band on a blurred copy |
-| 155–171 | "कोही व्यक्ति" | 16.57.58 (woman walking at night) | 1.1–1.67 s | centre 9:16 |
-| 172–331 | "पछ्याइराको छ" … "headline" (frozen) | 16.57.58 (a man walking behind) | 4.2–9.53 s | centre 9:16 |
+| hook-rec-1-crying.mp4 | "नेपालमा एउटी महिलाले" | 16.47.05 (woman covering her face) | 0.0–1.97 s | centre 9:16 |
+| hook-rec-2-messages.mp4 | "मलाई blackmail गरिरहेको छ" | 16.53.49 ("Unknown" WhatsApp messages, girl with phone) | 1.6–4.0 s | top band, on black |
+| hook-rec-3-tear.mp4 | "मलाई डर लागिराको छ" | 16.56.25 (eyes, a tear) | 1.73–3.37 s | wide band on a blurred copy |
+| hook-rec-4-woman-walking.mp4 | "कोही व्यक्ति पछ्याइराको छ" (full frame, then the left card "उनी") | 16.57.58 (woman walking at night) | 0.0–1.8 s, played at 0.88× | centre 9:16 |
+| hook-rec-5-man-behind.mp4 | from "पछ्याइराको" (right card "पछाडि कोही"), full frame from "भन्दा", frozen at "headline" | 16.57.58 (a man walking behind) | 4.2–10.0 s | centre 9:16 |

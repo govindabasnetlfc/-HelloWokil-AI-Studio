@@ -364,7 +364,7 @@ const CallCard: React.FC<{ f: number; a: number[]; ok: number; dialed: number }>
 export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
   const f = useCurrentFrame();
   const np = kind === "np";
-  const T0 = np ? at("हाम्रोमा") - 6 : at("अमेरिकामा") - 10;
+  const T0 = np ? at("हाम्रो नेपालमा") - 6 : at("अमेरिकामा") - 10;
   const dial = np ? at("१००") : at("911");
   const walkFrames = np ? 34 : 48;
   const period = 18;
@@ -383,8 +383,8 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
   const inside = ramp(f, T0 + walkFrames + 8, T0 + walkFrames + 14);
 
   // the call: phone at the ear from the dial; Nepal: down to look at it after each failed ring, then up again
-  const att = np ? [at("फोन उठ्ला"), at("नउठ्ला") + 2, at("भन्ने") + 2, at("पिर।") + 2, at("पिर।") + 8] : [];
-  const pickup = np ? at("उठेर पनि") : at("911") + 16;
+  const att = np ? [at("फोन उठ्छ"), at("ग्यारेन्टी") + 2, at("भन्ने") + 2, at("छैन।") + 2, at("छैन।") + 8] : [];
+  const pickup = np ? at("उठ्यो भने पनि") : at("911") + 16;
   let earK = ramp(f, dial - 8, dial + 2, ease.inOut);
   if (np) {
     for (const [d0, d1] of [
@@ -436,7 +436,7 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
   const arrived = np ? 0 : ramp(f, carStop - 2, carStop + 8);
 
   // camera push on her window during the Nepal redials
-  const push = np ? ramp(f, att[0] - 4, att[0] + 14, ease.inOut) * (1 - ramp(f, at("उठेर पनि") - 4, at("उठेर पनि") + 4, ease.inOut)) : 0;
+  const push = np ? ramp(f, att[0] - 4, att[0] + 14, ease.inOut) * (1 - ramp(f, at("उठ्यो भने पनि") - 4, at("उठ्यो भने पनि") + 4, ease.inOut)) : 0;
   const zoom = 1 + push * 0.42;
   const winSX = 1291 - CAM_END;
   const winSY = WORLD_TOP + 700;
@@ -618,7 +618,7 @@ export const Street: React.FC<{ kind: StreetKind }> = ({ kind }) => {
           </div>
         </div>
       )}
-      {np && f >= att[0] - 4 && f < at("उठेर पनि") + 6 && <CallCard f={f} a={att} ok={pickup} dialed={att[0] - 4} />}
+      {np && f >= att[0] - 4 && f < at("उठ्यो भने पनि") + 6 && <CallCard f={f} a={att} ok={pickup} dialed={att[0] - 4} />}
       {bubble > 0 && (
         <div style={{ position: "absolute", left: 500, top: 820, opacity: bubble, transform: `scale(${0.9 + 0.1 * bubble})`, transformOrigin: "20% 100%" }}>
           <div style={{ padding: "16px 26px 18px", borderRadius: 26, background: "rgba(255,253,248,.95)", color: "#0e1a33", fontFamily: F.dev, fontWeight: 800, fontSize: 36, boxShadow: "0 20px 50px -20px rgba(0,0,0,.7)" }}>

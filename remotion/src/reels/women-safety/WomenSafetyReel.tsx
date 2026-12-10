@@ -19,7 +19,7 @@ import { LOGO_FRAMES, SILENCE, VOICE_END, at, reelDuration, scenes } from "./tim
 // The owner's locked script word for word, voice "Aswin" (ElevenLabs eleven_v4, the traffic reel's
 // voice). Every beat sits on a word timestamp from words.json. No music: voice, light street
 // ambience, a phone vibration and muted clicks only.
-export const NARRATION = staticFile("narration/women-safety/take-final2/audio.wav");
+export const NARRATION = staticFile("narration/women-safety/take-final3/audio.wav");
 export { reelDuration };
 
 const SFX = (n: string) => staticFile(`reels/women-safety/sfx/${n}`);
@@ -73,10 +73,10 @@ export const WomenSafetyReel: React.FC = () => {
       <Range a={s.us - 2} b={at("operator") - 18}>
         <Street kind="us" />
       </Range>
-      <Range a={at("तुरुन्त police") + 3} b={at("हाम्रोमा") - 6}>
+      <Range a={at("तुरुन्त police") + 3} b={at("हाम्रो नेपालमा") - 6}>
         <Street kind="us" />
       </Range>
-      <Range a={at("हाम्रोमा") - 6} b={at("उठेर पनि")}>
+      <Range a={at("हाम्रो नेपालमा") - 6} b={at("उठ्यो भने पनि")}>
         <Street kind="np" />
       </Range>
       <Range a={at("सुन्नुपर्‍यो भने")} b={s.cases + 2}>
@@ -117,11 +117,11 @@ export const WomenSafetyReel: React.FC = () => {
       <Sfx at={d.from + d.c.danger} src="mixkit-2577-interface-device-click.mp3" volume={0.08} len={15} />
       <Sfx at={d.from + d.c.dial100 + 2} src="phone-buzz.wav" volume={0.3} len={20} />
       {/* Nepal: three tries — a buzz for each ring, a muted click when it drops, a click when answered */}
-      <Sfx at={at("फोन उठ्ला")} src="phone-buzz.wav" volume={0.3} len={24} />
-      <Sfx at={at("नउठ्ला") + 2} src="mixkit-1117-classic-click.mp3" volume={0.09} len={12} />
+      <Sfx at={at("फोन उठ्छ")} src="phone-buzz.wav" volume={0.3} len={24} />
+      <Sfx at={at("ग्यारेन्टी") + 2} src="mixkit-1117-classic-click.mp3" volume={0.09} len={12} />
       <Sfx at={at("भन्ने") + 2} src="phone-buzz.wav" volume={0.28} len={12} />
-      <Sfx at={at("पिर।") + 2} src="mixkit-1117-classic-click.mp3" volume={0.09} len={12} />
-      <Sfx at={at("पिर।") + 8} src="phone-buzz.wav" volume={0.28} len={10} />
+      <Sfx at={at("छैन।") + 2} src="mixkit-1117-classic-click.mp3" volume={0.09} len={12} />
+      <Sfx at={at("छैन।") + 8} src="phone-buzz.wav" volume={0.28} len={10} />
       <Sfx at={d.from + d.c.pickup} src="mixkit-1117-classic-click.mp3" volume={0.1} len={15} />
       {/* soft whooshes on the street / console cuts */}
       {[at("operator") - 18, at("तुरुन्त police") + 3, at("सुन्नुपर्‍यो भने")].map((x) => (

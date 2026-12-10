@@ -18,10 +18,10 @@ export type DispatchCues = {
   danger: number; // "खतरा"
   ifNeeded: number; // "आवश्यक परे" (end of)
   dispatch: number; // "तुरुन्त police"
-  np: number; // "हाम्रोमा" — switch to Nepal
+  np: number; // "हाम्रो नेपालमा" — switch to Nepal
   dial100: number;
   ringing: number; // "फोन"
-  pickup: number; // "उठेर पनि"
+  pickup: number; // "उठ्यो भने पनि"
   other: number; // "अर्को चौकीमा"
   condition: number; // "सुन्नुपर्‍यो भने"
   where: number; // "emergency response खै?"

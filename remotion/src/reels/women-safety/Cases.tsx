@@ -59,8 +59,7 @@ export const Cases: React.FC<{ from: number; end: number }> = ({ from, end }) =>
   const chhori = at("छोरीलाई");
   const jawaf = at("जवाफ");
   const garima = at("गरिमा");
-  const jaghanya = at("जघन्य");
-  const dui = at("दुई जना");
+  const aarop = at("आरोप लागेका");
   const nabalak = at("नाबालक");
   const jail = at("jail");
   const G = garima - 10;
@@ -130,7 +129,7 @@ export const Cases: React.FC<{ from: number; end: number }> = ({ from, end }) =>
             <PhotoCard
               src="reels/women-safety/photos/garima-safe.jpg"
               at={G - 4}
-              out={dui - 2}
+              out={aarop}
               width={940}
               height={470}
               pos="50% 50%"
@@ -142,10 +141,24 @@ export const Cases: React.FC<{ from: number; end: number }> = ({ from, end }) =>
               tilt={-0.8}
             />
           </div>
-          <div style={{ position: "absolute", left: 70, top: 200 }}>
-            <NewsCard slug="nagarik-garima" src={SRC.nagarikGarima} at={dui - 6} width={940} dark marks={[["दुई नाबालकलाई बाल सुधार गृह", dui], ["अदालतको आदेश", nabalak + 8]]} />
+          {/* "आरोप लागेका दुई जना नाबालक": the user's photo of an accused minor with police; his face is blurred in the file */}
+          <div style={{ position: "absolute", left: 70, top: 150 }}>
+            <PhotoCard
+              src="reels/women-safety/photos/garima-accused-minor-safe.jpg"
+              at={aarop - 2}
+              width={940}
+              height={430}
+              pos="45% 40%"
+              zoom={[1.02, 1.08]}
+              pan={[0, -12]}
+              name="आरोपित नाबालक, प्रहरीसँग"
+              sub="अनुहार छोपिएको · नाम राखिएको छैन"
+              credit="फोटो: सामाजिक सञ्जाल"
+              tone="red"
+              tilt={0.8}
+            />
           </div>
-          <div style={{ position: "absolute", left: 80, right: 80, top: interpolate(f, [dui - 8, dui + 4], [800, 640], { ...clamp, easing: ease.inOut }), opacity: ramp(f, jaghanya - 4, jaghanya + 8) }}>
+          <div style={{ position: "absolute", left: 80, right: 80, top: 720, opacity: ramp(f, aarop + 2, aarop + 12) }}>
             <span style={{ display: "inline-block", padding: "6px 18px 8px", borderRadius: 999, border: "2px solid #ff8a80", color: "#ff8a80", fontFamily: F.dev, fontWeight: 800, fontSize: 32, background: "rgba(6,11,24,.5)" }}>
               आरोप · मुद्दा चलिरहेको
             </span>
@@ -155,7 +168,7 @@ export const Cases: React.FC<{ from: number; end: number }> = ({ from, end }) =>
             style={{
               position: "absolute",
               left: 70,
-              top: 740,
+              top: 800,
               width: 940,
               padding: "30px 38px 28px",
               borderRadius: 34,

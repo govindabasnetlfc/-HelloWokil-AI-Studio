@@ -1,8 +1,8 @@
 # HelloWokil reel: blackmail, women's safety and emergency response (review draft, 10 Dec 2026)
 
-- **Version:** v4 (10 Dec 2026): your four recordings in the opening; your photo of Aakriti in the condolence frame and of the arrested man with his eyes covered; a new, steadier take of the voice. v3 had: hook of five real cases, the 911 vs 100 street story, case photos (Nirmala, her mother, Garima, the arrested man blurred), Aakriti's condolence frame, Nepali news only, the Home Minister at "सरकार,".
-- **Video:** `exports/women-safety-reel.mp4`. Vertical 1080×1920, 30 fps, H.264 + AAC, **84.3 s**: voice 82.6 s, then 0.5 s of silence and a 1.6 s silent logo.
-- **Voice:** `exports/women-safety-voiceover.mp3`. ElevenLabs voice Aswin (`9P6nFewEyR3y0aY0G6Bs`, the traffic reel's voice), eleven_v4, speed 1.0. v4 is a new take for one steady, controlled-angry tone (your feedback: not loud one moment and slow the next, not dramatic): one tag "[firm, steady, quietly angry]" on every paragraph, no other emotion or pause tags, stability 0.75, style 0 (v3: 0.35 / 0.45 with mixed tags). Sentence loudness now varies 3.7 dB instead of 10.8 dB, and the slowest sentence is 9.7 instead of 8.5 characters a second. "सरकार … सुनौँ न।" and the last two sentences come from short re-takes with the same settings (`take-final2/alignment.json` has the edit note). The voice is not sped up. About 1,650 credits used.
+- **Version:** v5 (10 Dec 2026): your new Nepal line ("हाम्रो नेपालमा १०० मा फोन उठ्छ भन्ने पनि ग्यारेन्टी छैन। उठ्यो भने पनि …"); the whole voice as one take, with no spliced parts; at "कोही व्यक्ति पछ्याइराको" the woman and the man behind her side by side; your photo of an accused minor with police at "आरोप लागेका दुई जना नाबालक" (his face blurred). v4 (10 Dec 2026): your four recordings in the opening; your photo of Aakriti in the condolence frame and of the arrested man with his eyes covered; a new, steadier take of the voice. v3 had: hook of five real cases, the 911 vs 100 street story, case photos (Nirmala, her mother, Garima, the arrested man blurred), Aakriti's condolence frame, Nepali news only, the Home Minister at "सरकार,".
+- **Video:** `exports/women-safety-reel.mp4`. Vertical 1080×1920, 30 fps, H.264 + AAC, **85.0 s**: voice 82.9 s, then 0.5 s of silence and a 1.6 s silent logo.
+- **Voice:** `exports/women-safety-voiceover.mp3`. ElevenLabs voice Aswin (`9P6nFewEyR3y0aY0G6Bs`, the traffic reel's voice), eleven_v4, speed 1.0. v5 is **one full take with no splices** (your feedback on v4: the parts after 1:00 and at 1:16 sounded dramatic and flat; those were the spliced re-takes). Same settings as the v4 start you liked: one tag "[firm, steady, quietly angry]" on every paragraph (the Nepal part is its own paragraph now, so it starts fresh after a short pause), stability 0.75, style 0, seed 777. Sentence loudness varies 4.2 dB (v3: 10.8 dB). The voice is not sped up. Credits: about 1,480 for v5 (about 1,650 for v4). Files: `remotion/public/narration/women-safety/take-final3/`.
 - **Subtitles:** `exports/women-safety-reel.srt`.
 - **Remotion source:** `remotion/src/reels/women-safety/` (composition `WomenSafetyReel`).
 - **Status:** draft for your review. Don't publish yet.
@@ -50,7 +50,7 @@ The line "कतिले समयमै सुरक्षा पाए, त�
 **Never shown:**
 - the accused's name (covered in the Setopati paragraph; the Ratopati headline doesn't name him)
 - the accused's eyes (a black bar over them in your photo; the file in the repo has the bar burnt in)
-- the minors accused in the Garima case, or any minor's unblurred face
+- the minors accused in the Garima case (your photo of one with police has his face strongly blurred; no name), or any minor's unblurred face
 - English news cards (all replaced with Nepali outlets)
 
 Stock footage is labelled "फाइल फुटेज, घटनाको दृश्य होइन". The street story (911 vs 100), the hooded blackmailer and the message pop-ups are illustrations, labelled as such.
@@ -67,12 +67,13 @@ Stock footage is labelled "फाइल फुटेज, घटनाको द�
    - The screen says "सबै उजुरी blackmail का होइनन्" and does not say any were ignored.
 3. **Age:** Ratopati says 19 (as in your script); the Kathmandu Post says 20.
 4. **Timeline dispute:** the police say they had the request around 3:30 and reached the hotel at 3:40. The family says help was late. Both sides are on screen.
-5. **Pronunciation (new take):** please listen to "नाबालक" and "सुनौँ न". In the full take the speech checker heard "नाबालिग" and "सुनाउन"; the short re-take of "सुनौँ न" alone was heard correctly, so it may just be the checker.
-6. **Length:** 84.3 s. That is over your usual 60 s, but within the brief ("render a longer cut if needed").
+5. **Pronunciation (v5 take):** please listen to "नाबालक", "सुनौँ न" and "अपराधीहरू पो". The speech checker heard "नाबालिग", "सुनाउन" and "अपराधीहरूको" (it heard the same in every earlier take, so it may be the checker). If one is really wrong, I can redo only that sentence, but a spliced sentence may sound different, as in v4.
+6. **Length:** 85.0 s. That is over your usual 60 s, but within the brief ("render a longer cut if needed").
 7. **Your photo (Aakriti and the arrested man):**
    - Credited on screen as "फोटो: सामाजिक सञ्जाल". Tell me if you want a different credit.
    - Before posting, confirm the family is comfortable with her photo being used.
    - **The man:** please confirm he is the man police arrested. He is accused, not convicted. With only his eyes covered he is still recognisable, which carries legal risk if the charge doesn't hold. The screen calls him "पक्राउ परेका युवक · आरोपित" and never names him. I can add a blur in one minute if you want.
+7b. **Accused minor (Garima case):** your photo is shown at "आरोप लागेका दुई जना नाबालक", labelled "आरोपित नाबालक, प्रहरीसँग · अनुहार छोपिएको · नाम राखिएको छैन", credit "फोटो: सामाजिक सञ्जाल". Nepal's law protects the identity of children accused of crimes, so I blurred his face much more strongly than in your file. The police officer and the man filming are visible as in your photo. Please confirm the photo is from this case and where it came from.
 8. **Child victims' photos (Nirmala 13, Garima 3, and in the hook Anshu 13 and Inisha 16):**
    - Their families campaigned publicly with these photos, but they were children in sexual-offence cases. I softly blurred their faces, following the rule against identifying such victims.
    - If you want any face unblurred, tell me which one; I would still advise against it for Garima.
@@ -119,7 +120,7 @@ The map is Nepal's official "चुच्चे" map (2077), including Limpiyadh
 
 ## Sync and QC
 
-- Loudness: about −13.7 LUFS, peak −2.7 dBFS (v4). The voice sits well above the light ambience and clicks, with no music.
+- Loudness: about −13.2 LUFS, peak −2.0 dBFS (v5). The voice sits well above the light ambience and clicks, with no music.
 - Black frames: none.
 - Long still frames: these are on purpose, as the brief asked for steady frames.
   - "सहयोग मागेको त…" (27.8–31.2 s)
