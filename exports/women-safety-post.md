@@ -133,6 +133,21 @@ Justice for Aakriti Shah.
 #JusticeForAakritiShah #JusticeForAakriti #WomenSafety #Nepal #HelloWokil
 ```
 
+Short version (your choice, 10 Dec 2026):
+
+```
+"मलाई डर लागिराको छ" भन्दा पनि सुनिँदैन भने, कसको headline कुर्ने? 🕯️
+
+धम्कीको पहिलो उजुरीमै action होस्।
+तपाईंको विचार comment मा, अनि दिदीबहिनी र साथीलाई पठाउनुहोस्।
+
+Justice for Aakriti Shah.
+
+स्रोत: रातोपाटी, सेतोपाटी, अनलाइनखबर, कान्तिपुर, नागरिक। सामान्य जानकारी, कानुनी सल्लाह होइन। AI voice।
+
+#JusticeForAakritiShah #WomenSafety #Nepal #HelloWokil
+```
+
 Notes on the caption:
 - No age (Ratopati 19, the Kathmandu Post 20), no accused's name and no 2,800 figure (single source).
 - Both sides of the timeline dispute are stated (family: Ratopati 24 मङ्सिर; police: Onlinekhabar 24 मंसिर).
