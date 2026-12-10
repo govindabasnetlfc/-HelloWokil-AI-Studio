@@ -133,6 +133,17 @@ Justice for Aakriti Shah.
 #JusticeForAakritiShah #JusticeForAakriti #WomenSafety #Nepal #HelloWokil
 ```
 
+Final-line version (your choice, 10 Dec 2026: the video's last line only):
+
+```
+महिलाले नेपालमा खुलेर बाँच्न कहिले पाउने?
+यहाँ खुलेर बाँच्ने त अपराधीहरू पो छन् नेपालमा। 🕯️
+
+Justice for Aakriti Shah.
+
+#JusticeForAakritiShah #WomenSafety #Nepal #HelloWokil
+```
+
 Short version (your choice, 10 Dec 2026):
 
 ```
