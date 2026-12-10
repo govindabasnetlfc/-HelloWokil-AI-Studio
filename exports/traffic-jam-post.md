@@ -146,3 +146,14 @@ Final render, 9 Dec 2026.
 | 16 | Loudness | ✅ −14.2 LUFS integrated |
 | 17 | Duration | ⚠️ 60.3 s (1,809 frames at 30 fps), 1.3 s over the 59 s limit after the Monday line, 1080×1920, H.264 High yuv420p (tv range) + AAC 192k |
 | 18 | Weak scenes improved | ✅ The hook now uses a real jam in place of the cart on an unpaved road; the final question shows the full spoken line |
+
+## Results after posting (posted by you on 9 Dec 2026, 5:28 pm)
+
+Screenshots you sent on 10 Dec 2026:
+
+| Platform | Views | Likes | Comments | Note |
+| --- | --- | --- | --- | --- |
+| TikTok | 59K | 2,271 | 53 | Likes are about 3.8% of views |
+| Instagram / Facebook | 57.2K | not shown | not shown | Grid with the "OFFICE मै सुत्ने?" cover |
+
+That is about 116K views in under a day. Still to collect: average watch time, the share who watched to the end, shares/sends and saves.
