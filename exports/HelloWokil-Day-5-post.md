@@ -25,9 +25,9 @@ HelloWokil मा यो झन्झट एउटै ठाउँमा मि�
 
 लन्चअघि नै निःशुल्क डेमो बुक गर्नुहोस् वा Free Trial सुरु गर्नुहोस्। डेमो १० मिनेटको हुन्छ, Online वा तपाईंकै कार्यालयमा, कुनै भुक्तानी चाहिँदैन।
 
-WhatsApp: +977 9823946988
-https://wa.me/9779823946988
 वेबसाइट: https://hellowokil.com
+Facebook मा पूरा पोस्ट: https://www.facebook.com/share/p/1FFSYGVouG/
+WhatsApp: +977 9823946988 (https://wa.me/9779823946988)
 
 #HelloWokil #LegalAI #NepalLaw #अधिवक्ता #वकिल #LawFirm
 
@@ -51,9 +51,9 @@ Behind it: 11,067+ Nepal Kanoon Patrika precedents, 11,122+ Supreme Court bullet
 
 Book a free demo or start your free trial before the launch. The demo takes 10 minutes, online or at your office, and no payment is required.
 
-WhatsApp: +977 9823946988
-https://wa.me/9779823946988
 Website: https://hellowokil.com
+See the full post on Facebook: https://www.facebook.com/share/p/1FFSYGVouG/
+WhatsApp: +977 9823946988 (https://wa.me/9779823946988)
 Email: info@zoteva.com
 
 #HelloWokil #LegalAI #LegalTech #NepalLaw #Lawyers #LawFirms #Nepal
