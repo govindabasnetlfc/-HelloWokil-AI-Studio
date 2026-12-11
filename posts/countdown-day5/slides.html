@@ -8,7 +8,7 @@
 @font-face{font-family:NS;src:url(../../remotion/public/fonts/NotoSansDevanagari-latin.woff2) format('woff2');font-weight:400 700}
 @font-face{font-family:NSe;src:url(../../remotion/public/fonts/NotoSerifDevanagari-devanagari.woff2) format('woff2');font-weight:400 700;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:NSe;src:url(../../remotion/public/fonts/NotoSerifDevanagari-latin.woff2) format('woff2');font-weight:400 700}
-:root{--navy:#0b1c44;--navy2:#13306e;--red:#e11d2e;--gold:#f4b840;--ivory:#fbf8f1;--ink:#0d1b3e}
+:root{--navy:#0b1c44;--navy2:#13306e;--red:#e11d2e;--gold:#f4b840;--ivory:#fbf8f1;--ink:#0d1b3e;--green:#3ddc97}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#222;font-family:NS,sans-serif}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;color:#fff;
@@ -18,120 +18,150 @@ body{background:#222;font-family:NS,sans-serif}
 .slide::before{content:"";position:absolute;inset:0;
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:54px 54px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
-.logo{position:absolute;top:40px;right:52px;width:170px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logo{position:absolute;top:36px;right:48px;width:190px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.45))}
 .pager{position:absolute;bottom:40px;right:56px;font:600 22px NS;color:rgba(255,255,255,.55);letter-spacing:2px}
 .glass{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.2);
   border-radius:28px;backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:26px;letter-spacing:1px}
 .gold{color:var(--gold)} .red{color:var(--red)}
-.swoosh{position:absolute;left:-60px;right:-60px;height:46px;background:var(--red);transform:rotate(-4deg);box-shadow:0 0 40px rgba(225,29,46,.55)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(225,29,46,.25)}
+.u{position:relative;display:inline-block;color:var(--gold)}.u::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-2px;height:11px;border-radius:8px;background:var(--red);transform:rotate(-2deg)}
 
 /* slide 1 */
-.s1 .pill{position:absolute;top:58px;left:60px;background:rgba(244,184,64,.14);border:1.5px solid rgba(244,184,64,.6);color:var(--gold)}
-.dot{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(225,29,46,.25)}
-.cal{position:absolute;top:175px;left:50%;transform:translateX(-50%) rotate(-3deg);width:470px;border-radius:34px;overflow:hidden;background:var(--ivory);
-  box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 10px rgba(255,255,255,.08)}
-.cal .top{background:var(--red);color:#fff;text-align:center;font:700 40px NS;padding:22px 0 18px;position:relative}
-.cal .top::before,.cal .top::after{content:"";position:absolute;top:-16px;width:22px;height:52px;border-radius:12px;background:#2a3a66;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
-.cal .top::before{left:110px}.cal .top::after{right:110px}
-.cal .num{font:700 300px/1 NSe;color:var(--ink);text-align:center;margin-top:6px;height:300px}
-.cal .foot{font:700 44px NS;color:var(--red);text-align:center;padding:0 0 30px}
-.s1 .date{position:absolute;top:760px;width:100%;text-align:center;font:600 30px NS;color:rgba(255,255,255,.8);letter-spacing:1px}
-.s1 h1{position:absolute;top:835px;left:60px;right:60px;font:700 74px/1.3 NS;text-align:center}
-.s1 .sub{position:absolute;top:1085px;left:90px;right:90px;text-align:center;font:500 34px/1.5 NS;color:rgba(255,255,255,.86)}
+.s1 .launch{position:absolute;top:52px;left:60px;display:flex;align-items:center;gap:22px}
+.s1 .launch .pill{background:rgba(244,184,64,.14);border:1.5px solid rgba(244,184,64,.6);color:var(--gold)}
+.mini{width:118px;border-radius:18px;overflow:hidden;background:var(--ivory);transform:rotate(-4deg);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.mini .t{background:var(--red);font:700 18px NS;text-align:center;padding:6px 0}
+.mini .n{font:700 74px/1 NSe;color:var(--ink);text-align:center;padding:4px 0 0}
+.mini .b{font:700 17px NS;color:var(--red);text-align:center;padding:0 0 8px}
+.notes{position:absolute;top:250px;left:0;right:0;height:470px}
+.note{position:absolute;padding:22px 28px;border-radius:20px;font:600 34px/1.35 NS;color:var(--ink);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.note small{display:block;font:600 21px NS;letter-spacing:1px;opacity:.65;margin-bottom:4px}
+.n1{left:70px;top:20px;width:430px;background:#fff6cf;transform:rotate(-6deg)}
+.n2{right:70px;top:60px;width:420px;background:#ffe0e0;transform:rotate(5deg)}
+.n3{left:150px;top:255px;width:470px;background:#e3edff;transform:rotate(3deg)}
+.n4{right:95px;top:290px;width:330px;background:#fff;transform:rotate(-4deg)}
+.note s{text-decoration-color:var(--red);text-decoration-thickness:4px}
+.pin{position:absolute;top:-14px;left:50%;width:26px;height:26px;border-radius:50%;background:var(--red);box-shadow:0 4px 8px rgba(0,0,0,.4),inset -4px -4px 0 rgba(0,0,0,.2);transform:translateX(-50%)}
+.s1 h1{position:absolute;top:770px;left:60px;right:60px;font:700 66px/1.32 NS;text-align:center}
+.s1 .sub{position:absolute;top:1010px;left:80px;right:80px;text-align:center;font:500 33px/1.5 NS;color:rgba(255,255,255,.86)}
 .s1 .swipe{position:absolute;bottom:56px;left:60px;display:flex;align-items:center;gap:16px;font:700 30px NS;color:#fff;
   background:var(--red);padding:16px 30px;border-radius:999px;box-shadow:0 14px 30px rgba(225,29,46,.45)}
-.mark{color:var(--gold);position:relative;display:inline-block}.mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-6px;height:12px;border-radius:8px;background:var(--red);transform:rotate(-2deg)}
 
 /* slide 2 */
-.s2 .tag{position:absolute;top:58px;left:60px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#fff}
-.s2 h2{position:absolute;top:135px;left:60px;right:60px;font:700 56px/1.28 NS}
-.step{position:absolute;left:90px;right:90px}
-.step .lab{display:flex;align-items:center;gap:16px;font:600 31px/1.35 NS;margin-bottom:14px}
-.step .n{flex:none;width:50px;height:50px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 28px NS;display:grid;place-items:center}
-.shot{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.12);position:relative}
-.shot img{display:block;width:100%}
-.hl{position:absolute;border:4px solid var(--gold);border-radius:10px;box-shadow:0 0 0 6px rgba(244,184,64,.25),0 0 30px rgba(244,184,64,.6)}
-.hlr{border-color:var(--red);box-shadow:0 0 0 6px rgba(225,29,46,.2),0 0 30px rgba(225,29,46,.5)}
-.real{position:absolute;bottom:44px;left:60px;font:500 22px NS;color:rgba(255,255,255,.6)}
+.s2 h2{position:absolute;top:120px;left:60px;right:60px;font:700 58px/1.28 NS}
+.s2 .head{position:absolute;top:322px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr;gap:22px;font:700 25px NS;letter-spacing:1px}
+.s2 .head div{padding-left:26px}
+.rows{position:absolute;top:372px;left:60px;right:60px;display:flex;flex-direction:column;gap:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative}
+.row .ttl{position:absolute;top:14px;left:26px;font:700 22px NS;letter-spacing:1px;color:var(--gold);z-index:2}
+.bad,.good{border-radius:24px;padding:50px 26px 22px;font:500 27px/1.42 NS;min-height:182px}
+.bad{background:rgba(225,29,46,.12);border:1.5px solid rgba(225,29,46,.45);color:rgba(255,255,255,.78)}
+.good{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1.5px solid rgba(244,184,64,.55);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.good b{color:var(--gold)}
+.row .arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:700 30px NS;box-shadow:0 0 0 8px rgba(11,28,68,.9);z-index:2}
+.x,.ok{font-weight:700;margin-right:6px}.x{color:#ff6b78}.ok{color:var(--green)}
 
 /* slide 3 */
-.s3 h2{position:absolute;top:105px;left:60px;right:60px;font:700 60px/1.25 NS}
-.grid{position:absolute;top:290px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.f{padding:22px 26px 20px;min-height:0}
-.f .ic{flex:none;width:54px;height:54px;border-radius:16px;background:rgba(244,184,64,.16);border:1.5px solid rgba(244,184,64,.5);display:grid;place-items:center}
-.f .hd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
-.f .ic svg{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.f h3{font:700 32px/1.3 NS}
-.f p{font:500 24px/1.45 NS;color:rgba(255,255,255,.82)}
-.cta{position:absolute;left:60px;right:60px;top:925px;border-radius:30px;padding:30px 36px;
+.s3 .kick{position:absolute;top:56px;left:60px;background:rgba(244,184,64,.14);border:1.5px solid rgba(244,184,64,.6);color:var(--gold)}
+.s3 h2{position:absolute;top:140px;left:60px;right:60px;font:700 64px/1.22 NS}
+.stats{position:absolute;top:320px;left:60px;right:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{text-align:center;padding:22px 8px 18px}
+.stat .v{font:700 44px/1.1 NS;color:var(--gold);text-shadow:0 0 24px rgba(244,184,64,.45)}
+.stat .l{font:600 21px/1.35 NS;color:rgba(255,255,255,.85);margin-top:8px}
+.feat{position:absolute;top:500px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fc{display:flex;gap:18px;align-items:flex-start;padding:20px 22px}
+.fc .ic{flex:none;width:56px;height:56px;border-radius:16px;background:linear-gradient(150deg,var(--gold),#e59a1a);display:grid;place-items:center;box-shadow:0 8px 20px rgba(244,184,64,.35)}
+.fc .ic svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fc h3{font:700 29px/1.25 NS}
+.fc p{font:500 22px/1.4 NS;color:rgba(255,255,255,.8);margin-top:4px}
+.cta{position:absolute;left:60px;right:60px;top:915px;border-radius:30px;padding:26px 34px;
   background:linear-gradient(120deg,#e11d2e,#b5121f);box-shadow:0 26px 60px rgba(225,29,46,.4)}
-.cta .big{font:700 42px/1.3 NS}
-.cta .small{font:500 25px/1.4 NS;margin-top:10px;color:rgba(255,255,255,.92)}
-.cta .row{display:flex;gap:18px;margin-top:16px;align-items:center;font:600 28px NS}
-.cta .wa{background:#fff;color:var(--ink);border-radius:999px;padding:10px 24px;font:700 30px NS}
-.note{position:absolute;bottom:40px;left:60px;right:200px;font:500 21px NS;color:rgba(255,255,255,.6)}
+.cta .big{font:700 38px/1.3 NS}
+.cta .small{font:500 23px/1.4 NS;margin-top:8px;color:rgba(255,255,255,.92)}
+.cta .r{display:flex;gap:18px;margin-top:14px;align-items:center;font:600 27px NS}
+.cta .wa{background:#fff;color:var(--ink);border-radius:999px;padding:9px 22px;font:700 28px NS}
+.fine{position:absolute;bottom:40px;left:60px;right:200px;font:500 20px NS;color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
 
-<!-- 1. Soft launch + hook -->
+<!-- 1. Soft launch + hook: the lawyer's daily hassle -->
 <section class="slide s1" id="s1">
   <img class="logo" src="../../remotion/public/brand/hello-wokil-logo.png" alt="">
-  <div class="pill"><span class="dot"></span>SOFT LAUNCH</div>
-  <div class="cal"><div class="top">लन्च हुन</div><div class="num">५</div><div class="foot">दिन मात्र बाँकी</div></div>
-  <div class="date">१६ डिसेम्बर २०२६ · नेपालको Legal AI</div>
-  <h1>एउटा नजिर खोज्न<br>अझै <span class="mark">घण्टौँ</span> लाग्छ?</h1>
-  <p class="sub">नजिर, कानून, मस्यौदा र पेशीको तारेख,<br>अब एउटै ठाउँमा: <b class="gold">HelloWokil</b></p>
-  <div class="swipe">के-के गर्न सकिन्छ? हेर्नुहोस् <span style="font-size:36px">→</span></div>
+  <div class="launch">
+    <div class="mini"><div class="t">लन्च हुन</div><div class="n">५</div><div class="b">दिन बाँकी</div></div>
+    <div class="pill"><span class="dot"></span>SOFT LAUNCH · १६ डिसेम्बर</div>
+  </div>
+  <div class="notes">
+    <div class="note n1"><span class="pin"></span><small>डायरी</small>पेशी कहिले थियो?<br>तारेख <s>२ गते</s> ५ गते?</div>
+    <div class="note n2"><span class="pin"></span><small>सम्झना</small>म्याद कहिलेसम्म?<br>हदम्याद कति दिन?</div>
+    <div class="note n3"><span class="pin"></span><small>आज राति</small>फिरादको मस्यौदा,<br>भोलि बिहानसम्म!</div>
+    <div class="note n4"><span class="pin"></span><small>हिसाब</small>अदालती शुल्क<br>कति लाग्छ?</div>
+  </div>
+  <h1>पेशी डायरीमा, म्याद दिमागमा,<br>मस्यौदा <span class="u">रातभरि</span>?</h1>
+  <p class="sub">एउटा तारेख छुट्दा कति ठूलो झन्झट हुन्छ,<br>वकिललाई थाहा छ। अब यो झन्झट <b class="gold">HelloWokil</b> मा।</p>
+  <div class="swipe">कसरी? हेर्नुहोस् <span style="font-size:36px">→</span></div>
   <div class="pager">१ / ३</div>
 </section>
 
-<!-- 2. Real example -->
+<!-- 2. Before / with HelloWokil -->
 <section class="slide s2" id="s2">
   <img class="logo" src="../../remotion/public/brand/hello-wokil-logo.png" alt="">
-  <div class="pill tag">एउटा उदाहरण</div>
-  <h2>विषय लेख्नुहोस्,<br><span class="gold">ठ्याक्कै</span> नजिर पाउनुहोस्।</h2>
-
-  <div class="step" style="top:300px">
-    <div class="lab"><span class="n">१</span>नजिरमा गएर विषय लेख्नुहोस्</div>
-    <div class="shot" style="transform:rotate(-1deg)"><img src="assets/ui-search.png" alt="">
-      <div class="hl" style="left:8.0%;top:8%;width:49.5%;height:27%"></div>
-      <div class="hl hlr" style="left:0.6%;top:74%;width:18.5%;height:24%"></div></div>
+  <h2>झन्झट उही,<br><span class="gold">काम गर्ने तरिका नयाँ।</span></h2>
+  <div class="head"><div style="color:#ff8a94">पहिले</div><div class="gold">HelloWokil मा</div></div>
+  <div class="rows">
+    <div class="row"><div class="ttl">पेशी, तारेख, म्याद</div>
+      <div class="bad"><span class="x">✕</span>छुट्टै डायरी, फोनको reminder, अनि पनि छुट्ने डर।</div>
+      <div class="arrow">→</div>
+      <div class="good"><span class="ok">✓</span>सबै <b>वि.सं. पात्रोमा</b>। पेशी मिति र आदेश आफैँ आउँछ।</div></div>
+    <div class="row"><div class="ttl">मस्यौदा</div>
+      <div class="bad"><span class="x">✕</span>खाली पानाबाट सुरु, रातभरि टाइप।</div>
+      <div class="arrow">→</div>
+      <div class="good"><span class="ok">✓</span>कुरा <b>लेख्नुहोस् वा बोल्नुहोस्</b>। नीति AI ले नजिर र कानून खोज्छ, जाँचेर Word मा।</div></div>
+    <div class="row"><div class="ttl">शुल्क र हदम्याद</div>
+      <div class="bad"><span class="x">✕</span>किताब पल्टाउँदै हिसाब, अनि शंका।</div>
+      <div class="arrow">→</div>
+      <div class="good"><span class="ok">✓</span><b>अदालती शुल्क क्याल्कुलेटर</b> र <b>हदम्याद तालिका</b> एकै ठाउँमा।</div></div>
+    <div class="row"><div class="ttl">नोट र मिति</div>
+      <div class="bad"><span class="x">✕</span>कागजमा नोट, ई.सं.-वि.सं. मिति बदल्न अर्को app।</div>
+      <div class="arrow">→</div>
+      <div class="good"><span class="ok">✓</span><b>वकिल नोट्स</b> र <b>वि.सं.-ई.सं. मिति</b> HelloWokil भित्रै।</div></div>
   </div>
-
-  <div class="step" style="top:590px">
-    <div class="lab"><span class="n">२</span>७४१ फैसलामध्ये विशेष इजलासको नि.नं. ७६१८</div>
-    <div class="shot" style="transform:rotate(1deg)"><img src="assets/ui-card.png" alt=""></div>
-  </div>
-
-  <div class="step" style="top:960px">
-    <div class="lab"><span class="n">३</span>नीति AI को सारमा ठहर सिधै, प्रकरणसहित</div>
-    <div class="shot" style="transform:rotate(-1deg)"><img src="assets/ui-thahar.png" alt="">
-      <div class="hl" style="left:45.6%;top:39%;width:37.9%;height:24%"></div></div>
-  </div>
-  <div class="real">वास्तविक HelloWokil स्क्रिन · नेकाप २०६२, नि.नं. ७६१८</div>
   <div class="pager">२ / ३</div>
 </section>
 
-<!-- 3. Features + CTA -->
+<!-- 3. Everything in one place + CTA -->
 <section class="slide s3" id="s3">
   <img class="logo" src="../../remotion/public/brand/hello-wokil-logo.png" alt="">
-  <h2>HelloWokil मा<br><span class="gold">के-के गर्न सकिन्छ?</span></h2>
-  <div class="grid">
-    <div class="glass f"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div><h3>मस्यौदा तयारी</h3></div><p>मुद्दाको कुरा लेख्नुहोस् वा बोल्नुहोस्, जाँचेर Word मा निकाल्नुहोस्।</p></div>
-    <div class="glass f"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><h3>नजिर खोज</h3></div><p>११,०६७+ ने.का.प. नजिर र ११,१२२+ बुलेटिन फैसला।</p></div>
-    <div class="glass f"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div><h3>नीति AI</h3></div><p>स्रोतसहित उत्तर, कागजको सार र दुई नजिरको तुलना।</p></div>
-    <div class="glass f"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/></svg></div><h3>कानून</h3></div><p>संविधान, ७४६+ ऐन-नियमका ३४,०८७+ दफा र राजपत्र।</p></div>
-    <div class="glass f"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>मुद्दा व्यवस्थापन</h3></div><p>पेशी, तारेख र म्याद वि.सं. पात्रोमा।</p></div>
-    <div class="glass f"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></div><h3>उपकरण र नोट्स</h3></div><p>अदालती शुल्क, हदम्याद तालिका, कम्पनी दर्ता र वकिल नोट्स।</p></div>
+  <div class="pill kick">नेपालको Legal AI</div>
+  <h2>एउटै ठाउँमा,<br><span class="gold">वकिलको पूरै दिन।</span></h2>
+  <div class="stats">
+    <div class="glass stat"><div class="v">११,०६७+</div><div class="l">ने.का.प. नजिर</div></div>
+    <div class="glass stat"><div class="v">११,१२२+</div><div class="l">बुलेटिन फैसला</div></div>
+    <div class="glass stat"><div class="v">७४६+</div><div class="l">ऐन-नियम</div></div>
+    <div class="glass stat"><div class="v">३४,०८७+</div><div class="l">कानुनी दफा</div></div>
+  </div>
+  <div class="feat">
+    <div class="glass fc"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
+      <div><h3>मुद्दा व्यवस्थापन</h3><p>पेशी, तारेख, म्याद वि.सं. पात्रोमा</p></div></div>
+    <div class="glass fc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div>
+      <div><h3>मस्यौदा तयारी</h3><p>बोलेर वा लेखेर, Word मा तयार</p></div></div>
+    <div class="glass fc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
+      <div><h3>नीति AI</h3><p>स्रोतसहित उत्तर, सार, नजिर तुलना</p></div></div>
+    <div class="glass fc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+      <div><h3>नजिर र कानून</h3><p>नेकाप, बुलेटिन, ऐन-नियम, राजपत्र</p></div></div>
+    <div class="glass fc"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></div>
+      <div><h3>उपकरण</h3><p>अदालती शुल्क, हदम्याद, मिति</p></div></div>
+    <div class="glass fc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div><h3>सुरक्षित</h3><p>फर्मको डेटा गोप्य, कम्पनी दर्ता र नोट्स पनि</p></div></div>
   </div>
   <div class="cta">
     <div class="big">लन्चअघि नै निःशुल्क डेमो बुक गर्नुहोस्<br>वा Free Trial सुरु गर्नुहोस्।</div>
     <div class="small">डेमो १० मिनेटको, Online वा तपाईंकै कार्यालयमा। कुनै भुक्तानी चाहिँदैन।</div>
-    <div class="row"><span class="wa">WhatsApp +977 9823946988</span><span>hellowokil.com</span></div>
+    <div class="r"><span class="wa">WhatsApp +977 9823946988</span><span>hellowokil.com</span></div>
   </div>
-  <div class="note">सहायकले दिएको हरेक उत्तर प्रयोग गर्नुअघि वकिलले जाँच्नुपर्छ।</div>
+  <div class="fine">सहायकले दिएको हरेक उत्तर प्रयोग गर्नुअघि वकिलले जाँच्नुपर्छ।</div>
   <div class="pager">३ / ३</div>
 </section>
 </body>
