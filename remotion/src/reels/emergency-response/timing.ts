@@ -55,7 +55,7 @@ export const scenes = () => ({
   sos: at("दोस्रो") - 8,
   team: at("तेस्रो") - 8,
   ledger: at("अनि हरेक") - 8,
-  govt: at("सरकार") - 8,
+  govt: at("सरकार") + 2, // after "जिम्मेवार को हो?" has landed
   ending: at("किनकि") - 8,
   back: at("फेरि अर्को") - 6,
   end: VOICE_END + HOLD,

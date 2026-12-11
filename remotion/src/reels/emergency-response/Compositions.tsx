@@ -3,6 +3,7 @@ import { AbsoluteFill, Composition } from "remotion";
 import { FPS, H, W, useTrafficFonts } from "../traffic-jam/theme";
 import { EmergencyResponseReel, reelDuration } from "./EmergencyResponseReel";
 import { Cover } from "./Cover";
+import { Thumb } from "./Thumb";
 import { NotebookCam } from "./Notebook";
 
 const Fonts: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -21,6 +22,7 @@ export const EmergencyResponseCompositions: React.FC = () => {
     <>
       <Composition id="EmergencyResponseReel" component={EmergencyResponseReel} durationInFrames={reelDuration()} {...base} />
       <Composition id="ERCover" component={Cover} durationInFrames={60} {...base} />
+      <Composition id="ERThumb" component={Thumb} durationInFrames={60} {...base} />
       <Composition id="ERNotebookDebug" component={NotebookDebug} durationInFrames={1} {...base} />
     </>
   );

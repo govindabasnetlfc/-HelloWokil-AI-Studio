@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { ikSide, legReach, PROP, SidePerson, type Limb3, type Outfit, type SidePose } from "../traffic-jam/RigSide";
+import { ikSide, legReach, PROP, SidePerson, walkPose, type Limb3, type Outfit, type SidePose } from "../traffic-jam/RigSide";
 import { SKIN } from "../traffic-jam/RigFace";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { at, scenes } from "./timing";
@@ -156,19 +156,74 @@ const GalliBack: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-// the woman in the lane (illustration): standing still, head down to the phone, mouth closed
-const Lane: React.FC<{ f: number; lit: number; on: number }> = ({ f, lit, on }) => {
-  const lean = 3 + Math.sin(f / 30) * 0.5;
-  const pose: SidePose = {
-    lean,
-    head: 16,
-    legN: [3, 4, 0],
-    legF: [-4, 6, 0],
-    armN: armTo(CHEST, lean),
-    armF: [-6, 22, 0],
-  };
+// the woman in the lane (illustration), as a short story on the spoken words: she walks in with her
+// phone and stops; a figure appears at the far end under the lamp and she looks up; she cannot speak,
+// so she presses the SOS button (her phone glows, rings pulse); her location goes out (a pin drops,
+// two alerts fly off to police and her contact); at "alert" police lights show at the end of the lane,
+// the figure turns away and she breathes out.
+const mixLimb = (a: Limb3, b: Limb3, k: number): Limb3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const mixPose = (a: SidePose, b: SidePose, k: number): SidePose => ({
+  lean: a.lean + (b.lean - a.lean) * k,
+  head: a.head + (b.head - a.head) * k,
+  legN: mixLimb(a.legN, b.legN, k),
+  legF: mixLimb(a.legF, b.legF, k),
+  armN: mixLimb(a.armN, b.armN, k),
+  armF: mixLimb(a.armF, b.armF, k),
+});
+const SC = 0.62; // her scale in the lane
+const WALK = { period: 26, stride: 20, swing: 12, lean: 4 };
+const walkSpeed = (() => {
+  const a = legReach(walkPose(0.06, { stride: WALK.stride }).legN, P).x;
+  const b = legReach(walkPose(0.44, { stride: WALK.stride }).legN, P).x;
+  return ((a - b) / (0.38 * WALK.period)) * SC;
+})();
+
+const Shield: React.FC<{ color: string }> = ({ color }) => (
+  <g>
+    <circle r={22} fill="#fff" opacity={0.95} />
+    <path d="M 0 -13 L 11 -8 L 11 1 C 11 8 6 12 0 15 C -6 12 -11 8 -11 1 L -11 -8 Z" fill={color} />
+  </g>
+);
+const Contact: React.FC = () => (
+  <g>
+    <circle r={22} fill="#fff" opacity={0.95} />
+    <circle cy={-5} r={6} fill="#d6336c" />
+    <path d="M -11 12 C -10 2 10 2 11 12 Z" fill="#d6336c" />
+  </g>
+);
+
+const Lane: React.FC<{ f: number; c: ReturnType<typeof sosCues> }> = ({ f, c }) => {
+  const stopAt = c.from + 50;
+  const walking = f < stopAt + 8;
+  const stand: SidePose = { lean: 3 + Math.sin(f / 30) * 0.5, head: 16, legN: [3, 4, 0], legF: [-4, 6, 0], armN: armTo(CHEST, 3), armF: [-6, 22, 0] };
+  const wp = walkPose(((f - c.from) / WALK.period) % 1, { stride: WALK.stride, swing: WALK.swing, lean: WALK.lean });
+  const walkP: SidePose = { ...wp, head: 10, armN: armTo(CHEST, WALK.lean) };
+  let pose = walking ? mixPose(walkP, stand, ramp(f, stopAt, stopAt + 8, ease.inOut)) : stand;
+  // she looks up at the figure, then back down to the phone
+  const look = interpolate(f, [c.speak - 6, c.speak + 4, c.button - 8, c.button], [0, 1, 1, 0], clamp);
+  // relief after the alert
+  const relief = ramp(f, c.alert + 8, c.alert + 26, ease.inOut);
+  pose = { ...pose, head: pose.head - 22 * look - 10 * relief, lean: pose.lean - 2 * look - 3 * relief };
+  const tremble = f > c.speak && f < c.alert + 6 ? Math.sin(f * 2.1) * 0.9 : 0;
+  pose = { ...pose, armN: [pose.armN[0] + tremble, pose.armN[1], pose.armN[2]] };
   const hipY = -Math.max(legReach(pose.legN, P).low, legReach(pose.legF, P).low);
-  const glow = 0.4 + 0.6 * lit;
+  const x = f < stopAt ? 210 - walkSpeed * (stopAt - f) : 210;
+
+  const lit = ramp(f, c.press, c.press + 6);
+  const sent = f >= c.press + c.hold;
+  const glow = 0.25 + 0.75 * lit;
+  // the figure at the far end
+  const figIn = ramp(f, c.speak - 30, c.speak - 6);
+  const figOut = ramp(f, c.alert + 4, c.alert + 22);
+  const near = ramp(f, c.speak - 30, c.alert, ease.inOut);
+  const figS = 0.2 + 0.07 * near;
+  const figX = 168 + 10 * near - 40 * figOut;
+  // police lights at the end of the lane
+  const pol = ramp(f, c.alert - 2, c.alert + 8);
+  const flash = Math.floor(f / 5) % 2;
+  // phone position (her hand) in lane units
+  const ph: [number, number] = [x + 58, 422];
+  const pin = ramp(f, c.loc, c.loc + 12, ease.snap);
   return (
     <svg viewBox="0 0 460 760" style={{ width: "100%", height: "100%" }}>
       <defs>
@@ -180,12 +235,53 @@ const Lane: React.FC<{ f: number; lit: number; on: number }> = ({ f, lit, on }) 
           <stop offset="0" stopColor="#ff8a7a" stopOpacity={0.55} />
           <stop offset="1" stopColor="#ff8a7a" stopOpacity={0} />
         </radialGradient>
+        <radialGradient id="sos-red" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ff3b30" stopOpacity={0.9} />
+          <stop offset="1" stopColor="#ff3b30" stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id="sos-blue" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#2f7bff" stopOpacity={0.9} />
+          <stop offset="1" stopColor="#2f7bff" stopOpacity={0} />
+        </radialGradient>
       </defs>
       <rect width={460} height={760} fill="url(#sos-sky)" />
       <GalliBack f={f} />
+      {/* police lights at the far end of the lane: a patrol jeep turns in where the figure stood */}
+      {pol > 0 ? (
+        <g opacity={pol}>
+          <circle cx={150} cy={560} r={95} fill="url(#sos-red)" opacity={flash ? 0.8 : 0.2} />
+          <circle cx={190} cy={560} r={95} fill="url(#sos-blue)" opacity={flash ? 0.2 : 0.8} />
+          <g transform={`translate(${118 + 14 * (1 - pol)} 0)`}>
+            <path d="M 0 598 L 0 580 L 10 566 L 44 566 L 54 580 L 64 582 L 64 598 Z" fill="#0b0f1a" />
+            <rect x={14} y={570} width={26} height={9} rx={2} fill="#2a3550" />
+            <rect x={12} y={559} width={12} height={7} rx={2} fill="#ff3b30" opacity={flash ? 1 : 0.3} />
+            <rect x={30} y={559} width={12} height={7} rx={2} fill="#2f7bff" opacity={flash ? 0.3 : 1} />
+            <circle cx={14} cy={599} r={7} fill="#05070c" />
+            <circle cx={50} cy={599} r={7} fill="#05070c" />
+            <circle cx={62} cy={588} r={4} fill="#fff6d0" />
+            <path d="M 62 588 L 120 576 L 120 606 Z" fill="#fff6d0" opacity={0.1} />
+          </g>
+        </g>
+      ) : null}
+      {/* the figure under the lamp (a dark silhouette, no face) */}
+      {figIn > 0 && figOut < 1 ? (
+        <g transform={`translate(${figX} ${612 + 14 * near}) scale(${figS})`} opacity={figIn * (1 - figOut)} style={{ filter: "brightness(0.08)" }}>
+          <SidePerson
+            id="sos-fig"
+            pose={{ lean: 2, head: 4, legN: [2, 3, 0], legF: [-3, 5, 0], armN: [4, 12, 0], armF: [-4, 12, 0], hipY: -(P.thigh + P.shin + P.ankle) + 6 }}
+            outfit={{ top: "#222", topSh: "#111", bottom: "#111", bottomSh: "#000", shoes: "#000", hood: true }}
+            head={{ hair: "short" }}
+            f={f}
+          />
+        </g>
+      ) : null}
       {/* her */}
-      <g transform={`translate(210 ${700}) scale(0.62)`} opacity={on}>
-        <ellipse cx={20} cy={-hipY + 10 + hipY} rx={90} ry={14} fill="#000" opacity={0.35} />
+      <g transform={`translate(${x} 700) scale(${SC})`}>
+        <ellipse cx={20} cy={0} rx={90} ry={14} fill="#000" opacity={0.35} />
+        {/* long braid down her back (drawn behind the body) */}
+        <g transform={`translate(0 ${hipY}) rotate(${pose.lean}) translate(16 ${-P.torso - P.neck}) rotate(${pose.head})`}>
+          <path d="M -26 -72 C -60 -62 -70 -14 -62 44 C -60 62 -46 70 -42 56 C -48 14 -46 -30 -22 -58 Z" fill="#1b1410" />
+        </g>
         <SidePerson
           id="sos-w"
           pose={{ ...pose, hipY }}
@@ -197,7 +293,51 @@ const Lane: React.FC<{ f: number; lit: number; on: number }> = ({ f, lit, on }) 
         />
       </g>
       {/* screen light on her face */}
-      <circle cx={268} cy={420} r={70} fill="url(#sos-glow)" opacity={glow * on} />
+      <circle cx={ph[0]} cy={ph[1]} r={70} fill="url(#sos-glow)" opacity={glow} />
+      {/* SOS rings from her phone while it sends */}
+      {f >= c.press
+        ? [0, 1, 2].map((k) => {
+            const t = ((f - c.press) / 18 + k / 3) % 1;
+            const fade = 1 - ramp(f, c.alert + 10, c.alert + 30);
+            return <circle key={k} cx={ph[0]} cy={ph[1]} r={10 + t * 120} fill="none" stroke="#ff5a52" strokeWidth={3} opacity={(1 - t) * 0.8 * fade} />;
+          })
+        : null}
+      {/* signal arcs going up once it is sent */}
+      {sent
+        ? [0, 1, 2].map((k) => {
+            const t = ((f - c.press - c.hold) / 14 + k / 3) % 1;
+            const r = 20 + t * 60;
+            const fade = 1 - ramp(f, c.alert + 10, c.alert + 30);
+            return <path key={k} d={`M ${ph[0] - r} ${ph[1] - 30 - t * 40} A ${r} ${r * 0.6} 0 0 1 ${ph[0] + r} ${ph[1] - 30 - t * 40}`} fill="none" stroke="#ffd0c8" strokeWidth={3} opacity={(1 - t) * 0.8 * fade} />;
+          })
+        : null}
+      {/* her location: a pin drops above her */}
+      {pin > 0 ? (
+        <g transform={`translate(${x + 96} ${150 + 70 * pin})`} opacity={Math.min(1, pin * 2)}>
+          <path d="M 0 0 C -6 -10 -18 -18 -18 -32 A 18 18 0 1 1 18 -32 C 18 -18 6 -10 0 0 Z" fill="#ff3b30" stroke="#fff" strokeWidth={3} />
+          <circle cx={0} cy={-32} r={6.5} fill="#fff" />
+          <ellipse cx={0} cy={3} rx={14 * pin} ry={4 * pin} fill="#ff3b30" opacity={0.35} />
+          <g transform="translate(0 -70)" opacity={ramp(f, c.loc + 6, c.loc + 14)}>
+            <rect x={-62} y={-18} width={124} height={30} rx={15} fill="#0b1226" stroke="#ff5a52" strokeWidth={1.5} />
+            <text x={0} y={3} textAnchor="middle" fontFamily="Mukta" fontWeight={700} fontSize={16} fill="#fff">स्थान पठाइयो</text>
+          </g>
+        </g>
+      ) : null}
+      {/* two alerts fly off: police (blue shield) and her contact */}
+      {[
+        { at: c.police, to: [420, -30] as [number, number], icon: <Shield color="#2a64d6" /> },
+        { at: c.contact, to: [40, -30] as [number, number], icon: <Contact /> },
+      ].map((a, i) => {
+        const t = ramp(f, a.at, a.at + 22, ease.inOut);
+        if (t <= 0 || t >= 1) return null;
+        const cx = ph[0] + (a.to[0] - ph[0]) * t;
+        const cy = ph[1] + (a.to[1] - ph[1]) * t - Math.sin(t * Math.PI) * 60;
+        return (
+          <g key={i} transform={`translate(${cx} ${cy}) scale(${0.7 + 0.5 * Math.sin(t * Math.PI)})`} opacity={1 - ramp(f, a.at + 16, a.at + 22)}>
+            {a.icon}
+          </g>
+        );
+      })}
     </svg>
   );
 };
@@ -343,7 +483,6 @@ export const Sos: React.FC = () => {
   const phoneIn = ramp(f, c.sos - 6, c.sos + 12, ease.out);
   const PW = 500, PH = 1020;
   const px = 540, py = 470;
-  const lit = ramp(f, c.press, c.press + 6);
   return (
     <AbsoluteFill style={{ opacity: Math.min(ramp(f, c.from, c.from + 8), out) }}>
       <Paper drift={(f - c.from) * 0.5} />
@@ -356,7 +495,7 @@ export const Sos: React.FC = () => {
 
       {/* the lane: a framed illustration on the left */}
       <div style={{ position: "absolute", left: 50, top: 430, width: 460, height: 760, borderRadius: 40, overflow: "hidden", boxShadow: "0 40px 80px -30px rgba(14,26,51,.6)", opacity: laneIn, transform: `translateY(${(1 - laneIn) * 40}px)` }}>
-        <Lane f={f} lit={lit} on={1} />
+        <Lane f={f} c={c} />
         <div style={{ position: "absolute", left: 18, top: 16, padding: "4px 12px 6px", borderRadius: 10, background: "rgba(6,11,24,.6)", fontFamily: F.dev, fontWeight: 600, fontSize: 20, color: C.text }}>उदाहरण (चित्र)</div>
       </div>
       {/* the words */}

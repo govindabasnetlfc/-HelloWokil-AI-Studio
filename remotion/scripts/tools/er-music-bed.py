@@ -1,6 +1,7 @@
 # Soft music bed for the emergency-response reel (synthesized, no samples): a low pad in A minor for
 # the problem, a warmer C–G–Am–F with a quiet pluck for the solution, a calm F→C close for the end.
-# Ducked under the voice from words.json. Section frames below are for the current take.
+# Ducked under the voice from words.json. Section frames below are for the current take (QUEST is
+# "भयो भने", where the chords drop out for "जिम्मेवार को हो?").
 # Usage: python3 er-music-bed.py src/reels/emergency-response/words.json public/reels/emergency-response/audio/bed.wav
 import json, sys, wave
 import numpy as np
@@ -8,7 +9,7 @@ words, out = sys.argv[1], sys.argv[2]
 SR = 48000
 W = json.load(open(words))["words"]
 FPS = 30
-TURN, TODAY, GOVT, ENDING, BACK, VEND, END, TOTAL = 950, 1010, 2152, 2334, 2526, 2683, 2728, 2806
+TURN, TODAY, QUEST, GOVT, ENDING, BACK, VEND, END, TOTAL = 950, 1010, 2110, 2162, 2334, 2526, 2683, 2728, 2806
 T = TOTAL / FPS
 N = int(T * SR)
 t = np.arange(N) / SR
@@ -50,7 +51,7 @@ for x0, x1, ns in seg:
 # solution: C – G – Am – F, 4 s each, with a quiet pluck in eighths (top voice)
 CH = [[48, 55, 60, 64], [43, 50, 59, 62], [45, 52, 57, 60], [41, 48, 57, 60]]
 ARP = [[72, 67, 64, 67], [71, 67, 62, 67], [69, 64, 60, 64], [69, 65, 60, 65]]
-a, b = s(TODAY) - 1.0, s(GOVT) + 4.0
+a, b = s(TODAY) - 1.0, s(QUEST) + 0.6
 k = 0; x = a
 while x < b - 1:
     ch = CH[k % 4]
@@ -59,6 +60,10 @@ while x < b - 1:
         tj = x + 0.25 + j * 0.47
         if tj < b - 0.5 and s(TODAY) + 1 < tj: y += pluck(ARP[k % 4][j % 4], tj, 0.10)
     k += 1; x += 4.0
+# "जिम्मेवार को हो?": the chords drop away; a low A drone swells under the question
+y += pad([33, 40, 45], s(QUEST), s(GOVT) + 0.9, 0.7, 0.05)
+# government: back to a quiet A minor until the ending
+y += pad([45, 52, 57, 60], s(GOVT) - 0.2, s(ENDING) + 0.8, 0.42, 0.12)
 # ending: calm F → C, then a soft resolution under the logo
 y += pad([41, 48, 57, 60, 65], s(ENDING) - 0.5, s(BACK) + 1.5, 0.48, 0.12)
 y += pad([48, 55, 60, 64, 67], s(BACK), T, 0.5, 0.2)

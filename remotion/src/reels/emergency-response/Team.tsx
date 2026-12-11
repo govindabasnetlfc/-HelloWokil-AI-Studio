@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { NepalFlag, Operator } from "../women-safety/Dispatch";
+import { legReach, PROP, SidePerson, walkPose, type Outfit, type SidePose } from "../traffic-jam/RigSide";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { at, scenes } from "./timing";
 import { L, Num, Paper, Proposed, usePop } from "./ui";
@@ -32,6 +33,93 @@ const STEPS: { en: string; np: string; key: "complaint" | "risk" | "action" | "f
   { en: "Immediate Support", np: "तुरुन्त सहयोग", key: "action" },
   { en: "Follow-up", np: "निरन्तर सम्पर्क", key: "follow" },
 ];
+
+// ---------- the team: officers in a generic police-style uniform (no badge, no insignia) ----------
+const PA = PROP.adult;
+const NP_OUTFIT: Outfit = { top: "#7fa6d6", topSh: "#5a7fb0", bottom: "#1d2a46", bottomSh: "#141d33", shoes: "#16171b", tie: "#1b2a52" };
+const PeakCap: React.FC<{ pose: SidePose }> = ({ pose }) => (
+  <g transform={`translate(0 ${pose.hipY ?? 0}) rotate(${pose.lean}) translate(16 ${-PA.torso - PA.neck}) rotate(${pose.head})`}>
+    <path d="M -50 -82 C -52 -104 -40 -126 -6 -130 C 26 -132 46 -118 46 -96 L 44 -82 Z" fill="#1b2a52" />
+    <rect x={-50} y={-90} width={96} height={12} rx={3} fill="#0f1a36" />
+    <path d="M 40 -84 C 54 -84 66 -80 70 -74 C 58 -72 46 -74 36 -78 Z" fill="#0a1022" />
+    <circle cx={24} cy={-104} r={7} fill="#e8b954" />
+  </g>
+);
+const Radio: React.FC = () => (
+  <g transform="translate(-4 6) rotate(-10)">
+    <rect x={-9} y={-26} width={18} height={44} rx={4} fill="#11151f" />
+    <rect x={3} y={-44} width={4} height={20} rx={2} fill="#11151f" />
+    <rect x={-5} y={-20} width={10} height={8} rx={2} fill="#6fd39a" opacity={0.8} />
+  </g>
+);
+const Tablet: React.FC = () => (
+  <g transform="translate(6 10) rotate(-70)">
+    <rect x={-30} y={-42} width={60} height={84} rx={6} fill="#11151f" />
+    <rect x={-25} y={-36} width={50} height={72} rx={4} fill="#4d7cc7" opacity={0.85} />
+  </g>
+);
+const ground = (pose: SidePose) => -Math.max(legReach(pose.legN, PA).low, legReach(pose.legF, PA).low);
+const W_PERIOD = 26, W_STRIDE = 22;
+const W_SPEED = (() => {
+  const a = legReach(walkPose(0.06, { stride: W_STRIDE }).legN, PA).x;
+  const b = legReach(walkPose(0.44, { stride: W_STRIDE }).legN, PA).x;
+  return (a - b) / (0.38 * W_PERIOD);
+})();
+const StandingOfficer: React.FC<{ id: string; pose: SidePose; hold?: React.ReactNode; f: number }> = ({ id, pose, hold, f }) => {
+  const p = { ...pose, hipY: ground(pose) };
+  return (
+    <g>
+      <ellipse cx={10} cy={0} rx={80} ry={12} fill="#000" opacity={0.3} />
+      <SidePerson id={id} pose={p} outfit={NP_OUTFIT} head={{ hair: "short", mustache: true }} f={f} blink={(f + 31) % 89 < 4 ? 1 : 0} holdN={hold} />
+      <PeakCap pose={p} />
+    </g>
+  );
+};
+
+// the supervisor walks in behind the desk on "dedicated response team", points at the risk meter on
+// "risk assessment", nods on "action"; a field officer with a radio heads out on "action"; a second
+// operator types at the back desk the whole time.
+const TeamPeople: React.FC<{ f: number; c: ReturnType<typeof teamCues> }> = ({ f, c }) => {
+  // supervisor
+  const sIn = c.team - 10, sStop = c.team + 26;
+  const sx = f < sStop ? 150 - W_SPEED * 0.6 * (sStop - f) : 150;
+  const walking = f < sStop + 6;
+  const wp = walkPose(((f - sIn) / W_PERIOD) % 1, { stride: W_STRIDE, swing: 16, lean: 4 });
+  const point = interpolate(f, [c.risk - 4, c.risk + 6, c.action + 8, c.action + 18], [0, 1, 1, 0], clamp);
+  const nod = f > c.action && f < c.action + 16 ? Math.sin(((f - c.action) / 16) * Math.PI * 2) * 6 : 0;
+  const stand: SidePose = { lean: 2 + 7 * point, head: 4 + 10 * point + nod, legN: [3, 4, 0], legF: [-4, 6, 0], armN: [16 + 50 * point, 40 - 36 * point, 0], armF: [-4, 30, 0] };
+  const k = walking ? Math.min(1, Math.max(0, (f - sStop) / 6)) : 1;
+  const mix = (a: number, b: number) => a + (b - a) * k;
+  const sPose: SidePose = walking
+    ? { lean: mix(wp.lean, stand.lean), head: mix(wp.head, stand.head), legN: wp.legN.map((v, i) => mix(v, stand.legN[i])) as SidePose["legN"], legF: wp.legF.map((v, i) => mix(v, stand.legF[i])) as SidePose["legF"], armN: wp.armN.map((v, i) => mix(v, stand.armN[i])) as SidePose["armN"], armF: wp.armF.map((v, i) => mix(v, stand.armF[i])) as SidePose["armF"] }
+    : stand;
+  // field officer: radio up, walks out to the right on "action"
+  const go = c.action - 2;
+  const fx = 478 + W_SPEED * 0.5 * Math.max(0, f - go);
+  const fwp = walkPose(((f - go) / W_PERIOD) % 1, { stride: W_STRIDE, swing: 14, lean: 6 });
+  const fPose: SidePose = f < go ? { lean: 2, head: 2, legN: [3, 4, 0], legF: [-4, 6, 0], armN: [40, 120, 0], armF: [-4, 24, 0] } : { ...fwp, armN: [40, 120, 0] };
+  const fieldOn = ramp(f, c.team + 4, c.team + 16) * (1 - ramp(f, go + 40, go + 50));
+  return (
+    <g>
+      {/* the second operator at the back desk */}
+      <g transform="translate(36 462) scale(0.5)" opacity={0.9} style={{ filter: "brightness(0.75)" }}>
+        <Operator f={f + 40} np live={1} typing={1} look={0} />
+      </g>
+      {/* field officer (radio), behind the supervisor */}
+      {fieldOn > 0 ? (
+        <g transform={`translate(${fx} 470) scale(0.5)`} opacity={fieldOn} style={{ filter: "brightness(0.8)" }}>
+          <StandingOfficer id="tm-field" pose={fPose} hold={<Radio />} f={f} />
+        </g>
+      ) : null}
+      {/* supervisor with a tablet */}
+      {f >= sIn ? (
+        <g transform={`translate(${sx} 512) scale(0.6)`} opacity={ramp(f, sIn, sIn + 8)}>
+          <StandingOfficer id="tm-sup" pose={sPose} hold={point > 0.5 ? undefined : <Tablet />} f={f} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
 
 const Room: React.FC<{ f: number; c: ReturnType<typeof teamCues> }> = ({ f, c }) => {
   const live = ramp(f, c.complaint, c.complaint + 6);
@@ -86,6 +174,7 @@ const Room: React.FC<{ f: number; c: ReturnType<typeof teamCues> }> = ({ f, c })
       <NepalFlag x={470} y={80} h={70} wave={f / 12} />
       {/* floor */}
       <rect x={0} y={520} width={980} height={80} fill="#0a1024" />
+      <TeamPeople f={f} c={c} />
       {/* the officer at the console */}
       <g transform="translate(260 520) scale(0.82)">
         <Operator f={f} np live={live} typing={f >= c.risk ? 1 : 0} look={0} female />

@@ -57,7 +57,7 @@ export const EmergencyResponseReel: React.FC = () => {
   const hidden: [number, number][] = [
     [o.sister - 2, o.dial],
     [o.why, s.food],
-    [at("जिम्मेवार") - 4, s.govt],
+    [at("भयो भने") - 2, s.govt],
     [at("अब नागरिकको") - 4, s.ending],
     [at("जिन्दगीभरि") - 4, s.back],
     [e.last - 4, s.end + LOGO_FRAMES],
@@ -133,15 +133,19 @@ export const EmergencyResponseReel: React.FC = () => {
       <Sfx at={so.press} src="mixkit-1117-classic-click.mp3" volume={0.1} len={15} />
       <Sfx at={so.police} src="sfx/pop.wav" volume={0.07} len={15} />
       <Sfx at={so.contact} src="sfx/pop.wav" volume={0.07} len={15} />
+      <Sfx at={so.loc + 4} src={TJ("mixkit-2356-dry-pop.mp3")} volume={0.06} len={15} />
       <Sfx at={so.alert + 4} src="sfx/chime.wav" volume={0.08} len={30} />
       {/* solution 3 */}
       <Sfx at={t.complaint} src="sfx/pop.wav" volume={0.07} len={15} />
       <Sfx at={t.action + 4} src="sfx/chime.wav" volume={0.07} len={30} />
       <Amb a={t.risk} b={t.risk + 40} src={TJ("mixkit-2531-laptop-typing.mp3")} volume={0.06} fade={6} />
-      {/* accountability: ticks land quietly; the pause on "जिम्मेवार को?" stays silent */}
+      {/* accountability: ticks land quietly; then "जिम्मेवार को?" lands with two clean impacts */}
       {[l.picked, l.when2, l.arrived + 2].map((x) => (
         <Sfx key={x} at={x} src="mixkit-2577-interface-device-click.mp3" volume={0.08} len={15} />
       ))}
+      <Sfx at={l.ifso - 2} src={TJ("mixkit-1492-cinematic-whoosh-fast.mp3")} volume={0.05} len={40} />
+      <Sfx at={l.who + 3} src={TJ("mixkit-772-quick-zoom-impact.mp3")} volume={0.09} len={36} />
+      <Sfx at={l.ko + 3} src="sfx/hit.wav" volume={0.22} len={16} />
       {/* Kathmandu from above: the city, low */}
       <Amb a={s.govt} b={at("अब नागरिकको") + 6} src="mixkit-2930-city-traffic-ambience.mp3" volume={0.07} fade={14} from={300} />
       <Sfx at={s.govt + 2} src={TJ("mixkit-1490-fast-whoosh.mp3")} volume={0.05} len={20} />

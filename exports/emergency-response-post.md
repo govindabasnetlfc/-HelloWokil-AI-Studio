@@ -1,12 +1,13 @@
 # HelloWokil Emergency Response reel: notes, sources, flags (draft, 11 Dec 2026)
 
-Status: **final review draft (v1), 11 Dec 2026. Waiting for the owner's review; don't publish.**
+Status: **final review draft (v2), 11 Dec 2026. Waiting for the owner's review; don't publish.**
 
 Deliverables (all in `exports/`):
 - Video: `HelloWokil-Emergency-Response-Final.mp4` (1080×1920, 30 fps, H.264, AAC)
 - Voiceover: `HelloWokil-Emergency-Response-voiceover.mp3` (the mastered voice alone, 192 kbps)
 - Subtitles: `HelloWokil-Emergency-Response-Final.srt` (the same pages as on screen)
-- Cover: `HelloWokil-Emergency-Response-cover.png`
+- Thumbnail (v2, bold): `HelloWokil-Emergency-Response-thumbnail.png` (and `.jpg`); key text inside the centre 1080×1440 so the 3:4 grid crop keeps it
+- Cover (v1, quieter): `HelloWokil-Emergency-Response-cover.png`
 - Footage and licences: `emergency-response-footage-log.md`; the QC is at the end of this file
 
 Voice: **Viraj** (ElevenLabs, eleven_v4, Nepali), the owner's choice of 11 Dec 2026, one full take with no splices and no speed change (speed 1.0, stability 0.6, style 0.1, seed 777). Few, calm tags ("clear, steady"; a light "slightly concerned" on "एउटा ज्यान…" and "calm, sincere" on the ending), as the owner asked: loud and clear, no drama. Studio clean-up: high-pass 80 Hz, −2.5 dB at 280 Hz, +2 dB at 3.6 kHz, light de-esser and compressor. Pauses are short and even (at most 0.57 s), the level steady (LRA 1.8 LU). The times use spelling A ("तीन चवन्न, तीन पचपन्न"), the owner's pick from the two samples; the transcript of the take reads "चौवन्न, पचपन्न".
@@ -47,6 +48,15 @@ Voice: **Viraj** (ElevenLabs, eleven_v4, Nepali), the owner's choice of 11 Dec 2
 - Voice on top (−16 LUFS stem), the final mix mastered to about −14 LUFS.
 - A soft synthesized music bed (no samples, no thriller music, no sirens): a low A-minor pad for the problem, a warmer C–G–Am–F with a quiet pluck for the solutions, a calm F→C close; it dips 10 dB while words are spoken.
 - Clean effects under the voice: a clock tick and a marker stroke on each spoken time, paper slides, a phone buzz, UI clicks and pops, soft chimes on confirmations, a quiet Kathmandu street under the rider, typing in the team room, a low city sound under the aerial, slowing ticks at the end (Mixkit Free License, no attribution).
+
+## Changes in v2 (owner's feedback of 11 Dec 2026)
+
+The owner liked the voice ("voice all good") and asked for three changes and a bolder thumbnail. The voice is unchanged (same take, same timing).
+
+- **SOS lane now tells a story** ("illustration image jasto matra bhayo… related activities dekhau"): she walks into the galli and stops; a dark figure appears under the lamp at the far end on "बोल्न नसक्दा" and edges closer; she glances back, her hand trembles; she holds the SOS button (red rings from her phone), signal arcs go up, a red pin drops above her ("स्थान पठाइयो") on "location सहित", a police shield and her contact's icon fly off on "police" and "contact", a patrol jeep with red and blue lights turns in at the end of the lane on "alert", the figure backs away and she relaxes. Still labelled "उदाहरण (चित्र)" and "प्रस्तावित सुविधा".
+- **Team room has a team** ("2-3 ta extra team wa nepal police le activities gare jasto motion"): a second operator typing at the back desk, a supervisor who walks in on "dedicated response team", leans in and points at the operator's screen on "risk assessment" and nods on "action", and a field officer with a radio who heads out on "action". All in a generic police-style uniform with no badge text or insignia.
+- **"जिम्मेवार को?" is now full-screen kinetic type** ("text dekhya xaina… babal typography"): the screen goes dark navy on "भयो भने" (the record card blurs behind), "लापरबाही भयो भने…" as a kicker, "जिम्मेवार" slams in (200 px, blur and letter-spacing collapse, a light shake), "को?" is stamped in gold (300 px) with a shockwave ring on "को", a red sweep under it on "हो?", then an empty "जिम्मेवार अधिकारी:" field with a blinking caret. Outlined "जिम्मेवार को?" rows drift behind with a huge faint "?". The next scene now starts after "हो?" (on "सरकार"), so the question holds for about 1.7 s.
+- **Sound for these beats**: the music chords drop out on "भयो भने" and a low drone swells under the question; a fast whoosh, a quick impact on "जिम्मेवार" and a soft hit on "को?" (Mixkit, low under the voice); a dry pop when the location pin drops.
 
 ## Nepali touches added in v1
 
