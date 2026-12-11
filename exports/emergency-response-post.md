@@ -66,23 +66,18 @@ The owner liked the voice ("voice all good") and asked for three changes and a b
 - The Nepal map has the Himalaya along the northern border.
 - The 24-hour team room has a stupa on the hill outside the window and a "मंसिर २०८३" wall calendar.
 
-## Caption (final, owner's choice: plain problem and solution, no emojis, no dashes; 11 Dec 2026)
+## Caption (final, owner's choice: plain prose, problem then solution, no headings, no emojis, no dashes; 11 Dec 2026)
 
 ```
-समस्या:
-आफ्नी बहिनी बचाउन एउटी दिदीले प्रहरी र विभिन्न emergency नम्बरमा पटक पटक फोन गरिन् र हरेक फोनको समय कापीमा टिपिन्। खाना order गर्दा rider कहाँ पुग्यो भनेर live हेर्न मिल्छ, तर ज्यान खतरामा हुँदा police आउँदै छ कि छैन भनेर थाहा पाउने भरपर्दो system छैन।
+आफ्नी बहिनी बचाउन एउटी दिदीले प्रहरी र विभिन्न emergency नम्बरमा पटक पटक फोन गर्नुपर्‍यो र हरेक फोनको समय कापीमा टिप्नुपर्‍यो। खाना order गर्दा rider कहाँ पुग्यो भनेर live हेर्न मिल्छ, तर ज्यान खतरामा हुँदा police आउँदै छ कि छैन भनेर थाहा पाउने भरपर्दो system हामीसँग छैन।
 
-समाधान:
-१. १०० लाई देशभर एउटै centralized emergency system बनाउने।
-२. मोबाइलमा SOS सुविधा, जसले बोल्न नसक्दा पनि एउटा button थिच्दा location सहित police र आफ्नो emergency contact लाई alert पठाओस्।
-३. महिला हिंसा र blackmail का उजुरीका लागि २४ घण्टा dedicated response team।
-४. हरेक emergency call को record: कति समयमा फोन उठ्यो, कति समयमा police पुग्यो, र ढिलाइ भए जिम्मेवार को।
+यसका लागि चार कुरा चाहिन्छ। १०० लाई देशभर एउटै centralized emergency system बनाउनुपर्छ। मोबाइलमा SOS सुविधा चाहिन्छ, जसले बोल्न नसक्दा पनि एउटा button थिच्दा location सहित police र आफ्नो emergency contact लाई alert पठाओस्। महिला हिंसा र blackmail का उजुरीका लागि २४ घण्टा खट्ने छुट्टै टोली चाहिन्छ। अनि हरेक emergency call को record हुनुपर्छ, कति समयमा फोन उठ्यो, कति समयमा police पुग्यो र ढिलाइ भए जिम्मेवार को भनेर।
 
 सरकार, अब नागरिकको सुरक्षालाई पनि digital Nepal को priority मा राखौँ।
 
 तपाईंले कहिल्यै १०० मा फोन गर्नुभएको छ? आफ्नो अनुभव comment मा लेख्नुहोस्।
 
-महिला हिंसा भए: प्रहरी १०० र खबर गरौँ ११४५ (निःशुल्क, २४ घण्टा)
+महिला हिंसा भए प्रहरी १०० र खबर गरौँ ११४५ (निःशुल्क, २४ घण्टा) मा फोन गर्नुहोस्।
 
 #EmergencyResponse #Nepal #WomenSafety #HelloWokil
 ```
