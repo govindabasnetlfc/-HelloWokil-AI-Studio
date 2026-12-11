@@ -95,6 +95,56 @@ Long caption (Instagram / Facebook):
 #EmergencyResponse #Nepal #WomenSafety #HelloWokil
 ```
 
+New options (the owner asked for a more different caption, 11 Dec 2026):
+
+Option A (story):
+
+```
+३ बजेर ४७ मिनेट।
+एउटी दिदी आफ्नी बहिनी बचाउन फोनमाथि फोन गर्दै छिन्… ३:४८… ३:५३… ३:५४… ३:५५…
+अनि हरेक समय कापीमा टिप्दै छिन्। 📝
+
+हामी खाना कहाँ आइपुग्यो भनेर map मा हेर्न सक्छौँ।
+तर police आउँदै छ कि छैन? थाहा पाउने कुनै भरपर्दो उपाय छैन।
+
+यो कापी एउटा परिवारको पीडा मात्र होइन, हाम्रो emergency system को report card हो।
+
+हाम्रो माग धेरै ठूलो छैन:
+✅ १०० — देशभर एउटै system
+✅ मोबाइलमा SOS — बोल्न नसक्दा पनि location सहित alert
+✅ महिला हिंसा र blackmail का लागि २४ घण्टा team
+✅ हरेक call को record — ढिलो भए जिम्मेवार को?
+
+👇 तपाईं वा तपाईंको परिवारले १०० मा फोन गर्दा के भयो? Comment मा सुनाउनुस्।
+📤 जसलाई तपाईं सधैँ सुरक्षित देख्न चाहनुहुन्छ, उसलाई पठाउनुस्।
+
+महिला हिंसा भए: प्रहरी १०० · खबर गरौँ ११४५ (निःशुल्क, २४ घण्टा)
+
+#EmergencyResponse #Nepal #WomenSafety #HelloWokil
+```
+
+Option B (short and sharp):
+
+```
+Food delivery: 📍 live tracking
+Emergency: 📞 ३:४७… ३:४८… ३:५३… ३:५४… ३:५५…
+
+एउटी दिदीले बहिनी बचाउन कापीभरि फोनको समय टिपिन्।
+२०८३ सालमा पनि ज्यान बचाउन यति धेरै फोन गर्नुपर्ने?
+
+सरकार, digital Nepal को सुरुवात यहीँबाट गरौँ:
+१०० मा एउटै system · एउटै SOS button · २४ घण्टा team · हरेक call को हिसाब
+
+Emergency मा ५ मिनेट ढिलो = कसैका लागि जिन्दगीभरिको ढिलो।
+
+तपाईंको १०० को अनुभव कस्तो छ? Comment मा लेख्नुस् 👇
+महिला हिंसा भए: प्रहरी १०० · खबर गरौँ ११४५ (निःशुल्क, २४ घण्टा)
+
+#EmergencyResponse #Nepal #WomenSafety #HelloWokil
+```
+
+Neither option says "night" or "रात": the family's call to the district police was in the afternoon (Rajdhani: "दिउँसो ४ बजेर ४ मिनेटमा"), so the times are left without a time of day.
+
 Short caption (TikTok / Story):
 
 ```
