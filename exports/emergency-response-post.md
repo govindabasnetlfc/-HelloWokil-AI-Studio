@@ -66,27 +66,55 @@ The owner liked the voice ("voice all good") and asked for three changes and a b
 - The Nepal map has the Himalaya along the northern border.
 - The 24-hour team room has a stupa on the hill outside the window and a "मंसिर २०८३" wall calendar.
 
-## Caption (draft)
+## Caption (final, approved video v2, 11 Dec 2026)
 
+Long caption (Instagram / Facebook):
+
+```
 एउटा ज्यान बचाउन यति धेरै फोन? 📞
 
-३:४७, ३:४८, ३:५३, ३:५४, ३:५५… आफ्नी बहिनी बचाउन एउटी दिदीले कापीभरि समय र नम्बर टिपिन्।
-खाना कहाँ आइपुग्यो भनेर live हेर्न मिल्छ, तर emergency मा police आउँदै छ कि छैन भन्ने थाहा हुँदैन।
+३:४७, ३:४८, ३:५३, ३:५४, ३:५५…
+आफ्नी बहिनी बचाउन एउटी दिदीले प्रहरी र विभिन्न emergency नम्बरमा फोन गर्दै कापीभरि समय टिपिन्।
+
+खाना order गर्दा rider कहाँ पुग्यो भनेर live हेर्न मिल्छ। तर ज्यान खतरामा हुँदा police आउँदै छ कि छैन, थाहा पाउने भरपर्दो system कहिले?
 
 हाम्रा ४ प्रस्ताव:
-१. १०० लाई एउटै nationwide centralized emergency system
-२. मोबाइलमा SOS: बोल्न नसक्दा पनि location सहित alert
-३. महिला हिंसा र blackmail का लागि २४ घण्टा response team
-४. हरेक emergency call को record र जिम्मेवारी
+१. १०० लाई देशभर एउटै centralized emergency system
+२. मोबाइलमा SOS: बोल्न नसक्दा पनि एउटै button ले location सहित alert
+३. महिला हिंसा र blackmail का लागि २४ घण्टा dedicated response team
+४. हरेक emergency call को record: कति समयमा फोन उठ्यो, कति समयमा police पुग्यो, लापरबाही भए जिम्मेवार को
 
-तपाईंले कहिल्यै १०० मा फोन गर्नुभएको छ? अनुभव comment मा लेख्नुस्।
-महिला हिंसाबारे अहिले पनि: "खबर गरौँ ११४५" (निःशुल्क, २४ घण्टा, राष्ट्रिय महिला आयोग)।
+सरकार, देश digital बनाउने कुरा धेरै सुनियो। अब नागरिकको सुरक्षा पनि त्यही priority मा राखौँ न। 🙏
+फेरि अर्को दिदीले यसरी कापीभरि फोन नम्बर टिप्न नपरोस्।
+
+तपाईंले कहिल्यै १०० मा फोन गर्नुभएको छ? के भयो, comment मा लेख्नुस्।
+यो भिडियो आफ्नी दिदीबहिनी र साथीलाई पठाउनुस्।
+
+महिला हिंसा भए अहिले नै: प्रहरी १०० · "खबर गरौँ" ११४५ (राष्ट्रिय महिला आयोग, निःशुल्क, २४ घण्टा)
 
 #EmergencyResponse #Nepal #WomenSafety #HelloWokil
+```
 
-Short version: फेरि कसैले यस्तो कापी भर्न नपरोस्। १०० लाई एउटै राष्ट्रिय प्रणाली बनाऔँ। 🙏 #EmergencyResponse #Nepal
+Short caption (TikTok / Story):
 
-Pinned comment: स्रोत: राजधानी दैनिक (मंसिर २४, २०८३) https://rajdhanidaily.com/id/152942/ · नेपाल प्रहरी: प्रहरी कन्ट्रोल १०० · राष्ट्रिय महिला आयोग: "खबर गरौँ ११४५" https://nwchelpline.gov.np। भिडियोका प्रणालीहरू प्रस्ताव हुन्, अहिले लागू भएका होइनन्। कापी परिवारले सार्वजनिक गरेको विवरण हो; निजी नम्बरहरू धमिलो पारिएका छन्।
+```
+फेरि कसैले यस्तो कापी भर्न नपरोस्। १०० लाई देशभर एउटै भरपर्दो प्रणाली बनाऔँ। 🙏 #EmergencyResponse #Nepal #WomenSafety
+```
+
+Pinned comment:
+
+```
+स्रोत: राजधानी दैनिक (मंसिर २४, २०८३) https://rajdhanidaily.com/id/152942/ · नेपाल प्रहरी: प्रहरी कन्ट्रोल १०० · राष्ट्रिय महिला आयोग "खबर गरौँ ११४५" https://nwchelpline.gov.np
+
+भिडियोका चार प्रणाली हाम्रो प्रस्ताव हुन्। केही सुरुवात भइसकेको छ: नेपाल प्रहरीको app मा "Panic Mode" छ, र केही जिल्लामा (जस्तै रुपन्देही) १०० मा आएका कल अभिलेख गर्ने smart control room सुरु भएको छ। हाम्रो माग: यो सबै देशभर एउटै, भरपर्दो प्रणाली होस्।
+
+कापी परिवारले सार्वजनिक गरेको विवरण हो; निजी नम्बरहरू धमिलो पारिएका छन्।
+```
+
+Notes on the final caption:
+- No victim name or photo; the sister is not named.
+- The pinned comment no longer says the systems are "not in place now": the Nepal Police app's Panic Mode (flag 2) and district call records such as Rupandehi's (flag 3) are acknowledged, and the ask is nationwide coverage.
+- No number-only hashtag (#१०० would not link).
 
 ## QC (final MP4 v2, 11 Dec 2026)
 
