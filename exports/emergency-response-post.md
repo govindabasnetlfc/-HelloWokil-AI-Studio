@@ -88,19 +88,19 @@ Short version: फेरि कसैले यस्तो कापी भर�
 
 Pinned comment: स्रोत: राजधानी दैनिक (मंसिर २४, २०८३) https://rajdhanidaily.com/id/152942/ · नेपाल प्रहरी: प्रहरी कन्ट्रोल १०० · राष्ट्रिय महिला आयोग: "खबर गरौँ ११४५" https://nwchelpline.gov.np। भिडियोका प्रणालीहरू प्रस्ताव हुन्, अहिले लागू भएका होइनन्। कापी परिवारले सार्वजनिक गरेको विवरण हो; निजी नम्बरहरू धमिलो पारिएका छन्।
 
-## QC (final MP4, 11 Dec 2026)
+## QC (final MP4 v2, 11 Dec 2026)
 
 | # | Check | Result |
 | --- | --- | --- |
 | 1 | Format | 1080×1920, 30 fps, H.264 High, yuv420p, TV range, SAR 1:1, 9:16 (re-encoded with `upload-encode.sh`) |
 | 2 | Length | 93.5 s (voice 89.4 s); over the 60–75 s target to keep every word of the script |
-| 3 | Loudness | −14.2 LUFS integrated, true peak −1.6 dBFS, LRA 1.9 LU |
+| 3 | Loudness | −14.2 LUFS integrated, true peak −1.2 dBFS, LRA 1.9 LU |
 | 4 | Black frames (≥0.3 s) | none |
 | 5 | Frozen frames (≥2 s) | none |
 | 6 | Silence (≥1.5 s, −50 dB) | none |
 | 7 | Voice | one Viraj take, no splices, speed unchanged, no silences cut |
 | 8 | Script | transcript matches the locked script word for word (spelling differences only: "हेर्नुहोस्", "बनाऊ", "लापरवाही"; please listen) |
-| 9 | Sync | every scene, highlight and caption placed on its word's timestamp; spot check: "३:५४" lights at 4.93 s with the voice |
+| 9 | Sync | every scene, highlight and caption placed on its word's timestamp; spot checks: "३:५४" lights at 4.93 s; in v2 "जिम्मेवार" lands at 70.8 s, "को?" at 71.4 s and the red sweep on "हो?" at 71.5 s, with the voice; the SOS pin drops on "location सहित" |
 | 10 | Captions | Devanagari renders correctly, at most two lines, the spoken word lit; same pages in the SRT (50 cues) |
 | 11 | Logo | small at the top right from start to the end card, large on the end card |
 | 12 | Victim photo | none anywhere (owner's instruction); the sister only softly blurred in the background |
@@ -108,3 +108,4 @@ Pinned comment: स्रोत: राजधानी दैनिक (मं�
 | 14 | Labels | every proposal "प्रस्तावित प्रणाली/सुविधा"; illustrations "उदाहरण (चित्र)"; stock "प्रतीकात्मक दृश्य"; the generic phones "काल्पनिक" |
 | 15 | Sound | voice on top; soft bed ducked 10 dB under words; no sirens, no thriller music; effect licences logged |
 | 16 | Phone readability | headlines 70–150 px, captions 42 px, chips and labels ≥ 22 px at 1080 wide; checked on a 270 px-wide contact sheet |
+| 17 | v2 frames | SOS lane, team room and "जिम्मेवार को?" checked frame by frame from the final MP4 (49–73 s): text fully readable, the figure and the officers move, nothing covers the logo |
