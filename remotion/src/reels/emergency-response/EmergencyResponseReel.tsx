@@ -20,10 +20,17 @@ import { LOGO_FRAMES, VOICE_END, at, reelDuration, scenes } from "./timing";
 // solution half light (proposed systems, all labelled). Sound: voice first; clock ticks, a marker,
 // soft UI clicks and confirmations; no sirens, no music.
 export const NARRATION_DIR = "narration/emergency-response/take-final";
-export const HAS_VOICE = false; // set once the approved take is in public/
+export const HAS_VOICE = true; // set once the approved take is in public/
 export { reelDuration };
 
-const SFX = (n: string) => staticFile(n.startsWith("sfx/") ? n : `reels/women-safety/sfx/${n}`);
+const SFX = (n: string) => staticFile(n.startsWith("sfx/") || n.startsWith("reels/") ? n : `reels/women-safety/sfx/${n}`);
+const TJ = (n: string) => `reels/traffic-jam/sfx/${n}`;
+// a background bed that fades in and out over its range
+const Amb: React.FC<{ a: number; b: number; src: string; volume: number; fade?: number; from?: number }> = ({ a, b, src, volume, fade = 12, from = 0 }) => (
+  <Sequence from={Math.max(0, a)} durationInFrames={Math.max(1, b - a)} layout="none" name={`amb ${src}`}>
+    <Audio src={SFX(src)} trimBefore={from} volume={(fr) => volume * Math.min(1, fr / fade, (b - a - fr) / fade)} />
+  </Sequence>
+);
 const Sfx: React.FC<{ at: number; src: string; volume?: number; len?: number }> = ({ at: a, src, volume = 0.2, len = 40 }) => (
   <Sequence from={Math.max(0, a)} durationInFrames={len} layout="none" name={`sfx ${src}`}>
     <Audio src={SFX(src)} volume={volume} />
@@ -95,6 +102,8 @@ export const EmergencyResponseReel: React.FC = () => {
 
       {/* ---------- audio ---------- */}
       {HAS_VOICE ? <Audio src={staticFile(`${NARRATION_DIR}/audio.wav`)} /> : null}
+      {/* soft synthesized music bed (A minor pad → C–G–Am–F with a quiet pluck → calm close), ducked under the words */}
+      <Audio src={staticFile("reels/emergency-response/audio/bed.wav")} volume={0.28} />
       {/* opening: a clock tick and a marker stroke on every spoken time */}
       {o.t.map((x, i) => (
         <React.Fragment key={i}>
@@ -111,6 +120,8 @@ export const EmergencyResponseReel: React.FC = () => {
       <Sfx at={d.mins + 4} src="sfx/pop.wav" volume={0.08} len={15} />
       <Sfx at={d.live} src="mixkit-2577-interface-device-click.mp3" volume={0.1} len={15} />
       <Sfx at={d.split - 2} src="mixkit-1489-air-woosh.mp3" volume={0.06} len={20} />
+      {/* a quiet Kathmandu street under the rider, gone once the phone takes over */}
+      <Amb a={d.from} b={d.where + 10} src="mixkit-2930-city-traffic-ambience.mp3" volume={0.1} fade={10} from={60} />
       {/* the turn to solutions */}
       <Sfx at={at("आज solution") - 2} src="mixkit-1489-air-woosh.mp3" volume={0.06} len={24} />
       {/* solution 1: soft confirmations on the chips */}
@@ -126,10 +137,14 @@ export const EmergencyResponseReel: React.FC = () => {
       {/* solution 3 */}
       <Sfx at={t.complaint} src="sfx/pop.wav" volume={0.07} len={15} />
       <Sfx at={t.action + 4} src="sfx/chime.wav" volume={0.07} len={30} />
+      <Amb a={t.risk} b={t.risk + 40} src={TJ("mixkit-2531-laptop-typing.mp3")} volume={0.06} fade={6} />
       {/* accountability: ticks land quietly; the pause on "जिम्मेवार को?" stays silent */}
       {[l.picked, l.when2, l.arrived + 2].map((x) => (
         <Sfx key={x} at={x} src="mixkit-2577-interface-device-click.mp3" volume={0.08} len={15} />
       ))}
+      {/* Kathmandu from above: the city, low */}
+      <Amb a={s.govt} b={at("अब नागरिकको") + 6} src="mixkit-2930-city-traffic-ambience.mp3" volume={0.07} fade={14} from={300} />
+      <Sfx at={s.govt + 2} src={TJ("mixkit-1490-fast-whoosh.mp3")} volume={0.05} len={20} />
       {/* ending: quiet ticks that slow down */}
       {endTicks(e.from, e.life, e.back).map((x) => (
         <Sfx key={x} at={x} src="sfx/tick.wav" volume={0.12} len={10} />

@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
-import { Shot } from "../women-safety/Footage";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { RiderStreet } from "./RiderStreet";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { at, scenes } from "./timing";
 import { Illus, L, PhoneShell, StepRow, dev } from "./ui";
@@ -74,32 +74,6 @@ const TrackMap: React.FC<{ p: number; f: number }> = ({ p, f }) => {
         </g>
       </g>
     </svg>
-  );
-};
-
-const RIDER = { name: "emergency-response/delivery-rider-red-box-scooter-us-street", from: 0.3, zoom: [1.15, 1.2] as [number, number], objectPosition: "92% 55%", pan: [0, 80] as [number, number], grade: "contrast(1.05) saturate(.85) brightness(.88)" };
-
-// The stock clip shows a real (US) number plate. A blurred copy of the same shot, clipped to a box
-// that follows the plate (positions measured on the rendered frames, relative to the clip start).
-const PLATE: [number, number, number, number, number][] = [
-  // frame, centre x, centre y, width, height (output px)
-  [0, 660, 2010, 250, 230],
-  [12, 611, 1890, 240, 220],
-  [24, 552, 1770, 220, 210],
-  [36, 543, 1695, 210, 200],
-  [48, 423, 1535, 200, 195],
-  [60, 315, 1405, 190, 190],
-  [72, 210, 1280, 180, 185],
-];
-const PlateBlur: React.FC<{ dur: number }> = ({ dur }) => {
-  const f = useCurrentFrame();
-  const k = (i: number) => interpolate(f, PLATE.map((p) => p[0]), PLATE.map((p) => p[i]), { extrapolateLeft: "clamp", extrapolateRight: "extend" });
-  const [x, y, w, h] = [k(1), k(2), k(3), k(4)];
-  const clip = `inset(${y - h / 2}px ${1080 - x - w / 2}px ${1920 - y - h / 2}px ${x - w / 2}px round 24px)`;
-  return (
-    <AbsoluteFill style={{ clipPath: clip, filter: "blur(16px)" }}>
-      <Shot {...RIDER} dur={dur} />
-    </AbsoluteFill>
   );
 };
 
@@ -202,14 +176,11 @@ export const Delivery: React.FC = () => {
   const tagOp = ramp(f, c.split + 4, c.split + 14);
   return (
     <AbsoluteFill style={{ opacity: Math.min(ramp(f, c.from, c.from + 8), out), background: "#05080f" }}>
-      {/* the rider (stand-in footage) under the phone */}
-      <AbsoluteFill style={{ filter: `blur(${bgBlur}px) brightness(${1 - 0.45 * ramp(f, phoneIn, phoneIn + 14)})` }}>
-        <Sequence from={c.from} durationInFrames={c.to - c.from} layout="none">
-          <Shot {...RIDER} dur={c.to - c.from} />
-          <PlateBlur dur={c.to - c.from} />
-        </Sequence>
+      {/* the rider on a Kathmandu street (illustration) under the phone */}
+      <AbsoluteFill style={{ filter: `blur(${bgBlur}px) brightness(${1 - 0.45 * ramp(f, phoneIn, phoneIn + 14)})`, transform: `scale(${1.02 + 0.04 * ramp(f, c.from, c.split, ease.inOut)})` }}>
+        <RiderStreet t={f - c.from + 40} />
       </AbsoluteFill>
-      {f < phoneIn + 10 ? <Illus at={c.from + 2}>प्रतीकात्मक दृश्य</Illus> : null}
+      {f < phoneIn + 10 ? <Illus at={c.from + 2}>उदाहरण (चित्र)</Illus> : null}
 
       {f >= phoneIn ? (
         <div style={{ position: "absolute", left: leftX - PW / 2, top: 360, width: PW, height: PH, transform: `translateY(${(1 - pIn) * 600}px) scale(${scale})`, transformOrigin: "50% 0%" }}>

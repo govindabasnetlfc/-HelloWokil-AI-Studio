@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { CallPhone } from "../women-safety/CallPhone";
 import { Shot } from "../women-safety/Footage";
+import { KtmView } from "../traffic-jam/CharKtm";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { BOX, CALLS, DigiTime, focusOn, NB_SRC, NotebookCam, type CamKey, type Mark } from "./Notebook";
 import { at, endOf, scenes } from "./timing";
@@ -187,7 +188,11 @@ export const Opening: React.FC<{ end: number }> = ({ end }) => {
           </Sequence>
           <Sequence from={m3} durationInFrames={c.noted - m3} layout="none">
             <AbsoluteFill>
-              <Shot name="emergency-response/night-empty-road-streetlights-trees" from={2} dur={c.noted - m3} zoom={[1.1, 1.2]} objectPosition="50% 50%" grade="contrast(1.08) saturate(.75) brightness(.8)" />
+              {/* Kathmandu at night (illustration): stupa hill, pagoda roof, lit houses, wires */}
+              <svg viewBox={`${690 + (f - m3) * 0.7} 0 427 760`} preserveAspectRatio="xMidYMid slice" style={{ width: "100%", height: "100%", display: "block" }}>
+                <KtmView dawn={0} f={f} id="er-ktm" lights={1} />
+              </svg>
+              <AbsoluteFill style={{ background: "linear-gradient(rgba(5,8,15,0) 55%, rgba(5,8,15,.55))" }} />
             </AbsoluteFill>
           </Sequence>
           <Illus at={m1}>प्रतीकात्मक दृश्य</Illus>

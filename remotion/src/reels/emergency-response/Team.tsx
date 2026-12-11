@@ -53,6 +53,30 @@ const Room: React.FC<{ f: number; c: ReturnType<typeof teamCues> }> = ({ f, c })
       <circle cx={230} cy={100} r={22} fill="#f3ecd6" opacity={0.85} />
       {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={60 + ((i * 53) % 220)} cy={70 + ((i * 37) % 150)} r={1.6} fill="#fff" opacity={0.6} />)}
       <path d="M 40 210 L 90 180 L 130 196 L 180 160 L 230 190 L 290 170 L 290 250 L 40 250 Z" fill="#141c36" />
+      {/* a stupa on the hill and the valley's houses */}
+      <g fill="#1c2747">
+        <path d="M 162 166 A 18 14 0 0 1 198 166 Z" />
+        <rect x={173} y={146} width={14} height={8} />
+        <path d="M 175 146 L 180 126 L 185 146 Z" />
+      </g>
+      <circle cx={180} cy={125} r={2} fill="#e8b954" />
+      {[[48, 222, 30, 28], [80, 212, 26, 38], [108, 226, 34, 24], [146, 216, 28, 34], [178, 228, 40, 22], [222, 210, 26, 40], [252, 220, 34, 30]].map(([x, y, w, h], i) => (
+        <g key={i}>
+          <rect x={x} y={y} width={w} height={h} fill="#111a33" />
+          <rect x={x + 6} y={y + 8} width={6} height={7} fill="#ffcf7a" opacity={(i + Math.floor(f / 45)) % 3 === 0 ? 0.2 : 0.6} />
+        </g>
+      ))}
+      <rect x={40} y={50} width={250} height={200} rx={10} fill="none" stroke="#2b3658" strokeWidth={6} />
+      {/* a Nepali wall calendar */}
+      <g transform="translate(318 78)">
+        <rect x={0} y={0} width={122} height={134} rx={6} fill="#f4efe3" />
+        <rect x={0} y={0} width={122} height={30} rx={6} fill="#b3312b" />
+        <rect x={0} y={22} width={122} height={8} fill="#b3312b" />
+        <text x={61} y={22} textAnchor="middle" fontFamily="Mukta" fontWeight={800} fontSize={19} fill="#fff">मंसिर २०८३</text>
+        {Array.from({ length: 30 }, (_, n) => (
+          <rect key={n} x={8 + (n % 7) * 15.6} y={38 + Math.floor(n / 7) * 18} width={11} height={12} rx={2} fill={n % 7 === 6 ? "#e7b3ad" : "#d9d2c2"} />
+        ))}
+      </g>
       {/* 24/7 sign */}
       <g opacity={sign} transform={`translate(560 70) scale(${0.8 + 0.2 * sign})`}>
         <rect x={0} y={0} width={340} height={120} rx={22} fill="#0a0f22" stroke={C.gold} strokeWidth={3} opacity={0.95} />

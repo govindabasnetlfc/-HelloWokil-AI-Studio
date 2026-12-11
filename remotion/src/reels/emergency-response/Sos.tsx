@@ -48,6 +48,114 @@ const SmallPhone: React.FC<{ lit: number }> = ({ lit }) => (
   </g>
 );
 
+// A Kathmandu galli at night, in the lane's simple perspective (near edge → far opening x 120…340,
+// y 120…600). Walls are addressed by depth s (0 near … 1 far) and height t (0 top … 1 bottom).
+type XY = [number, number];
+const lerp2 = (a: XY, b: XY, k: number): XY => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+const wallPt = (side: "L" | "R", s: number, t: number): XY => {
+  const top = side === "L" ? lerp2([0, 0], [120, 120], s) : lerp2([460, 0], [340, 120], s);
+  const bot = side === "L" ? lerp2([0, 760], [120, 600], s) : lerp2([460, 760], [340, 600], s);
+  return lerp2(top, bot, t);
+};
+const wallQuad = (side: "L" | "R", s0: number, s1: number, t0: number, t1: number) => {
+  const q = [wallPt(side, s0, t0), wallPt(side, s1, t0), wallPt(side, s1, t1), wallPt(side, s0, t1)];
+  return `M ${q.map((p) => p.join(" ")).join(" L ")} Z`;
+};
+const FLAG = ["#3d6fd8", "#f0eee6", "#d6453b", "#2ba36b", "#f0c23a"];
+
+const GalliBack: React.FC<{ f: number }> = ({ f }) => {
+  const sway = Math.sin(f / 22) * 2;
+  // affine map of a 100 × 20 box onto the sign board on the right wall (for the Devanagari text)
+  const s0 = 0.12, s1 = 0.5, t0 = 0.5, t1 = 0.57;
+  const p00 = wallPt("R", s0, t0), p10 = wallPt("R", s1, t0), p01 = wallPt("R", s0, t1);
+  const m = [(p10[0] - p00[0]) / 100, (p10[1] - p00[1]) / 100, (p01[0] - p00[0]) / 20, (p01[1] - p00[1]) / 20, p00[0], p00[1]];
+  return (
+    <g>
+      {/* far end: hills, houses and a pagoda roof against the night sky */}
+      <path d="M 120 330 C 170 300 220 318 260 296 C 300 280 330 300 340 310 L 340 600 L 120 600 Z" fill="#141c33" />
+      <g fill="#0e1427">
+        <rect x={124} y={420} width={46} height={180} />
+        <rect x={290} y={400} width={50} height={200} />
+        <rect x={168} y={448} width={30} height={152} />
+        {/* three-tier pagoda roof */}
+        <path d="M 205 470 L 258 470 L 248 456 L 215 456 Z" />
+        <path d="M 212 456 L 251 456 L 243 442 L 220 442 Z" />
+        <path d="M 219 442 L 244 442 L 236 428 L 227 428 Z" />
+        <rect x={229.5} y={416} width={4} height={12} />
+        <rect x={214} y={470} width={35} height={130} />
+      </g>
+      <circle cx={231.5} cy={414} r={2.5} fill="#e8b954" opacity={0.8} />
+      {[[136, 450], [150, 470], [304, 430], [318, 452], [180, 476]].map(([x, y], i) => (
+        <rect key={i} x={x} y={y} width={7} height={9} fill="#ffcf7a" opacity={0.35 + 0.25 * ((i + Math.floor(f / 40)) % 2)} />
+      ))}
+      {/* left wall: exposed brick */}
+      <path d={wallQuad("L", 0, 1, 0, 1)} fill="#4a2a22" />
+      {Array.from({ length: 30 }, (_, i) => {
+        const t = (i + 1) / 31;
+        const [a1, b1] = [wallPt("L", 0, t), wallPt("L", 1, t)];
+        return <path key={i} d={`M ${a1[0]} ${a1[1]} L ${b1[0]} ${b1[1]}`} stroke="#2e1813" strokeWidth={1.6} opacity={0.75} />;
+      })}
+      {Array.from({ length: 30 }, (_, i) =>
+        Array.from({ length: 6 }, (_, j) => {
+          const sj = (j + (i % 2) * 0.5 + 0.25) / 6;
+          const p1 = wallPt("L", sj, i / 31 + 0.002), p2 = wallPt("L", sj, (i + 1) / 31);
+          return <path key={`${i}-${j}`} d={`M ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]}`} stroke="#2e1813" strokeWidth={1.2} opacity={0.6} />;
+        }),
+      )}
+      {/* a carved Newari window, warm light behind the lattice */}
+      <path d={wallQuad("L", 0.14, 0.62, 0.3, 0.47)} fill="#2a160c" />
+      <path d={wallQuad("L", 0.2, 0.56, 0.33, 0.44)} fill="#ffb35a" opacity={0.42} />
+      {Array.from({ length: 7 }, (_, i) => {
+        const sj = 0.2 + (0.36 * (i + 0.5)) / 7;
+        const p1 = wallPt("L", sj, 0.33), p2 = wallPt("L", sj, 0.44);
+        return <path key={i} d={`M ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]}`} stroke="#3b200f" strokeWidth={2.2} />;
+      })}
+      {[0.36, 0.385, 0.41].map((t, i) => {
+        const p1 = wallPt("L", 0.2, t), p2 = wallPt("L", 0.56, t);
+        return <path key={i} d={`M ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]}`} stroke="#3b200f" strokeWidth={1.6} />;
+      })}
+      <path d={wallQuad("L", 0.1, 0.66, 0.27, 0.3)} fill="#5a3418" />
+      <path d={wallQuad("L", 0.1, 0.66, 0.47, 0.5)} fill="#5a3418" />
+      {/* right wall: plaster, a closed shop shutter and its sign */}
+      <path d={wallQuad("R", 0, 1, 0, 1)} fill="#2f3549" />
+      <path d={wallQuad("R", 0, 1, 0.47, 0.49)} fill="#262b3c" />
+      <path d={wallQuad("R", s0, s1, t0, t1)} fill="#7d2a26" />
+      <g transform={`matrix(${m.join(" ")})`}>
+        <text x={50} y={15} textAnchor="middle" fontFamily="Mukta" fontWeight={800} fontSize={14} fill="#f3dfb2">किराना पसल</text>
+      </g>
+      <path d={wallQuad("R", s0, s1, 0.585, 0.95)} fill="#565d6b" />
+      {Array.from({ length: 14 }, (_, i) => {
+        const t = 0.6 + (0.34 * i) / 14;
+        const p1 = wallPt("R", s0, t), p2 = wallPt("R", s1, t);
+        return <path key={i} d={`M ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]}`} stroke="#3c424e" strokeWidth={2} />;
+      })}
+      <path d={wallQuad("R", 0.62, 0.86, 0.32, 0.45)} fill="#1c2131" />
+      <path d={wallQuad("R", 0.65, 0.83, 0.34, 0.43)} fill="#ffd8a0" opacity={0.22} />
+      {/* a wooden pole with sagging, tangled wires */}
+      <path d="M 92 0 L 100 0 L 104 640 L 92 640 Z" fill="#20160f" />
+      {[[0, 150, 460, 120, 70], [0, 175, 460, 150, 60], [96, 120, 460, 210, 50], [96, 135, 330, 260, 40], [0, 210, 460, 180, 80]].map(([x1, y1, x2, y2, sag], i) => (
+        <path key={i} d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.max(y1, y2) + sag + (i % 2 ? sway : -sway)} ${x2} ${y2}`} fill="none" stroke="#070a12" strokeWidth={2.2} />
+      ))}
+      {/* prayer flags across the lane */}
+      {Array.from({ length: 15 }, (_, i) => {
+        const u = (i + 0.5) / 15;
+        const x = 10 + u * 440;
+        const y = 92 + Math.sin(u * Math.PI) * 46 + Math.sin(f / 14 + i) * 1.2;
+        return <path key={i} d={`M ${x - 9} ${y} L ${x + 9} ${y + 1} L ${x + 8} ${y + 22 + Math.sin(f / 9 + i) * 2} L ${x - 8} ${y + 21} Z`} fill={FLAG[i % 5]} opacity={0.62} />;
+      })}
+      <path d={`M 0 ${90} Q 230 ${182} 460 ${90}`} fill="none" stroke="#0a0d16" strokeWidth={1.5} />
+      {/* the far street lamp */}
+      <rect x={150} y={250} width={8} height={300} fill="#0b101d" />
+      <circle cx={158} cy={248} r={8} fill="#ffd38a" />
+      <circle cx={158} cy={248} r={46} fill="#ffd38a" opacity={0.12} />
+      {/* ground */}
+      <path d="M 120 600 L 340 600 L 460 760 L 0 760 Z" fill="#171c2a" />
+      <path d="M 120 600 L 340 600 L 360 626 L 100 626 Z" fill="#1d2333" />
+      <ellipse cx={175} cy={680} rx={60} ry={8} fill="#ffd38a" opacity={0.06} />
+    </g>
+  );
+};
+
 // the woman in the lane (illustration): standing still, head down to the phone, mouth closed
 const Lane: React.FC<{ f: number; lit: number; on: number }> = ({ f, lit, on }) => {
   const lean = 3 + Math.sin(f / 30) * 0.5;
@@ -74,17 +182,7 @@ const Lane: React.FC<{ f: number; lit: number; on: number }> = ({ f, lit, on }) 
         </radialGradient>
       </defs>
       <rect width={460} height={760} fill="url(#sos-sky)" />
-      {/* lane walls: brick on the left, plaster on the right, a far lamp */}
-      <path d="M 0 0 L 120 120 L 120 600 L 0 760 Z" fill="#3a2320" />
-      {Array.from({ length: 16 }, (_, i) => (
-        <path key={i} d={`M 0 ${40 + i * 46} L 120 ${150 + i * 28}`} stroke="#2a1816" strokeWidth={2} opacity={0.7} />
-      ))}
-      <path d="M 460 0 L 340 120 L 340 600 L 460 760 Z" fill="#2c3247" />
-      <rect x={150} y={250} width={10} height={300} fill="#141a28" />
-      <circle cx={160} cy={248} r={9} fill="#ffd38a" />
-      <circle cx={160} cy={248} r={40} fill="#ffd38a" opacity={0.12} />
-      <path d="M 120 600 L 340 600 L 460 760 L 0 760 Z" fill="#161b29" />
-      <path d="M 230 600 L 230 760" stroke="#2a3046" strokeWidth={3} strokeDasharray="14 14" />
+      <GalliBack f={f} />
       {/* her */}
       <g transform={`translate(210 ${700}) scale(0.62)`} opacity={on}>
         <ellipse cx={20} cy={-hipY + 10 + hipY} rx={90} ry={14} fill="#000" opacity={0.35} />

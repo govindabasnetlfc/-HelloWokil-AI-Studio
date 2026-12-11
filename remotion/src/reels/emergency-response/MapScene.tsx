@@ -19,6 +19,21 @@ const DOTS = (dots.dots as Pt[]).filter((_, i) => i % 2 === 0);
 const SUR: Pt = nepal.points.surkhet as Pt;
 const KTM: Pt = nepal.points.kathmandu as Pt;
 const HUB: Pt = [455, 225];
+// The Himalaya along the northern border: one peak every ~22 units, set a little inside the border,
+// heights from two slow waves (higher in the east), each with a lit face, a shaded face and snow.
+const NORTH: [number, number, number][] = (() => {
+  const pts = [...OUTLINE, ...CLAIM];
+  const out: [number, number, number][] = [];
+  for (let x = 24; x <= 980; x += 22) {
+    let best = Infinity;
+    for (const [px, py] of pts) if (Math.abs(px - x) < 13 && py < best) best = py;
+    if (best === Infinity) continue;
+    const h = 26 + 22 * (0.5 + 0.5 * Math.sin(x * 0.13)) + 16 * (0.5 + 0.5 * Math.sin(x * 0.051 + 1.3)) + (x > 560 && x < 860 ? 16 : 0);
+    out.push([x + Math.sin(x) * 4, best + 20 + Math.cos(x * 0.7) * 5, h]);
+  }
+  return out.sort((a, b) => a[1] - b[1]);
+})();
+
 
 export const mapCues = () => {
   const s = scenes();
@@ -222,6 +237,26 @@ export const MapScene: React.FC = () => {
             const w = nat >= 0 ? ramp(nat, dist / 22, dist / 22 + 8) : 0;
             const r = (1.6 + w * 1.1) * (P.scaleAt(x, y) / 1.0);
             return <circle key={i} cx={q[0]} cy={q[1]} r={r} fill={w > 0.05 ? L.blue : "#b9b3a3"} opacity={0.35 + w * 0.5} />;
+          })}
+          {/* the Himalaya */}
+          {NORTH.map(([x, y, h], i) => {
+            const g = ramp(f, c.from + 4 + i * 0.4, c.from + 18 + i * 0.4, ease.out);
+            if (g <= 0) return null;
+            const w = 17;
+            const top = P.p(x, y, h * g), bl = P.p(x - w, y, 0), br = P.p(x + w, y, 0), bm = P.p(x + 2, y + 6, 0);
+            const k = 0.36;
+            const sl = [top[0] + (bl[0] - top[0]) * k, top[1] + (bl[1] - top[1]) * k];
+            const sm = [top[0] + (bm[0] - top[0]) * k * 1.15, top[1] + (bm[1] - top[1]) * k * 1.15];
+            const sr = [top[0] + (br[0] - top[0]) * k, top[1] + (br[1] - top[1]) * k];
+            const pt = (q: number[]) => `${q[0]} ${q[1]}`;
+            return (
+              <g key={i}>
+                <path d={`M ${pt(bl)} L ${pt(top)} L ${pt(bm)} Z`} fill="#9c8a6d" />
+                <path d={`M ${pt(bm)} L ${pt(top)} L ${pt(br)} Z`} fill="#7c6c55" />
+                <path d={`M ${pt(sl)} L ${pt(top)} L ${pt(sm)} L ${(sl[0] + sm[0]) / 2} ${(sl[1] + sm[1]) / 2 - 3} Z`} fill="#fbf8f1" />
+                <path d={`M ${pt(sm)} L ${pt(top)} L ${pt(sr)} L ${(sm[0] + sr[0]) / 2} ${(sm[1] + sr[1]) / 2 - 2} Z`} fill="#d6dbe4" />
+              </g>
+            );
           })}
           {/* spokes: every part of the country to one 100 */}
           {SP.map((d, i) => (

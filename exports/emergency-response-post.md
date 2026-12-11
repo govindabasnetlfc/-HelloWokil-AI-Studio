@@ -1,6 +1,15 @@
 # HelloWokil Emergency Response reel: notes, sources, flags (draft, 11 Dec 2026)
 
-Status: **visual draft, waiting for the voice.** The narration has not been generated yet (the voice and its credits need the owner's approval). Timing in the draft is an estimate; every scene is tied to the spoken words and moves into place once the real take is in.
+Status: **final review draft (v1), 11 Dec 2026. Waiting for the owner's review; don't publish.**
+
+Deliverables (all in `exports/`):
+- Video: `HelloWokil-Emergency-Response-Final.mp4` (1080×1920, 30 fps, H.264, AAC)
+- Voiceover: `HelloWokil-Emergency-Response-voiceover.mp3` (the mastered voice alone, 192 kbps)
+- Subtitles: `HelloWokil-Emergency-Response-Final.srt` (the same pages as on screen)
+- Cover: `HelloWokil-Emergency-Response-cover.png`
+- Footage and licences: `emergency-response-footage-log.md`; the QC is at the end of this file
+
+Voice: **Viraj** (ElevenLabs, eleven_v4, Nepali), the owner's choice of 11 Dec 2026, one full take with no splices and no speed change (speed 1.0, stability 0.6, style 0.1, seed 777). Few, calm tags ("clear, steady"; a light "slightly concerned" on "एउटा ज्यान…" and "calm, sincere" on the ending), as the owner asked: loud and clear, no drama. Studio clean-up: high-pass 80 Hz, −2.5 dB at 280 Hz, +2 dB at 3.6 kHz, light de-esser and compressor. Pauses are short and even (at most 0.57 s), the level steady (LRA 1.8 LU). The times use spelling A ("तीन चवन्न, तीन पचपन्न"), the owner's pick from the two samples; the transcript of the take reads "चौवन्न, पचपन्न".
 
 - Source: `remotion/src/reels/emergency-response/` (composition `EmergencyResponseReel`)
 - Script: `remotion/public/narration/emergency-response/script-locked.txt` (the owner's text, word for word); spoken form for TTS `script-tts.txt` ("१००" read as "एक सय", "SOS" as "एस ओ एस", times read out)
@@ -29,5 +38,42 @@ Status: **visual draft, waiting for the voice.** The narration has not been gene
 3. **100 call records already exist in some districts.** Smart control rooms are being rolled out district by district; for example, Rupandehi (24 Mangsir 2083) records calls to 100 ("१०० मा आउने फोन तथा सहायता अनुरोध अभिलेख गरी…"). The proposal is nationwide coverage.
 4. **112** appears only as written in the notebook. No official source describes 112 in Nepal, so the reel says nothing about it.
 5. **The sister's photo:** it is a frame from the video you sent (low resolution, so it is used blurred, as you asked). Credit reads "तस्बिर: सामाजिक सञ्जाल".
-6. **Stand-in footage:** the delivery rider (a US street), the woman on the phone and the night road are not from Nepal; each is labelled "प्रतीकात्मक दृश्य". The Kathmandu aerial is real.
-7. **Length:** the full script runs about 85 s, over the 60–75 s target, to keep your exact words.
+6. **Footage:** only one stock clip remains that is not from Nepal, the woman on the phone in the opening montage (labelled "प्रतीकात्मक दृश्य"). The delivery rider and the night road are now illustrations of Kathmandu (labelled). The Kathmandu aerial is real.
+7. **Length:** 93.5 s (voice 89.4 s, the closing line held 1.5 s, the logo 2.6 s), to keep your exact words at a clear, unhurried pace.
+8. **Listen for:** "बनाऔँ" (the transcript heard "बनाऊ"), "हेर्नुस्" (heard "हेर्नुहोस्"), "लापरबाही", and the times at the start.
+
+## Sound
+
+- Voice on top (−16 LUFS stem), the final mix mastered to about −14 LUFS.
+- A soft synthesized music bed (no samples, no thriller music, no sirens): a low A-minor pad for the problem, a warmer C–G–Am–F with a quiet pluck for the solutions, a calm F→C close; it dips 10 dB while words are spoken.
+- Clean effects under the voice: a clock tick and a marker stroke on each spoken time, paper slides, a phone buzz, UI clicks and pops, soft chimes on confirmations, a quiet Kathmandu street under the rider, typing in the team room, a low city sound under the aerial, slowing ticks at the end (Mixkit Free License, no attribution).
+
+## Nepali touches added in v1
+
+- The delivery rider is now an illustrated Kathmandu street (brick and plaster houses, water tanks, poles and tangled wires, shop shutters) with a rider and a plain delivery box (no brand).
+- The SOS lane is a Kathmandu galli at night: exposed brick, a carved Newari window with warm light, a closed "किराना पसल" shutter, sagging wires, prayer flags, a pagoda roof at the far end.
+- The opening's night shot is Kathmandu at night (pagoda roof, lit houses, the Himalaya), in place of the foreign night road.
+- The Nepal map has the Himalaya along the northern border.
+- The 24-hour team room has a stupa on the hill outside the window and a "मंसिर २०८३" wall calendar.
+
+## Caption (draft)
+
+एउटा ज्यान बचाउन यति धेरै फोन? 📞
+
+३:४७, ३:४८, ३:५३, ३:५४, ३:५५… आफ्नी बहिनी बचाउन एउटी दिदीले कापीभरि समय र नम्बर टिपिन्।
+खाना कहाँ आइपुग्यो भनेर live हेर्न मिल्छ, तर emergency मा police आउँदै छ कि छैन भन्ने थाहा हुँदैन।
+
+हाम्रा ४ प्रस्ताव:
+१. १०० लाई एउटै nationwide centralized emergency system
+२. मोबाइलमा SOS: बोल्न नसक्दा पनि location सहित alert
+३. महिला हिंसा र blackmail का लागि २४ घण्टा response team
+४. हरेक emergency call को record र जिम्मेवारी
+
+तपाईंले कहिल्यै १०० मा फोन गर्नुभएको छ? अनुभव comment मा लेख्नुस्।
+महिला हिंसाबारे अहिले पनि: "खबर गरौँ ११४५" (निःशुल्क, २४ घण्टा, राष्ट्रिय महिला आयोग)।
+
+#EmergencyResponse #Nepal #WomenSafety #HelloWokil
+
+Short version: फेरि कसैले यस्तो कापी भर्न नपरोस्। १०० लाई एउटै राष्ट्रिय प्रणाली बनाऔँ। 🙏 #EmergencyResponse #Nepal
+
+Pinned comment: स्रोत: राजधानी दैनिक (मंसिर २४, २०८३) https://rajdhanidaily.com/id/152942/ · नेपाल प्रहरी: प्रहरी कन्ट्रोल १०० · राष्ट्रिय महिला आयोग: "खबर गरौँ ११४५" https://nwchelpline.gov.np। भिडियोका प्रणालीहरू प्रस्ताव हुन्, अहिले लागू भएका होइनन्। कापी परिवारले सार्वजनिक गरेको विवरण हो; निजी नम्बरहरू धमिलो पारिएका छन्।
