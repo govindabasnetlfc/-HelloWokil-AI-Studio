@@ -276,14 +276,14 @@ export const seatPose = (P: Prop, lean: number, foot: [number, number], grip: [n
   return { lean, head, legN: [th, fl, 0], legF: [th - 4, fl - 2, 0], armN: arm, armF: [arm[0] - 4, arm[1] + 2, 8] };
 };
 
-const Operator: React.FC<{ f: number; np: boolean; live: number; typing: number; look: number }> = ({ f, np, live, typing, look }) => {
+export const Operator: React.FC<{ f: number; np: boolean; live: number; typing: number; look: number; female?: boolean }> = ({ f, np, live, typing, look, female = false }) => {
   const P = PROP.adult;
   const tap = typing > 0 ? Math.sin(f * 1.7) * 6 * typing : 0;
   const pose = seatPose(P, 4 + look * 4, [196, 200], [236 + tap * 0.3, -96 + Math.abs(tap) * -0.6], 9 + look * 3);
   const outfit = np
     ? { top: "#7fa6d6", topSh: "#5a7fb0", bottom: "#1d2a46", bottomSh: "#141d33", shoes: "#16171b", tie: "#1b2a52" }
     : { top: "#26324f", topSh: "#1a2338", bottom: "#2b2f38", bottomSh: "#1e2128", shoes: "#16171b" };
-  const headStyle = np ? { hair: "short" as const, mustache: true } : { hair: "ponytail" as const };
+  const headStyle = np && !female ? { hair: "short" as const, mustache: true } : { hair: "ponytail" as const };
   // head transform inside SidePerson: rotate(lean) · translate(16, −T−neck) · rotate(head)
   const T = P.torso;
   return (
@@ -293,7 +293,7 @@ const Operator: React.FC<{ f: number; np: boolean; live: number; typing: number;
       <rect x={-96} y={-230} width={34} height={240} rx={14} fill="#232b42" transform="rotate(-6 -80 0)" />
       <rect x={-6} y={22} width={14} height={120} fill="#151a29" />
       <path d="M -70 196 L 80 196 M 0 142 L -60 196 M 0 142 L 60 196" stroke="#151a29" strokeWidth={10} strokeLinecap="round" />
-      <SidePerson id={np ? "op-np" : "op-us"} pose={pose} outfit={outfit} head={headStyle} f={f} blink={(f + 13) % 97 < 4 ? 1 : 0} />
+      <SidePerson id={female ? "op-f" : np ? "op-np" : "op-us"} pose={pose} outfit={outfit} head={headStyle} f={f} blink={(f + 13) % 97 < 4 ? 1 : 0} />
       {/* headset over the head: band, ear cup, mic boom toward the mouth */}
       <g transform={`rotate(${pose.lean}) translate(16 ${-T - P.neck}) rotate(${pose.head})`}>
         <path d="M -46 -54 C -40 -112 38 -118 52 -70" fill="none" stroke="#11151f" strokeWidth={9} strokeLinecap="round" />
