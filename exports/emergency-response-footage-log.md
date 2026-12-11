@@ -35,6 +35,23 @@ Collected 11 Dec 2026 for the HelloWokil reel about Nepal's emergency response s
   - Label stand-in clips as illustrative ("प्रतीकात्मक") where the narration talks about Nepal, because only the aerial is from Nepal.
 - **No Pixabay, Mixkit or Commons clip was kept**, so there is no other licence or CC BY-SA attribution to carry.
 
+## Used in the draft (11 Dec 2026)
+
+| Clip | Scene | How it is used |
+| --- | --- | --- |
+| `woman-worried-phone-call-dark-bedroom.mp4` | Opening montage ("प्रहरी र विभिन्न…") | Short cut, labelled "प्रतीकात्मक दृश्य". |
+| `night-empty-road-streetlights-trees.mp4` | Opening montage | Short cut, labelled "प्रतीकात्मक दृश्य". |
+| `delivery-rider-red-box-scooter-us-street.mp4` | "नेपालमा खाना order गर्दा…" | About 2.5 s before the tracking phone, then blurred behind it. Labelled "प्रतीकात्मक दृश्य". **The US number plate is blurred** (a tracked blur box in `Delivery.tsx`). |
+| `kathmandu-aerial-rooftops-hills-morning.mp4` | "सरकार, देश digital…" | Labelled "काठमाडौं". The only Nepal clip. |
+
+Not used: call-centre woman, contactless payment, hand dialling, QR on phone, ticking clock (the clock and the call scenes are drawn instead).
+
+Other pictures in the reel (not stock):
+- `notebook.png`: the sister's published handwritten notebook, with every private phone number blurred in the file itself.
+- `sister-still.jpg`: one low-resolution frame of the sister, used only as a strongly blurred background (the user's instruction of 11 Dec 2026). Credit on screen: "तस्बिर: सामाजिक सञ्जाल".
+- `prev-reel-100.jpg`: a frame of our own earlier women-safety reel (no victim photo in it).
+- No photo of the victim anywhere (the user's instruction of 11 Dec 2026, after a complaint).
+
 ## Existing clips from earlier reels that fit (not copied)
 
 | category | clip | note |
