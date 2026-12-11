@@ -31,6 +31,33 @@ https://wa.me/9779823946988
 
 #HelloWokil #LegalAI #NepalLaw #अधिवक्ता #वकिल #LawFirm
 
+## LinkedIn (English)
+
+Soft launch: HelloWokil goes live in just 5 days.
+
+Hearing dates in a diary, deadlines in your head, drafts until midnight. Every lawyer knows how much trouble one missed date can cause.
+
+HelloWokil, Nepal's Legal AI, brings that daily workload into one place:
+
+Hearings, dates and deadlines: No separate diary. Everything sits on the Bikram Sambat (B.S.) calendar, and hearing dates and orders come in automatically.
+
+Drafting: No more starting from a blank page. Describe the case in writing or by voice, Niti AI finds the relevant precedents and laws, and you review the draft and export it to Word.
+
+Court fees and limitation periods: No more flipping through books. A court fee calculator and a limitation period table, side by side.
+
+Notes and dates: Lawyer's notes and B.S. to A.D. date conversion, all inside HelloWokil.
+
+Behind it: 11,067+ Nepal Kanoon Patrika precedents, 11,122+ Supreme Court bulletin judgments, and 34,087+ sections across 746+ Acts and Regulations. Your firm's data stays confidential.
+
+Book a free demo or start your free trial before the launch. The demo takes 10 minutes, online or at your office, and no payment is required.
+
+WhatsApp: +977 9823946988
+https://wa.me/9779823946988
+Website: https://hellowokil.com
+Email: info@zoteva.com
+
+#HelloWokil #LegalAI #LegalTech #NepalLaw #Lawyers #LawFirms #Nepal
+
 ## Not verified by me in the app
 
 "पेशी मिति र आदेश आफैँ आउँछ", the counts (११,०६७ / ११,१२२ / ७४६ / ३४,०८७), the 10-minute demo at the office, and "पेशी, तारेख र म्याद वि.सं. पात्रोमा". They come from the user's poster. "Soft launch" wording is the user's.
