@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
 import { Shot } from "../women-safety/Footage";
 import { C, F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { at, scenes } from "./timing";
@@ -35,7 +35,9 @@ export const Govt: React.FC = () => {
   return (
     <AbsoluteFill style={{ opacity: Math.min(ramp(f, c.from, c.from + 8), out) }}>
       <AbsoluteFill style={{ filter: `brightness(${1 - turn * 0.55}) blur(${turn * 10}px)` }}>
-        <Shot name="emergency-response/kathmandu-aerial-rooftops-hills-morning" from={3} dur={c.to - c.from} zoom={[1.3, 1.42]} objectPosition="50% 50%" grade="contrast(1.06) saturate(.95) brightness(.92)" />
+        <Sequence from={c.from} durationInFrames={c.to - c.from} layout="none">
+          <Shot name="emergency-response/kathmandu-aerial-rooftops-hills-morning" from={3} dur={c.to - c.from} zoom={[1.3, 1.42]} objectPosition="50% 50%" grade="contrast(1.06) saturate(.95) brightness(.92)" />
+        </Sequence>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(3,6,13,.55) 0%, rgba(3,6,13,0) 35%, rgba(3,6,13,0) 60%, rgba(3,6,13,.7) 100%)" }} />
       <Illus at={c.from + 2} style={{ bottom: 380 }}>काठमाडौं</Illus>

@@ -109,7 +109,8 @@ const SosScreen: React.FC<{ f: number; c: ReturnType<typeof sosCues> }> = ({ f, 
   const count = hold < 1 ? Math.max(1, 3 - Math.floor(hold * 3)) : 0;
   const sent = hold >= 1;
   const rip = f - (c.press + c.hold);
-  const locP = ramp(f, c.loc, c.loc + 12);
+  const locIn = Math.max(c.loc, c.press + c.hold + 9); // after the fingertip has left the screen
+  const locP = ramp(f, locIn, locIn + 12);
   const pol = ramp(f, c.police, c.police + 10, ease.snap);
   const con = ramp(f, c.contact, c.contact + 10, ease.snap);
   const ok = ramp(f, c.alert + 4, c.alert + 16, ease.snap);
