@@ -32,13 +32,19 @@ export const Power: React.FC = () => {
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: K.night }}>
       <NightBg pulse={0.2} />
-      {FOOT.cash ? <ShotAt a={c.paisa - 4} b={c.power} src={FOOT.cash} grade="night" zoom={[1.3, 1.42]} pos="35% 50%" /> : null}
+      {FOOT.cash ? <ShotAt a={c.ani - 2} b={c.power} src={FOOT.cash} grade="night" zoom={[1.26, 1.42]} pos="35% 50%" fadeIn={8} /> : null}
       {FOOT.car ? <ShotAt a={c.power} b={c.political} src={FOOT.car} grade="night" zoom={[1.5, 1.6]} pos="50% 78%" /> : null}
       {FOOT.cuffedHands ? <ShotAt a={c.apradh - 2} b={c.dar} src={FOOT.cuffedHands} grade="night" zoom={[1.15, 1.25]} fadeIn={4} /> : null}
       {FOOT.gavel ? <ShotAt a={c.dar - 2} b={c.end + 4} src={FOOT.gavel} grade="night" zoom={[1.1, 1.18]} from={2} fadeIn={3} /> : null}
       <Shade top={0.55} bottom={0.75} />
       <AbsoluteFill style={{ background: "rgba(5,9,19,.35)" }} />
 
+      {/* "अनि जतिसुकै" lead-in, gone as पैसा lands */}
+      {f >= c.ani && f < c.paisa + 2 ? (
+        <div style={{ position: "absolute", top: 470, left: 0, right: 0, textAlign: "center", opacity: interpolate(f, [c.paisa - 3, c.paisa + 2], [1, 0], clamp) }}>
+          <Hit text="जतिसुकै…" at={c.ani + 6} size={150} color={K.ivory} />
+        </div>
+      ) : null}
       {/* the three shields */}
       {f < c.apradh + 4 ? (
         <AbsoluteFill style={{ transform: `translate(${shake.x}px, ${shake.y + fall * 900}px) rotate(${fall * 9}deg)`, opacity: 1 - fall }}>
