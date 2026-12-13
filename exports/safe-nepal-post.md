@@ -70,14 +70,18 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
 7. **Mixkit licence:** re-check https://mixkit.co/license/#sfxFree before publishing.
 8. **Aakriti Shah:** named only as "आकृति शाहको घटनापछि"; no photo of her, no accused named, no case footage.
 
-## Short caption (v2.2, owner's request: short, no recap of the script)
+## Short caption (v2.2, owner's request: short, no recap of the script; then "a bit longer", CTA kept)
 
 डर अपराधीलाई हुनुपर्छ, छोरीलाई होइन।
+
+हरेक घटनापछि आक्रोश उठ्छ, केही दिनमा सेलाउँछ, अनि अर्को खबर आउँछ।
+सुरक्षा नाराले होइन, घरको शिक्षा, बलियो कानुन र छिटो न्यायले बन्छ।
+आज चुप बस्यौँ भने भोलि फेरि यही प्रश्न सोध्नुपर्छ।
+
 सुरक्षित नेपालका लागि तपाईंको एउटा माग के हो? Comment मा लेख्नुस्।
 
+स्रोतहरू pinned comment मा।
 #सुरक्षितनेपाल #कानुनबुझौं #HelloWokil
-
-Alternatives: "नारा धेरै भए, अब प्रणाली चाहियो।" / "राति १२ बजे नडराई हिँड्न पाउने नेपाल, कहिले?"
 
 ## Caption (draft, for approval)
 
