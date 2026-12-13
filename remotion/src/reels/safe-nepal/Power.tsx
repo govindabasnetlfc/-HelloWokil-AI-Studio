@@ -18,8 +18,8 @@ export const powerCues = () => ({
   apradh: at("अपराध गरेपछि"),
   umkin: at("उम्किन"),
   sakdina: at("सक्दिनँ"),
-  dar: at("डर पैदा गर।"),
-  gar: at("गर।", 3),
+  dar: at("डर पैदा"),
+  gar: at("गर्नुपर्\u200dयो।", 2),
   end: at("दक्षिण"),
 });
 
@@ -85,7 +85,7 @@ export const Power: React.FC = () => {
       {law ? (
         <>
           <div style={{ position: "absolute", top: 520, left: 0, right: 0, textAlign: "center" }}>
-            <Hit text="डर पैदा गर।" at={c.dar} size={150} color={K.goldHi} ring />
+            <Hit text="डर पैदा गर्नुपर्‍यो।" at={c.dar} size={118} color={K.goldHi} ring />
           </div>
           <div style={{ position: "absolute", top: 1000, left: 60, right: 60, display: "flex", justifyContent: "center", opacity: ramp(f, c.gar, c.gar + 8), transform: `translateY(${(1 - ramp(f, c.gar, c.gar + 10, ease.out)) * 30}px)` }}>
             <div style={{ padding: "22px 40px 26px", borderRadius: 26, background: K.ivory, fontFamily: F.dev, fontWeight: 800, fontSize: 62, color: K.ink, whiteSpace: "nowrap", boxShadow: "0 30px 70px -20px rgba(0,0,0,.7)" }}>

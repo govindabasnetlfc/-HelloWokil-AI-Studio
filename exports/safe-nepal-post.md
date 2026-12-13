@@ -17,7 +17,7 @@ Status: **review draft v2** (owner's feedback on v1: everything fine except the 
 ## Voice
 
 - **Viraj - Energetic, Clear Narrator** (ElevenLabs, eleven_v4, Nepali). Not Ram – Clear, as the brief asked.
-- One take, no splices, no speed change, no silences cut. v2: the narrator's own "बलात्कारीलाई फाँसी देऊ!" is left out (the take starts just before "हरेकपटक", 1.95 s in) and the take is placed 1.0 s later, so Viraj comes in on the chant's last "फाँसी दे". To stay under 120 s the logo card is now 1.6 s (was 2.4 s).
+- One take, no speed change, no silences cut. v2.2 (owner's request): the endings "…background check अनिवार्य गर।" and "…डर पैदा गर।" now say "गर्नुपर्‍यो।": the tail of each sentence ("school र hostel मा…" and "अपराध गरेपछि…") re-voiced by Viraj with the same settings and spliced in at real pauses (`public/narration/safe-nepal/fix-garnuparyo/`, `remotion/scripts/safe-nepal/splice-garnuparyo.py`); STT confirms both. The voice is 0.76 s longer, so the logo card is now 1.43 s and starts right after the last sound. v2: the narrator's own "बलात्कारीलाई फाँसी देऊ!" is left out (the take starts just before "हरेकपटक", 1.95 s in) and the take is placed 1.0 s later, so Viraj comes in on the chant's last "फाँसी दे". To stay under 120 s the logo card is now 1.6 s (was 2.4 s).
 - Tags: [loud, urgent] on the opening "बलात्कारीलाई फाँसी देऊ!", controlled anger through the middle, slower and emotional on the last paragraph.
 - Pronunciation to check by ear: "नहिँड" (~48 s), "बनाऔँ न" (~106.8 s), "जन्मकैद", "मृत्युदण्ड". A fix means a new full take (never splice).
 
@@ -94,7 +94,7 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
 ## QC (v2, 13 Dec 2026)
 
 - File: 1080×1920, 30 fps, H.264 High yuv420p (tv range, BT.709, 9:16 via `upload-encode.sh`), AAC 48 kHz 192 kb/s, faststart.
-- Duration: **119.93 s** (under the 120 s limit); voice ends at 118.2 s, then a 1.6 s logo end card.
+- Duration: **120.0 s** (v2.2; at the 120 s limit); voice ends at 118.5 s, then a 1.43 s logo end card.
 - v2.1: the chant's crackle (clipping in the original recording) repaired and the chant ducked earlier (from 2.7 s); audio re-rendered on the same picture, no clipped samples left in the opening.
 - Loudness (v2): **−13.9 LUFS integrated, true peak −1.6 dBTP** (mix gain +6.0 dB, limiter at 0.79, 80 ms fade-in on the chant's first sample), LRA 2.6 LU.
 - Black frames: none over 0.4 s. A dark 0.8 s gap at "अनि जतिसुकै" (93.9 s) was filled with the cash footage and a "जतिसुकै…" word, re-rendered for those 41 frames only and laid over the full render.

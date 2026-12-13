@@ -46,9 +46,10 @@ export const endOf = (phrase: string, nth = 1): number => {
 // The words as heard in the reel (the narrator's shout left out, times shifted): captions and SRT use these.
 export const SPOKEN: Word[] = WORDS.filter((w) => w.s >= VOICE_TRIM).map((w) => ({ ...w, s: w.s + VOICE_OFFSET, e: w.e + VOICE_OFFSET }));
 
-export const VOICE_END = toFrame(WORDS[WORDS.length - 1].e + VOICE_OFFSET);
-export const HOLD = 4; // the last line breathes a moment before the logo
-export const LOGO_FRAMES = 48; // 1.6 s logo + "कानुन बुझौँ। सचेत बनौँ।" (keeps the reel under 120 s with the chant)
+// The take's last sound (silencedetect −40 dB): 117.50 s. The last word's alignment end (117.97 s) overshoots it.
+export const VOICE_END = toFrame(Math.min(WORDS[WORDS.length - 1].e, 117.5) + VOICE_OFFSET);
+export const HOLD = 2; // the last line breathes a moment before the logo
+export const LOGO_FRAMES = 43; // 1.43 s logo + "कानुन बुझौँ। सचेत बनौँ।" (keeps the reel under 120 s with the chant)
 export const reelDuration = () => VOICE_END + HOLD + LOGO_FRAMES;
 
 // Scene boundaries (absolute frames), each on a spoken word.
