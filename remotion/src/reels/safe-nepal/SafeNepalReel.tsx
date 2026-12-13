@@ -116,7 +116,7 @@ export const SafeNepalReel: React.FC = () => {
       <Sequence from={0} durationInFrames={198} layout="none" name="protest chant">
         <Audio
           src={SN("protest-chant.wav")}
-          volume={(fr) => interpolate(fr, [0, 86, 96, 186, 198], [0.62, 0.62, 0.13, 0.1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+          volume={(fr) => interpolate(fr, [0, 82, 92, 186, 198], [1, 1, 0.2, 0.16, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
         />
       </Sequence>
       <Sequence from={toFrame(VOICE_TRIM + VOICE_OFFSET)} layout="none" name="narration">

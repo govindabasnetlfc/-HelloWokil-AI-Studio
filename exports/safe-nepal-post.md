@@ -95,7 +95,8 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
 
 - File: 1080×1920, 30 fps, H.264 High yuv420p (tv range, BT.709, 9:16 via `upload-encode.sh`), AAC 48 kHz 192 kb/s, faststart.
 - Duration: **119.93 s** (under the 120 s limit); voice ends at 118.2 s, then a 1.6 s logo end card.
-- Loudness (v2): **−13.9 LUFS integrated, true peak −1.5 dBTP** (mix gain +5.8 dB, limiter at 0.79, 80 ms fade-in on the chant's first sample), LRA 2.6 LU.
+- v2.1: the chant's crackle (clipping in the original recording) repaired and the chant ducked earlier (from 2.7 s); audio re-rendered on the same picture, no clipped samples left in the opening.
+- Loudness (v2): **−13.9 LUFS integrated, true peak −1.6 dBTP** (mix gain +6.0 dB, limiter at 0.79, 80 ms fade-in on the chant's first sample), LRA 2.6 LU.
 - Black frames: none over 0.4 s. A dark 0.8 s gap at "अनि जतिसुकै" (93.9 s) was filled with the cash footage and a "जतिसुकै…" word, re-rendered for those 41 frames only and laid over the full render.
 - Frozen frames: none over 2.5 s.
 - Overview strip (one frame every 5 s) and stills of every scene checked: Nepali text renders, logo top right on every frame until the end card, labels in place ("काल्पनिक उदाहरण", "प्रतीकात्मक दृश्य", "नेपालका लागि प्रस्तावित उपाय", "काल्पनिक नमुना").
