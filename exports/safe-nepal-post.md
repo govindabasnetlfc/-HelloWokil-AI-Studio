@@ -94,7 +94,7 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
 ## QC (v2, 13 Dec 2026)
 
 - File: 1080×1920, 30 fps, H.264 High yuv420p (tv range, BT.709, 9:16 via `upload-encode.sh`), AAC 48 kHz 192 kb/s, faststart.
-- Duration: **120.0 s** (v2.2; at the 120 s limit); voice ends at 118.5 s, then a 1.43 s logo end card.
+- Duration: **120.0 s** (v2.2; at the 120 s limit); voice ends at 118.5 s, then a 1.43 s logo end card. v2.2 master: −13.8 LUFS, true peak −1.5 dBTP, LRA 2.5, no black or frozen frames; STT of the final file hears "अनिवार्य गर्नुपर्‍यो" and "डर पैदा गर्नुपर्‍यो".
 - v2.1: the chant's crackle (clipping in the original recording) repaired and the chant ducked earlier (from 2.7 s); audio re-rendered on the same picture, no clipped samples left in the opening.
 - Loudness (v2): **−13.9 LUFS integrated, true peak −1.6 dBTP** (mix gain +6.0 dB, limiter at 0.79, 80 ms fade-in on the chant's first sample), LRA 2.6 LU.
 - Black frames: none over 0.4 s. A dark 0.8 s gap at "अनि जतिसुकै" (93.9 s) was filled with the cash footage and a "जतिसुकै…" word, re-rendered for those 41 frames only and laid over the full render.
