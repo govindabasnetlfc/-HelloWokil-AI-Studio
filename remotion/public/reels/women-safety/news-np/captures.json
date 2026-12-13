@@ -1,0 +1,182 @@
+[
+ {
+  "file": "reels/women-safety/news-np/sp-aakriti-hotline.png",
+  "url": "https://www.setopati.com/social/404462",
+  "outlet": "सेतोपाटी (Setopati)",
+  "headline": "बाइक फिर्ता लिन फोन गरेपछि खुलेको थियो सुन्धारामा आकृतिको हत्या भएको घटना",
+  "date": "काठमाडौं, मंसिर २४ (page: प्रकाशित मिति: बिहीबार, मंसिर २४, २०८३)",
+  "subheadline": "हटलाइन नम्बरमा खबर गर्दा बेवास्ता गरेको परिवारको आरोप",
+  "byline": "युनिक श्रेष्ठ (hidden avatar)",
+  "width": 1290,
+  "height": 1302,
+  "boxes": {
+   "आकृतिको हत्या": [
+    [
+     0,
+     306,
+     623,
+     189
+    ]
+   ],
+   "हटलाइन नम्बरमा खबर गर्दा बेवास्ता": [
+    [
+     0,
+     570,
+     860,
+     120
+    ]
+   ],
+   "परिवारको आरोप": [
+    [
+     1031,
+     570,
+     236,
+     120
+    ],
+    [
+     0,
+     702,
+     149,
+     120
+    ]
+   ]
+  }
+ },
+ {
+  "file": "reels/women-safety/news-np/sp-aakriti-ai-video-line.png",
+  "url": "https://www.setopati.com/social/404462",
+  "outlet": "सेतोपाटी (Setopati)",
+  "headline": "बाइक फिर्ता लिन फोन गरेपछि खुलेको थियो सुन्धारामा आकृतिको हत्या भएको घटना",
+  "date": "काठमाडौं, मंसिर २४ (page: प्रकाशित मिति: बिहीबार, मंसिर २४, २०८३)",
+  "text": "धिरेन्द्र र आकृतिबीच केही वर्षदेखि चिनजान थियो। मृतक आकृतिकी दिदी भनिएकी आयुष्मा शाहले सामाजिक सञ्जालमा सार्वजनिक गरेको भिडिओमा धिरेन्द्रले एआईबाट बनाइएका भिडिओ आफन्तलाई पठाएर बहिनीलाई ब्ल्याकमेल गर्दै आएको दाबी गरेकी छन्।",
+  "note": "Paragraph contains the accused's first name (धिरेन्द्र) twice: cover the boxes under 'धिरेन्द्र' before use.",
+  "width": 1290,
+  "height": 668,
+  "boxes": {
+   "एआईबाट बनाइएका भिडिओ": [
+    [
+     1078,
+     288,
+     212,
+     111
+    ],
+    [
+     0,
+     408,
+     450,
+     111
+    ]
+   ],
+   "ब्ल्याकमेल": [
+    [
+     0,
+     528,
+     236,
+     111
+    ]
+   ],
+   "दाबी": [
+    [
+     510,
+     528,
+     101,
+     111
+    ]
+   ],
+   "धिरेन्द्र": [
+    [
+     0,
+     48,
+     136,
+     111
+    ],
+    [
+     874,
+     288,
+     136,
+     111
+    ]
+   ]
+  },
+  "flags": [
+   "accused_name_in_text: cover both boxes under 'धिरेन्द्र' before use",
+   "family's claim (sister Ayushma Shah), not a police finding"
+  ],
+  "redacted": "accused's first name covered with dark bars (both places); original kept outside the repo"
+ },
+ {
+  "file": "reels/women-safety/news-np/sp-aakriti-100-line.png",
+  "url": "https://www.setopati.com/social/404462",
+  "outlet": "सेतोपाटी (Setopati)",
+  "headline": "बाइक फिर्ता लिन फोन गरेपछि खुलेको थियो सुन्धारामा आकृतिको हत्या भएको घटना",
+  "date": "काठमाडौं, मंसिर २४ (page: प्रकाशित मिति: बिहीबार, मंसिर २४, २०८३)",
+  "text": "'दिउँसो १०० मा मैले प्रहरीलाई फोन गरेँ। यति धेरै फोन गर्दा पनि उठाएन। गुगलमा भएको नम्बरमा पनि फोन गरेँ,' उनले भनेकी छन्।",
+  "speaker": "Aakriti's sister Ayushma Shah (as quoted by Setopati)",
+  "width": 1290,
+  "height": 504,
+  "boxes": {
+   "१०० मा मैले प्रहरीलाई फोन गरेँ": [
+    [
+     170,
+     48,
+     684,
+     111
+    ]
+   ],
+   "फोन गर्दा पनि उठाएन": [
+    [
+     1086,
+     48,
+     204,
+     111
+    ],
+    [
+     0,
+     168,
+     260,
+     111
+    ]
+   ]
+  },
+  "flags": [
+   "family's account; police timeline in the same article: hotel called 100 at 3:31, CRV told 3:34, arrived 3:40"
+  ]
+ },
+ {
+  "file": "reels/women-safety/news-np/ok-aakriti-arrest.png",
+  "url": "https://www.onlinekhabar.com/2026/12/2074198/young-woman-murdered-at-sundhara-hotel-youth-arrested-after-coming-from-japan-to-attend-deuba-congress-convention",
+  "outlet": "अनलाइनखबर (Onlinekhabar)",
+  "headline": "सुन्धाराको होटलमा युवतीको हत्या, जापानबाट देउवा कांग्रेसको महाधिवेशनमा आएका युवक पक्राउ",
+  "date": "२०८३ मंसिर २४ गते ११:४९",
+  "byline": "अनलाइनखबर",
+  "width": 1290,
+  "height": 834,
+  "boxes": {
+   "सुन्धाराको होटलमा युवतीको हत्या": [
+    [
+     60,
+     15,
+     1152,
+     198
+    ],
+    [
+     60,
+     159,
+     192,
+     198
+    ]
+   ],
+   "युवक पक्राउ": [
+    [
+     381,
+     447,
+     492,
+     198
+    ]
+   ]
+  },
+  "flags": [
+   "no accused name in the headline; the article body names him (not captured)"
+  ]
+ }
+]

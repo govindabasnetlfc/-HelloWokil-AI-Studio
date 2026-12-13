@@ -1,0 +1,186 @@
+{
+ "query": "धम्की दिएर रकम माग्नु",
+ "phrases": [
+  "कुनै क्षति पुर्‍याउने डर त्रास पारी",
+  "आपराधिक लाभ (एक्सटर्सन) लिन वा लिन लगाउन हुँदैन"
+ ],
+ "steps": [
+  {
+   "file": "00-laws.png",
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-1.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-2.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-3.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की दिए",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-4.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की दिएर ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-5.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की दिएर र",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-6.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की दिएर रकम",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-7.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की दिएर रकम ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "01-type-8.png",
+   "url": "https://app.hellowokil.com/laws",
+   "text": "धम्की दिएर रकम माग्नु",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "02-wait-00.png",
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "03-result.png",
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 325.9375,
+    "w": 335.75,
+    "h": 59.4375
+   },
+   "hitText": "दफा २५३\nआपराधिक लाभ (एक्सटर्सन) लिन नहुने\nमुलुकी अपराध संहिता २०७४"
+  },
+  {
+   "file": "04-open-1.png",
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-253"
+  },
+  {
+   "file": "04-open-2.png",
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-253"
+  },
+  {
+   "file": "04-open-3.png",
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-253"
+  },
+  {
+   "file": "04-open-4.png",
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-253"
+  },
+  {
+   "file": "04-open-5.png",
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-253"
+  },
+  {
+   "file": "04-open-6.png",
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-253"
+  },
+  {
+   "file": "05-section.png",
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-253",
+   "marks": {
+    "कुनै क्षति पुर्‍याउने डर त्रास पारी": [
+     {
+      "x": 66.6875,
+      "y": 413.125,
+      "w": 185.546875,
+      "h": 22
+     }
+    ],
+    "आपराधिक लाभ (एक्सटर्सन) लिन वा लिन लगाउन हुँदैन": [
+     {
+      "x": 107.171875,
+      "y": 280.546875,
+      "w": 204.40625,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 312.84375,
+      "w": 124.21875,
+      "h": 22
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "query": "अपराध ४१",
+ "phrases": [
+  "जीवित रहेसम्म कैद",
+  "जबर्जस्ती करणी गरी",
+  "जबरजस्ती करणी गरी"
+ ],
+ "steps": [
+  {
+   "file": "001-laws.png",
+   "t": 1797161202792,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "002-focus.png",
+   "t": 1797161203373,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "003-type.png",
+   "t": 1797161203905,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "004-type.png",
+   "t": 1797161204363,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अप",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "005-type.png",
+   "t": 1797161204892,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपरा",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "006-type.png",
+   "t": 1797161205374,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "007-type.png",
+   "t": 1797161205842,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "008-type.png",
+   "t": 1797161206292,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध ४",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "009-type.png",
+   "t": 1797161206741,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध ४१",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "010-suggest.png",
+   "t": 1797161208481,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 325.9375,
+    "w": 335.75,
+    "h": 59.4375
+   }
+  },
+  {
+   "file": "011-enter.png",
+   "t": 1797161208994,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "012-enter.png",
+   "t": 1797161209415,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "013-enter.png",
+   "t": 1797161209828,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "014-enter.png",
+   "t": 1797161210204,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "015-enter.png",
+   "t": 1797161210589,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "016-enter.png",
+   "t": 1797161210998,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "017-enter.png",
+   "t": 1797161211385,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "018-enter.png",
+   "t": 1797161211743,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "019-arrive.png",
+   "t": 1797161213442,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41",
+   "marks": {
+    "जीवित रहेसम्म कैद": [
+     {
+      "x": 305.25,
+      "y": 345.578125,
+      "w": 40.578125,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 377.875,
+      "w": 69.234375,
+      "h": 22
+     }
+    ],
+    "जबर्जस्ती करणी गरी": [
+     {
+      "x": 81.984375,
+      "y": 818.078125,
+      "w": 122.125,
+      "h": 22
+     }
+    ],
+    "जबरजस्ती करणी गरी": []
+   }
+  },
+  {
+   "file": "020-scroll1.png",
+   "t": 1797161213688,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "021-stop1.png",
+   "t": 1797161214759,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41",
+   "phrase": "जीवित रहेसम्म कैद",
+   "marks": {
+    "जीवित रहेसम्म कैद": [
+     {
+      "x": 305.25,
+      "y": 289.578125,
+      "w": 40.578125,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 321.875,
+      "w": 69.234375,
+      "h": 22
+     }
+    ],
+    "जबर्जस्ती करणी गरी": [
+     {
+      "x": 81.984375,
+      "y": 762.078125,
+      "w": 122.125,
+      "h": 22
+     }
+    ],
+    "जबरजस्ती करणी गरी": []
+   }
+  },
+  {
+   "file": "022-scroll2.png",
+   "t": 1797161215028,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "023-scroll2.png",
+   "t": 1797161215308,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "024-scroll2.png",
+   "t": 1797161215557,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "025-scroll2.png",
+   "t": 1797161215828,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "026-scroll2.png",
+   "t": 1797161216091,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "027-scroll2.png",
+   "t": 1797161216354,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "028-scroll2.png",
+   "t": 1797161216632,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41"
+  },
+  {
+   "file": "029-stop2.png",
+   "t": 1797161217709,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-41",
+   "phrase": "जबर्जस्ती करणी गरी",
+   "marks": {
+    "जीवित रहेसम्म कैद": [
+     {
+      "x": 305.25,
+      "y": -182.421875,
+      "w": 40.578125,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": -150.125,
+      "w": 69.234375,
+      "h": 22
+     }
+    ],
+    "जबर्जस्ती करणी गरी": [
+     {
+      "x": 81.984375,
+      "y": 290.078125,
+      "w": 122.125,
+      "h": 22
+     }
+    ],
+    "जबरजस्ती करणी गरी": []
+   }
+  },
+  {
+   "missing": "जबरजस्ती करणी गरी"
+  }
+ ]
+}

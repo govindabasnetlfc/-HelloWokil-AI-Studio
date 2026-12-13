@@ -40,6 +40,10 @@ import { LaunchResearchReel, calculateLaunchResearchMetadata } from "./reels/lau
 import { LaunchCasesReel, calculateLaunchCasesMetadata } from "./reels/launch-cases/LaunchCasesReel";
 import { LaunchNitiReel, calculateLaunchNitiMetadata } from "./reels/launch-niti/LaunchNitiReel";
 
+import { TrafficJamCompositions } from "./reels/traffic-jam/Compositions";
+import { WomenSafetyCompositions } from "./reels/women-safety/Compositions";
+import { EmergencyResponseCompositions } from "./reels/emergency-response/Compositions";
+import { SafeNepalCompositions } from "./reels/safe-nepal/Compositions";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -303,6 +307,10 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={calculateLaunchNitiMetadata}
         defaultProps={launchDefaults}
       />
+      <TrafficJamCompositions />
+      <WomenSafetyCompositions />
+      <EmergencyResponseCompositions />
+      <SafeNepalCompositions />
     </>
   );
 };
