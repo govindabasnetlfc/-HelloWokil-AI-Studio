@@ -1,0 +1,264 @@
+{
+ "query": "अपराध १७७",
+ "phrases": [
+  "जन्मकैद"
+ ],
+ "steps": [
+  {
+   "file": "001-laws.png",
+   "t": 1797161247518,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "002-focus.png",
+   "t": 1797161248267,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "003-type.png",
+   "t": 1797161248800,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "004-type.png",
+   "t": 1797161249268,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अप",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "005-type.png",
+   "t": 1797161249813,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपरा",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "006-type.png",
+   "t": 1797161250310,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "007-type.png",
+   "t": 1797161250799,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "008-type.png",
+   "t": 1797161251277,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध १",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "009-type.png",
+   "t": 1797161251751,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध १७",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "010-type.png",
+   "t": 1797161252211,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध १७७",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "011-suggest.png",
+   "t": 1797161253954,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 325.9375,
+    "w": 335.75,
+    "h": 59.4375
+   }
+  },
+  {
+   "file": "012-enter.png",
+   "t": 1797161254691,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "013-enter.png",
+   "t": 1797161255172,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "014-enter.png",
+   "t": 1797161255554,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "015-enter.png",
+   "t": 1797161255989,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "016-enter.png",
+   "t": 1797161256395,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "017-enter.png",
+   "t": 1797161256831,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "018-enter.png",
+   "t": 1797161257205,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "019-enter.png",
+   "t": 1797161257591,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "020-arrive.png",
+   "t": 1797161259198,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177",
+   "marks": {
+    "जन्मकैद": [
+     {
+      "x": 66.6875,
+      "y": 930.1875,
+      "w": 50.28125,
+      "h": 22
+     }
+    ]
+   }
+  },
+  {
+   "file": "021-scroll1.png",
+   "t": 1797161259478,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "022-scroll1.png",
+   "t": 1797161259734,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "023-scroll1.png",
+   "t": 1797161259969,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "024-scroll1.png",
+   "t": 1797161260200,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "025-scroll1.png",
+   "t": 1797161260430,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "026-scroll1.png",
+   "t": 1797161260668,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "027-scroll1.png",
+   "t": 1797161260902,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-177"
+  },
+  {
+   "file": "028-scroll1.png",
+   "t": 1797161261133,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-178"
+  },
+  {
+   "file": "029-scroll1.png",
+   "t": 1797161261367,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-178"
+  },
+  {
+   "file": "030-scroll1.png",
+   "t": 1797161261598,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-178"
+  },
+  {
+   "file": "031-stop1.png",
+   "t": 1797161262602,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-178",
+   "phrase": "जन्मकैद",
+   "marks": {
+    "जन्मकैद": [
+     {
+      "x": 66.6875,
+      "y": 349.1875,
+      "w": 50.28125,
+      "h": 22
+     }
+    ]
+   }
+  }
+ ]
+}

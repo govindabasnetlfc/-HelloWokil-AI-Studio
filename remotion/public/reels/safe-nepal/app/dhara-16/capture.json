@@ -1,0 +1,219 @@
+{
+ "query": "संविधान १६",
+ "phrases": [
+  "मृत्युदण्डको सजाय दिने गरी कानून बनाइने छैन"
+ ],
+ "steps": [
+  {
+   "file": "001-laws.png",
+   "t": 1797161288676,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "002-focus.png",
+   "t": 1797161289342,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "003-type.png",
+   "t": 1797161289886,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "सं",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "004-type.png",
+   "t": 1797161290457,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संवि",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "005-type.png",
+   "t": 1797161291023,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधा",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "006-type.png",
+   "t": 1797161291492,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "007-type.png",
+   "t": 1797161291957,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "008-type.png",
+   "t": 1797161292401,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान १",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "009-type.png",
+   "t": 1797161292833,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान १६",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "010-suggest.png",
+   "t": 1797161294559,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 325.9375,
+    "w": 335.75,
+    "h": 59.4375
+   }
+  },
+  {
+   "file": "011-enter.png",
+   "t": 1797161294980,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "012-enter.png",
+   "t": 1797161295390,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "013-enter.png",
+   "t": 1797161295747,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "014-enter.png",
+   "t": 1797161296094,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "015-enter.png",
+   "t": 1797161296446,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "016-enter.png",
+   "t": 1797161296805,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "017-enter.png",
+   "t": 1797161297158,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "018-enter.png",
+   "t": 1797161297512,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "019-arrive.png",
+   "t": 1797161299145,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16",
+   "marks": {
+    "मृत्युदण्डको सजाय दिने गरी कानून बनाइने छैन": [
+     {
+      "x": 147.84375,
+      "y": 348.875,
+      "w": 164.046875,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 381.171875,
+      "w": 107.859375,
+      "h": 22
+     }
+    ]
+   }
+  },
+  {
+   "file": "020-scroll1.png",
+   "t": 1797161299397,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16"
+  },
+  {
+   "file": "021-stop1.png",
+   "t": 1797161300432,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-16",
+   "phrase": "मृत्युदण्डको सजाय दिने गरी कानून बनाइने छैन",
+   "marks": {
+    "मृत्युदण्डको सजाय दिने गरी कानून बनाइने छैन": [
+     {
+      "x": 147.84375,
+      "y": 289.875,
+      "w": 164.046875,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 322.171875,
+      "w": 107.859375,
+      "h": 22
+     }
+    ]
+   }
+  }
+ ]
+}
