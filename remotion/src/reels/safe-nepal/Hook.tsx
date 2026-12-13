@@ -7,11 +7,14 @@ import { Hit, K, NightBg, Q3D, SpokenLine, useShake } from "./kit";
 import { Credit, Shade, ShotAt } from "./media";
 import { at } from "./timing";
 
-// S01 (0 – "आकृति"): the protest cry, then the question the reel answers.
+// S01 (0 – "आकृति"): the real protest chant, then the question the reel answers.
+// The chant's own beats (protest-chant.wav): the leader's "…बलात्कारीलाई" at the very start, the crowd's
+// "फाँसी दे" from 2.0 s, repeated at 2.5 and 2.8 s.
 export const hookCues = () => ({
-  rape: at("बलात्कारीलाई"),
-  fansi: at("फाँसी"),
-  deu: at("देऊ"),
+  rape: 2,
+  fansi: 60,
+  deu: 72,
+  again: 84,
   every: at("हरेकपटक"),
   yahi: at("यही आवाज"),
   aawaj: at("आवाज"),
@@ -44,7 +47,7 @@ const Echo: React.FC<{ from: number; to: number }> = ({ from, to }) => {
             key={i}
             style={{
               position: "absolute",
-              top: 640,
+              top: 1180,
               fontFamily: F.dev,
               fontWeight: 800,
               fontSize: 170,
@@ -54,7 +57,7 @@ const Echo: React.FC<{ from: number; to: number }> = ({ from, to }) => {
               whiteSpace: "nowrap",
             }}
           >
-            फाँसी देऊ!
+            फाँसी दे!
           </div>
         );
       })}
@@ -117,7 +120,6 @@ export const Hook: React.FC = () => {
   const c = hookCues();
   const shake = useShake([c.fansi, c.deu, c.na], 16, 11);
   const clips = FOOT.protest;
-  const cutAt = [0, c.every, c.yahi, c.uth];
   const stackOut = ramp(f, c.every - 6, c.every + 4, ease.inOut);
   const partB = f >= c.tara - 1 && f < c.apradhi;
   const partC = f >= c.apradhi - 2;
@@ -127,12 +129,12 @@ export const Hook: React.FC = () => {
     <AbsoluteFill style={{ overflow: "hidden", background: K.night }}>
       <NightBg pulse={pulse} y={40} />
       {/* real protest footage when available; otherwise light and type only */}
-      {clips.length
-        ? cutAt.map((a, i) => (
-            <ShotAt key={i} a={a} b={i < cutAt.length - 1 ? cutAt[i + 1] : c.tara} src={clips[i % clips.length]} grade="crimson" zoom={[1.12, 1.2]} />
-          ))
-        : null}
-      {f < c.tara ? <Beams strength={clips.length ? 0.5 : 1} /> : null}
+      {/* the owner's protest clip, one continuous shot (victim photos, names and the banner blurred beforehand) */}
+      {clips.length ? <ShotAt a={0} b={c.tara + 2} src={clips[0]} grade="day" zoom={[1.0, 1.06]} fadeOut={3} /> : null}
+      {clips.length && f < c.tara + 2 ? (
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,9,19,0) 0%, rgba(5,9,19,0) 44%, rgba(5,9,19,.72) 58%, rgba(5,9,19,.9) 100%)" }} />
+      ) : null}
+      {f < c.tara ? <Beams strength={clips.length ? 0.3 : 1} /> : null}
       {partC && FOOT.bars ? <ShotAt a={c.apradhi - 2} b={c.end + 2} src={FOOT.bars} grade="night" zoom={[1.18, 1.06]} fadeIn={6} /> : null}
       <Shade top={0.55} bottom={0.75} />
       {partC ? <AbsoluteFill style={{ background: "rgba(5,9,19,.55)" }} /> : null}
@@ -141,14 +143,14 @@ export const Hook: React.FC = () => {
         {/* A: "बलात्कारीलाई फाँसी देऊ!" */}
         {f < c.every + 6 ? (
           <AbsoluteFill style={{ opacity: 1 - stackOut, transform: `translateY(${-stackOut * 120}px) scale(${1 - stackOut * 0.12})` }}>
-            <div style={{ position: "absolute", top: 470, left: 0, right: 0, textAlign: "center" }}>
-              <Hit text="बलात्कारीलाई" at={c.rape} size={124} />
-            </div>
-            <div style={{ position: "absolute", top: 620, left: 0, right: 0, textAlign: "center" }}>
-              <Hit text="फाँसी" at={c.fansi} size={330} color="#ff3b30" ring />
-            </div>
             <div style={{ position: "absolute", top: 1010, left: 0, right: 0, textAlign: "center" }}>
-              <Hit text="देऊ!" at={c.deu} size={200} />
+              <Hit text="बलात्कारीलाई" at={c.rape} size={118} />
+            </div>
+            <div style={{ position: "absolute", top: 1140, left: 0, right: 0, textAlign: "center" }}>
+              <Hit text="फाँसी" at={c.fansi} size={290} color="#ff3b30" ring />
+            </div>
+            <div style={{ position: "absolute", top: 1480, left: 0, right: 0, textAlign: "center" }}>
+              <Hit text="दे!" at={c.deu} size={190} />
             </div>
           </AbsoluteFill>
         ) : null}
@@ -229,7 +231,7 @@ export const Hook: React.FC = () => {
         ) : null}
       </AbsoluteFill>
 
-      {clips.length ? <Credit at={c.every}>नेपालमा भएका विरोध प्रदर्शन · स्रोत र अनुमति: footage log</Credit> : null}
+      {clips.length && f < c.tara ? <Credit at={4} bottom={150}>फाइल भिडियो · न्याय माग्दै भएको प्रदर्शन · पीडितको तस्बिर र नाम धमिलो पारिएको</Credit> : null}
       <Flash at={c.fansi} color="#ff2a22" max={0.5} />
       <Flash at={c.tara} color="#000" max={0.6} dur={5} />
       <Flash at={c.apradhi - 2} color="#fff" max={0.25} dur={6} />

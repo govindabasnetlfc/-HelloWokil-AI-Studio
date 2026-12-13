@@ -8,8 +8,10 @@ import numpy as np
 words, out = sys.argv[1], sys.argv[2]
 SR = 48000
 W = json.load(open(words))["words"]
+# the reel opens on the real protest chant: the narrator's shout is left out and the take starts 1.0 s later
+W = [dict(x, s=x["s"] + 1.0, e=x["e"] + 1.0) for x in W if x["s"] >= 1.95]
 FPS = 30
-TURN, TODAY, QUEST, GOVT, ENDING, BACK, VEND, END, TOTAL = 1287, 1340, 2818, 3028, 3028, 3226, 3516, 3526, 3598
+TURN, TODAY, QUEST, GOVT, ENDING, BACK, VEND, END, TOTAL = 1317, 1370, 2848, 3058, 3058, 3256, 3546, 3550, 3598
 T = TOTAL / FPS
 N = int(T * SR)
 t = np.arange(N) / SR

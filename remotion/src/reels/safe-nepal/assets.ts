@@ -4,7 +4,7 @@
 
 export const FOOT = {
   // S01 protest hook: real Nepali protests (no victim photos, no placards with names)
-  protest: [] as string[],
+  protest: ["protest-chant-blurred.mp4"] as string[], // the owner's clip; victim photos, names and the banner blurred
   // S01 "कानुनको डर": empty cell bars
   bars: "jail-cell-bars-empty.mp4" as string | null,
   // S02 a quiet memorial (candles), never a photo of the victim

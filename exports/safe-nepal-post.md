@@ -1,6 +1,6 @@
-# HelloWokil "सुरक्षित नेपाल कहिले?" reel: notes, sources, flags, caption (draft v1, 13 Dec 2026)
+# HelloWokil "सुरक्षित नेपाल कहिले?" reel: notes, sources, flags, caption (draft v2, 13 Dec 2026)
 
-Status: **review draft v1.** The owner's condensed script (approved, `remotion/public/narration/safe-nepal/script-short-v1.txt`) is used word for word, in one Viraj take. Rendered to `exports/HelloWokil-Safe-Nepal-Final.mp4`. **Waiting for the owner's review; don't publish.**
+Status: **review draft v2** (owner's feedback on v1: everything fine except the narrator's opening shout; open on the real protest chant from the owner's clip, the narrator should not say it, enhance the clip, blur the victim's image). The owner's condensed script (approved, `remotion/public/narration/safe-nepal/script-short-v1.txt`) is used word for word, in one Viraj take. Rendered to `exports/HelloWokil-Safe-Nepal-Final.mp4`. **Waiting for the owner's review; don't publish.**
 
 ## Files
 
@@ -8,7 +8,7 @@ Status: **review draft v1.** The owner's condensed script (approved, `remotion/p
 | --- | --- |
 | Video (1080×1920, 30 fps, H.264, AAC) | `exports/HelloWokil-Safe-Nepal-Final.mp4` |
 | Thumbnail | `exports/HelloWokil-Safe-Nepal-thumbnail.png` (composition `SNThumb`) |
-| Voiceover | `exports/HelloWokil-Safe-Nepal-voiceover.mp3` (source `remotion/public/narration/safe-nepal/take-final/audio.wav`, 117.1 s) |
+| Voiceover | `exports/HelloWokil-Safe-Nepal-voiceover.mp3` (the take from "हरेकपटक", as heard in the reel; source `remotion/public/narration/safe-nepal/take-final/audio.wav`) |
 | Subtitles | `exports/HelloWokil-Safe-Nepal-Final.srt` (69 entries, on the real word times) |
 | Remotion project | `remotion/src/reels/safe-nepal/` (composition `SafeNepalReel`) |
 | Footage and sound log | `exports/safe-nepal-footage-log.md` |
@@ -17,7 +17,7 @@ Status: **review draft v1.** The owner's condensed script (approved, `remotion/p
 ## Voice
 
 - **Viraj - Energetic, Clear Narrator** (ElevenLabs, eleven_v4, Nepali). Not Ram – Clear, as the brief asked.
-- One take, no splices, no speed change, no silences cut.
+- One take, no splices, no speed change, no silences cut. v2: the narrator's own "बलात्कारीलाई फाँसी देऊ!" is left out (the take starts just before "हरेकपटक", 1.95 s in) and the take is placed 1.0 s later, so Viraj comes in on the chant's last "फाँसी दे". To stay under 120 s the logo card is now 1.6 s (was 2.4 s).
 - Tags: [loud, urgent] on the opening "बलात्कारीलाई फाँसी देऊ!", controlled anger through the middle, slower and emotional on the last paragraph.
 - Pronunciation to check by ear: "नहिँड" (~48 s), "बनाऔँ न" (~106.8 s), "जन्मकैद", "मृत्युदण्ड". A fix means a new full take (never splice).
 
@@ -25,7 +25,7 @@ Status: **review draft v1.** The owner's condensed script (approved, `remotion/p
 
 | # | Time (approx.) | What is on screen |
 | --- | --- | --- |
-| 01 | 0–8 s | "बलात्कारीलाई / फाँसी / देऊ!" slams with red light beams (no protest footage), "फाँसी" struck at "नमिल्ने", empty jail bars, a 3D "?" and "डर कसरी पैदा गर्ने?" |
+| 01 | 0–9 s | The owner's protest clip with its own sound: "…बलात्कारीलाई" and the crowd's "फाँसी दे! फाँसी दे!" (two chant cycles, 0–6.6 s; the later political chants left out), with "बलात्कारीलाई / फाँसी / दे!" slammed on the crowd's beats over the blurred banner; label "फाइल भिडियो · न्याय माग्दै भएको प्रदर्शन · पीडितको तस्बिर र नाम धमिलो पारिएको". Viraj comes in at 3.1 s ("हरेकपटक यही आवाज उठ्छ।") over the chant, ducked. Then "फाँसी" struck at "नमिल्ने", empty jail bars, a 3D "?" and "डर कसरी पैदा गर्ने?" |
 | 02 | 8–19 s | Candles and "आकृति शाहको घटनापछि"; the real Ministry notice pages, highlighted: ID, minors and parents, written consent of two adults, a clean signature; chips ID / अभिभावकलाई फोन / लिखित सहमति; "राम्रो initiative" |
 | 03 | 19–27 s | "तर सरकार,"; a typed fictional message "भेट्न आइनस् भने भिडियो हालिदिन्छु।" labelled **काल्पनिक उदाहरण**; hotel corridor and reception (hands only); a shaky signature on the real notice; "Signature छ ✓ / तर स्वतन्त्र सहमति छ?", "कोठामा बस्ने सहमति ≠ यौन सहमति", दफा २१९ स्पष्टीकरण (क) |
 | 04 | 27–37 s | Real HelloWokil app captures: दफा २१९ (search, explanation lines marked, "सात वर्षदेखि दश वर्षसम्म", "भए जन्म कैद"), दफा ४१(च), the comparison card "सजायको तुलना" with its qualifier, धारा १६ |
@@ -65,7 +65,7 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
    - a US school hallway
    - the woman walking at night (European-looking street)
 4. **Children on screen:** the mother–daughter and father–son clips, and the classroom. They appear only on the family and school lines, never near the crime lines.
-5. **No real protest footage** yet; the hook uses type and light. The woman walking at night (scene 12) is a Pexels clip of a non-Nepali street, seen from behind, labelled "प्रतीकात्मक दृश्य".
+5. **The opening protest clip** (owner's screen recording) is from the protest for **Garima Chaudhary**, a different case, not Aakriti Shah's. The reel doesn't name either case over it. Her photos on placards, the placards with her name, and the banner (an image of the accused and a drawing of the child) are blurred in every frame (tracked), and a protester near a blurred placard is briefly blurred too (first 0.8 s). The original creator of the clip is unknown: **get permission and add their credit before posting.** The woman walking at night (scene 12) is a Pexels clip of a non-Nepali street, seen from behind, labelled "प्रतीकात्मक दृश्य".
 6. **Crowd sound** in the hook was not checked by ear for English words.
 7. **Mixkit licence:** re-check https://mixkit.co/license/#sfxFree before publishing.
 8. **Aakriti Shah:** named only as "आकृति शाहको घटनापछि"; no photo of her, no accused named, no case footage.
@@ -94,7 +94,7 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
 ## QC (13 Dec 2026)
 
 - File: 1080×1920, 30 fps, H.264 High yuv420p (tv range, BT.709, 9:16 via `upload-encode.sh`), AAC 48 kHz 192 kb/s, faststart.
-- Duration: **119.93 s** (under the 120 s limit); voice ends at 117.1 s, then the logo end card.
+- Duration: **119.93 s** (under the 120 s limit); voice ends at 118.2 s, then a 1.6 s logo end card.
 - Loudness: **−14.0 LUFS integrated, true peak −1.6 dBTP** (mix gain +5.9 dB, limiter at 0.79), LRA 2.9 LU.
 - Black frames: none over 0.4 s. A dark 0.8 s gap at "अनि जतिसुकै" (93.9 s) was filled with the cash footage and a "जतिसुकै…" word, re-rendered for those 41 frames only and laid over the full render.
 - Frozen frames: none over 2.5 s.

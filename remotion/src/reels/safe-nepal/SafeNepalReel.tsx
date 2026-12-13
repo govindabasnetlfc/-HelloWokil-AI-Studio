@@ -1,6 +1,6 @@
 import { Audio } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Grain, Logo } from "../traffic-jam/Chrome";
 import { C, F, useTrafficFonts } from "../traffic-jam/theme";
 import { Blackmail, blackmailCues } from "./Blackmail";
@@ -16,7 +16,7 @@ import { Research, researchCues } from "./Research";
 import { School, schoolCues } from "./School";
 import { Turn } from "./Turn";
 import { Why, whyCues } from "./Why";
-import { LOGO_FRAMES, VOICE_END, at, reelDuration, scenes } from "./timing";
+import { LOGO_FRAMES, VOICE_END, VOICE_OFFSET, VOICE_TRIM, at, reelDuration, scenes, toFrame } from "./timing";
 
 // HelloWokil "सुरक्षित नेपाल कहिले?" (1080x1920, 30 fps). The approved condensed script, voice Viraj;
 // every beat sits on a word timestamp from words.json. Problem half dark (protest, the Ministry's real
@@ -112,7 +112,16 @@ export const SafeNepalReel: React.FC = () => {
       <Grain opacity={0.05} />
 
       {/* ---------- audio ---------- */}
-      <Audio src={staticFile(`${NARRATION_DIR}/audio.wav`)} />
+      {/* the real chant opens the reel; the narrator comes in on its last "फाँसी दे" (take trimmed before "हरेकपटक") */}
+      <Sequence from={0} durationInFrames={198} layout="none" name="protest chant">
+        <Audio
+          src={SN("protest-chant.wav")}
+          volume={(fr) => interpolate(fr, [0, 86, 96, 186, 198], [0.62, 0.62, 0.13, 0.1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        />
+      </Sequence>
+      <Sequence from={toFrame(VOICE_TRIM + VOICE_OFFSET)} layout="none" name="narration">
+        <Audio src={staticFile(`${NARRATION_DIR}/audio.wav`)} trimBefore={toFrame(VOICE_TRIM)} />
+      </Sequence>
       <Audio src={staticFile("reels/safe-nepal/audio/bed.wav")} volume={0.24} />
       {/* S01 protest: a low angry crowd under the cry, hits on the slams */}
       <Amb a={0} b={h.tara + 6} src="crowd-protest-angry-murmur.wav" volume={0.16} fade={8} />

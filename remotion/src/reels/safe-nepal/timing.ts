@@ -26,20 +26,29 @@ export const findPhrase = (phrase: string, nth = 1): { i: number; s: number; e: 
 };
 
 export const toFrame = (sec: number) => Math.round(sec * FPS);
+
+// The reel opens on the real protest chant (protest-chant.wav, 0–6.6 s), not on the narrator's own
+// "बलात्कारीलाई फाँसी देऊ!": the take is cut just before "हरेकपटक" and placed VOICE_OFFSET later, so the
+// narrator comes in on the chant's last "फाँसी दे". Reel time = take time + VOICE_OFFSET.
+export const VOICE_TRIM = 1.95; // take seconds left out (the narrator's shout ends at 1.72, "हरेकपटक" starts at 2.08)
+export const VOICE_OFFSET = 1.0;
 export const at = (phrase: string, nth = 1): number => {
   const r = findPhrase(phrase, nth);
   if (!r) throw new Error(`Phrase not in narration: ${phrase}`);
-  return toFrame(r.s);
+  return toFrame(r.s + VOICE_OFFSET);
 };
 export const endOf = (phrase: string, nth = 1): number => {
   const r = findPhrase(phrase, nth);
   if (!r) throw new Error(`Phrase not in narration: ${phrase}`);
-  return toFrame(r.e);
+  return toFrame(r.e + VOICE_OFFSET);
 };
 
-export const VOICE_END = toFrame(WORDS[WORDS.length - 1].e);
-export const HOLD = 10; // the last line breathes a moment before the logo
-export const LOGO_FRAMES = 72; // 2.4 s logo + "कानुन बुझौँ। सचेत बनौँ।"
+// The words as heard in the reel (the narrator's shout left out, times shifted): captions and SRT use these.
+export const SPOKEN: Word[] = WORDS.filter((w) => w.s >= VOICE_TRIM).map((w) => ({ ...w, s: w.s + VOICE_OFFSET, e: w.e + VOICE_OFFSET }));
+
+export const VOICE_END = toFrame(WORDS[WORDS.length - 1].e + VOICE_OFFSET);
+export const HOLD = 4; // the last line breathes a moment before the logo
+export const LOGO_FRAMES = 48; // 1.6 s logo + "कानुन बुझौँ। सचेत बनौँ।" (keeps the reel under 120 s with the chant)
 export const reelDuration = () => VOICE_END + HOLD + LOGO_FRAMES;
 
 // Scene boundaries (absolute frames), each on a spoken word.

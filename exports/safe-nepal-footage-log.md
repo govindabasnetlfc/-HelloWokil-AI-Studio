@@ -247,3 +247,9 @@ The Part A agent was stopped on 13 Dec 2026 before it wrote its log. Only the cl
 Also downloaded by the agent but **not used and not reviewed** (left out of git):
 - `pokhara-dusk-to-night-traffic-light-trails-vertical.mp4`: probably Pexels, Nishess Shakya (Pokhara at night).
 - `kathmandu-basantapur-women-rally-against-abuse-2015.jpg`: a 2015 photo of a women's rally; the source and licence are not recorded. Don't use it without checking both.
+
+## Owner's protest clip (opening, v2)
+
+| file | what it shows (honest) | source | licence | processing | used where |
+| --- | --- | --- | --- | --- | --- |
+| `remotion/public/footage/safe-nepal/protest-chant-blurred.mp4` and `remotion/public/sfx/safe-nepal/protest-chant.wav` | A street protest in Nepal: young protesters chant "…बलात्कारीलाई / फाँसी दे! फाँसी दे!" and hold "बलात्कारीलाई फाँसी दे।" placards. It is the protest for **Garima Chaudhary** (placards "Justice for Garima Chaudhary", a banner of the Nationalist Youths Council with an image of the accused and a drawing of the child). Date and place not known. | The owner's screen recording (13 Dec 2026, `ScreenRecording_12-13-2026_19-14-57_1.mov`, 16 s) of a video on social media; **original creator unknown** | **Not licensed.** Permission and credit from the original creator needed before posting. | First 6.6 s only (two chant cycles; the later chants about the government and politics left out). 9:16 crop (818×1454 of 996×1454), denoise (hqdn3d), Lanczos upscale to 1080×1920, contrast-adaptive sharpening, slight contrast and colour. The victim's photos, the placards with her name, the banner (accused and child) and a "GARIMA" banner top left are covered by a strong blur that follows each placard frame by frame (template tracking), then checked on frame strips. Audio: the clip's own sound, 48 kHz, 0.3 s fade-out. | Scene 01, 0–6.6 s, ducked under the narration from 3.1 s |

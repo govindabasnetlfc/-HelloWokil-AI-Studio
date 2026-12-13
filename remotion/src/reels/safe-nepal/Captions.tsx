@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { CAPTION_Y } from "../traffic-jam/layout";
 import { C, F, FPS, clamp } from "../traffic-jam/theme";
-import { WORDS, type Word } from "./timing";
+import { SPOKEN, type Word } from "./timing";
 
 // Small synchronized captions (same style as the traffic reel): whole words only, at most two lines,
 // Devanagari word), at most two lines, the spoken word lit in gold.
@@ -12,7 +12,7 @@ const MAX_CHARS = 38;
 const isEnd = (w: string) => /[।?!]$/.test(w);
 const isPause = (w: string) => /,$/.test(w);
 
-export const buildPages = (words: Word[] = WORDS): Page[] => {
+export const buildPages = (words: Word[] = SPOKEN): Page[] => {
   // 1) sentences; 2) a sentence longer than one page is split at the comma or word boundary
   //    nearest its middle (never inside a word), recursively, so no page is a lone word.
   const sentences: Word[][] = [];
