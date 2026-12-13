@@ -235,3 +235,15 @@ upload.wikimedia.org answered **HTTP 429 (retry-after 120 s)** again and again, 
   - The date is only "2015 or earlier".
 - **Woman walking:** this is not Nepal. Label it "प्रतीकात्मक".
 - **Pokhara clip:** label it "पोखरा", not Kathmandu. Small shop and bank signs are readable.
+
+## Part A: Nepal protest and place clips (partial)
+
+The Part A agent was stopped on 13 Dec 2026 before it wrote its log. Only the clip below is used in the reel; it was checked here frame by frame (a 1 frame per 3 s strip: a woman seen only from behind, no face, no brand).
+
+| filename | what it shows (honest) | page URL | direct file URL | creator | licence | attribution required | used where |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `woman-walking-away-night-street-bokeh-vertical.mp4` | A woman with curly hair in a red coat walks away down a lit night street; seen only from behind, the street out of focus. **Not Nepal** (European-looking street). | https://www.pexels.com/video/elegant-walk-on-night-city-street-39328850/ | https://videos.pexels.com/video-files/39328850/16736288_1440_2560_24fps.mp4 | Tolga deniz Aran (https://www.pexels.com/@sanlad/) | Pexels Licence | No | Scene 12, "एउटी महिला राति १२ बजे पनि नडराई हिँड्न सक्नु", labelled "प्रतीकात्मक दृश्य" |
+
+Also downloaded by the agent but **not used and not reviewed** (left out of git):
+- `pokhara-dusk-to-night-traffic-light-trails-vertical.mp4`: probably Pexels, Nishess Shakya (Pokhara at night).
+- `kathmandu-basantapur-women-rally-against-abuse-2015.jpg`: a 2015 photo of a women's rally; the source and licence are not recorded. Don't use it without checking both.

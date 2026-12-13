@@ -41,5 +41,5 @@ export const FOOT = {
   ktmDay2: "traffic-jam/kathmandu-rooftops-skyline-establishing.mp4" as string | null,
   ktmNight: "women-safety/kathmandu-night-street-lights-crowd-from-behind.mp4" as string | null,
   nightRoad: "emergency-response/night-empty-road-streetlights-trees.mp4" as string | null,
-  womanWalk: null as string | null,
+  womanWalk: "woman-walking-away-night-street-bokeh-vertical.mp4" as string | null,
 };

@@ -36,7 +36,7 @@ Status: **review draft v1.** The owner's condensed script (approved, `remotion/p
 | 09 | 67–80 s | US map → Kentucky, 26 school dots, bars 100 vs 79 "२१% कम" (illustrative scale); Nepal map, Gandaki gold, Nawalpur pin, bars 100 vs 73 "२७% कमी" |
 | 10 | 80–96 s | "नेपालका लागि प्रस्तावित उपाय": five panels (school education, fast-track lane, database with blurred **काल्पनिक नमुना** rows and "अनिवार्य", counselling, court-ordered monitoring "उच्च जोखिमका अपराधीमा मात्र") |
 | 11 | 96–102 s | पैसा, / POWER / POLITICAL CONNECTION over cash, car, cuffs and gavel; "कानुनभन्दा माथि कोही छैन।" |
-| 12 | 102–117 s | Kathmandu by day, "विकसित" struck → "सुरक्षित नेपाल।"; night road, clock at 12, lamps; Kathmandu night street with "नडराई हिँड्न सक्नु"; logo end card "कानुन बुझौँ। सचेत बनौँ। Follow @HelloWokil" |
+| 12 | 102–117 s | Kathmandu by day, "विकसित" struck → "सुरक्षित नेपाल।"; night road, clock at 12, lamps; a woman walking at night, seen from behind (labelled "प्रतीकात्मक दृश्य"), with "नडराई हिँड्न सक्नु"; logo end card "कानुन बुझौँ। सचेत बनौँ। Follow @HelloWokil" |
 
 ## Sources (each important claim)
 
@@ -63,8 +63,9 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
    - the woman with the phone (non-South-Asian, label "काल्पनिक उदाहरण")
    - Indian rupee notes, a Bentley with its badge blurred, the gavel and cuffs
    - a US school hallway
+   - the woman walking at night (European-looking street)
 4. **Children on screen:** the mother–daughter and father–son clips, and the classroom. They appear only on the family and school lines, never near the crime lines.
-5. **No real protest footage** and **no woman-walking-at-night clip** yet. The hook uses type and light; the ending uses the Kathmandu night street (crowd from behind). A Nepal protest clip and a licensed woman-walking clip would make both stronger.
+5. **No real protest footage** yet; the hook uses type and light. The woman walking at night (scene 12) is a Pexels clip of a non-Nepali street, seen from behind, labelled "प्रतीकात्मक दृश्य".
 6. **Crowd sound** in the hook was not checked by ear for English words.
 7. **Mixkit licence:** re-check https://mixkit.co/license/#sfxFree before publishing.
 8. **Aakriti Shah:** named only as "आकृति शाहको घटनापछि"; no photo of her, no accused named, no case footage.
