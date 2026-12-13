@@ -70,6 +70,15 @@ Bars in scene 09 are an illustrative scale (100 vs 79, 100 vs 73), labelled with
 7. **Mixkit licence:** re-check https://mixkit.co/license/#sfxFree before publishing.
 8. **Aakriti Shah:** named only as "आकृति शाहको घटनापछि"; no photo of her, no accused named, no case footage.
 
+## Short caption (v2.2, owner's request: short, no recap of the script)
+
+डर अपराधीलाई हुनुपर्छ, छोरीलाई होइन।
+सुरक्षित नेपालका लागि तपाईंको एउटा माग के हो? Comment मा लेख्नुस्।
+
+#सुरक्षितनेपाल #कानुनबुझौं #HelloWokil
+
+Alternatives: "नारा धेरै भए, अब प्रणाली चाहियो।" / "राति १२ बजे नडराई हिँड्न पाउने नेपाल, कहिले?"
+
 ## Caption (draft, for approval)
 
 बलात्कारीलाई फाँसी देऊ! हरेकपटक यही आवाज उठ्छ।
