@@ -2,7 +2,7 @@
 // scrolls the first phrase near the top, hides sticky ads and pop-ups, saves the screenshot and the
 // on-screen line boxes (CSS px) of every phrase, so highlights sit exactly on the real words.
 //
-//   node scripts/home-minister/capture-page.cjs <url> <out.png> [--top=140] [--wait=4000] "<phrase>" ...
+//   node scripts/home-minister/capture-page.cjs <url> <out.png> [--top=140] [--wait=4000] [--root=h1] "<phrase>" ...
 const fs = require("fs");
 const { chromium } = require("playwright");
 const args = process.argv.slice(2);
@@ -34,9 +34,9 @@ const [url, out, ...phrases] = args.filter((a) => !a.startsWith("--"));
       if ((s.position === "fixed" || s.position === "sticky") && el.getBoundingClientRect().height < 400) el.style.setProperty("display", "none", "important");
     }
   });
-  const lines = (p) => page.evaluate((p) => {
+  const lines = (p) => page.evaluate(([p, root]) => {
     const nodes = []; let all = "";
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const w = document.createTreeWalker((root && document.querySelector(root)) || document.body, NodeFilter.SHOW_TEXT);
     for (let t = w.nextNode(); t; t = w.nextNode()) { if (t.parentElement && t.parentElement.offsetParent === null) continue; nodes.push({ t, at: all.length }); all += t.data; }
     const i = all.indexOf(p); if (i < 0) return [];
     const loc = (k) => { for (let j = nodes.length - 1; j >= 0; j--) if (nodes[j].at <= k) return { n: nodes[j].t, o: k - nodes[j].at }; };
@@ -45,7 +45,7 @@ const [url, out, ...phrases] = args.filter((a) => !a.startsWith("--"));
     for (const b of rg.getClientRects()) { if (b.width < 1) continue; const l = L[L.length - 1];
       if (l && Math.abs(l.y - b.y) < 6) { l.w = Math.max(l.x + l.w, b.x + b.width) - l.x; continue; } L.push({ x: b.x, y: b.y, w: b.width, h: b.height }); }
     return L;
-  }, p);
+  }, [p, opt.root || ""]);
   if (phrases.length) {
     const first = await lines(phrases[0]);
     if (first.length) { await page.mouse.wheel(0, first[0].y - Number(opt.top || 140)); await page.waitForTimeout(1500); }
