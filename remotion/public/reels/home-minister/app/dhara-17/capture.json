@@ -1,0 +1,226 @@
+{
+ "query": "संविधान १७",
+ "phrases": [
+  "कानून बमोजिम बाहेक कुनै पनि व्यक्तिलाई वैयक्तिक स्वतन्त्रताबाट वञ्चित गरिने छैन"
+ ],
+ "steps": [
+  {
+   "file": "001-laws.png",
+   "t": 1797169973686,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "002-focus.png",
+   "t": 1797169974269,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "003-type.png",
+   "t": 1797169974801,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "सं",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "004-type.png",
+   "t": 1797169975308,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संवि",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "005-type.png",
+   "t": 1797169975785,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधा",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "006-type.png",
+   "t": 1797169976201,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "007-type.png",
+   "t": 1797169976619,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "008-type.png",
+   "t": 1797169977014,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान १",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "009-type.png",
+   "t": 1797169977403,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "संविधान १७",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "010-suggest.png",
+   "t": 1797169979104,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 325.9375,
+    "w": 335.75,
+    "h": 59.4375
+   }
+  },
+  {
+   "file": "011-enter.png",
+   "t": 1797169979464,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "012-enter.png",
+   "t": 1797169979821,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "013-enter.png",
+   "t": 1797169980144,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "014-enter.png",
+   "t": 1797169980476,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "015-enter.png",
+   "t": 1797169980812,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "016-enter.png",
+   "t": 1797169981143,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "017-enter.png",
+   "t": 1797169981458,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "018-enter.png",
+   "t": 1797169981775,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17"
+  },
+  {
+   "file": "019-arrive.png",
+   "t": 1797169983361,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17",
+   "marks": {
+    "कानून बमोजिम बाहेक कुनै पनि व्यक्तिलाई वैयक्तिक स्वतन्त्रताबाट वञ्चित गरिने छैन": [
+     {
+      "x": 66.6875,
+      "y": 280.625,
+      "w": 187.65625,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 312.921875,
+      "w": 242.828125,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 345.21875,
+      "w": 56.140625,
+      "h": 22
+     }
+    ]
+   }
+  },
+  {
+   "file": "020-stop1.png",
+   "t": 1797169984375,
+   "url": "https://app.hellowokil.com/laws/e5fad7fd-ad3f-5257-8688-4747ab91a742#dafa-17",
+   "phrase": "कानून बमोजिम बाहेक कुनै पनि व्यक्तिलाई वैयक्तिक स्वतन्त्रताबाट वञ्चित गरिने छैन",
+   "marks": {
+    "कानून बमोजिम बाहेक कुनै पनि व्यक्तिलाई वैयक्तिक स्वतन्त्रताबाट वञ्चित गरिने छैन": [
+     {
+      "x": 66.6875,
+      "y": 280.625,
+      "w": 187.65625,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 312.921875,
+      "w": 242.828125,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 345.21875,
+      "w": 56.140625,
+      "h": 22
+     }
+    ]
+   }
+  }
+ ]
+}

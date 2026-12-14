@@ -1,0 +1,27 @@
+{
+ "url": "https://kathmandupost.com/national/2026/11/27/three-months-on-flood-survivors-still-await-government-response",
+ "status": 200,
+ "captured": "2026-12-13T14:20:45.777Z",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "marks": {
+  "Three months on": [
+   {
+    "x": 8,
+    "y": 109.984375,
+    "w": 232.328125,
+    "h": 36
+   }
+  ],
+  "winter has set in": [
+   {
+    "x": 266.578125,
+    "y": 816.265625,
+    "w": 93.9375,
+    "h": 16
+   }
+  ]
+ }
+}

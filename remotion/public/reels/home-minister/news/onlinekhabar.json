@@ -1,0 +1,41 @@
+{
+ "url": "https://www.onlinekhabar.com/2026/12/2076337/the-supervisor-of-the-company-responsible-for-cleaning-bir-hospital-was-locked-in-the-toilet-on-the-instructions-of-the-home-minister",
+ "status": 200,
+ "captured": "2026-12-13T14:17:54.357Z",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "marks": {
+  "वीर अस्पतालको सफाइ कम्पनीका": [
+   {
+    "x": 80,
+    "y": -1517.1875,
+    "w": 151.75,
+    "h": 31
+   },
+   {
+    "x": 80,
+    "y": -1492.5,
+    "w": 64.1875,
+    "h": 31
+   }
+  ],
+  "गृहमन्त्रीको निर्देशनमा": [
+   {
+    "x": 80,
+    "y": -1443.125,
+    "w": 138.15625,
+    "h": 31
+   }
+  ],
+  "शौचालयमा थुनियो": [
+   {
+    "x": 80,
+    "y": -1418.4375,
+    "w": 119.921875,
+    "h": 31
+   }
+  ]
+ }
+}

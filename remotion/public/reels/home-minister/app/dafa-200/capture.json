@@ -1,0 +1,238 @@
+{
+ "query": "अपराध २००",
+ "phrases": [
+  "कसैले कुनै व्यक्तिलाई कानून बमोजिम बाहेक बदनियतपूर्वक अन्य कुनै किसिमले थुनामा राख्न वा राख्न लगाउन हुँदैन"
+ ],
+ "steps": [
+  {
+   "file": "001-laws.png",
+   "t": 1797170017812,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "002-focus.png",
+   "t": 1797170018381,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "003-type.png",
+   "t": 1797170018808,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "004-type.png",
+   "t": 1797170019219,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अप",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "005-type.png",
+   "t": 1797170019688,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपरा",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "006-type.png",
+   "t": 1797170020104,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "007-type.png",
+   "t": 1797170020515,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध ",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "008-type.png",
+   "t": 1797170020924,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध २",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "009-type.png",
+   "t": 1797170021347,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध २०",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "010-type.png",
+   "t": 1797170021750,
+   "url": "https://app.hellowokil.com/laws",
+   "text": "अपराध २००",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   }
+  },
+  {
+   "file": "011-suggest.png",
+   "t": 1797170023438,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 68.125,
+    "y": 222.0625,
+    "w": 289.75,
+    "h": 53.5
+   },
+   "hit": {
+    "x": 27.125,
+    "y": 325.9375,
+    "w": 335.75,
+    "h": 59.4375
+   }
+  },
+  {
+   "file": "012-enter.png",
+   "t": 1797170023806,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "013-enter.png",
+   "t": 1797170024123,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "014-enter.png",
+   "t": 1797170024438,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "015-enter.png",
+   "t": 1797170024756,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "016-enter.png",
+   "t": 1797170025090,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "017-enter.png",
+   "t": 1797170025406,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "018-enter.png",
+   "t": 1797170025723,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "019-enter.png",
+   "t": 1797170026038,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "020-arrive.png",
+   "t": 1797170027623,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200",
+   "marks": {
+    "कसैले कुनै व्यक्तिलाई कानून बमोजिम बाहेक बदनियतपूर्वक अन्य कुनै किसिमले थुनामा राख्न वा राख्न लगाउन हुँदैन": [
+     {
+      "x": 66.6875,
+      "y": 280.953125,
+      "w": 222.609375,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 313.25,
+      "w": 243.5625,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 345.546875,
+      "w": 208.6875,
+      "h": 22
+     }
+    ]
+   }
+  },
+  {
+   "file": "021-stop1.png",
+   "t": 1797170028624,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200",
+   "phrase": "कसैले कुनै व्यक्तिलाई कानून बमोजिम बाहेक बदनियतपूर्वक अन्य कुनै किसिमले थुनामा राख्न वा राख्न लगाउन हुँदैन",
+   "marks": {
+    "कसैले कुनै व्यक्तिलाई कानून बमोजिम बाहेक बदनियतपूर्वक अन्य कुनै किसिमले थुनामा राख्न वा राख्न लगाउन हुँदैन": [
+     {
+      "x": 66.6875,
+      "y": 280.953125,
+      "w": 222.609375,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 313.25,
+      "w": 243.5625,
+      "h": 22
+     },
+     {
+      "x": 66.6875,
+      "y": 345.546875,
+      "w": 208.6875,
+      "h": 22
+     }
+    ]
+   }
+  }
+ ]
+}
