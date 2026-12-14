@@ -103,7 +103,7 @@ const Viewfinder: React.FC<{ a: number; b: number }> = ({ a, b }) => {
 
 // The illustrated hospital (front cross-section): three floors, a red-cross sign, an entrance with an
 // ordinary family walking in, a cleaner, a supervisor with a clipboard and the system's boards.
-const Hospital: React.FC<{ clean: number; t: number }> = ({ clean, t }) => {
+export const Hospital: React.FC<{ clean: number; t: number }> = ({ clean, t }) => {
   const dirt = 1 - clean;
   return (
     <svg width={1080} height={1150} viewBox="0 0 1080 1150">

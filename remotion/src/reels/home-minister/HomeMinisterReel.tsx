@@ -5,6 +5,7 @@ import { Grain, LOGO_SRC } from "../traffic-jam/Chrome";
 import { clamp, useTrafficFonts } from "../traffic-jam/theme";
 import { Captions } from "./Captions";
 import { Climax, LogoEnd, climaxCues } from "./Climax";
+import { Citizens, Together, citizensCues, togetherCues } from "./Ending";
 import { Flood, PrimeMinister, floodCues, pmCues } from "./Flood";
 import { Happened, happenedCues } from "./Happened";
 import { Hook, hookCues } from "./Hook";
@@ -59,6 +60,8 @@ export const HomeMinisterReel: React.FC = () => {
   const ho = hopeCues();
   const sy = systemCues();
   const cl = climaxCues();
+  const tg = togetherCues();
+  const cz = citizensCues();
   const end = s.end;
 
   // captions hide where kinetic type already says the same words
@@ -100,8 +103,14 @@ export const HomeMinisterReel: React.FC = () => {
       <Range a={s.system} b={s.climax + 2}>
         <SystemScene />
       </Range>
-      <Range a={s.climax} b={end + 2}>
+      <Range a={s.climax} b={s.together + 2}>
         <Climax />
+      </Range>
+      <Range a={s.together} b={s.citizens + 2}>
+        <Together />
+      </Range>
+      <Range a={s.citizens} b={end + 2}>
+        <Citizens />
       </Range>
       <Sequence from={end} durationInFrames={LOGO_FRAMES} name="logo end">
         <LogoEnd />
@@ -180,6 +189,15 @@ export const HomeMinisterReel: React.FC = () => {
       <Sfx at={sy.naparos + 4} src="sfx/chime.wav" volume={0.07} len={30} />
       {/* S10: no effects, the voice and the piano */}
       <Sfx at={cl.tarika - 2} src="whoosh-air-soft.wav" volume={0.05} len={24} />
+      {/* S11–S12 */}
+      <Sfx at={tg.janata - 6} src="whoosh-air-soft.wav" volume={0.06} len={24} />
+      <Sfx at={tg.ab - 8} src="whoosh-air-soft.wav" volume={0.07} len={24} />
+      <Sfx at={tg.aam} src="sfx/chime.wav" volume={0.06} len={30} />
+      <Sfx at={cz.ani - 6} src="whoosh-air-soft.wav" volume={0.06} len={24} />
+      <Sfx at={cz.imandari} src="sfx/pop.wav" volume={0.07} len={15} />
+      <Sfx at={cz.hami} src="sfx/chime.wav" volume={0.06} len={30} />
+      <Sfx at={cz.nadiau} src="sfx/swoosh.wav" volume={0.08} len={16} />
+      <Sfx at={cz.pct + 10} src="sfx/chime.wav" volume={0.08} len={30} />
       <Sfx at={end + 4} src="sfx/chime.wav" volume={0.06} len={30} />
     </AbsoluteFill>
   );

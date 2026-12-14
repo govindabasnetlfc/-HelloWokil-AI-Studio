@@ -9,7 +9,7 @@ import { F, P, devNum } from "./kit";
 const SKIN = ["#b77b55", "#9a6040", "#c98d64", "#a86d4b", "#8d5637"];
 
 // One fictional bust (head + shoulders), flat with soft shading.
-const Bust: React.FC<{ x: number; s: number; shirt: string; skin: string; hat?: "topi" | "cap" | "none"; shawl?: string; hair?: "short" | "long" | "grey" }> = ({ x, s, shirt, skin, hat = "none", shawl, hair = "short" }) => (
+export const Bust: React.FC<{ x: number; s: number; shirt: string; skin: string; hat?: "topi" | "cap" | "none"; shawl?: string; hair?: "short" | "long" | "grey" }> = ({ x, s, shirt, skin, hat = "none", shawl, hair = "short" }) => (
   <g transform={`translate(${x} 0) scale(${s})`}>
     <path d="M -120 380 C -118 290 -80 250 0 246 C 80 250 118 290 120 380 Z" fill={shirt} />
     <path d="M -120 380 C -118 300 -90 262 -40 252 L -30 380 Z" fill="rgba(0,0,0,.18)" />
@@ -240,189 +240,307 @@ export const Calendar16: React.FC<{ at: number; per?: number }> = ({ at, per = 1
   );
 };
 
-// A cutaway of a hospital corridor (left) and the toilet room beside it (right): the door between
-// them is shut with a padlock on the corridor side, and a fictional cleaning worker (green uniform,
-// no facial detail) stands inside, waiting. A wall clock in the corridor turns 30 minutes.
-export const LockedToilet: React.FC<{ at: number; clockAt: number }> = ({ at, clockAt }) => {
+// A cutaway of a hospital corridor (left) and the toilet room beside it (right). First only the shut,
+// padlocked door is seen; at `revealAt` the wall wipes away and a fictional cleaning worker (green
+// uniform, no facial detail) is seen waiting inside the dirty toilet, a hand on the door. Outside, a
+// fictional police officer stands by (the secretariat said police were posted outside). The wall
+// clock turns 30 minutes.
+export const LockedToilet: React.FC<{ at: number; clockAt: number; revealAt?: number }> = ({ at, clockAt, revealAt }) => {
   const f = useCurrentFrame();
   const p = ramp(f, at, at + 16, ease.out);
+  const rv = ramp(f, revealAt ?? at + 10, (revealAt ?? at + 10) + 14, ease.inOut);
   const t = f - at;
-  const sway = Math.sin(t / 18) * 1.5;
+  const flicker = 0.75 + 0.25 * (Math.sin(t * 1.7) > 0.85 ? 0.2 : 1);
   return (
     <svg width={1080} height={1000} viewBox="0 0 1080 1000" style={{ opacity: p }}>
       <defs>
         <linearGradient id="lt-floor" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#8a9592" />
-          <stop offset="1" stopColor="#5d6765" />
+          <stop offset="1" stopColor="#56605e" />
         </linearGradient>
         <pattern id="lt-tiles" width="44" height="44" patternUnits="userSpaceOnUse">
-          <rect width="44" height="44" fill="#d9e7ea" />
-          <path d="M 0 0 L 44 0 M 0 0 L 0 44" stroke="#b5c9cd" strokeWidth={2} />
+          <rect width="44" height="44" fill="#d3e2e5" />
+          <path d="M 0 0 L 44 0 M 0 0 L 0 44" stroke="#aec3c7" strokeWidth={2} />
         </pattern>
         <pattern id="lt-floortiles" width="50" height="50" patternUnits="userSpaceOnUse">
-          <rect width="50" height="50" fill="#a9b4b2" />
-          <path d="M 0 0 L 50 0 M 0 0 L 0 50" stroke="#8c9795" strokeWidth={2} />
+          <rect width="50" height="50" fill="#a3ada9" />
+          <path d="M 0 0 L 50 0 M 0 0 L 0 50" stroke="#87918f" strokeWidth={2} />
         </pattern>
         <radialGradient id="lt-lamp" cx="0.5" cy="0" r="0.9">
           <stop offset="0" stopColor="rgba(255,250,220,.5)" />
           <stop offset="1" stopColor="rgba(255,250,220,0)" />
         </radialGradient>
+        <radialGradient id="lt-bulb" cx="0.5" cy="0.2" r="0.8">
+          <stop offset="0" stopColor="rgba(255,244,200,.55)" />
+          <stop offset="1" stopColor="rgba(255,244,200,0)" />
+        </radialGradient>
+        <clipPath id="lt-reveal">
+          <rect x={580 + (1 - rv) * 500} y={170} width={500} height={830} />
+        </clipPath>
       </defs>
       {/* corridor (left) */}
-      <rect x={0} y={0} width={560} height={1000} fill="#b7c4c0" />
+      <rect x={0} y={0} width={1080} height={1000} fill="#b7c4c0" />
       <polygon points="0,0 220,250 220,720 0,1000" fill="#c9d3cf" />
       <rect x={220} y={250} width={340} height={470} fill="#d4ddd9" />
-      <polygon points="0,1000 220,720 560,720 560,1000" fill="url(#lt-floor)" />
+      <polygon points="0,1000 220,720 580,720 580,1000" fill="url(#lt-floor)" />
       <polygon points="0,700 220,580 220,720 0,1000" fill="rgba(38,110,90,.45)" />
       <rect x={220} y={580} width={340} height={140} fill="rgba(38,110,90,.45)" />
       <ellipse cx={390} cy={250} rx={300} ry={120} fill="url(#lt-lamp)" />
       <rect x={330} y={256} width={120} height={12} rx={6} fill="#fffbe6" />
-      <WallClock x={360} y={430} r={86} start={clockAt} />
-      {/* mop + bucket left outside */}
-      <g transform="translate(60 830)">
-        <path d="M 40 -260 L 66 40" stroke="#8a6a43" strokeWidth={10} strokeLinecap="round" />
+      <WallClock x={330} y={420} r={80} start={clockAt} />
+      {/* mop + bucket */}
+      <g transform="translate(30 840)">
+        <path d="M 40 -250 L 66 40" stroke="#8a6a43" strokeWidth={10} strokeLinecap="round" />
         <path d="M 28 30 C 48 66 96 66 114 40 L 66 30 Z" fill="#d9d4c3" />
-        <path d="M 120 20 L 240 20 L 224 124 L 136 124 Z" fill="#2f7fc1" />
-        <ellipse cx={180} cy={20} rx={60} ry={11} fill="#256a9f" />
+        <path d="M 118 20 L 226 20 L 212 116 L 132 116 Z" fill="#2f7fc1" />
+        <ellipse cx={172} cy={20} rx={54} ry={10} fill="#256a9f" />
+      </g>
+      {/* a fictional police officer standing outside, back view */}
+      <g transform="translate(400 600)">
+        <ellipse cx={0} cy={330} rx={66} ry={12} fill="rgba(0,0,0,.2)" />
+        <path d="M -24 330 L -18 220 L 18 220 L 24 330 Z" fill="#1d2f4f" />
+        <path d="M -50 230 C -52 150 -40 104 0 100 C 40 104 52 150 50 230 Z" fill="#2c4a78" />
+        <rect x={-50} y={176} width={100} height={12} fill="#1b1b1b" />
+        <path d="M -50 140 C -64 180 -60 214 -50 236" stroke="#2c4a78" strokeWidth={20} strokeLinecap="round" fill="none" />
+        <path d="M 50 140 C 64 180 60 214 50 236" stroke="#2c4a78" strokeWidth={20} strokeLinecap="round" fill="none" />
+        <rect x={-12} y={78} width={24} height={26} rx={8} fill="#b77b55" />
+        <ellipse cx={0} cy={50} rx={34} ry={38} fill="#1c1a1f" />
+        <path d="M -40 34 C -38 -6 38 -6 40 34 L 46 40 L -46 40 Z" fill="#22385e" />
+        <rect x={-42} y={34} width={84} height={8} rx={3} fill="#111" />
       </g>
       {/* the wall between, with the shut door */}
       <rect x={540} y={170} width={40} height={830} fill="#9fb0ab" />
-      <rect x={488} y={330} width={80} height={480} rx={6} fill="#2b5470" stroke="#1e3a4e" strokeWidth={5} />
-      <rect x={498} y={300} width={70} height={36} rx={6} fill="#fffdf8" stroke="#1e3a4e" strokeWidth={3} />
-      <text x={533} y={326} fontFamily={F.dev} fontWeight={800} fontSize={19} fill="#1e3a4e" textAnchor="middle">
+      <rect x={480} y={330} width={88} height={480} rx={6} fill="#2b5470" stroke="#1e3a4e" strokeWidth={5} />
+      <rect x={486} y={806} width={76} height={6} fill="#fff4c4" opacity={0.9} />
+      <rect x={492} y={300} width={76} height={36} rx={6} fill="#fffdf8" stroke="#1e3a4e" strokeWidth={3} />
+      <text x={530} y={326} fontFamily={F.dev} fontWeight={800} fontSize={19} fill="#1e3a4e" textAnchor="middle">
         शौचालय
       </text>
-      <g transform="translate(498 560)">
+      <g transform="translate(490 560)">
         <path d="M 0 -26 C 0 -46 30 -46 30 -26 L 30 -12" fill="none" stroke="#c6ccd4" strokeWidth={7} />
         <rect x={-6} y={-14} width={42} height={36} rx={7} fill="#e2b33f" />
         <circle cx={15} cy={4} r={4} fill="#7a5a12" />
       </g>
-      {/* toilet room (right, cut away) */}
-      <rect x={580} y={170} width={500} height={830} fill="url(#lt-tiles)" />
-      <rect x={580} y={780} width={500} height={220} fill="url(#lt-floortiles)" />
-      <rect x={580} y={170} width={500} height={830} fill="rgba(20,30,40,.18)" />
-      <rect x={880} y={230} width={120} height={70} rx={6} fill="#3d5466" stroke="#8aa0ad" strokeWidth={5} />
-      <rect x={888} y={238} width={104} height={54} fill="rgba(160,190,210,.5)" />
-      {/* WC + sink */}
-      <g transform="translate(930 700)">
-        <rect x={-30} y={-120} width={90} height={60} rx={10} fill="#f4f6f6" stroke="#c4cccc" strokeWidth={3} />
-        <path d="M -40 -50 C -40 10 80 10 80 -50 Z" fill="#f4f6f6" stroke="#c4cccc" strokeWidth={3} />
-        <rect x={0} y={0} width={40} height={84} rx={8} fill="#e6eaea" stroke="#c4cccc" strokeWidth={3} />
+      {/* the toilet room: closed wall first, then the cutaway */}
+      <rect x={580} y={170} width={500} height={830} fill="#a9b8b3" />
+      <g clipPath="url(#lt-reveal)">
+        <rect x={580} y={170} width={500} height={830} fill="url(#lt-tiles)" />
+        <rect x={580} y={780} width={500} height={220} fill="url(#lt-floortiles)" />
+        {/* grime: it was dirty */}
+        {[
+          [640, 830, 40, 14],
+          [760, 900, 60, 18],
+          [930, 860, 46, 14],
+          [700, 640, 18, 40],
+          [1000, 560, 22, 50],
+          [860, 420, 16, 34],
+        ].map(([x, y, rx, ry], k) => (
+          <ellipse key={k} cx={x} cy={y} rx={rx} ry={ry} fill="#7a6a4a" opacity={0.32} />
+        ))}
+        <rect x={580} y={170} width={500} height={830} fill="rgba(20,30,40,.2)" />
+        <rect x={800} y={180} width={8} height={40} fill="#555" />
+        <circle cx={804} cy={228} r={14} fill="#fff3c0" opacity={flicker} />
+        <ellipse cx={804} cy={420} rx={300} ry={300} fill="url(#lt-bulb)" opacity={flicker} />
+        <rect x={900} y={240} width={110} height={64} rx={6} fill="#3d5466" stroke="#8aa0ad" strokeWidth={5} />
+        <rect x={907} y={247} width={96} height={50} fill="rgba(160,190,210,.5)" />
+        {/* WC + sink */}
+        <g transform="translate(950 700)">
+          <rect x={-30} y={-120} width={90} height={60} rx={10} fill="#eef1f1" stroke="#c4cccc" strokeWidth={3} />
+          <path d="M -40 -50 C -40 10 80 10 80 -50 Z" fill="#eef1f1" stroke="#c4cccc" strokeWidth={3} />
+          <rect x={0} y={0} width={40} height={84} rx={8} fill="#e2e6e6" stroke="#c4cccc" strokeWidth={3} />
+        </g>
+        <g transform="translate(860 520)">
+          <path d="M -46 0 L 46 0 L 34 38 L -34 38 Z" fill="#eef1f1" stroke="#c4cccc" strokeWidth={3} />
+          <rect x={-6} y={38} width={12} height={110} fill="#c4cccc" />
+        </g>
+        {/* the worker, waiting, a hand on the shut door */}
+        <g transform="translate(680 590)">
+          <ellipse cx={0} cy={370} rx={70} ry={14} fill="rgba(0,0,0,.22)" />
+          <path d="M -26 370 L -20 256 L 20 256 L 26 370 Z" fill="#1f5f52" />
+          <path d="M -48 266 C -50 176 -40 126 0 122 C 40 126 50 176 48 266 Z" fill="#2a8c7a" />
+          <path d="M -44 170 C -70 150 -88 120 -92 96" stroke="#2a8c7a" strokeWidth={22} strokeLinecap="round" fill="none" />
+          <circle cx={-94} cy={90} r={12} fill="#9a6040" />
+          <path d="M 46 176 C 58 210 58 240 52 268" stroke="#2a8c7a" strokeWidth={22} strokeLinecap="round" fill="none" />
+          <circle cx={52} cy={272} r={12} fill="#9a6040" />
+          <rect x={-14} y={98} width={28} height={30} rx={10} fill="#9a6040" />
+          <g transform="rotate(-8 0 70)">
+            <ellipse cx={-4} cy={70} rx={40} ry={46} fill="#9a6040" />
+            <path d="M -46 62 C -44 24 -14 14 2 16 C 26 18 40 36 38 62 C 28 48 10 42 -4 42 C -20 42 -36 50 -46 62 Z" fill="#1c1a1f" />
+            <path d="M -48 48 C -44 14 36 14 40 48 L 14 50 L -66 56 C -60 50 -54 48 -48 48 Z" fill="#2f4f7a" />
+          </g>
+          <rect x={10} y={156} width={30} height={16} rx={3} fill="#fffdf8" opacity={0.9} />
+        </g>
       </g>
-      <g transform="translate(700 520)">
-        <path d="M -50 0 L 50 0 L 36 40 L -36 40 Z" fill="#f4f6f6" stroke="#c4cccc" strokeWidth={3} />
-        <rect x={-6} y={40} width={12} height={110} fill="#c4cccc" />
-        <rect x={-34} y={-120} width={68} height={90} rx={8} fill="rgba(200,225,235,.7)" stroke="#9fb3bb" strokeWidth={3} />
-      </g>
-      {/* the worker inside (fictional), standing by the shut door, waiting */}
-      <g transform={`translate(${690 + sway} 600)`}>
-        <ellipse cx={0} cy={360} rx={70} ry={14} fill="rgba(0,0,0,.18)" />
-        <path d="M -26 360 L -20 250 L 20 250 L 26 360 Z" fill="#1f5f52" />
-        <path d="M -48 260 C -50 170 -40 120 0 116 C 40 120 50 170 48 260 Z" fill="#2a8c7a" />
-        <path d="M -48 170 C -66 210 -62 250 -52 270" stroke="#2a8c7a" strokeWidth={22} strokeLinecap="round" fill="none" />
-        <path d="M 46 170 C 62 200 64 236 58 262" stroke="#2a8c7a" strokeWidth={22} strokeLinecap="round" fill="none" />
-        <circle cx={-52} cy={274} r={12} fill="#9a6040" />
-        <circle cx={58} cy={266} r={12} fill="#9a6040" />
-        <rect x={-14} y={92} width={28} height={30} rx={10} fill="#9a6040" />
-        <ellipse cx={0} cy={62} rx={40} ry={46} fill="#9a6040" />
-        <path d="M -42 54 C -40 16 -10 6 6 8 C 30 10 44 28 42 54 C 32 40 14 34 0 34 C -16 34 -32 42 -42 54 Z" fill="#1c1a1f" />
-        <path d="M -44 40 C -40 6 40 6 44 40 L 70 44 C 64 52 50 52 44 50 Z" fill="#2f4f7a" />
-        <rect x={-18} y={150} width={36} height={14} rx={4} fill="#fffdf8" opacity={0.9} />
-      </g>
+      {/* the cutaway edge */}
+      {rv > 0 && rv < 1 ? <rect x={580 + (1 - rv) * 500 - 4} y={170} width={8} height={830} fill="#fffdf8" opacity={0.7} /> : null}
     </svg>
   );
 };
 
-// Gen Z movement (Bhadra 2082), original illustration: a peaceful crowd of young people at dusk with
-// Nepal flags, placards and phone lights, Kathmandu's temples and stupa on the skyline. Everyone is a
-// fictional silhouette. `dawn` (0→1) warms the sky for the closing line.
-const FLAG = "M 0 0 L 38 26 L 13 26 L 40 52 L 0 52 Z";
+// Gen Z movement (Bhadra 2082), original illustration: a peaceful crowd of young people at dusk turning
+// to dawn, with Nepal flags, a "परिवर्तन" banner, placards and phone lights in front of Kathmandu's
+// skyline (Dharahara, pagodas, Swayambhu on its hill). Everyone is fictional, without facial detail.
+// `dawn` (0→1) warms the sky and the rim light.
+const GZ_SHIRTS = ["#8b2f3c", "#2f6b6a", "#c08a2e", "#34508a", "#5d6b2f", "#6b3f86", "#b5533c", "#2c7a8f", "#7a2430", "#3d4f6b"];
+const GZ_SKINS = ["#b77b55", "#9a6040", "#c98d64", "#a86d4b", "#8d5637"];
+const GZ_SIGNS = ["परिवर्तन", "सुशासन", "जवाफदेही", "#GenZ"];
+
+const WavingFlag: React.FC<{ t: number; seed: number; s?: number }> = ({ t, seed, s = 1 }) => {
+  const w = Math.sin(t / 5 + seed) * 5;
+  const w2 = Math.sin(t / 5 + seed + 1.3) * 5;
+  return (
+    <g transform={`scale(${s})`}>
+      <line x1={0} y1={-4} x2={0} y2={110} stroke="#4a4152" strokeWidth={5} strokeLinecap="round" />
+      <path d={`M 0 0 Q 22 ${12 + w} 44 ${30 + w2 * 0.5} L 16 ${30 + w * 0.3} Q 34 ${46 + w2} 48 ${64 + w} L 0 ${64 + w * 0.2} Z`} fill="#DC143C" stroke="#003893" strokeWidth={4} strokeLinejoin="round" />
+      <circle cx={11} cy={17} r={4.5} fill="#fff" />
+      <circle cx={12} cy={47} r={6} fill="#fff" />
+    </g>
+  );
+};
+
+const GzPerson: React.FC<{ t: number; seed: number; shirt: string; skin: string; rim: string; kind: number; sign: string }> = ({ t, seed, shirt, skin, rim, kind, sign }) => {
+  const bob = Math.sin(t / 9 + seed) * 4;
+  const arm = Math.sin(t / 7 + seed) * 6;
+  return (
+    <g transform={`translate(0 ${bob})`}>
+      {/* raised arm (behind the body) */}
+      {kind === 1 || kind === 2 || kind === 3 ? (
+        <path d={`M 34 44 C 52 10 ${56 + arm * 0.3} -40 ${58 + arm * 0.5} -86`} stroke={shirt} strokeWidth={22} strokeLinecap="round" fill="none" />
+      ) : null}
+      {kind === 1 ? <circle cx={58 + arm * 0.5} cy={-98} r={14} fill={skin} stroke={rim} strokeWidth={3} /> : null}
+      {kind === 2 ? (
+        <g transform={`translate(${58 + arm * 0.5} -168)`}>
+          <WavingFlag t={t} seed={seed} s={1.25} />
+        </g>
+      ) : null}
+      {kind === 3 ? (
+        <g transform={`translate(${58 + arm * 0.5} -108)`}>
+          <rect x={-10} y={-14} width={20} height={34} rx={4} fill="#11131a" />
+          <rect x={-7} y={-11} width={14} height={26} rx={2} fill="#fff7d6" opacity={0.8 + 0.2 * Math.sin(t / 4 + seed)} />
+          <circle cx={0} cy={0} r={26} fill="#fff7d6" opacity={0.12} />
+        </g>
+      ) : null}
+      {kind === 4 ? (
+        <g transform={`translate(0 -150) rotate(${arm * 0.4})`}>
+          <line x1={-50} y1={40} x2={-50} y2={150} stroke="#6b5a3a" strokeWidth={6} />
+          <line x1={50} y1={40} x2={50} y2={150} stroke="#6b5a3a" strokeWidth={6} />
+          <rect x={-100} y={-40} width={200} height={84} rx={10} fill="#fffdf8" stroke="#d8cdb8" strokeWidth={3} />
+          <text x={0} y={16} fontFamily={F.dev} fontWeight={800} fontSize={sign.startsWith("#") ? 40 : 42} fill="#b3121c" textAnchor="middle">
+            {sign}
+          </text>
+        </g>
+      ) : null}
+      {/* body + head */}
+      <path d="M -66 140 C -66 60 -44 30 0 28 C 44 30 66 60 66 140 Z" fill={shirt} />
+      <path d="M -66 140 C -66 60 -44 30 0 28" fill="none" stroke={rim} strokeWidth={4} />
+      <rect x={-12} y={8} width={24} height={26} rx={8} fill={skin} />
+      <ellipse cx={0} cy={-12} rx={31} ry={36} fill={skin} />
+      <path d={seed % 3 === 0 ? "M -32 -14 C -32 -52 32 -52 32 -14 C 22 -32 -22 -32 -32 -14 Z" : "M -33 -6 C -36 -56 36 -56 33 -6 C 30 -30 14 -38 0 -38 C -14 -38 -30 -30 -33 -6 Z"} fill="#17151c" />
+      {seed % 5 === 0 ? <path d="M -33 -26 C -28 -58 30 -58 34 -26 Z" fill="#7a2d2d" /> : null}
+      {seed % 7 === 3 ? <path d="M -34 -24 C -30 -56 30 -56 34 -24 L 58 -20 C 52 -12 40 -12 34 -14 Z" fill="#2f4f7a" /> : null}
+      <path d="M -31 -12 C -31 -44 31 -44 31 -12" fill="none" stroke={rim} strokeWidth={3} />
+    </g>
+  );
+};
+
 export const GenZCrowd: React.FC<{ t: number; dawn: number; w?: number; h?: number }> = ({ t, dawn, w = 1080, h = 1920 }) => {
-  const sky = (a: string, b: string) => (dawn > 0 ? b : a);
+  const rim = `rgba(255,${180 + 50 * dawn},${120 + 40 * dawn},${0.55 + 0.35 * dawn})`;
   const rows = [
-    { y: 1150, n: 13, s: 0.7, c: "#2a2442" },
-    { y: 1280, n: 11, s: 0.92, c: "#211c36" },
-    { y: 1450, n: 8, s: 1.2, c: "#18142a" },
-    { y: 1670, n: 6, s: 1.6, c: "#100d1d" },
+    { y: 1150, n: 15, s: 0.55, dark: 0.62 },
+    { y: 1250, n: 12, s: 0.72, dark: 0.5 },
+    { y: 1390, n: 9, s: 0.98, dark: 0.36 },
+    { y: 1580, n: 7, s: 1.3, dark: 0.22 },
+    { y: 1820, n: 5, s: 1.75, dark: 0.1 },
   ];
-  const rim = `rgba(255,${190 + 40 * dawn},140,${0.55 + 0.3 * dawn})`;
-  const signs = ["परिवर्तन", "सुशासन", "जवाफदेही", "#GenZ"];
+  const BANNER = (
+    <>
+      <g transform={`translate(540 ${1310 + Math.sin(t / 9) * 3})`}>
+        <line x1={-250} y1={-40} x2={-250} y2={140} stroke="#6b5a3a" strokeWidth={7} />
+        <line x1={250} y1={-40} x2={250} y2={140} stroke="#6b5a3a" strokeWidth={7} />
+        <path d={`M -250 -40 Q 0 ${-28 + Math.sin(t / 6) * 6} 250 -40 L 250 40 Q 0 ${52 + Math.sin(t / 6 + 1) * 6} -250 40 Z`} fill="#fffdf8" stroke="#DC143C" strokeWidth={6} />
+        <text x={0} y={22} fontFamily={F.dev} fontWeight={800} fontSize={60} fill="#b3121c" textAnchor="middle">
+          परिवर्तन
+        </text>
+      </g>
+    </>
+  );
   return (
     <svg width={w} height={h} viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="gz-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={sky("#0d1530", "#1d2f5c")} />
-          <stop offset="0.55" stopColor={sky("#3a2a52", "#c0607a")} />
-          <stop offset="0.85" stopColor={sky("#c2573f", "#ffc27a")} />
+        <linearGradient id="gz2-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={dawn > 0.5 ? "#23366a" : "#0e1631"} />
+          <stop offset="0.5" stopColor={dawn > 0.5 ? "#b9617c" : "#40305c"} />
+          <stop offset="0.8" stopColor={dawn > 0.5 ? "#ffc27a" : "#c55a42"} />
         </linearGradient>
-        <radialGradient id="gz-sun" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="rgba(255,236,180,1)" />
-          <stop offset="1" stopColor="rgba(255,200,120,0)" />
+        <radialGradient id="gz2-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="rgba(255,240,190,1)" />
+          <stop offset="0.4" stopColor="rgba(255,210,140,.6)" />
+          <stop offset="1" stopColor="rgba(255,190,120,0)" />
         </radialGradient>
+        <linearGradient id="gz2-fog" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="rgba(255,190,140,0)" />
+          <stop offset="1" stopColor={`rgba(255,190,140,${0.1 + 0.12 * dawn})`} />
+        </linearGradient>
       </defs>
-      <rect width={1080} height={1920} fill="url(#gz-sky)" />
-      <rect width={1080} height={1920} fill="#ffd9a0" opacity={0.12 * dawn} />
-      <circle cx={540} cy={1000 - dawn * 120} r={260 + dawn * 60} fill="url(#gz-sun)" opacity={0.35 + 0.55 * dawn} />
-      {/* Kathmandu skyline: pagodas, a stupa, houses */}
-      <path
-        d="M 0 1100 L 0 1010 L 60 1010 L 60 980 L 120 980 L 120 1020 L 170 1020 L 170 960 L 150 960 L 195 925 L 240 960 L 220 960 L 220 1000 L 210 1000 L 245 975 L 280 1000 L 270 1000 L 270 1030 L 330 1030 L 330 990 L 380 990 L 380 1040 L 420 1040 L 420 1000 C 420 960 520 960 520 1000 L 470 1000 L 470 950 L 466 900 L 474 900 L 470 950 Z M 520 1000 L 560 1000 L 560 1030 L 610 1030 L 610 975 L 590 975 L 640 940 L 690 975 L 670 975 L 670 1010 L 655 1010 L 690 985 L 725 1010 L 715 1010 L 715 1040 L 780 1040 L 780 995 L 840 995 L 840 1025 L 900 1025 L 900 985 L 880 985 L 920 955 L 960 985 L 940 985 L 940 1030 L 1080 1030 L 1080 1100 Z"
-        fill="#1b1730"
-        opacity={0.95}
-      />
-      <rect x={0} y={1095} width={1080} height={825} fill="#1d1630" />
-      {/* a large flag over the crowd */}
-      <g transform={`translate(470 560) scale(4.2)`} opacity={0.92}>
-        <line x1={0} y1={-4} x2={0} y2={120} stroke="#5a5068" strokeWidth={2.4} />
-        <g transform={`skewY(${Math.sin(t / 8) * 5})`}>
-          <path d={FLAG} fill="#DC143C" stroke="#003893" strokeWidth={3} />
-          <circle cx={10} cy={14} r={4} fill="#fff" />
-          <circle cx={10} cy={40} r={5} fill="#fff" />
-        </g>
+      <rect width={1080} height={1920} fill="url(#gz2-sky)" />
+      <rect width={1080} height={1920} fill="#ffd9a0" opacity={0.1 * dawn} />
+      {/* god rays */}
+      <g opacity={0.04 + 0.1 * dawn} transform={`translate(540 ${1010 - dawn * 90})`}>
+        {Array.from({ length: 9 }).map((_, i) => (
+          <path key={i} d="M 0 0 L -14 -1100 L 14 -1100 Z" fill="#fff1c8" transform={`rotate(${-64 + i * 16 + Math.sin(t / 40 + i) * 1.5})`} />
+        ))}
       </g>
-      {/* the crowd, back to front */}
-      {rows.map((r, ri) =>
-        Array.from({ length: r.n }).map((_, i) => {
-          const x = ((i + 0.5) / r.n) * 1080 + (rand(ri * 31 + i) - 0.5) * 60;
-          const bob = Math.sin(t / (9 + ri) + i * 1.7) * 4 * r.s;
-          const k = rand(ri * 17 + i * 3);
-          const raise = k > 0.4;
-          const hasFlag = k > 0.68;
-          const hasSign = !hasFlag && k > 0.45 && k < 0.62 && ri >= 2;
-          const wave = Math.sin(t / 6 + i) * 8;
-          return (
-            <g key={`${ri}-${i}`} transform={`translate(${x} ${r.y + bob}) scale(${r.s})`}>
-              <path d="M -62 120 C -60 40 -40 20 0 20 C 40 20 60 40 62 120 Z" fill={r.c} stroke={rim} strokeWidth={3} />
-              <ellipse cx={0} cy={-6} rx={30} ry={34} fill={r.c} stroke={rim} strokeWidth={3} />
-              {raise ? <path d={`M 34 40 L 54 -40 L 58 -${92 + (hasSign ? 30 : 0)}`} stroke={r.c} strokeWidth={16} strokeLinecap="round" fill="none" /> : null}
-              {raise && !hasFlag && !hasSign ? <circle cx={58} cy={-96} r={12} fill={r.c} /> : null}
-              {hasFlag ? (
-                <g transform={`translate(58 -200) scale(1.5)`}>
-                  <line x1={0} y1={0} x2={0} y2={80} stroke="#5a5068" strokeWidth={4} />
-                  <g transform={`skewY(${wave * 0.6})`}>
-                    <path d={FLAG} fill="#DC143C" stroke="#003893" strokeWidth={4} />
-                    <circle cx={10} cy={14} r={4} fill="#fff" />
-                    <circle cx={10} cy={40} r={5} fill="#fff" />
-                  </g>
-                </g>
-              ) : null}
-              {hasSign ? (
-                <g transform={`translate(58 -160) rotate(${wave * 0.25})`}>
-                  <rect x={-92} y={-62} width={184} height={74} rx={8} fill="#fffdf8" />
-                  <text x={0} y={-12} fontFamily={F.dev} fontWeight={800} fontSize={signs[(ri * 2 + i) % 4].startsWith("#") ? 36 : 38} fill="#b3121c" textAnchor="middle">
-                    {signs[(ri * 2 + i) % 4]}
-                  </text>
-                </g>
-              ) : null}
-            </g>
-          );
-        }),
-      )}
+      <circle cx={540} cy={1010 - dawn * 90} r={230 + dawn * 70} fill="url(#gz2-sun)" opacity={0.5 + 0.5 * dawn} />
+      {/* birds */}
+      {Array.from({ length: 5 }).map((_, i) => {
+        const x = ((t * (1.2 + i * 0.2) + i * 230) % 1300) - 100;
+        const y = 420 + i * 46 + Math.sin(t / 10 + i) * 10;
+        const f = Math.sin(t / 3 + i) * 6;
+        return <path key={i} d={`M ${x - 14} ${y - f} Q ${x - 6} ${y - 6} ${x} ${y} Q ${x + 6} ${y - 6} ${x + 14} ${y - f}`} stroke="#2a2036" strokeWidth={3} fill="none" opacity={0.6} />;
+      })}
+      {/* Swayambhu on its hill (left), Dharahara (right), pagodas */}
+      <path d="M -40 1060 C 60 900 260 890 380 1060 Z" fill="#2a2340" />
+      <g transform="translate(170 930)" fill="#2a2340">
+        <path d="M -42 0 C -42 -50 42 -50 42 0 Z" />
+        <rect x={-14} y={-74} width={28} height={26} />
+        <path d="M -12 -74 L 0 -140 L 12 -74 Z" />
+      </g>
+      <g transform="translate(800 1060)" fill="#241e38">
+        <rect x={-14} y={-260} width={28} height={260} />
+        <path d="M -20 -260 C -20 -292 20 -292 20 -260 Z" />
+        <rect x={-2} y={-320} width={4} height={36} />
+        <rect x={-20} y={-180} width={40} height={10} />
+      </g>
+      <path
+        d="M 0 1100 L 0 1030 L 60 1030 L 60 1005 L 120 1005 L 120 1035 L 300 1035 L 300 990 L 280 990 L 325 955 L 370 990 L 350 990 L 350 1020 L 340 1020 L 375 995 L 410 1020 L 400 1020 L 400 1045 L 470 1045 L 470 1000 L 520 1000 L 520 1040 L 600 1040 L 600 985 L 580 985 L 630 950 L 680 985 L 660 985 L 660 1015 L 645 1015 L 680 990 L 715 1015 L 705 1015 L 705 1045 L 760 1045 L 760 1060 L 840 1060 L 840 1010 L 900 1010 L 900 1040 L 960 1040 L 960 1000 L 940 1000 L 980 970 L 1020 1000 L 1000 1000 L 1000 1035 L 1080 1035 L 1080 1100 Z"
+        fill="#211a33"
+      />
+      <rect x={0} y={1095} width={1080} height={825} fill="#1f1830" />
+      {/* the crowd, back to front, with a warm haze between rows */}
+      {rows.map((r, ri) => (
+        <g key={ri}>
+          {ri === 3 ? <g>{BANNER}</g> : null}
+          {Array.from({ length: r.n }).map((_, i) => {
+            const seed = ri * 31 + i * 7;
+            const x = ((i + 0.5) / r.n) * 1080 + (rand(seed) - 0.5) * 50;
+            const k = rand(seed + 3);
+            const kind = ri === 4 ? (k > 0.6 ? 1 : 0) : k > 0.78 ? 2 : k > 0.62 ? 3 : k > 0.5 ? 1 : ri >= 2 && k > 0.4 ? 4 : 0;
+            return (
+              <g key={i} transform={`translate(${x} ${r.y}) scale(${r.s})`}>
+                <GzPerson t={t} seed={seed} shirt={GZ_SHIRTS[(seed * 3) % GZ_SHIRTS.length]} skin={GZ_SKINS[seed % GZ_SKINS.length]} rim={rim} kind={kind} sign={GZ_SIGNS[(ri * 2 + i) % 4]} />
+              </g>
+            );
+          })}
+          <rect x={0} y={r.y - 160 * r.s} width={1080} height={420 * r.s} fill="#140f22" opacity={r.dark * 0.55} />
+          <rect x={0} y={r.y - 120 * r.s} width={1080} height={240 * r.s} fill="url(#gz2-fog)" />
+        </g>
+      ))}
       {/* phone lights */}
-      {Array.from({ length: 34 }).map((_, i) => {
+      {Array.from({ length: 30 }).map((_, i) => {
         const x = rand(i * 5.3) * 1080;
-        const y = 1080 + rand(i * 2.9) * 360;
+        const y = 1100 + rand(i * 2.9) * 300;
         const tw = 0.5 + 0.5 * Math.sin(t / 5 + i * 2.1);
-        return <circle key={i} cx={x} cy={y} r={3 + rand(i) * 3} fill="#fff7d6" opacity={(0.35 + 0.65 * tw) * (1 - dawn * 0.6)} />;
+        return <circle key={i} cx={x} cy={y} r={3 + rand(i) * 3} fill="#fff7d6" opacity={(0.35 + 0.65 * tw) * (1 - dawn * 0.5)} />;
       })}
     </svg>
   );

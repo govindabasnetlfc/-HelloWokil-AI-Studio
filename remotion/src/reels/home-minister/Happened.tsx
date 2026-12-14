@@ -79,7 +79,7 @@ export const Happened: React.FC = () => {
       {two > 0 ? (
         <AbsoluteFill style={{ opacity: two }}>
           <div style={{ position: "absolute", left: 0, top: 120, transform: `scale(${1.02 + 0.04 * ramp(f, s2, c.end, ease.inOut)})`, transformOrigin: "50% 40%" }}>
-            <LockedToilet at={s2} clockAt={c.aadha} />
+            <LockedToilet at={s2} clockAt={c.aadha} revealAt={c.thuniyeko - 8} />
           </div>
           <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.55) 0%, rgba(4,7,15,0) 16%, rgba(4,7,15,0) 50%, rgba(4,7,15,.92) 75%)" }} />
           <div style={{ position: "absolute", left: 50, top: 200, display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>

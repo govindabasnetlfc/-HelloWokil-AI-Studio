@@ -225,7 +225,7 @@ export const pmCues = () => ({
   chiso: at("चिसो"),
   tripal: at("त्रिपालमा थुनिदिने"),
   thunidine: at("थुनिदिने?"),
-  end: at("१६ दिनमै"),
+  end: at("२५ नोभेम्बरदेखि"),
 });
 
 export const PrimeMinister: React.FC = () => {

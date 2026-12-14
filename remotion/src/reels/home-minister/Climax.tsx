@@ -87,28 +87,39 @@ export const Climax: React.FC = () => {
             <Word w="सत्ता" at={c.satta2} size={78} /> <Word w="चलाउने" at={c.chalaune2} size={78} />
           </div>
           <div style={{ position: "relative", display: "inline-block", marginTop: 4 }}>
-            {f >= c.tarika - 1 ? (
+            {/* "तरिका": a red highlighter sweeps in behind it, the word turns white and grows */}
+            <div style={{ position: "relative", padding: "0 34px" }}>
               <div
                 style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 34,
+                  bottom: 18,
+                  width: `${100 * ramp(f, c.tarika - 2, c.tarika + 8, ease.out)}%`,
+                  background: `linear-gradient(100deg, ${P.redDeep} 0%, ${P.red} 40%, #ff3b44 100%)`,
+                  borderRadius: 26,
+                  transform: "rotate(-2deg)",
+                  boxShadow: `0 0 ${60 * t}px rgba(227,20,31,.75), 0 20px 50px -10px rgba(0,0,0,.6)`,
+                }}
+              />
+              <div
+                style={{
+                  position: "relative",
                   fontFamily: F.dev,
                   fontWeight: 800,
-                  fontSize: 250,
-                  lineHeight: 1.05,
-                  color: P.red,
-                  transform: `scale(${0.6 + 0.4 * t})`,
-                  opacity: Math.min(1, t * 1.6),
-                  textShadow: `0 0 ${50 * t}px rgba(227,20,31,.55)`,
-                  backgroundImage: `linear-gradient(110deg, ${P.red} ${sweep - 14}%, #ff8a80 ${sweep}%, ${P.red} ${sweep + 14}%)`,
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
+                  fontSize: 240,
+                  lineHeight: 1.08,
+                  color: "#fffdf8",
+                  transform: `scale(${0.7 + 0.3 * t})`,
+                  opacity: f >= c.tarika - 1 ? Math.min(1, t * 1.8) : 0,
+                  textShadow: "0 6px 24px rgba(80,0,0,.55)",
                   paddingBottom: 20,
                 }}
               >
                 तरिका
               </div>
-            ) : (
-              <div style={{ fontSize: 250, lineHeight: 1.05, opacity: 0, fontFamily: F.dev }}>तरिका</div>
-            )}
+              <div style={{ position: "absolute", inset: 0, background: `linear-gradient(110deg, rgba(255,255,255,0) ${sweep - 10}%, rgba(255,255,255,.28) ${sweep}%, rgba(255,255,255,0) ${sweep + 10}%)`, mixBlendMode: "screen", pointerEvents: "none" }} />
+            </div>
           </div>
           <div>
             <Word w="पनि" at={c.pani} size={78} /> <Word w="फेर्न" at={c.phern2} size={78} /> <Word w="खोजेका" at={c.khojeka2} size={78} /> <Word w="थियौँ।" at={c.thiyau} size={78} />

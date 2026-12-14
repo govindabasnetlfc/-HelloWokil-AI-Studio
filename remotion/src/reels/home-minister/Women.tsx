@@ -2,7 +2,6 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { clamp, ease, ramp } from "../traffic-jam/theme";
 import { Bg, Chip, Crop, F, Glass, Marker, P, PhotoFrame, Pop, Q3D, Src, SpokenLine } from "./kit";
-import { Calendar16 } from "./Props";
 import { at } from "./timing";
 
 // S05 women's safety ("१६ दिनमै १५ जना बलात्कारबाट पीडित भएको इन्सेकको तथ्यांक छ। अपराध रोक्ने जिम्मेवारी
@@ -11,10 +10,13 @@ import { at } from "./timing";
 // real Ratopati report of INSEC's numbers marked, prevention vs response as icons, then the Home
 // Minister's static photo with a question mark. The music stops for this scene.
 export const womenCues = () => ({
-  n16: at("१६ दिनमै"),
-  n15: at("१५ जना"),
-  balatkar: at("बलात्कारबाट"),
-  insec: at("इन्सेकको"),
+  nov25: at("२५ नोभेम्बरदेखि"),
+  dec10: at("१० डिसेम्बरसम्मको"),
+  n16: at("१६ दिनमा"),
+  balatkar: at("बलात्कारका"),
+  n15: at("१५ पीडित"),
+  insec: at("इन्सेकले"),
+  abhilekh: at("अभिलेख"),
   apradh: at("अपराध रोक्ने"),
   nadine: at("रोक्ने जिम्मेवारी"),
   jimmewari: at("जिम्मेवारी"),
@@ -33,9 +35,11 @@ export const womenCues = () => ({
   end: at("संविधानको धारा"),
 });
 
+// ratopati-period.png (390 CSS px wide): the period sentence and the rape figure, measured in the page
+const PERIOD = [{ x: 58.9, y: 110.2, w: 255.4, h: 34 }];
 const RAPE15 = [
-  { x: 234, y: 150, w: 143, h: 34 },
-  { x: 13, y: 186, w: 54, h: 34 },
+  { x: 233.7, y: 464.2, w: 143.3, h: 34 },
+  { x: 13, y: 500.2, w: 54, h: 34 },
 ];
 
 const Icon: React.FC<{ kind: "search" | "file" | "badge" | "lamp" | "patrol" | "phone" | "school"; color: string }> = ({ kind, color }) => {
@@ -123,8 +127,7 @@ const Panel: React.FC<{ title: string; items: [React.ComponentProps<typeof Icon>
 export const Women: React.FC = () => {
   const f = useCurrentFrame();
   const c = womenCues();
-  const fig = ramp(f, c.n15 - 4, c.n15 + 8, ease.out);
-  const card = ramp(f, c.insec - 8, c.insec + 6, ease.out);
+  const card = ramp(f, c.nov25 - 10, c.nov25 + 4, ease.out);
   const toB = ramp(f, c.apradh - 8, c.apradh + 6, ease.inOut);
   const toB2 = ramp(f, c.matlab - 8, c.matlab + 4, ease.inOut);
   const toC = ramp(f, c.ab - 8, c.ab + 4, ease.inOut);
@@ -134,30 +137,51 @@ export const Women: React.FC = () => {
   return (
     <AbsoluteFill>
       <Bg tone="navy" y={42} />
-      {/* A: calendar, the figure, the report */}
+      {/* A: the real Ratopati report (headline, byline, the INSEC paragraphs), scrolled like a phone page */}
       {toB < 1 ? (
         <AbsoluteFill style={{ opacity: 1 - toB }}>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center" }}>
-            <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 54, color: "#fff" }}>लैङ्गिक हिंसाविरुद्धको १६ दिने अभियान</div>
-            <div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 36, color: P.yellow, marginTop: 6 }}>२५ नोभेम्बर – १० डिसेम्बर २०२६</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 160, display: "flex", justifyContent: "center", gap: 12 }}>
+            <Pop at={c.n16}>
+              <Chip tone="yellow" size={34}>२५ नोभेम्बर – १० डिसेम्बर · १६ दिन</Chip>
+            </Pop>
           </div>
-          <div style={{ position: "absolute", left: 113, top: 380, transform: `scale(${1 - fig * 0.42}) translateY(${-fig * 60}px)`, transformOrigin: "50% 0", opacity: 1 - fig * 0.5 }}>
-            <Calendar16 at={c.n16 - 2} per={1.1} />
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              top: 250,
+              width: 960,
+              padding: "18px 20px 20px",
+              borderRadius: 28,
+              background: "#fffdf8",
+              boxShadow: "0 50px 100px -30px rgba(0,0,0,.9)",
+              opacity: card,
+              transform: `translateY(${(1 - card) * 140}px)`,
+            }}
+          >
+            <Crop src="news/ratopati-head.png" x={4} y={100} w={382} h={192} k={2.4} />
+            <div style={{ height: 2, background: "rgba(14,26,51,.12)", margin: "6px 0 10px" }} />
+            {/* the body, scrolled from the period line to the rape figure */}
+            <div style={{ position: "relative", height: 560, overflow: "hidden", borderRadius: 12 }}>
+              <div style={{ position: "absolute", left: 0, top: -2.4 * (60 + 350 * ramp(f, c.balatkar - 14, c.balatkar + 2, ease.inOut)) }}>
+                <Crop src="news/ratopati-period.png" x={4} y={0} w={382} h={620} k={2.4}>
+                  <Marker boxes={PERIOD} at={c.nov25 + 2} per={22} />
+                  <Marker boxes={RAPE15} at={c.balatkar + 4} per={10} />
+                </Crop>
+              </div>
+            </div>
           </div>
-          {fig > 0 ? (
-            <div style={{ position: "absolute", left: 0, right: 0, top: 760, textAlign: "center", opacity: fig, transform: `translateY(${(1 - fig) * 40}px)` }}>
-              <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 170, lineHeight: 1, color: "#fff" }}>१५ जना</div>
-              <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 62, color: "#ffb4ae", marginTop: 8, opacity: ramp(f, c.balatkar, c.balatkar + 8) }}>बलात्कारबाट पीडित</div>
-            </div>
-          ) : null}
-          {card > 0 ? (
-            <div style={{ position: "absolute", left: 70, top: 1110, width: 940, padding: "16px 20px 18px", borderRadius: 24, background: "#fffdf8", boxShadow: "0 40px 90px -30px rgba(0,0,0,.9)", opacity: card, transform: `translateY(${(1 - card) * 120}px)` }}>
-              <Crop src="news/ratopati-insec.png" x={6} y={142} w={378} h={84} k={2.43}>
-                <Marker boxes={RAPE15} at={c.insec + 2} per={8} />
-              </Crop>
-              <Src light style={{ marginTop: 6 }}>इन्सेकको प्रतिवेदन, रातोपाटी · २५ मंसिर २०८३</Src>
-            </div>
-          ) : null}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 1300, display: "flex", justifyContent: "center", gap: 14, alignItems: "center" }}>
+            <Pop at={c.n15}>
+              <Chip tone="red" size={46}>१५ पीडित</Chip>
+            </Pop>
+            <Pop at={c.abhilekh}>
+              <Chip tone="dark" size={28}>इन्सेकले अभिलेख गरेका मात्र</Chip>
+            </Pop>
+          </div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 1420, textAlign: "center" }}>
+            <Src>स्रोत: रातोपाटी, २५ मंसिर २०८३ (इन्सेकको प्रतिवेदन)</Src>
+          </div>
         </AbsoluteFill>
       ) : null}
 

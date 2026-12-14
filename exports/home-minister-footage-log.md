@@ -1,6 +1,6 @@
 # Home Minister explainer: asset sources and licences
 
-Collected 13–14 Dec 2026 for "गृहमन्त्रीको ACTION कि पदको दुरुपयोग?" (1080×1920, 30 fps). Files are in `remotion/public/reels/home-minister/`; each Commons photo has a `.json` beside it with the page, licence, author and date as Commons lists them.
+Collected 13–14 Dec 2026 (v3 additions 14 Dec) for "गृहमन्त्रीको ACTION कि पदको दुरुपयोग?" (1080×1920, 30 fps). Files are in `remotion/public/reels/home-minister/`; each Commons photo has a `.json` beside it with the page, licence, author and date as Commons lists them.
 
 ## Photos
 
@@ -25,7 +25,8 @@ CC BY-SA 4.0 asks for attribution and the same licence for the adapted photo. Th
 | `news/onlinekhabar-photo.jpg` | The article's own photo (toilet and a worker with his face already blurred by Onlinekhabar) | Not used in the video |
 | `news/kantipur.png` | https://ekantipur.com/news/2026/12/13/home-minister-gurung-locks-bir-hospital-cleaning-staff-in-bathroom-29-57.html (page styles did not load; used only as a source note) | 13 Dec 2026 |
 | `news/mof-top.png`, `news/mof.png`, `news/mof-pct.png` | https://mofnepal.github.io/rasuwa-flood-update/ne/contributions/ (अद्यावधिक: २०८३ मंसिर १५) | 13 Dec 2026 |
-| `news/ratopati-insec.png`, `news/ratopati-head.png` | https://www.ratopati.com/story/611113/372-incidents-of-violence-against-women-and-children-during-the-16-day-campaign-period (२५ मंसिर २०८३) | 13 Dec 2026 |
+| `news/ratopati-insec.png`, `news/ratopati-head.png`, `news/ratopati-period.png` | https://www.ratopati.com/story/611113/372-incidents-of-violence-against-women-and-children-during-the-16-day-campaign-period (२५ मंसिर २०८३). v3 shows the headline and byline, then the body with the period ("नोभेम्बर २५ देखि डिसेम्बर १० सम्मको अवधिमा") and "बलात्कारका घटनामा १५ जना" marked; also exported as `exports/source-insec-ratopati.png` | 13–14 Dec 2026 |
+| `news/ratopati-twothirds.png`, `news/ratopati-twothirds-body.png` | Ratopati, 9 Dec 2026 ("दुई तिहाइ नजिक बहुमत") | 14 Dec 2026; the page rendered blank in the capture browser, so it is not shown; cited as a source line instead |
 | `news/kp-flood.png` | https://kathmandupost.com/national/2026/11/27/three-months-on-flood-survivors-still-await-government-response (page styles did not load; the headline text is real) | 13 Dec 2026 |
 | `news/sabdapati.png` | https://www.sabdapati.com/detail/69217/ (opinion, मंसिर १२, २०८३) | 13 Dec 2026 |
 
@@ -48,7 +49,7 @@ Only the headline, byline row and the quoted paragraph are shown, each with the 
 ## Map, illustrations, sound
 
 - **District map:** `src/reels/home-minister/districts.json`, made by `scripts/home-minister/make-map.py` from `nepal-districts-new.geojson` in github.com/mesaugat/geoJSON-Nepal (MIT, via cdn.jsdelivr.net). It includes the Lipulekh–Kalapani–Limpiyadhura area as in Nepal's official map.
-- **Illustrations** (all original, in `Props.tsx`, `Process.tsx`, `System.tsx`, `Women.tsx`): ordinary people, the cutaway of the corridor and the padlocked toilet with a fictional cleaning worker inside and a clock, the Gen Z movement crowd (flags, placards, phone lights; no real people, no violence), the winter tarp camp, the 16-day calendar, the prevention/response icons, the process flowchart, the government hospital, the voters and the ink-marked finger. Every person is fictional, without facial detail. Nothing shows a real person or the real supervisor, and no politician is drawn.
+- **Illustrations** (all original, in `Props.tsx`, `Process.tsx`, `System.tsx`, `Women.tsx`, `Ending.tsx`): ordinary people; v3's corridor (wall clock, mop and bucket, a fictional police officer from behind, the padlocked door) opening on the dirty toilet with a fictional cleaning worker at the door; v3's Gen Z movement scene (dawn over Swayambhu, Dharahara and a pagoda skyline, five crowd rows with flags, placards, phone lights and a "परिवर्तन" banner; no real people, no violence); the symbolic House chart (275 seats, "प्रतीकात्मक चित्र"); six fictional workers (teacher, farmer, nurse, cleaner, student, shopkeeper); the winter tarp camp, the 16-day calendar, the prevention/response icons, the process flowchart, the government hospital, the voters and the ink-marked finger. Every person is fictional, without facial detail. Nothing shows a real person or the real supervisor, and no politician is drawn.
 - **Music:** synthesized here by `scripts/home-minister/music-bed.py` (no samples, no licence needed).
 - **Sound effects:** the project's own (`public/sfx/*.wav`, made by `scripts/make-sfx.sh`) and the Mixkit files already logged for Safe Nepal (`public/sfx/safe-nepal/`, Mixkit Free licence: re-check https://mixkit.co/license/#sfxFree before posting).
 
