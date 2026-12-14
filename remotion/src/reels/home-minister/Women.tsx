@@ -5,7 +5,8 @@ import { Bg, Chip, Crop, F, Glass, Marker, P, PhotoFrame, Pop, Q3D, Src, SpokenL
 import { Calendar16 } from "./Props";
 import { at } from "./timing";
 
-// S05 women's safety ("१६ दिनमै १५ जना बलात्कारबाट पीडित भएको इन्सेकको तथ्यांक छ। … कहाँ थुन्ने?").
+// S05 women's safety ("१६ दिनमै १५ जना बलात्कारबाट पीडित भएको इन्सेकको तथ्यांक छ। अपराध रोक्ने जिम्मेवारी
+// तपाईंकै हो, तर अपराध त रोकिएको छैन। मतलब तपाईंबाट पनि १००% राम्रो काम भएको छैन। अब … कहाँ थुन्ने?").
 // Respectful: a calendar of the 16-day campaign (25 Nov – 10 Dec 2026), the figure as type only, the
 // real Ratopati report of INSEC's numbers marked, prevention vs response as icons, then the Home
 // Minister's static photo with a question mark. The music stops for this scene.
@@ -14,10 +15,16 @@ export const womenCues = () => ({
   n15: at("१५ जना"),
   balatkar: at("बलात्कारबाट"),
   insec: at("इन्सेकको"),
-  apradh: at("अपराध हुन"),
-  nadine: at("नदिने जिम्मेवारी"),
+  apradh: at("अपराध रोक्ने"),
+  nadine: at("रोक्ने जिम्मेवारी"),
   jimmewari: at("जिम्मेवारी"),
   tapaikai: at("तपाईंकै"),
+  tara: at("तर अपराध"),
+  rokiyeko: at("रोकिएको"),
+  matlab: at("मतलब"),
+  tapaibat: at("तपाईंबाट"),
+  pct: at("१००%"),
+  ramroKaam: at("राम्रो काम भएको"),
   ab: at("अब तपाईंलाई"),
   tapailai: at("तपाईंलाई"),
   chahi: at("चाहिँ"),
@@ -119,7 +126,10 @@ export const Women: React.FC = () => {
   const fig = ramp(f, c.n15 - 4, c.n15 + 8, ease.out);
   const card = ramp(f, c.insec - 8, c.insec + 6, ease.out);
   const toB = ramp(f, c.apradh - 8, c.apradh + 6, ease.inOut);
+  const toB2 = ramp(f, c.matlab - 8, c.matlab + 4, ease.inOut);
   const toC = ramp(f, c.ab - 8, c.ab + 4, ease.inOut);
+  const notStopped = ramp(f, c.rokiyeko, c.rokiyeko + 8, ease.out);
+  const slash = ramp(f, c.ramroKaam, c.ramroKaam + 10, ease.out);
 
   return (
     <AbsoluteFill>
@@ -152,10 +162,12 @@ export const Women: React.FC = () => {
       ) : null}
 
       {/* B: response vs prevention */}
-      {toB > 0 && toC < 1 ? (
-        <AbsoluteFill style={{ opacity: toB * (1 - toC) }}>
-          <div style={{ position: "absolute", left: 50, right: 50, top: 220 }}>
-            <SpokenLine words={[["अपराध", c.apradh], ["हुन", at("हुन नदिने")], ["नदिने", c.nadine], ["जिम्मेवारी", c.jimmewari], ["पनि", at("पनि तपाईंकै")], ["तपाईंकै", c.tapaikai], ["हो।", at("हो अब तपाईंलाई")]]} size={66} hi={{ नदिने: P.greenHi, जिम्मेवारी: P.greenHi }} />
+      {toB > 0 && toB2 < 1 ? (
+        <AbsoluteFill style={{ opacity: toB * (1 - toB2) }}>
+          <div style={{ position: "absolute", left: 50, right: 50, top: 210 }}>
+            <SpokenLine words={[["अपराध", c.apradh], ["रोक्ने", c.nadine], ["जिम्मेवारी", c.jimmewari], ["तपाईंकै", c.tapaikai], ["हो,", at("हो, तर")]]} size={66} hi={{ रोक्ने: P.greenHi, जिम्मेवारी: P.greenHi }} />
+            <div style={{ height: 8 }} />
+            <SpokenLine words={[["तर", c.tara], ["अपराध", at("अपराध त रोकिएको")], ["त", at("त रोकिएको")], ["रोकिएको", c.rokiyeko], ["छैन।", at("रोकिएको छैन") + 12]]} size={66} hi={{ रोकिएको: "#ff6a60", "छैन।": "#ff6a60" }} />
           </div>
           <div style={{ position: "absolute", left: 44, right: 44, top: 500, display: "flex", justifyContent: "space-between", transform: "scale(1.0)" }}>
             <Panel title="घटनापछि अनुसन्धान" items={[["search", "अनुसन्धान"], ["file", "मुद्दा र प्रमाण"], ["badge", "पक्राउ"]]} at={c.apradh} hot={0} color="#ffb4ae" />
@@ -163,14 +175,34 @@ export const Women: React.FC = () => {
               title="घटनाअघि रोकथाम"
               items={[["lamp", "सुरक्षित सडक"], ["patrol", "गस्ती"], ["phone", "आपत्कालीन सम्पर्क"], ["school", "सचेतना"]]}
               at={c.nadine}
-              hot={ramp(f, c.jimmewari, c.jimmewari + 10)}
+              hot={ramp(f, c.jimmewari, c.jimmewari + 10) * (1 - notStopped)}
               color={P.greenHi}
             />
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 1300, display: "flex", justifyContent: "center" }}>
-            <Pop at={c.tapaikai}>
-              <Chip tone="green" size={40}>अपराध रोकथाम पनि जिम्मेवारी</Chip>
+          {/* "तर अपराध त रोकिएको छैन": a red stamp over the prevention side */}
+          {notStopped > 0 ? (
+            <div style={{ position: "absolute", left: 570, top: 760, transform: `rotate(-8deg) scale(${1.4 - 0.4 * notStopped})`, opacity: notStopped }}>
+              <div style={{ padding: "8px 26px 14px", border: `6px solid ${P.red}`, borderRadius: 18, color: P.red, background: "rgba(255,255,255,.92)", fontFamily: F.dev, fontWeight: 800, fontSize: 56 }}>रोकिएको छैन</div>
+            </div>
+          ) : null}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 1340, display: "flex", justifyContent: "center" }}>
+            <Pop at={c.tara + 4}>
+              <Chip tone="dark" size={28}>१६ दिनमै बलात्कारका १५ पीडित · इन्सेक</Chip>
             </Pop>
+          </div>
+        </AbsoluteFill>
+      ) : null}
+
+      {/* B2: "मतलब तपाईंबाट पनि १००% राम्रो काम भएको छैन।" */}
+      {toB2 > 0 && toC < 1 ? (
+        <AbsoluteFill style={{ opacity: toB2 * (1 - toC), justifyContent: "center", alignItems: "center" }}>
+          <div style={{ marginTop: -160, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+            <SpokenLine words={[["मतलब", c.matlab], ["तपाईंबाट", c.tapaibat], ["पनि", at("पनि १००%")]]} size={74} />
+            <div style={{ position: "relative", marginTop: 10 }}>
+              <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 260, lineHeight: 1.05, color: "#fff", opacity: ramp(f, c.pct - 2, c.pct + 6), transform: `scale(${0.8 + 0.2 * ramp(f, c.pct - 2, c.pct + 10, ease.out)})` }}>१००%</div>
+              <div style={{ position: "absolute", left: -20, right: -20, top: "50%", height: 26, borderRadius: 13, background: P.red, boxShadow: `0 0 30px ${P.red}`, transform: `rotate(-10deg) scaleX(${slash})`, transformOrigin: "0 50%" }} />
+            </div>
+            <SpokenLine words={[["राम्रो", c.ramroKaam], ["काम", at("काम भएको छैन।")], ["भएको", at("भएको छैन", 2)], ["छैन।", at("छैन", 3)]]} size={84} hi={{ "छैन।": "#ff6a60" }} />
           </div>
         </AbsoluteFill>
       ) : null}

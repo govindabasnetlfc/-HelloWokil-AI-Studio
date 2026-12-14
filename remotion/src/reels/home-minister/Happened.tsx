@@ -2,18 +2,17 @@ import React from "react";
 import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { ease, ramp } from "../traffic-jam/theme";
 import { Chip, Crop, F, Marker, P, Pop, Src, hm } from "./kit";
-import { Corridor } from "./Props";
+import { LockedToilet } from "./Props";
 import { at } from "./timing";
 
-// S02 what happened ("वीर अस्पतालको फोहोर शौचालयमा … सचिवालयले नै जनाएको छ।"): the real Bir Hospital
-// front, the reported sequence as chips, then an original corridor (closed toilet door, mop, a wall
-// clock turning 30 minutes, labelled "सचिवालयका अनुसार", with the hospital source's 8–10 minutes beside
+// S02 what happened ("वीर अस्पतालको सफाइ कर्मचारीलाई फोहोर शौचालयमै … सचिवालयले नै जनाएको छ।"): the real
+// Bir Hospital front, the reported sequence as chips, then an original cutaway (a fictional cleaning
+// worker waiting inside the padlocked toilet, a wall clock turning 30 minutes, labelled "सचिवालयका अनुसार", with the hospital source's 8–10 minutes beside
 // it), and the real Onlinekhabar paragraph with the secretariat's words marked.
 export const happenedCues = () => ({
   bir: at("वीर अस्पतालको"),
   fohor: at("फोहोर"),
-  sarsafai: at("सरसफाइ सुपरभाइजरलाई"),
-  supervisor: at("सुपरभाइजरलाई"),
+  sarsafai: at("सफाइ कर्मचारीलाई"),
   nirdeshan: at("गृहमन्त्रीकै निर्देशनमा"),
   aadha: at("आधा घण्टा"),
   thuniyeko: at("थुनिएको सचिवालयले"),
@@ -23,10 +22,6 @@ export const happenedCues = () => ({
 });
 
 const SECRETARIAT = [{ x: 20, y: 150, w: 204, h: 34 }];
-const SUPERVISOR = [
-  { x: 224, y: 186, w: 132, h: 34 },
-  { x: 20, y: 222, w: 108, h: 34 },
-];
 const HALF_HOUR = [
   { x: 133, y: 222, w: 165, h: 34 },
   { x: 20, y: 258, w: 72, h: 34 },
@@ -65,12 +60,12 @@ export const Happened: React.FC = () => {
             <div style={{ position: "absolute", left: 52, bottom: 52, fontFamily: F.dev, fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,.7)" }}>फोटो: Sandeep Raut, विकिमिडिया कमन्स (CC BY-SA 4.0) · फाइल</div>
           </div>
           <div style={{ position: "absolute", left: 40, right: 40, top: 900, display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <Pop at={c.fohor}>
-              <Chip tone="white" size={56}>अस्पतालको सरसफाइमा गुनासो</Chip>
-            </Pop>
-            <Arrow at={c.sarsafai - 4} />
             <Pop at={c.sarsafai}>
-              <Chip tone="white" size={56}>सरसफाइ कम्पनीका सुपरभाइजर</Chip>
+              <Chip tone="white" size={56}>वीर अस्पतालको सफाइ कर्मचारी</Chip>
+            </Pop>
+            <Arrow at={c.fohor - 4} />
+            <Pop at={c.fohor}>
+              <Chip tone="white" size={56}>फोहोर शौचालयमै</Chip>
             </Pop>
             <Arrow at={c.nirdeshan - 4} />
             <Pop at={c.nirdeshan}>
@@ -84,7 +79,7 @@ export const Happened: React.FC = () => {
       {two > 0 ? (
         <AbsoluteFill style={{ opacity: two }}>
           <div style={{ position: "absolute", left: 0, top: 120, transform: `scale(${1.02 + 0.04 * ramp(f, s2, c.end, ease.inOut)})`, transformOrigin: "50% 40%" }}>
-            <Corridor at={s2} clockAt={c.aadha} />
+            <LockedToilet at={s2} clockAt={c.aadha} />
           </div>
           <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.55) 0%, rgba(4,7,15,0) 16%, rgba(4,7,15,0) 50%, rgba(4,7,15,.92) 75%)" }} />
           <div style={{ position: "absolute", left: 50, top: 200, display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>
@@ -121,7 +116,6 @@ export const Happened: React.FC = () => {
               </div>
               <Crop src="news/onlinekhabar-secretariat.png" x={14} y={142} w={366} h={154} k={2.45}>
                 <Marker boxes={SECRETARIAT} at={c.sachiwalay} per={10} />
-                <Marker boxes={SUPERVISOR} at={c.sachiwalay + 6} per={8} color="#ffd0cc" />
                 <Marker boxes={HALF_HOUR} at={c.nai} per={8} />
               </Crop>
             </div>

@@ -159,61 +159,96 @@ export const Hook: React.FC = () => {
         </AbsoluteFill>
       ) : null}
 
-      {/* ---------- C: Bir Hospital vs Singha Durbar ---------- */}
+      {/* ---------- C: Bir Hospital → Singha Durbar → ordinary people ---------- */}
       {f >= c.yo - 4 ? (
         <AbsoluteFill style={{ opacity: inC }}>
-          <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 940, overflow: "hidden", transform: `translateY(${(1 - inC) * -80}px)` }}>
-            <Img src={hm("photos/bir-2026-05.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(.72) contrast(1.06) saturate(.9)", transform: `scale(${1.06 + 0.06 * ramp(f, c.yo, c.end, ease.inOut)})` }} />
-            <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.6) 0%, rgba(4,7,15,0) 35%, rgba(4,7,15,.75) 100%)" }} />
-            <div style={{ position: "absolute", left: 50, top: 200, fontFamily: F.dev, fontWeight: 800, fontSize: 64, color: "#fff", textShadow: "0 6px 24px rgba(0,0,0,.6)" }}>वीर अस्पताल</div>
-            <div style={{ position: "absolute", left: 52, top: 290, fontFamily: F.dev, fontWeight: 600, fontSize: 24, color: "rgba(255,255,255,.75)" }}>फोटो: Bijay Chaurasia, विकिमिडिया कमन्स (CC BY-SA 4.0)</div>
-            {/* ordinary people (fictional) on the hospital side */}
-            {f >= c.aam - 2 ? (
-              <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 380 }}>
+          {/* C1: Bir Hospital, full frame */}
+          <AbsoluteFill style={{ overflow: "hidden" }}>
+            <Img src={hm("photos/bir-2026-05.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(.72) contrast(1.06) saturate(.9)", transform: `scale(${1.08 + 0.06 * ramp(f, c.yo, c.singha, ease.inOut)})` }} />
+            <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.6) 0%, rgba(4,7,15,0) 30%, rgba(4,7,15,.85) 100%)" }} />
+            <div style={{ position: "absolute", left: 50, top: 230, fontFamily: F.dev, fontWeight: 800, fontSize: 76, color: "#fff", textShadow: "0 6px 24px rgba(0,0,0,.6)" }}>वीर अस्पताल</div>
+            <div style={{ position: "absolute", left: 52, top: 330, fontFamily: F.dev, fontWeight: 600, fontSize: 24, color: "rgba(255,255,255,.75)" }}>फोटो: Bijay Chaurasia, विकिमिडिया कमन्स (CC BY-SA 4.0)</div>
+          </AbsoluteFill>
+          {/* C2: Singha Durbar wipes in on "सिंहदरबारभित्र", full frame; in C3 it moves to the top half */}
+          {f >= c.singha - 4 ? (
+            <AbsoluteFill
+              style={{
+                overflow: "hidden",
+                clipPath: `inset(0 0 0 ${(1 - ramp(f, c.singha - 4, c.singha + 5, ease.inOut)) * 100}%)`,
+              }}
+            >
+              <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 - 960 * ramp(f, c.ki - 4, c.ki + 8, ease.inOut), overflow: "hidden" }}>
+                <Img
+                  src={hm("photos/singha-durbar-2008.jpg")}
+                  style={{
+                    position: "absolute",
+                    left: "50%",
+                    top: "50%",
+                    width: 1984 * 1.35 * (1.0 + 0.06 * ramp(f, c.singha, c.end, ease.inOut)),
+                    height: 1488 * 1.35 * (1.0 + 0.06 * ramp(f, c.singha, c.end, ease.inOut)),
+                    transform: "translate(-63%, -48%)",
+                    filter: "brightness(.92) contrast(1.12) saturate(1.05)",
+                  }}
+                />
+                <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.55) 0%, rgba(4,7,15,0) 28%, rgba(4,7,15,0) 60%, rgba(4,7,15,.8) 100%)" }} />
+                <div style={{ position: "absolute", left: 50, top: 230, fontFamily: F.dev, fontWeight: 800, fontSize: 92, color: "#fff", textShadow: "0 8px 30px rgba(0,0,0,.65)" }}>सिंहदरबार</div>
+                <div style={{ position: "absolute", left: 52, top: 350, fontFamily: F.dev, fontWeight: 600, fontSize: 24, color: "rgba(255,255,255,.8)" }}>फोटो: Sigismund von Dobschütz, विकिमिडिया कमन्स (पब्लिक डोमेन) · फाइल</div>
+              </div>
+            </AbsoluteFill>
+          ) : null}
+          {/* C3: ordinary people on the bottom half */}
+          {f >= c.ki - 4 ? (
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 960,
+                width: 1080,
+                height: 960,
+                overflow: "hidden",
+                background: "radial-gradient(80% 70% at 50% 70%, #3a2a1c 0%, #0b0d14 80%)",
+                transform: `translateY(${(1 - ramp(f, c.ki - 4, c.ki + 8, ease.inOut)) * 960}px)`,
+              }}
+            >
+              <div style={{ position: "absolute", left: 40, right: 40, top: 70 }}>
+                <SpokenLine
+                  words={[
+                    ["कि", c.ki],
+                    ["आम", c.aam],
+                    ["मान्छेसम्म", c.manchhe],
+                    ["मात्रै?", c.matrai],
+                  ]}
+                  size={92}
+                  hi={{ आम: P.yellow, मान्छेसम्म: P.yellow }}
+                />
+              </div>
+              <div style={{ position: "absolute", left: 0, right: 0, bottom: 230, height: 380 }}>
                 <People at={c.aam} />
               </div>
-            ) : null}
-          </div>
-          <div style={{ position: "absolute", left: 0, top: 980, width: 1080, height: 940, overflow: "hidden", transform: `translateY(${(1 - inC) * 80}px)` }}>
-            <Img src={hm("photos/singha-durbar.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "78% 55%", filter: "brightness(.7) contrast(1.08) saturate(.85)", transform: `scale(${1.25 + 0.08 * ramp(f, c.singha, c.end, ease.inOut)})`, transformOrigin: "80% 55%" }} />
-            <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.8) 0%, rgba(4,7,15,0) 40%, rgba(4,7,15,.7) 100%)" }} />
-            <div style={{ position: "absolute", right: 50, top: 330, textAlign: "right", fontFamily: F.dev, fontWeight: 800, fontSize: 64, color: "#fff", textShadow: "0 6px 24px rgba(0,0,0,.6)", opacity: ramp(f, c.singha, c.singha + 8) }}>
-              सिंहदरबार
+              <div style={{ position: "absolute", right: 46, bottom: 236, fontFamily: F.dev, fontWeight: 600, fontSize: 20, color: "rgba(255,255,255,.6)" }}>चित्रण</div>
             </div>
-            <div style={{ position: "absolute", right: 52, top: 420, fontFamily: F.dev, fontWeight: 600, fontSize: 24, color: "rgba(255,255,255,.75)", opacity: ramp(f, c.singha, c.singha + 8) }}>
-              फोटो: Gaurav Dhwaj Khadka, विकिमिडिया कमन्स (CC BY-SA 4.0) · फाइल
+          ) : null}
+          {/* the divider */}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 944, height: 32, background: P.red, boxShadow: `0 0 50px ${P.red}`, transform: `scaleX(${ramp(f, c.ki - 2, c.ki + 10, ease.out)})` }} />
+          {/* the question (C1–C2), then the question mark */}
+          {f < c.ki + 2 ? (
+            <div style={{ position: "absolute", left: 40, right: 40, top: 1180, padding: "26px 20px 30px", borderRadius: 30, background: "rgba(6,11,24,.72)", backdropFilter: "blur(18px)", border: "1.5px solid rgba(255,255,255,.16)", opacity: 1 - ramp(f, c.ki - 4, c.ki + 2) }}>
+              <SpokenLine
+                words={[
+                  ["यो", c.yo],
+                  ["नियम", c.niyam],
+                  ["सिंहदरबारभित्र", c.singha],
+                  ["पनि", c.pani],
+                  ["लागू", c.lagu],
+                  ["हुन्छ?", c.hunchha],
+                ]}
+                size={80}
+                hi={{ सिंहदरबारभित्र: P.yellow }}
+              />
             </div>
-          </div>
-          {/* the divider + the question */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 940, height: 40, background: P.red, boxShadow: `0 0 50px ${P.red}` , transform: `scaleX(${inC})` }} />
-          <div style={{ position: "absolute", left: 40, right: 40, top: 1050, padding: "26px 20px 30px", borderRadius: 30, background: "rgba(6,11,24,.72)", backdropFilter: "blur(18px)", border: "1.5px solid rgba(255,255,255,.16)" }}>
-            <SpokenLine
-              words={[
-                ["यो", c.yo],
-                ["नियम", c.niyam],
-                ["सिंहदरबारभित्र", c.singha],
-                ["पनि", c.pani],
-                ["लागू", c.lagu],
-                ["हुन्छ?", c.hunchha],
-              ]}
-              size={76}
-              hi={{ सिंहदरबारभित्र: P.yellow }}
-            />
-          </div>
-          <div style={{ position: "absolute", left: 40, right: 40, top: 430 }}>
-            <SpokenLine
-              words={[
-                ["कि", c.ki],
-                ["आम", c.aam],
-                ["मान्छेसम्म", c.manchhe],
-                ["मात्रै?", c.matrai],
-              ]}
-              size={84}
-              hi={{ आम: P.yellow, मान्छेसम्म: P.yellow }}
-            />
-          </div>
-          <div style={{ position: "absolute", left: 60, top: 1290, opacity: interpolate(f, [c.ki, c.ki + 6], [0, 1], clamp) }}>
-            <Q3D at={c.ki} size={240} color={P.red} side="#5c070c" />
+          ) : null}
+          <div style={{ position: "absolute", left: 800, top: 560, opacity: interpolate(f, [c.ki + 4, c.ki + 10], [0, 1], clamp) }}>
+            <Q3D at={c.ki + 4} size={230} color={P.red} side="#5c070c" />
           </div>
         </AbsoluteFill>
       ) : null}

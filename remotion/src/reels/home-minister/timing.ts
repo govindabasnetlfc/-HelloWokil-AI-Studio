@@ -47,7 +47,7 @@ export const scenes = () => ({
   hook: 0,
   happened: at("वीर अस्पतालको") - 6,
   flood: at("अब यही logic") - 4,
-  pm: at("के प्रधानमन्त्री") - 6,
+  pm: at("त्यसो भए के") - 6,
   women: at("१६ दिनमै") - 8,
   law: at("संविधानको धारा") - 6,
   process: at("काम गरेन") - 4,

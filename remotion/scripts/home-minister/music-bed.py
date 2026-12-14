@@ -66,7 +66,7 @@ def thump(a, gain=1.0):
     y[i0:i1] = np.sin(2 * np.pi * (70 * tt - 40 * tt * tt)) * np.exp(-tt * 9) * gain
     return y
 
-HAPPENED, FLOOD, PM, WOMEN = at("वीर अस्पतालको") - 0.2, at("अब यही logic") - 0.1, at("के प्रधानमन्त्री") - 0.2, at("१६ दिनमै") - 0.3
+HAPPENED, FLOOD, PM, WOMEN = at("वीर अस्पतालको") - 0.2, at("अब यही logic") - 0.1, at("त्यसो भए के") - 0.2, at("१६ दिनमै") - 0.3
 QUEST, LAW, PROC, HOPE = at("अब तपाईंलाई") - 0.2, at("संविधानको धारा") - 0.2, at("काम गरेन") - 0.1, at("हामीले कति") - 0.2
 SYST, CLIMAX, VEND = at("सस्तो publicity") - 0.1, at("हामीले सत्ता") - 0.2, W[-1]["e"]
 END = VEND + 1.2

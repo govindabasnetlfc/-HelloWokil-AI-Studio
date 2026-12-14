@@ -6,7 +6,8 @@ import { Bg, Chip, Counter, Crop, F, Hit, Marker, P, PhotoFrame, Pop, Q3D, Rise,
 import { TarpCamp } from "./Props";
 import { at } from "./timing";
 
-// S03 flood ("अब यही logic … कतिपय पीडित अझै त्रिपालमा छन्।") and S04 the Prime Minister question.
+// S03 flood ("अब यही logic … काम त त्यहाँ पनि राम्रो भएको छैन, धेरै पीडित अझै अस्थायी बासस्थानमै छन्।")
+// and S04 the Prime Minister question ("त्यसो भए के प्रधानमन्त्री …").
 // Figures are the Ministry of Finance dashboard's own (mofnepal.github.io/rasuwa-flood-update, updated
 // 2083 Mangsir 15): rupee-account collection after the flood रु. १२,३८,८०,०६,६६०, transferred from the
 // fund रु. १,००,००,००,००० = "सङ्कलनको ८.१%". Nothing here says the rest is missing or unspent.
@@ -22,8 +23,11 @@ export const floodCues = () => ({
   hastantaran: at("हस्तान्तरण"),
   pct: at("८.१"),
   matrai: at("८.१ प्रतिशत मात्रै"),
-  katipay: at("कतिपय"),
-  tripal: at("त्रिपालमा छन्"),
+  katipay: at("काम त त्यहाँ"),
+  ramro: at("राम्रो भएको छैन,"),
+  dherai: at("धेरै पीडित"),
+  asthayi: at("अस्थायी"),
+  tripal: at("बासस्थानमै"),
   end: at("के प्रधानमन्त्री"),
 });
 
@@ -180,18 +184,25 @@ export const Flood: React.FC = () => {
         <AbsoluteFill style={{ opacity: camp }}>
           <TarpCamp at={c.katipay - 6} w={1080} h={1920} />
           <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.75) 0%, rgba(4,7,15,0) 30%, rgba(4,7,15,0) 55%, rgba(4,7,15,.9) 80%)" }} />
-          <div style={{ position: "absolute", left: 60, right: 60, top: 240 }}>
-            <SpokenLine words={[["कतिपय", c.katipay], ["पीडित", at("पीडित अझै")], ["अझै", at("अझै त्रिपालमा")], ["त्रिपालमा", c.tripal]]} size={96} hi={{ त्रिपालमा: P.yellow }} />
+          <div style={{ position: "absolute", left: 50, right: 50, top: 220 }}>
+            <SpokenLine words={[["काम", c.katipay], ["त", at("त त्यहाँ")], ["त्यहाँ", at("त्यहाँ पनि")], ["पनि", at("पनि राम्रो")], ["राम्रो", c.ramro], ["भएको", at("भएको छैन,")], ["छैन,", at("छैन,")]]} size={76} hi={{ राम्रो: "#ff8a80", "भएको": "#ff8a80", "छैन,": "#ff8a80" }} />
+            <div style={{ height: 22 }} />
+            <SpokenLine words={[["धेरै", c.dherai], ["पीडित", at("पीडित अझै")], ["अझै", at("अझै अस्थायी")], ["अस्थायी", c.asthayi], ["बासस्थानमै", c.tripal]]} size={86} hi={{ अस्थायी: P.yellow, बासस्थानमै: P.yellow }} />
           </div>
-          <div style={{ position: "absolute", right: 46, top: 420, fontFamily: F.dev, fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,.75)" }}>चित्रण</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 590, display: "flex", justifyContent: "center" }}>
+            <Pop at={c.ramro + 6}>
+              <Chip tone="dark" size={28}>१०० दिन बित्दा पनि पुनर्बासको ठाउँ तय भएन · Kathmandu Post</Chip>
+            </Pop>
+          </div>
+          <div style={{ position: "absolute", right: 46, top: 660, fontFamily: F.dev, fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,.75)" }}>चित्रण</div>
           <div style={{ position: "absolute", left: 50, right: 50, top: 1130, display: "flex", gap: 20 }}>
-            <Pop at={c.tripal - 4} style={{ flex: 1 }}>
+            <Pop at={c.dherai} style={{ flex: 1 }}>
               <div style={{ background: "#fffdf8", borderRadius: 18, padding: 12, boxShadow: "0 30px 60px -20px rgba(0,0,0,.8)" }}>
                 <Crop src="news/kp-flood.png" x={4} y={104} w={380} h={112} k={1.18} />
                 <Src light style={{ fontSize: 20 }}>Kathmandu Post · २७ नोभेम्बर २०२६</Src>
               </div>
             </Pop>
-            <Pop at={c.tripal + 4} style={{ flex: 1 }}>
+            <Pop at={c.dherai + 8} style={{ flex: 1 }}>
               <div style={{ background: "#fffdf8", borderRadius: 18, padding: 12, boxShadow: "0 30px 60px -20px rgba(0,0,0,.8)" }}>
                 <Crop src="news/sabdapati.png" x={10} y={52} w={370} h={112} k={1.21} />
                 <Src light style={{ fontSize: 20 }}>शब्दपाती (विचार) · मंसिर १२, २०८३</Src>
@@ -204,10 +215,11 @@ export const Flood: React.FC = () => {
   );
 };
 
-// S04: "के प्रधानमन्त्री बालेन शाहलाई पनि त्यही चिसो त्रिपालमा थुनिदिने?" — editorial satire: two
-// separate frames (a static official photo, an illustrated shelter), a divider and a question mark.
+// S04: "त्यसो भए के प्रधानमन्त्री बालेन शाहलाई पनि त्यही चिसो त्रिपालमा थुनिदिने?" — editorial satire: two
+// separate frames (a static official photo, an illustrated shelter), a divider, the minister's own
+// rule applied to the flood relief, and a question mark.
 export const pmCues = () => ({
-  ke: at("के प्रधानमन्त्री"),
+  ke: at("त्यसो भए के"),
   pm: at("प्रधानमन्त्री"),
   balen: at("बालेन"),
   chiso: at("चिसो"),
@@ -246,6 +258,12 @@ export const PrimeMinister: React.FC = () => {
         </div>
         <div style={{ marginTop: 56, fontFamily: F.dev, fontWeight: 800, fontSize: 32, color: "#fff", width: 480, textAlign: "center" }}>बाढीपीडितको चिसो त्रिपाल</div>
         <div style={{ fontFamily: F.dev, fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,.7)", width: 480, textAlign: "center" }}>चित्रण</div>
+      </div>
+      {/* the minister's rule, applied here */}
+      <div style={{ position: "absolute", left: 40, right: 40, top: 1395, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, opacity: ramp(f, c.balen, c.balen + 10) }}>
+        <Chip tone="white" size={32}>बाढी राहतमा काम राम्रो भएन</Chip>
+        <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 46, color: "#fff" }}>→</div>
+        <Chip tone="red" size={32}>त्यहीँ थुन्ने?</Chip>
       </div>
       {/* divider + question mark */}
       <div style={{ position: "absolute", left: 537, top: 470, width: 6, height: 760 * ramp(f, c.ke, c.ke + 16), background: P.red, boxShadow: `0 0 30px ${P.red}` }} />

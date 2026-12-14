@@ -150,6 +150,8 @@ export const HomeMinisterReel: React.FC = () => {
       {/* S05: respectful, no hits */}
       <Sfx at={w.insec - 8} src="paper-page-turn.wav" volume={0.12} len={30} />
       <Sfx at={w.jimmewari} src="sfx/chime.wav" volume={0.05} len={30} />
+      <Sfx at={w.rokiyeko} src="stamp-thud-substitute-wood-hit.wav" volume={0.16} len={20} />
+      <Sfx at={w.ramroKaam} src="whoosh-air-soft.wav" volume={0.08} len={24} />
       {/* S06 the app */}
       <Sfx at={l.samvidhan - 14} src="whoosh-cinematic.wav" volume={0.1} len={36} />
       <Sfx at={l.samvidhan - 5} src="sfx/click.wav" volume={0.12} len={12} />

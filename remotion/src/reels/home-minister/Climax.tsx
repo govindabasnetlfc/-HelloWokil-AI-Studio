@@ -1,13 +1,13 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { Shot } from "../safe-nepal/media";
 import { LOGO_SRC } from "../traffic-jam/Chrome";
 import { clamp, ease, ramp } from "../traffic-jam/theme";
 import { F, P, PhotoFrame, hm } from "./kit";
+import { GenZCrowd } from "./Props";
 import { at, VOICE_END } from "./timing";
 
 // S10 the climax ("हामीले सत्ता चलाउने मान्छे मात्रै फेर्न खोजेका थिएनौँ, सत्ता चलाउने तरिका पनि फेर्न
-// खोजेका थियौँ।"): Singha Durbar and the Kathmandu skyline fade back, the first line builds word by
+// खोजेका थियौँ।"): an original illustration of the Gen Z movement (dusk, turning to dawn), the first line builds word by
 // word, dims, and the second line rises with "तरिका" dominant; it holds before the logo.
 export const climaxCues = () => ({
   hamile: at("हामीले सत्ता"),
@@ -58,18 +58,15 @@ export const Climax: React.FC = () => {
   const dim1 = ramp(f, c.satta2 - 6, c.satta2 + 6);
   const t = f >= c.tarika ? spring({ frame: f - c.tarika, fps, config: { damping: 16, stiffness: 120 } }) : 0;
   const sweep = interpolate(f, [c.tarika + 6, c.tarika + 40], [-40, 140], clamp);
-  const skyline = ramp(f, c.satta2 - 10, c.satta2 + 20, ease.inOut);
+  const skyline = ramp(f, c.satta2 - 10, c.tarika + 30, ease.inOut);
   return (
     <AbsoluteFill style={{ background: P.night }}>
-      {/* Singha Durbar first, then the Kathmandu skyline */}
-      <AbsoluteFill style={{ opacity: 0.55 * (1 - skyline) }}>
-        <Img src={hm("photos/singha-durbar.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "80% 50%", filter: "brightness(.5) saturate(.7) contrast(1.05)", transform: `scale(${1.3 + 0.06 * ramp(f, c.hamile, c.satta2, ease.inOut)})`, transformOrigin: "80% 50%" }} />
+      {/* the Gen Z movement (original illustration); the sky warms to dawn for the second line */}
+      <AbsoluteFill style={{ transform: `scale(${1.04 + 0.05 * ramp(f, c.hamile, VOICE_END + 30, ease.inOut)})`, transformOrigin: "50% 70%" }}>
+        <GenZCrowd t={f - c.hamile} dawn={skyline} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ opacity: 0.5 * skyline }}>
-        <Shot src="traffic-jam/kathmandu-rooftops-skyline-establishing.mp4" dur={VOICE_END + 40 - c.satta2} grade="warm" zoom={[1.05, 1.12]} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,.75) 0%, rgba(4,7,15,.35) 40%, rgba(4,7,15,.9) 100%)" }} />
-
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,15,${0.62 - skyline * 0.3}) 0%, rgba(4,7,15,${0.3 - skyline * 0.2}) 40%, rgba(4,7,15,.1) 62%, rgba(4,7,15,.45) 100%)` }} />
+      <div style={{ position: "absolute", left: 44, bottom: 250, fontFamily: F.dev, fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,.75)", opacity: ramp(f, c.hamile, c.hamile + 10) }}>चित्रण: Gen Z आन्दोलन, भदौ २०८२</div>
       {/* line 1 */}
       <div style={{ position: "absolute", left: 60, right: 60, top: 330 - dim1 * 60, textAlign: "center", transform: `scale(${1 - dim1 * 0.12})` }}>
         <div>
@@ -85,7 +82,7 @@ export const Climax: React.FC = () => {
 
       {/* line 2 */}
       {f >= c.satta2 - 2 ? (
-        <div style={{ position: "absolute", left: 40, right: 40, top: 760, textAlign: "center" }}>
+        <div style={{ position: "absolute", left: 40, right: 40, top: 690, textAlign: "center", textShadow: "0 6px 30px rgba(0,0,0,.75)" }}>
           <div>
             <Word w="सत्ता" at={c.satta2} size={78} /> <Word w="चलाउने" at={c.chalaune2} size={78} />
           </div>
