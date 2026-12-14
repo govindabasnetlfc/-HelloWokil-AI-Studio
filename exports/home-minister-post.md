@@ -125,11 +125,11 @@ History: the brief's script ran 94 s (`script-brief-v1.txt`, take `take-v1-raw/`
 
 #HelloWokil #कानुन #नेपाल #वीरअस्पताल #गृहमन्त्री #धारा१७ #मुलुकीअपराधसंहिता #भोटेकोशीबाढी #LegalAwareness #Nepal
 
-## QC (v2, 14 Dec 2026)
+## QC (v3, 14 Dec 2026)
 
-- File: 1080×1920, 30 fps, H.264 (yuv420p, BT.709, 9:16) + AAC 192 kbps; **85.9 s** (voice 82.1 s, 1.2 s hold, 2.6 s logo).
-- Loudness: **−13.6 LUFS integrated, peak −1.4 dBFS**, LRA 1.7 LU. Music ducked −10 dB under every word; silent for the PM and women's-safety questions.
+- File: 1080×1920, 30 fps, H.264 (yuv420p, BT.709, 9:16) + AAC 192 kbps; **107.6 s** (voice 103.8 s, 1.2 s hold, 2.6 s logo).
+- Loudness: **−13.8 LUFS integrated, true peak −2.7 dBFS** after AAC, LRA 1.5 LU (an oversampled limiter after the loudness step, because the AAC encode pushed the plain master to −0.4 dBFS). Music ducked under every word; silent for the PM and women's-safety questions.
 - No black frames over 0.3 s, no frozen frames over 2.5 s.
-- One frame per second checked across the whole video, plus stills of every changed scene: the Singha Durbar wipe and split, the worker inside the locked toilet, the new flood and PM lines, "रोकिएको छैन", the struck-through 100%, the Gen Z crowd (placards kept clear of the closing line). Nepali text renders (Mukta), logo 95 px at the top right until the end card.
-- Every cue is looked up in the take's own word times; repeated words ("थुन्ने", "भएको छैन", "छैन") use their 2nd or 3rd occurrence where needed, checked one by one.
+- One frame per second checked across the whole video, plus stills of every changed scene: the new corridor and toilet reveal, the Ratopati headline and body with the period and "१५ जना" marked on the spoken words, the red highlighter on "तरिका", the Gen Z crowd (banner kept clear of the closing line), the House chart, the clean hospital chips, the citizens, the map, "दोष" struck, the 100% bar. Nepali text renders (Mukta), logo 95 px at the top right until the end card.
+- Every cue is looked up in the take's own word times; repeated words ("थुन्ने", "भएको छैन", "छैन", "१००%") use their 2nd or 3rd occurrence where needed, checked one by one.
 - I can't listen here, so please check pronunciation and sync by ear.
