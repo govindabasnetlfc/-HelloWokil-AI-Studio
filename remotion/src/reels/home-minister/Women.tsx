@@ -22,7 +22,7 @@ export const womenCues = () => ({
   tapailai: at("तपाईंलाई"),
   chahi: at("चाहिँ"),
   kaha: at("कहाँ थुन्ने"),
-  thunne: at("थुन्ने?"),
+  thunne: at("थुन्ने", 2), // the 2nd "थुन्ने" (the 1st is the hook's "थुन्ने!")
   end: at("संविधानको धारा"),
 });
 

@@ -87,8 +87,10 @@ export const Flood: React.FC = () => {
   const c = floodCues();
   const inMap = ramp(f, c.bhote - 8, c.bhote + 4);
   const zoom = ramp(f, c.bhote, c.bhote + 30, ease.inOut);
-  const dataIn = ramp(f, c.rupaiya - 6, c.rupaiya + 8, ease.out);
-  const swap = ramp(f, c.hastantaran - 8, c.hastantaran + 6, ease.inOut);
+  const mapOut = ramp(f, c.rupaiya - 12, c.rupaiya - 3, ease.inOut);
+  const dataIn = ramp(f, c.rupaiya - 3, c.rupaiya + 8, ease.out);
+  const swapOut = ramp(f, c.hastantaran - 12, c.hastantaran - 4, ease.inOut);
+  const swap = ramp(f, c.hastantaran - 4, c.hastantaran + 6, ease.out);
   const camp = ramp(f, c.katipay - 6, c.katipay + 8, ease.out);
 
   return (
@@ -106,20 +108,20 @@ export const Flood: React.FC = () => {
       ) : null}
 
       {/* M: map → Rasuwa + Nuwakot */}
-      {f >= c.bhote - 8 && f < c.katipay + 10 ? (
-        <AbsoluteFill style={{ opacity: inMap * (1 - camp) }}>
-          <div style={{ position: "absolute", left: 40, top: 360, opacity: 1 - dataIn }}>
+      {f >= c.bhote - 8 && mapOut < 1 ? (
+        <AbsoluteFill style={{ opacity: inMap * (1 - mapOut) }}>
+          <div style={{ position: "absolute", left: 40, top: 360 }}>
             <NepalMap zoom={zoom} hot={ramp(f, c.bhote + 10, c.bhote + 22)} />
           </div>
-          <div style={{ position: "absolute", left: 60, top: 220, opacity: 1 - dataIn }}>
+          <div style={{ position: "absolute", left: 60, top: 220 }}>
             <Pop at={c.bhote + 4}>
               <Chip tone="red" size={44}>भोटेकोशी बाढी · २०८३ भदौ १०</Chip>
             </Pop>
           </div>
-          <div style={{ position: "absolute", left: 60, right: 60, top: 1000, opacity: 1 - dataIn }}>
+          <div style={{ position: "absolute", left: 60, right: 60, top: 1000 }}>
             <SpokenLine words={[["भोटेकोशी", c.bhote], ["बाढीपीडितका", at("बाढीपीडितका")], ["लागि", at("लागि रुपैयाँ")]]} size={78} />
           </div>
-          <div style={{ position: "absolute", left: 60, bottom: 400, opacity: 1 - dataIn }}>
+          <div style={{ position: "absolute", left: 60, bottom: 400 }}>
             <Src>नक्सा: geoJSON-Nepal (MIT), नेपालको आधिकारिक नक्सा अनुसार</Src>
           </div>
         </AbsoluteFill>
@@ -129,12 +131,12 @@ export const Flood: React.FC = () => {
       {dataIn > 0 && f < c.katipay + 10 ? (
         <AbsoluteFill style={{ opacity: dataIn * (1 - camp) }}>
           {/* collection */}
-          <div style={{ position: "absolute", left: 60, right: 60, top: 520, opacity: 1 - swap, transform: `translateY(${-swap * 80}px)` }}>
+          <div style={{ position: "absolute", left: 60, right: 60, top: 520, opacity: 1 - swapOut, transform: `translateY(${-swapOut * 80}px)` }}>
             <div style={{ borderRadius: 28, overflow: "hidden", boxShadow: "0 40px 80px -30px rgba(0,0,0,.9)", border: "2px solid rgba(255,255,255,.2)", width: 960 }}>
               <Crop src="news/mof-pct.png" x={30} y={120} w={330} h={150} k={2.91} />
             </div>
             <div style={{ marginTop: 40, textAlign: "center" }}>
-              <Counter value={12388006660} at={c.n12 - 4} dur={30} prefix="रु. " size={96} color="#fff" />
+              {f >= c.n12 - 4 ? <Counter value={12388006660} at={c.n12 - 4} dur={30} prefix="रु. " size={96} color="#fff" /> : <div style={{ height: 120 }} />}
             </div>
             <div style={{ marginTop: 6, textAlign: "center", fontFamily: F.dev, fontWeight: 800, fontSize: 62, color: P.yellow, opacity: ramp(f, c.n12 + 8, c.n12 + 16) }}>१२ अर्ब ३८ करोडभन्दा बढी</div>
             <div style={{ marginTop: 22, display: "flex", justifyContent: "center" }}>
