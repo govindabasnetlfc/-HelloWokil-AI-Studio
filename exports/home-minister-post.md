@@ -16,6 +16,7 @@ v2 changes (owner's feedback on v1): "वीर अस्पतालको स�
 | --- | --- |
 | Video (1080×1920, 30 fps, H.264, AAC) | `exports/HelloWokil-Action-Or-Abuse-Final.mp4` |
 | Thumbnail | `exports/HelloWokil-Action-Or-Abuse-thumbnail.png` (composition `HMThumb`) |
+| Caption | `exports/HelloWokil-Action-Or-Abuse-caption.txt` |
 | Voiceover | `exports/HelloWokil-Action-Or-Abuse-voiceover.mp3` (source `remotion/public/narration/home-minister/take-final/audio.wav`) |
 | Subtitles | `exports/HelloWokil-Action-Or-Abuse-Final.srt` (57 entries, on the real word times) |
 | Remotion project | `remotion/src/reels/home-minister/` (composition `HomeMinisterReel`) |
@@ -107,23 +108,29 @@ History: the brief's script ran 94 s (`script-brief-v1.txt`, take `take-v1-raw/`
 10. **CC BY-SA credits:** keep the photo credits in the post text (the thumbnail has no credit line).
 11. **Logo ending:** the brief asked for a 2–3 s logo; the shared 10 s `BrandEnding` (house style) was not used. Say if you want it.
 
-## Caption (draft)
+## Caption (draft, v3; also `exports/HelloWokil-Action-Or-Abuse-caption.txt`)
 
 गृहमन्त्रीको ACTION कि पदको दुरुपयोग? 🤔
 
 वीर अस्पतालको सफाइ कर्मचारीलाई फोहोर शौचालयमै आधा घण्टा थुनिएको गृहमन्त्रीकै सचिवालयले जनाएको छ (अस्पताल स्रोतले ८–१० मिनेट भनेको छ)।
 
+यही नियम सबैतिर लगाउने हो भने? भोटेकोशी बाढीपीडितका लागि रुपैयाँ खातामा १२ अर्बभन्दा बढी उठ्यो, मंसिर १५ सम्म हस्तान्तरण ८.१% मात्रै। २५ नोभेम्बरदेखि १० डिसेम्बरसम्मको १६ दिनमै बलात्कारका १५ पीडित इन्सेकले अभिलेख गरेको छ।
+
 संविधानको धारा १७ ले स्वतन्त्रताको हक दिएको छ। मुलुकी अपराध संहिताको दफा २०० ले बदनियतपूर्वक थुनामा राख्न वा राख्न लगाउन निषेध गरेको छ। यो प्रश्न हो, दोष ठहर्ने काम अदालतको।
 
 काम गरेन? स्पष्टीकरण माग्नुस्, सम्झौताअनुसार कारबाही गर्नुस्। व्यक्ति होइन, system सुधारौँ।
 
-देश बालेन र सुधनको मात्र होइन, हामी सबैको हो। अरूलाई दोष मात्र नदिऔँ, देश बनाउन आफू पनि १००% दिऔँ।
+जनता साथमा छन्, सरकार झन्डै दुई तिहाइको छ। अब system नै यस्तो बनाऔँ, कि मन्त्री आउँदा मात्र होइन, आम जनता जाँदा पनि अस्पताल सफा होस्।
+
+देश बालेन र सुधनको मात्र होइन, हामी सबैको हो। अरूलाई दोष मात्र नदिऔँ, देश बनाउन आफू पनि १००% दिऔँ। 🇳🇵
+
+तपाईंको विचार के छ? कमेन्टमा लेख्नुहोस्। 👇
 
 कानुन सबैका लागि बराबर। धारा र दफा आफैँ पढ्न: HelloWokil
 
-स्रोत: अनलाइनखबर, कान्तिपुर (२७ मंसिर); अर्थ मन्त्रालय बाढी ड्यासबोर्ड (मंसिर १५); इन्सेक (रातोपाटी, २५ मंसिर); रातोपाटी (९ डिसेम्बर); नेपाल कानून आयोग। फोटो: विकिमिडिया कमन्स (Sandeep Raut, Bijay Chaurasia, Gaurav Dhwaj Khadka, CC BY-SA 4.0; Sigismund von Dobschütz, पब्लिक डोमेन), PIB भारत (GODL-India)। प्रधानमन्त्रीसम्बन्धी प्रश्न व्यङ्ग्य हो।
+स्रोत: अनलाइनखबर, कान्तिपुर (२७ मंसिर); अर्थ मन्त्रालय बाढी ड्यासबोर्ड (मंसिर १५); इन्सेक (रातोपाटी, २५ मंसिर); रातोपाटी (९ डिसेम्बर); नेपाल कानून आयोग। फोटो: विकिमिडिया कमन्स (गृहमन्त्री: CC0; Sandeep Raut, Bijay Chaurasia, Gaurav Dhwaj Khadka, CC BY-SA 4.0; Sigismund von Dobschütz, पब्लिक डोमेन), PIB भारत (GODL-India)। प्रधानमन्त्रीसम्बन्धी प्रश्न व्यङ्ग्य हो। मानिसका चित्र प्रतीकात्मक हुन्।
 
-#HelloWokil #कानुन #नेपाल #वीरअस्पताल #गृहमन्त्री #धारा१७ #मुलुकीअपराधसंहिता #भोटेकोशीबाढी #LegalAwareness #Nepal
+#HelloWokil #कानुन #नेपाल #वीरअस्पताल #गृहमन्त्री #धारा१७ #मुलुकीअपराधसंहिता #भोटेकोशीबाढी #इन्सेक #GenZ #LegalAwareness #Nepal
 
 ## QC (v3, 14 Dec 2026)
 
