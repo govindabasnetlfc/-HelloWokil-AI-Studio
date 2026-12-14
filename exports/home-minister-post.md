@@ -114,6 +114,11 @@ History: the brief's script ran 94 s (`script-brief-v1.txt`, take `take-v1-raw/`
 
 #HelloWokil #कानुन #नेपाल #वीरअस्पताल #गृहमन्त्री #धारा१७ #मुलुकीअपराधसंहिता #भोटेकोशीबाढी #LegalAwareness #Nepal
 
-## QC
+## QC (v2, 14 Dec 2026)
 
-(v2: filled after the final render)
+- File: 1080×1920, 30 fps, H.264 (yuv420p, BT.709, 9:16) + AAC 192 kbps; **85.9 s** (voice 82.1 s, 1.2 s hold, 2.6 s logo).
+- Loudness: **−13.6 LUFS integrated, peak −1.4 dBFS**, LRA 1.7 LU. Music ducked −10 dB under every word; silent for the PM and women's-safety questions.
+- No black frames over 0.3 s, no frozen frames over 2.5 s.
+- One frame per second checked across the whole video, plus stills of every changed scene: the Singha Durbar wipe and split, the worker inside the locked toilet, the new flood and PM lines, "रोकिएको छैन", the struck-through 100%, the Gen Z crowd (placards kept clear of the closing line). Nepali text renders (Mukta), logo 95 px at the top right until the end card.
+- Every cue is looked up in the take's own word times; repeated words ("थुन्ने", "भएको छैन", "छैन") use their 2nd or 3rd occurrence where needed, checked one by one.
+- I can't listen here, so please check pronunciation and sync by ear.
