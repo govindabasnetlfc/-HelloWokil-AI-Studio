@@ -83,7 +83,15 @@ All captures are in `remotion/public/reels/silicon-valley/captures/`; no page te
 
 ## QC
 
-QC_TBD
+Checked 14 Dec 2026 on `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4`:
+
+- Format: 1080×1920, 30 fps, H.264 High (yuv420p, tv range, SAR 1:1, 9:16 display), AAC 48 kHz stereo 192 kb/s, faststart, re-encoded with `upload-encode.sh`. Duration 94.2 s. 43 MB.
+- Loudness: **−13.8 LUFS integrated**, true peak −1.5 dBTP, LRA 3.3 LU.
+- Mix: music and SFX sit a median 20 dB under the voice (90th percentile −13 dB; loudest moment −8 dB, a single SFX hit). The voice is never covered.
+- No black frames (blackdetect d=0.4) and no frozen frames (freezedetect 2.5 s).
+- Frame strip every 3 s and stills of each scene checked: Nepali text renders correctly, captions stay clear of the scene text, the logo is at the top right until the CTA, every label ("प्रतिनिधिमूलक दृश्य", "उदाहरण मात्र", "काल्पनिक पोर्टल", "प्रस्तावित", the San Francisco and NASA tags) is visible.
+- Voice: the take was checked with speech-to-text against the locked script (`stt.txt`); the subtitles and every cue use its word timestamps. Sync was checked on stills at the cue frames; I cannot listen, so please check the sound by ear.
+- Not checked: the reel on a real phone; the pronunciation of "धारा ५१" (see Voice).
 
 ## Caption (draft)
 
