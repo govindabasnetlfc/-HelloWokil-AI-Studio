@@ -101,6 +101,11 @@ The owner's brief script ran 94 s at natural speed (target 60–70 s). The owner
 
 #HelloWokil #कानुन #नेपाल #वीरअस्पताल #गृहमन्त्री #धारा१७ #मुलुकीअपराधसंहिता #भोटेकोशीबाढी #LegalAwareness #Nepal
 
-## QC
+## QC (14 Dec 2026)
 
-(filled after the final render)
+- File: 1080×1920, 30 fps, H.264 (yuv420p, BT.709, 9:16) + AAC 192 kbps; **79.47 s** (voice 75.7 s, 1.2 s hold, 2.6 s logo).
+- Loudness: **−13.6 LUFS integrated, peak −1.4 dBFS**, LRA 1.9 LU. Music ducked −10 dB under every word; silent for the PM and women's-safety questions.
+- No black frames over 0.3 s, no frozen frames over 2.5 s.
+- One frame per second checked across the whole video, and stills of every scene. Nepali text renders (Mukta), logo 95 px at the top right until the end card, captions never over the phone or the article cards.
+- Fixed after the first render: the second "थुन्ने" (the women's-safety question) had matched the hook's "थुन्ने!" and appeared early; the flood map and the dashboard tiles overlapped for a moment; the counter showed "रु. ०" before it started.
+- Sync is set from the take's own word times (`words.json`). I can't listen here, so please check pronunciation and sync by ear.
