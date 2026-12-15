@@ -40,7 +40,7 @@ const Pop: React.FC<{ f: number; a: number; children: React.ReactNode; style?: R
 };
 
 // Gold line drawing of a small suspension bridge (a symbol, not a real place).
-const Bridge: React.FC<{ p: number; top: number }> = ({ p, top }) => {
+export const Bridge: React.FC<{ p: number; top: number }> = ({ p, top }) => {
   const hangers = Array.from({ length: 21 }, (_, i) => 90 + i * 45);
   const cableY = (x: number) => {
     if (x < 300) return interpolate(x, [60, 300], [150, 40]);

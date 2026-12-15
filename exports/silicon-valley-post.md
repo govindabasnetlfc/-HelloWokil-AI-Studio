@@ -7,7 +7,7 @@ Status: **review draft v3.1b**. Owner's feedback on v3.1 (15 Dec): under "सर
 | What | Where |
 | --- | --- |
 | Video (1080×1920, 30 fps, H.264, AAC) | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` |
-| Thumbnail | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley-thumbnail.png` (composition `SVKThumb`, unchanged from v1) |
+| Thumbnail | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley-thumbnail.png` (composition `SVKThumb`, redrawn in v3.1b to match the hook: "सरकारको सपना · अर्बौँको DATA CENTER" over the AI data-centre aisle, labelled, then the same gold crack and VS, then "जनताको सपना · खोला तर्न एउटा · सानो पुल · बस्!" over the Herne Katha tuin with credit, the faces clear, and the gold bridge; all text inside the 3:4 grid crop) |
 | Voiceover | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley-voiceover.mp3` (source `remotion/public/narration/silicon-valley/take-d/audio.wav`: take B with three spliced parts, see Voice) |
 | Subtitles | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.srt` (47 entries, on the real word times) |
 | Script | `remotion/public/narration/silicon-valley/script-v3-locked.txt` (spoken); voice texts with tags `script-tts-v2.txt` (take B) and `tts-v3-hook.txt`, `tts-v3-server.txt`, `tts-v3-khushi.txt`; v2 in `script-v2-locked.txt`, v1 in `script-locked.txt` |
@@ -66,7 +66,7 @@ Also fixed in v2: six stock clips (Himalaya view, rooftops, traffic, network cab
 4. **"बीस जना छिरे पनि server down हुन्छ" and "कोही उठाउँदैन"**: satire, not measured facts; labelled "व्यंग्य" on screen.
 5. **"AI Data Center"** (green data centre in all reports), **साढे तीन खर्ब** (≈ ३.७ खर्ब at US$2.5 bn), **MoU vs LOA**: unchanged from v1 (see v1 notes below in Sources).
 6. **Length**: 97.0 s (voice 92.5 s); the serious खुसी section added 1.6 s and the longer hook and server line about 2.3 s. The CTA can be cut to about 1.5 s for ≈ 95 s if you want.
-6a. **Thumbnail** still says "Silicon Valley vs Kathmandu Valley" (unchanged); tell me if it should say "सरकारको सपना vs जनताको सपना" like the new hook.
+6a. **Thumbnail** redrawn in v3.1b as "सरकारको सपना vs जनताको सपना" (the tuin children's faces are visible on it too, see 1a).
 7. **HelloWokil app capture of धारा ५१**: still needs a fresh login token.
 8. Please listen for: "अर्बौँको", "बस्!", "एकाउन्न" (धारा ५१), "गर्‍यो", "उठाउँदैन", "बिहानैदेखि", "नअड्कियोस्", and the two splice points (before "हामी नेपाली" and after "झन् खुसी!").
 
@@ -110,15 +110,20 @@ Checked on the final export `HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` 
 | Voice | take D: take B plus three spliced pieces (hook, server sentence, serious खुसी section), each cut inside a real pause and level-matched; no speed change, no silence cuts; speech-to-text of each new piece matches every word |
 | Not checked here | listening (I cannot hear audio): please listen to the two splice points (before "हामी नेपाली" and after "झन् खुसी!"), "अर्बौँको", "बस्!" and the serious tone of the खुसी lines |
 
-## Caption (draft v2)
+## Caption (draft v3.1b, short and light: the owner asked for "sano majako"; no recap of the script)
 
-Silicon Valley को सपना ठूलो कुरा हो, स्वागत छ।
-तर काठमाडौं उपत्यकाको सपना अझै सानो छ: बाटोमा खाल्डो नहोस्, website बीस जनामै नबसोस्, अस्पतालमा बिहानैदेखि लाइन बस्न नपरोस्, online form भरेपछि फेरि print लिएर लाइन लाग्न नपरोस्।
+Data Center अर्बौँमा, पुल चाहिँ सपनामा। 😅
+तपाईंको टोलको "सानो सपना" के हो? Comment मा 👇
 
-तपाईंको "हामी खुसी" के हो? Comment मा एक लाइन लेख्नुस्।
-विकास नाप्ने साथीलाई पठाउनुस्।
+#जनताकोसपना #नेपाल #HelloWokil
 
-#KathmanduValley #SiliconValley #नेपाल #HelloWokil
+Alternative:
+
+Cloud मा data राख्ने सपना ☁️
+तुइनमा खोला तर्ने यथार्थ 🧺
+दुवै एउटै देशका। 🇳🇵
+
+#जनताकोसपना #नेपाल #HelloWokil
 
 ## Pinned comment (draft)
 
