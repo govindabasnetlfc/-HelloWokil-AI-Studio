@@ -110,18 +110,13 @@ Checked on the final export `HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` 
 | Voice | take D: take B plus three spliced pieces (hook, server sentence, serious खुसी section), each cut inside a real pause and level-matched; no speed change, no silence cuts; speech-to-text of each new piece matches every word |
 | Not checked here | listening (I cannot hear audio): please listen to the two splice points (before "हामी नेपाली" and after "झन् खुसी!"), "अर्बौँको", "बस्!" and the serious tone of the खुसी lines |
 
-## Caption (draft v3.1b, short and light: the owner asked for "sano majako"; no recap of the script)
+## Caption (final pick, v3.1b: the owner's mix of the two drafts, no emoji)
 
-Data Center अर्बौँमा, पुल चाहिँ सपनामा। 😅
-तपाईंको टोलको "सानो सपना" के हो? Comment मा 👇
+Cloud मा data राख्ने सपना,
+तुइनमा खोला तर्ने यथार्थ।
+दुवै एउटै देशका।
 
-#जनताकोसपना #नेपाल #HelloWokil
-
-Alternative:
-
-Cloud मा data राख्ने सपना ☁️
-तुइनमा खोला तर्ने यथार्थ 🧺
-दुवै एउटै देशका। 🇳🇵
+तपाईंको टोलको "सानो सपना" के हो? Comment मा लेख्नुस्।
 
 #जनताकोसपना #नेपाल #HelloWokil
 
