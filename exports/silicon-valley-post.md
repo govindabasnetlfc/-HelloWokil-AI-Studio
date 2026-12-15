@@ -96,20 +96,19 @@ All captures are in `remotion/public/reels/silicon-valley/captures/`; no page te
 
 ## QC
 
-Checked on the final export `HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` (15 Dec 2026):
+Checked on the final export `HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` (v3, 15 Dec 2026):
 
 | Check | Result |
 | --- | --- |
-| Format | H.264 High, 1080×1920, 30 fps, yuv420p; AAC LC 48 kHz stereo; 93.07 s; 67.7 MB (about 5.8 Mbit/s) |
-| Loudness | −13.8 LUFS integrated, true peak −1.6 dBTP, LRA 2.7 LU |
+| Format | H.264 High, 1080×1920, 30 fps, yuv420p; AAC LC 48 kHz stereo; 97.03 s; 70.1 MB (about 5.8 Mbit/s) |
+| Loudness | −13.8 LUFS integrated, true peak −1.7 dBTP, LRA 2.7 LU |
 | Black frames (`blackdetect` d 0.4) | none |
 | Frozen video (`freezedetect` 2.5 s) | none |
-| Frame strip every 3 s | 31 frames looked at: hook (campus over the pothole road), news, chat to "सरकार", website at २० जना and the server on the chair, the hotline that keeps ringing, Khushi meter, pothole clip, hospital queue (clock ४:३० → ५:४५, लाइनमा १२ → ६३ जना, eased), pharmacy, water, online form, the real queue clip with "हामी झन् खुसी!", धारा ५१, Future with the chat, rocket, ambulance, the investment counter, the rural montage and the CTA. No overlaps, no Control Centre from video 2, logo at the top right throughout |
-| Faces | the child in video 4 is blurred from 0 to 1.2 s (the only close face); no victim photos; no names of individuals |
-| Subtitles | SRT regenerated from take B (47 entries, last ends 89.68 s); words on screen follow the voice word by word (from the take's alignment) |
-| Voice | one Viraj take (take B), no speed change, no silence cuts; the STT transcript of the take matches every word of the locked script |
-| Render note | the first v2 render failed because the music bed file was replaced while it was rendering; the second render is clean |
-| Not checked here | listening for pronunciation (I cannot hear audio): please listen to "एकाउन्न", "जाम्मै", "चलाइदिनुस्" and the English words |
+| Frame strip every 3 s | 32 frames looked at: the tuin from frame 0 with the data-centre card, "जनताको सपना", "खोला तर्न एउटा सानो पुल", the gold bridge and "बस्!"; news; chat to "सरकार"; the portal at २० जना, SERVER DOWN and the rack lying on its side with "फेरि down!"; the hotline; the Khushi meter scenes; hospital queue; water; the form climax with the owner's queue clip; धारा ५१ with the marker now on "जनताको समान र सहज पहुँच" as it is spoken; Future/Present on the Kathmandu road; rocket; ambulance; the investment counter; the rural montage; CTA. No overlaps; logo at the top right throughout |
+| Faces | the child in video 4 is blurred (0–1.2 s); the school children in the Herne Katha clip are not blurred (the owner's pick, flagged); no victim photos; no names of individuals |
+| Subtitles | SRT regenerated from take D (47 entries, last ends 93.66 s); hidden during the hook, where the words are on screen as kinetic type |
+| Voice | take D: take B plus three spliced pieces (hook, server sentence, serious खुसी section), each cut inside a real pause and level-matched; no speed change, no silence cuts; speech-to-text of each new piece matches every word |
+| Not checked here | listening (I cannot hear audio): please listen to the two splice points (before "हामी नेपाली" and after "झन् खुसी!"), "अर्बौँको", "बस्!" and the serious tone of the खुसी lines |
 
 ## Caption (draft v2)
 
