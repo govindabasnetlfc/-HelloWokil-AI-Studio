@@ -130,6 +130,13 @@ Sent by the owner in chat on 15 Dec 2026 as four .mov files (social-media downlo
 
 Flags: permission and credit from each original creator before posting; the campus in the 2nd clip is not identified (looks like a 3D map, so its imagery may need the map provider's credit); the 4th clip came through TikTok.
 
+
+### Added in v3 (15 Dec 2026)
+
+| File | What it shows | From the owner | Used where | Treatment | Credit on screen | Flags |
+| --- | --- | --- | --- | --- | --- | --- |
+| `remotion/public/footage/silicon-valley/user/herne-katha-tuin-river-crossing.mp4` | An adult and school children crossing a fast river in a tuin (cable basket); wide shot 0–3.575 s, close shot after | Screen recording sent on 15 Dec 2026 ("Screen Recording 2026-12-15 at 15.29.50.mov", 8.9 s, 2510×1368) | Future/present scene: under "PRESENT" from "देशको", then full width on "सहज" (about 68.2–72.9 s) | Cropped to 1900×1368, 30 fps, light denoise, sharpen, contrast and saturation (ffmpeg only); its audio not used | "स्रोत: हेर्ने कथा (विद्या चापागाईं)" (the owner's wording) | The owner credits Herne Katha (Bidhya Chapagain): permission still needed. Children's faces are visible and not blurred (the owner chose this clip): please confirm. The Nepali spelling of the name needs checking |
+
 ## Licence notes
 
 - **Pexels Licence:** free for commercial use, editing allowed, attribution not required. Not allowed: showing identifiable people in a bad light, implying endorsement, selling unaltered copies, redistributing on stock sites.

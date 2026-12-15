@@ -7,7 +7,7 @@ import { at, scenes } from "./timing";
 import { GovChat } from "./Chat";
 
 // S13 "सरकार, देशको future बनाउँदै गर्दा हाम्रो present पनि अलिकति सहज बनाइदिनुस् न।"
-// FUTURE (glass, cyan) above PRESENT (Kathmandu street, warm); on "सहज" the seam dissolves and the
+// FUTURE (glass, cyan) above PRESENT (Herne Katha: children crossing a river in a tuin); on "सहज" the seam dissolves and the
 // two words meet: "FUTURE पनि · PRESENT पनि".
 export const futureCues = () => {
   const s = scenes();
@@ -31,13 +31,29 @@ export const Future: React.FC = () => {
   const fut = ramp(f, c.future, c.future + 9, ease.snap);
   const pre = ramp(f, c.present, c.present + 9, ease.snap);
   const seam = 960;
+  const presTop = (seam * (1 - merge)) * open + (1 - open) * 1920;
+  const tuinCut = c.desh - 4 + Math.round(3.575 * 30);
+  const TUIN_H = Math.round((1080 * 1368) / 1900);
   return (
     <AbsoluteFill style={{ background: V.techBg, overflow: "hidden" }}>
-      {/* PRESENT (bottom) */}
-      <AbsoluteFill style={{ clipPath: `inset(${(seam * (1 - merge)) * open + (1 - open) * 1920}px 0 0 0)` }}>
-        <MediaAt a={c.from} b={c.to} src={A.ktmRoad} grade="warm" zoom={[1.15, 1.25]} fallback={<AbsoluteFill style={{ background: "#c7a77a" }} />} />
-        <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(40,24,8,${0.35 + merge * 0.3}) 0%, rgba(30,18,6,.55) 100%)` }} />
-      </AbsoluteFill>
+      {/* PRESENT (bottom): the owner's pick, Herne Katha's school children crossing the river in a tuin.
+          Two segments so each shot is framed on the people (the source cuts at 3.575 s). */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: presTop, height: 1920 - presTop, overflow: "hidden" }}>
+        {has(A.uTuin) ? (
+          <>
+            <MediaAt a={c.desh - 4} b={tuinCut} src={A.uTuin} grade="warm" zoom={[1.02, 1.08]} pos="45% 50%" />
+            {/* close shot: whole frame at full width (both the adult and the children stay in view) over a blurred fill */}
+            <MediaAt a={tuinCut} b={c.to} src={A.uTuin} grade="warm" zoom={[1.25, 1.3]} from={3.575} blur={26} />
+            <div style={{ position: "absolute", left: 0, width: 1080, top: (1920 - presTop - TUIN_H) / 2 + 40, height: TUIN_H, overflow: "hidden", boxShadow: "0 0 0 2px rgba(232,185,84,.55), 0 24px 60px rgba(0,0,0,.55)" }}>
+              <MediaAt a={tuinCut} b={c.to} src={A.uTuin} grade="warm" zoom={[1.0, 1.05]} from={3.575} />
+            </div>
+          </>
+        ) : (
+          <MediaAt a={c.from} b={c.to} src={A.ktmRoad} grade="warm" zoom={[1.15, 1.25]} fallback={<AbsoluteFill style={{ background: "#c7a77a" }} />} />
+        )}
+        <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(20,12,4,${0.45 - merge * 0.15}) 0%, rgba(20,12,4,.05) 35%, rgba(20,12,4,.05) 70%, rgba(20,12,4,.4) 100%)` }} />
+      </div>
+      {has(A.uTuin) && open > 0.5 ? <Tag at={c.desh + 8} bottom={330} left={40}>स्रोत: हेर्ने कथा (विद्या चापागाईं)</Tag> : null}
       {/* FUTURE (top) */}
       <AbsoluteFill style={{ clipPath: `inset(0 0 ${(1920 - seam) * open * (1 - merge) + merge * 1920}px 0)` }}>
         <TechBg glow={1.2} />
@@ -55,19 +71,19 @@ export const Future: React.FC = () => {
 
       {/* the two words: apart, then together */}
       {fut > 0 ? (
-        <div style={{ position: "absolute", left: 0, right: 0, top: interpolate(merge, [0, 1], [520, 700]), textAlign: "center", opacity: Math.min(1, fut * 1.5), transform: `scale(${interpolate(fut, [0, 1], [1.4, 1])})` }}>
-          <span style={{ fontFamily: F.en, fontWeight: 800, fontSize: 170, letterSpacing: 2, color: "#eafcff", textShadow: "0 0 40px rgba(52,214,255,.75)" }}>FUTURE</span>
+        <div style={{ position: "absolute", left: 0, right: 0, top: interpolate(merge, [0, 1], [520, 170]), textAlign: "center", opacity: Math.min(1, fut * 1.5), transform: `scale(${interpolate(fut, [0, 1], [1.4, 1])})` }}>
+          <span style={{ fontFamily: F.en, fontWeight: 800, fontSize: interpolate(merge, [0, 1], [170, 130]), letterSpacing: 2, color: "#eafcff", textShadow: "0 0 40px rgba(52,214,255,.75)" }}>FUTURE</span>
           {merge > 0 ? <span style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 96, color: V.cyanHi, opacity: merge }}> पनि</span> : null}
         </div>
       ) : null}
       {pre > 0 ? (
-        <div style={{ position: "absolute", left: 0, right: 0, top: interpolate(merge, [0, 1], [1230, 960]), textAlign: "center", opacity: Math.min(1, pre * 1.5), transform: `scale(${interpolate(pre, [0, 1], [1.4, 1])})` }}>
-          <span style={{ fontFamily: F.en, fontWeight: 800, fontSize: 170, letterSpacing: 2, color: "#fff4e2", textShadow: "0 0 30px rgba(255,150,60,.6), 0 10px 30px rgba(0,0,0,.6)" }}>PRESENT</span>
+        <div style={{ position: "absolute", left: 0, right: 0, top: interpolate(merge, [0, 1], [990, 408]), textAlign: "center", opacity: Math.min(1, pre * 1.5), transform: `scale(${interpolate(pre, [0, 1], [1.4, 1])})` }}>
+          <span style={{ fontFamily: F.en, fontWeight: 800, fontSize: interpolate(merge, [0, 1], [170, 130]), letterSpacing: 2, color: "#fff4e2", textShadow: "0 0 30px rgba(255,150,60,.6), 0 10px 30px rgba(0,0,0,.6)" }}>PRESENT</span>
           {merge > 0 ? <span style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 96, color: V.amber, opacity: merge }}> पनि</span> : null}
         </div>
       ) : null}
       {merge > 0.3 ? (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 890, textAlign: "center", fontFamily: F.en, fontWeight: 800, fontSize: 70, color: "#FFE2A0", opacity: ramp(f, c.sahaj + 4, c.sahaj + 14) }}>+</div>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 322, textAlign: "center", fontFamily: F.en, fontWeight: 800, fontSize: 70, color: "#FFE2A0", opacity: ramp(f, c.sahaj + 4, c.sahaj + 14) }}>+</div>
       ) : null}
     </AbsoluteFill>
   );

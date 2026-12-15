@@ -27,6 +27,7 @@ export const A = {
   uPothole: "silicon-valley/user/sankhamul-tinkune-potholes-pov.mp4", // video 1: Sankhamul–Tinkune, bike POV
   uQueue: "silicon-valley/user/office-queue-nepal.mp4", // video 3: a long queue with papers
   uRural: "silicon-valley/user/rural-life-children-water-school-faceblur.mp4", // video 4: child's face softly blurred
+  uTuin: "silicon-valley/user/herne-katha-tuin-river-crossing.mp4", // Herne Katha (Bidhya Chapagain): school children crossing a river in a tuin; cut at 3.575 s
 };
 
 // Real page captures (public/reels/silicon-valley/captures/).
