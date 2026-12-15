@@ -40,7 +40,7 @@ Status: **review draft v2**. Owner's feedback on v1 (15 Dec): remove the governm
 | 05 | 34.1–38.1 s | As v1: Kathmandu rooftops, "खुसी बनाउन ~~ठूलो कुरा~~ पर्दैन!", the "नेपालीको खुसी" meter, now **५ steps**. |
 | 06 | 38.1–41.8 s | As v1: the real Kathmandu traffic jam (now playing from its in-point), ३० vs ९० मिनेट. Meter १/५. |
 | 07 | 41.8–45.7 s | **New:** the owner's real bike POV between Sankhamul and Tinkune, "एउटा छल्दा…" "अर्को!", a jolt and "धड्याम!" on "खाल्डोमा", then a dream card "सपना: खाल्डोबिनाको बाटो ✓". Meter २/५. |
-| 08 | 45.7–51.3 s | **New:** a hospital ticket counter before dawn (illustration), clock "बिहान ४:३० → ५:४५", "लाइनमा २३ → ६३ जना", the line empties on "नपरे,". Then as v1: the real Kantipur Bir Hospital pharmacy headline and the prescription filled at the hospital pharmacy. Meter ३/५. |
+| 08 | 45.7–51.3 s | **New:** a hospital ticket counter before dawn (illustration), clock "बिहान ४:३० → ५:४५", "लाइनमा १२ → ६३ जना", the line empties on "नपरे,". Then as v1: the real Kantipur Bir Hospital pharmacy headline and the prescription filled at the hospital pharmacy. Meter ३/५. |
 | 10 | 51.3–55.3 s | As v1: the dripping tap, "कहिले आउँछ?", calendar and KUKL's real schedule, "धारा खोल्यो। पानी आयो।". Meter ४/५. |
 | 11 | 55.3–60.5 s | **The climax.** The fictional portal: typing, Submit, "✓ SUBMITTED SUCCESSFULLY… तर… यसको print लिएर आउनुहोला।", the real printer, then the owner's real queue video (video 3) full screen, "ONLINE चाहिँ कहाँ भयो?", and "हामी झन् खुसी!" with the meter full (५/५) and confetti. |
 | 12 | 60.5–67.5 s | As v1: the official text of धारा ५१(ख)(४) with marker sweeps ("जनताको समान र सहज पहुँच"), "राज्यको नीति", धारा ५५. |
