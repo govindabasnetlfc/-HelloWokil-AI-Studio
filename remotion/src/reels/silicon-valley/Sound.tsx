@@ -5,7 +5,8 @@ import { hookCues } from "./Hook";
 import { newsCues, supportCues } from "./News";
 import { serverCues } from "./Server";
 import { khushiCues, introCues, potholeCues, trafficCues } from "./Khushi";
-import { formCues, officeCues, pharmacyCues, waterCues } from "./Khushi2";
+import { formCues, pharmacyCues, waterCues } from "./Khushi2";
+import { portalCues } from "./Portal";
 import { lawCues } from "./Law";
 import { futureCues } from "./Future";
 import { rocketCues } from "./Rocket";
@@ -41,7 +42,7 @@ export const Sound: React.FC = () => {
   const pm = pharmacyCues();
   const fm = formCues();
   const wt = waterCues();
-  const of = officeCues();
+  const po = portalCues();
   const lw = lawCues();
   const fu = futureCues();
   const rk = rocketCues();
@@ -69,7 +70,7 @@ export const Sound: React.FC = () => {
 
       {/* 04 server */}
       <Sfx at={sv.tar - 3} n="sn:whoosh-cinematic" v={0.14} />
-      <Sfx at={sv.sarkar} n="sfx/hit.wav" v={0.14} len={14} />
+      <Sfx at={sv.sarkar + 2} n="sn:phone-message-pop" v={0.16} len={14} />
       <Amb a={sv.world - 6} b={sv.hamro} n="data-hum" v={0.12} fade={8} />
       <Sfx at={sv.hamro - 3} n="sfx/whoosh.wav" v={0.16} len={20} />
       <Sfx at={sv.server} n="error" v={0.16} len={18} />
@@ -77,15 +78,29 @@ export const Sound: React.FC = () => {
       <Sfx at={sv.chalai} n="sfx/pop.wav" v={0.14} len={8} />
       <Sfx at={sv.alikati - 2} n="sfx/swoosh.wav" v={0.12} len={12} />
 
+      {/* 04b portal + customer care (satire) */}
+      <Sfx at={po.from} n="sn:whoosh-air-soft" v={0.12} />
+      <Sfx at={po.web} n="counter" v={0.1} len={40} />
+      <Sfx at={po.bis} n="sfx/pop.wav" v={0.14} len={8} />
+      <Sfx at={po.server - 2} n="error" v={0.15} len={18} />
+      <Sfx at={po.server + 2} n="glitch" v={0.12} len={14} />
+      <Sfx at={po.bas + 4} n="thud" v={0.22} len={20} />
+      <Sfx at={po.cust - 5} n="sfx/swoosh.wav" v={0.12} len={12} />
+      <Sfx at={po.phone} n="sfx/click.wav" v={0.16} len={4} />
+      {[po.ghanti, po.baj1, po.baj2, po.baj2 + 14].map((x, i) => (
+        <Sfx key={i} at={x} n="sfx/ring.wav" v={0.1} len={34} />
+      ))}
+      <Sfx at={po.kohi} n="sfx/callend.wav" v={0.16} len={16} />
+
       {/* 05 khushi intro */}
       <Sfx at={ki.from} n="sn:whoosh-air-soft" v={0.1} />
       <Sfx at={ki.pardaina} n="sfx/hit.wav" v={0.12} len={14} />
 
       {/* the khushi meter: one recognisable "हामी खुसी" sound, bigger on "झन् खुसी" */}
-      {kh.k.slice(0, 5).map((x, i) => (
+      {kh.k.slice(0, 4).map((x, i) => (
         <Sfx key={i} at={x} n="khushi" v={0.16} len={40} />
       ))}
-      <Sfx at={kh.k[5]} n="khushi-big" v={0.2} len={60} />
+      <Sfx at={kh.k[4]} n="khushi-big" v={0.2} len={60} />
 
       {/* 06 traffic */}
       <Sfx at={tr.batoma} n="horn" v={0.1} len={18} />
@@ -99,17 +114,23 @@ export const Sound: React.FC = () => {
       <Sfx at={ph.khaldoma + 3} n="splash" v={0.16} len={22} />
       <Sfx at={ph.bike} n="sfx/chime.wav" v={0.06} len={40} />
 
-      {/* 08 pharmacy */}
-      <Sfx at={pm.doctor + 4} n="sn:pen-signing-fast" v={0.14} len={40} />
+      {/* 08 hospital queue, then the pharmacy */}
+      <Amb a={pm.from} b={pm.napare + 6} n="sn:crowd-murmur-bed" v={0.05} fade={8} />
+      <Sfx at={pm.bihana} n="sfx/tick.wav" v={0.14} len={4} />
+      <Sfx at={pm.napare + 2} n="sfx/chime.wav" v={0.06} len={30} />
+      <Sfx at={pm.lekheko - 6} n="sfx/swoosh.wav" v={0.1} len={12} />
+      <Sfx at={pm.lekheko} n="sn:pen-signing-fast" v={0.12} len={30} />
       <Sfx at={pm.pharm - 4} n="sfx/swoosh.wav" v={0.1} len={12} />
       <Sfx at={pm.pae} n="sfx/pop.wav" v={0.12} len={8} />
 
-      {/* 09 form */}
-      <Amb a={fm.online + 6} b={fm.bhari} n="sn:phone-typing" v={0.13} fade={3} />
+      {/* 11 form: the climax */}
+      <Amb a={fm.online + 2} b={fm.bhari} n="sn:phone-typing" v={0.13} fade={3} />
       <Sfx at={fm.bhari + 2} n="sfx/click.wav" v={0.2} len={4} />
       <Sfx at={fm.bhari + 6} n="sfx/chime.wav" v={0.06} len={30} />
       <Sfx at={fm.pheri} n="tapestop" v={0.12} len={20} />
-      <Sfx at={fm.print + 2} n="printer" v={0.16} len={42} />
+      <Sfx at={fm.print + 2} n="printer" v={0.16} len={20} />
+      <Amb a={fm.line - 4} b={s.law} n="sn:crowd-murmur-bed" v={0.08} fade={6} />
+      <Sfx at={fm.line - 4} n="sfx/whoosh.wav" v={0.12} len={20} />
 
       {/* 10 water */}
       {[0, 14, 28, 42].map((d) => (
@@ -117,11 +138,6 @@ export const Sound: React.FC = () => {
       ))}
       <Sfx at={wt.cal} n="sn:paper-page-turn" v={0.16} len={12} />
       <Sfx at={wt.napare} n="water" v={0.16} len={72} />
-
-      {/* 11 office */}
-      <Sfx at={of.aaja} n="sfx/pop.wav" v={0.12} len={8} />
-      <Sfx at={of.bholi} n="sfx/pop.wav" v={0.14} len={8} />
-      <Sfx at={of.sunna} n="sfx/chime.wav" v={0.06} len={30} />
 
       {/* 12 law */}
       <Sfx at={lw.from} n="sn:paper-page-turn-big" v={0.18} len={26} />
@@ -131,7 +147,7 @@ export const Sound: React.FC = () => {
       <Sfx at={lw.rajya} n="sfx/hit.wav" v={0.1} len={14} />
 
       {/* 13 future */}
-      <Sfx at={fu.sarkar} n="sfx/hit.wav" v={0.14} len={14} />
+      <Sfx at={fu.sarkar + 2} n="sn:phone-message-pop" v={0.16} len={14} />
       <Sfx at={fu.future - 2} n="sfx/swoosh.wav" v={0.12} len={12} />
       <Sfx at={fu.present - 2} n="sfx/swoosh.wav" v={0.12} len={12} />
       <Sfx at={fu.sahaj} n="sfx/chime.wav" v={0.08} len={40} />

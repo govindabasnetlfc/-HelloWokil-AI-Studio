@@ -2,13 +2,13 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Flash } from "../traffic-jam/Chrome";
 import { F, ease, ramp } from "../traffic-jam/theme";
-import { AnalogClock } from "../traffic-jam/CityUI";
 import { A, CAP } from "./assets";
 import { Card, Crop, MediaAt, Tag, V, has, useShake } from "./kit";
 import { at, scenes } from "./timing";
 
-// S08–S11 of the "हामी खुसी" run: hospital pharmacy, the online-form paradox, the tap and the
-// calendar, the empty chair. Illustrations are labelled; the Bir Hospital headline is the real page.
+// S08, S10, S11 of the "हामी खुसी" run (v2): the hospital queue and pharmacy, the tap and the
+// calendar, then the online-form paradox as the climax. Illustrations are labelled; the Bir
+// Hospital headline is the real page; the queue is the owner's real video.
 
 const DEVN = (n: number | string) => String(n).replace(/[0-9]/g, (d) => "०१२३४५६७८९"[Number(d)]);
 const ivoryBg = "radial-gradient(90% 60% at 50% 35%, #fffdf8 0%, #f4ead6 60%, #e6d6b6 100%)";
@@ -24,21 +24,86 @@ const Tick: React.FC<{ ok: boolean; p: number; size?: number }> = ({ ok, p, size
   </svg>
 );
 
-// ---------------------------------------------------------------- S08
-// "डाक्टरले लेखेको औषधि अस्पतालकै pharmacy मा पाए हामी खुसी।"
+// ---------------------------------------------------------------- S08 (v2)
+// "अस्पतालमा बिहानैदेखि लाइन बस्न नपरे, लेखेको औषधि अस्पतालमै पाए हामी खुसी।"
+// First the dawn queue at a hospital ticket counter (illustration), which empties on "नपरे";
+// then the real Kantipur headline on Bir Hospital's pharmacy and the prescription that is filled.
 export const pharmacyCues = () => {
   const s = scenes();
   return {
     from: s.pharmacy,
-    to: s.form,
-    doctor: at("डाक्टरले"),
+    to: s.water,
+    aspatal0: at("अस्पतालमा बिहानैदेखि"),
+    bihana: at("बिहानैदेखि"),
+    line: at("लाइन", 1),
+    napare: at("नपरे", 3),
     lekheko: at("लेखेको"),
     ausadhi: at("औषधि"),
-    aspatal: at("अस्पतालकै"),
-    pharm: at("pharmacy"),
+    aspatal: at("अस्पतालमै"),
+    pharm: at("अस्पतालमै") + 6,
     pae: at("पाए"),
     k: at("हामी खुसी", 3),
   };
+};
+
+// The dawn queue (illustration): a hospital ticket counter, a clock that says it is early, people
+// with shawls and breath puffs. On "नपरे," the line empties: a wish, not a claim.
+const HospitalQueue: React.FC<{ f: number; c: ReturnType<typeof pharmacyCues> }> = ({ f, c }) => {
+  const grow = ramp(f, c.bihana - 4, c.line + 6, ease.out);
+  const gone = ramp(f, c.napare - 2, c.napare + 12, ease.inOut);
+  const n = Math.round(8 * grow);
+  const people = Math.round(interpolate(f, [c.bihana, c.napare], [12, 63], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  const mins = 4 * 60 + 30 + ramp(f, c.bihana, c.napare) * 75;
+  const hh = Math.floor(mins / 60), mm = Math.floor(mins % 60);
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #0d1b3d 0%, #283d73 38%, #8a6a8f 62%, #e3a58a 80%, #2a2430 80.2%, #1f1b24 100%)" }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {/* hospital block */}
+        <rect x={500} y={760} width={560} height={780} fill="#e9edf3" />
+        <rect x={500} y={760} width={560} height={70} fill="#c9d3e6" />
+        {Array.from({ length: 3 }, (_, r) => Array.from({ length: 4 }, (_, k) => (
+          <rect key={`${r}-${k}`} x={540 + k * 128} y={860 + r * 120} width={84} height={80} rx={6} fill={(r + k) % 3 === 0 ? "#ffe2a0" : "#9fb4d6"} opacity={0.9} />
+        )))}
+        <g transform="translate(980 800)"><rect x={-22} y={-8} width={44} height={16} fill="#e5383b" /><rect x={-8} y={-22} width={16} height={44} fill="#e5383b" /></g>
+        <text x={740} y={808} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={40} fill="#14306b">अस्पताल</text>
+        {/* ticket window, closed shutter */}
+        <rect x={560} y={1250} width={300} height={290} fill="#5d6b82" />
+        {Array.from({ length: 9 }, (_, i) => <rect key={i} x={560} y={1258 + i * 30} width={300} height={4} fill="#46536a" />)}
+        <rect x={560} y={1196} width={300} height={54} rx={8} fill="#14306b" />
+        <text x={710} y={1234} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={32} fill="#fff">टिकट काउन्टर</text>
+        <rect x={0} y={1540} width={1080} height={380} fill="#1f1b24" />
+        {/* the queue, toward the window */}
+        {Array.from({ length: 8 }, (_, i) => {
+          if (i >= n) return null;
+          const x = 500 - i * 66;
+          const b = Math.sin(f / 14 + i) * 2;
+          const col = ["#5a4636", "#3a3d55", "#6a3b3b", "#2f4a5c", "#4a4e3a", "#3c3a48", "#7a5a3a", "#3b4a6a"][i];
+          const puff = ((f + i * 9) % 40) / 40;
+          return (
+            <g key={i} transform={`translate(${x + gone * -700} ${1540 + b}) scale(${1 - i * 0.03})`} opacity={1 - gone}>
+              <path d="M -40 0 C -40 -90 -26 -120 0 -120 C 26 -120 40 -90 40 0 Z" fill={col} />
+              <path d="M -44 -96 C -20 -124 20 -124 44 -96 L 40 -70 L -40 -70 Z" fill="#c9b27e" opacity={0.85} />
+              <circle cx={0} cy={-146} r={26} fill="#a47452" />
+              <path d="M -27 -150 C -24 -178 24 -178 27 -150 C 14 -160 -14 -160 -27 -150 Z" fill="#1d1a18" />
+              <circle cx={30 + puff * 30} cy={-146 - puff * 24} r={6 + puff * 10} fill="#fff" opacity={0.35 * (1 - puff)} />
+            </g>
+          );
+        })}
+      </svg>
+      {/* early clock + the line count */}
+      <div style={{ position: "absolute", left: 560, top: 360, width: 460, display: "flex", flexDirection: "column", gap: 16, opacity: ramp(f, c.bihana - 4, c.bihana + 6) }}>
+        <div style={{ padding: "10px 26px 14px", borderRadius: 22, background: "rgba(10,20,44,.6)", border: "1.5px solid rgba(156,239,255,.35)", backdropFilter: "blur(14px)" }}>
+          <div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 30, color: "#c9d3e6" }}>बिहान</div>
+          <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 92, color: "#fff", lineHeight: 1 }}>{DEVN(hh)}:{DEVN(String(mm).padStart(2, "0"))}</div>
+        </div>
+        <div style={{ padding: "10px 26px 14px", borderRadius: 22, background: gone > 0.5 ? "rgba(10,40,26,.7)" : "rgba(60,10,10,.6)", border: `2px solid ${gone > 0.5 ? V.greenHi : "#ff7a70"}`, backdropFilter: "blur(14px)" }}>
+          <div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 30, color: "#fff", opacity: 0.85 }}>लाइनमा</div>
+          <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 80, color: gone > 0.5 ? V.greenHi : "#ff7a70", lineHeight: 1.05 }}>{gone > 0.5 ? "० ✓" : `${DEVN(people)} जना`}</div>
+        </div>
+      </div>
+      <Tag at={c.from + 4} top={1700} left={40}>प्रतिनिधिमूलक दृश्य</Tag>
+    </AbsoluteFill>
+  );
 };
 
 const RX = ["औषधि क", "औषधि ख", "औषधि ग", "औषधि घ"];
@@ -47,7 +112,9 @@ const STOCK = [true, false, true, false]; // illustrative only
 export const Pharmacy: React.FC = () => {
   const f = useCurrentFrame();
   const c = pharmacyCues();
-  const news = ramp(f, c.from + 2, c.from + 14, ease.out);
+  const ph2 = c.lekheko - 6;
+  if (f < ph2) return <HospitalQueue f={f} c={c} />;
+  const news = ramp(f, ph2, ph2 + 10, ease.out);
   const allOk = ramp(f, c.pae, c.pae + 8, ease.snap);
   const route = ramp(f, c.pharm, c.pharm + 14, ease.inOut);
   return (
@@ -65,16 +132,16 @@ export const Pharmacy: React.FC = () => {
       </div>
 
       {/* prescription (illustrative) */}
-      <div style={{ position: "absolute", left: 70, top: 690, width: 520, opacity: ramp(f, c.doctor, c.doctor + 8), transform: `rotate(-2deg) translateY(${(1 - ramp(f, c.doctor, c.doctor + 10, ease.out)) * 60}px)` }}>
+      <div style={{ position: "absolute", left: 70, top: 690, width: 520, opacity: ramp(f, ph2, ph2 + 8), transform: `rotate(-2deg) translateY(${(1 - ramp(f, ph2, ph2 + 10, ease.out)) * 60}px)` }}>
         <div style={{ background: "#fff", borderRadius: 14, padding: "22px 26px 24px", boxShadow: "0 24px 50px -20px rgba(14,26,51,.45)", border: "1px solid rgba(14,26,51,.1)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "2px solid #c9d3e6", paddingBottom: 8 }}>
             <span style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 30, color: V.ink }}>प्रिस्क्रिप्सन</span>
             <span style={{ fontFamily: F.en, fontWeight: 800, fontSize: 44, color: "#2a64d6", fontStyle: "italic" }}>Rx</span>
           </div>
           {RX.map((r, i) => {
-            const a = c.lekheko + i * 4;
+            const a = c.lekheko + i * 3;
             const p = ramp(f, a, a + 6);
-            const st = c.aspatal + 3 + i * 5;
+            const st = c.aspatal + 2 + i * 3;
             const ok = STOCK[i] || f >= c.pae;
             const sp = f >= c.pae ? allOk : ramp(f, st, st + 6, ease.snap);
             return (
@@ -134,25 +201,27 @@ export const Pharmacy: React.FC = () => {
         </div>
       ) : null}
       <Tag light at={c.aspatal + 6} top={1290} left={70}>प्रिस्क्रिप्सन र स्टक: उदाहरण मात्र</Tag>
+      <Flash at={ph2} dur={8} max={0.7} />
     </AbsoluteFill>
   );
 };
 
-// ---------------------------------------------------------------- S09
-// "Online form भरिसकेपछि फेरि त्यही form print गरेर लाइन बस्न नपरे हामी खुसी।"
+// ---------------------------------------------------------------- S11 (v2: the climax)
+// "अनि Online form भरेपछि फेरि print गरेर लाइन बस्न नपरे त हामी झन् खुसी!"
+// The (fictional) portal says SUBMITTED… then asks for a printout; the printer runs; on "लाइन" the
+// owner's real queue video fills the screen, "ONLINE चाहिँ कहाँ भयो?", and the meter fills.
 export const formCues = () => {
   const s = scenes();
   return {
     from: s.form,
-    to: s.water,
+    to: s.law,
     online: at("Online form"),
-    bhari: at("भरिसकेपछि"),
+    bhari: at("भरेपछि"),
     pheri: at("फेरि"),
-    tyahi: at("त्यही form"),
     print: at("print"),
-    line: at("लाइन"),
-    napare: at("नपरे", 3),
-    k: at("हामी खुसी", 4),
+    line: at("लाइन", 2),
+    napare: at("नपरे त"),
+    k: at("झन् खुसी!"),
   };
 };
 
@@ -175,10 +244,10 @@ export const Form: React.FC = () => {
   const away = ramp(f, c.print - 6, c.print + 8, ease.inOut);
   const paper = ramp(f, c.print, c.line - 2, ease.out);
   const queue = ramp(f, c.line - 4, c.line + 10, ease.out);
-  const where = ramp(f, c.napare - 10, c.napare, ease.snap);
+  const where = ramp(f, c.napare - 6, c.napare + 2, ease.snap);
   const shake = useShake([c.pheri], 10, 10);
   // cursor: from the last field to the submit button
-  const cur = ramp(f, c.online + 10, click, ease.inOut);
+  const cur = ramp(f, c.online + 6, click, ease.inOut);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg, #e8eef6 0%, #d6e0ee 100%)" }}>
       {/* the (fictional) portal in a browser window */}
@@ -191,8 +260,8 @@ export const Form: React.FC = () => {
           <div style={{ background: "#1d3f8a", padding: "16px 28px", fontFamily: F.dev, fontWeight: 800, fontSize: 34, color: "#fff" }}>सरकारी सेवा पोर्टल · अनलाइन फारम</div>
           <div style={{ padding: "18px 28px 26px" }}>
             {FIELDS.map(([k, v], i) => {
-              const a = c.online + i * 5;
-              const p = ramp(f, a, a + 8);
+              const a = c.online + i * 3;
+              const p = ramp(f, a, a + 6);
               return (
                 <div key={k} style={{ marginTop: 12 }}>
                   <div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 24, color: "#4b5875" }}>{k}</div>
@@ -242,19 +311,24 @@ export const Form: React.FC = () => {
         </div>
       ) : null}
 
-      {/* the queue: the same form, printed, in a line */}
-      {queue > 0 ? (
+      {/* the queue: the owner's real video (fallback: the drawn line) */}
+      {queue > 0 && has(A.uQueue) ? (
+        <AbsoluteFill style={{ opacity: queue }}>
+          <MediaAt a={c.line - 4} b={c.to} src={A.uQueue} grade="warm" zoom={[1.06, 1.16]} from={0.2} pos="center 40%" />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,6,2,.55) 0%, rgba(10,6,2,.05) 30%, rgba(10,6,2,.05) 60%, rgba(10,6,2,.6) 100%)" }} />
+          <Tag at={c.line} top={1520} left={40}>सामाजिक सञ्जालबाट · प्रतिनिधिमूलक दृश्य</Tag>
+        </AbsoluteFill>
+      ) : null}
+      {queue > 0 && !has(A.uQueue) ? (
         <svg width={1080} height={460} viewBox="0 0 1080 460" style={{ position: "absolute", left: 0, top: 1060, opacity: queue }}>
           {Array.from({ length: 7 }, (_, i) => {
             const x = 1000 - i * 140 + (1 - queue) * 200;
             const b = Math.sin(f / 15 + i) * 2;
-            const col = i === 0 ? "#7d9dc4" : ["#3c3a48", "#5a4636", "#2f4a5c", "#6a3b3b", "#4a4e3a", "#3a3d55"][i % 6];
+            const col = ["#3c3a48", "#5a4636", "#2f4a5c", "#6a3b3b", "#4a4e3a", "#3a3d55"][i % 6];
             return (
               <g key={i} transform={`translate(${x} ${300 + b}) scale(${1 - i * 0.04})`}>
                 <path d="M -58 150 C -58 40 -34 10 0 10 C 34 10 58 40 58 150 Z" fill={col} />
-                <circle cx={0} cy={-24} r={34} fill={i === 0 ? "#c58c62" : "#a47452"} />
-                <path d="M -34 -34 C -30 -64 30 -64 34 -34 C 20 -46 -20 -46 -34 -34 Z" fill="#1d1a18" />
-                <rect x={-66} y={40} width={44} height={56} fill="#fff" stroke="#c9d3e6" strokeWidth={2} transform="rotate(-8 -44 68)" />
+                <circle cx={0} cy={-24} r={34} fill="#a47452" />
               </g>
             );
           })}
@@ -268,25 +342,24 @@ export const Form: React.FC = () => {
           </div>
         </div>
       ) : null}
-      <Tag light at={c.from + 4} top={1520} left={60}>काल्पनिक पोर्टल · प्रतिनिधिमूलक दृश्य</Tag>
+      {queue < 1 ? <Tag light at={c.from + 4} top={1520} left={60}>काल्पनिक पोर्टल · प्रतिनिधिमूलक दृश्य</Tag> : null}
     </AbsoluteFill>
   );
 };
 
 // ---------------------------------------------------------------- S10
-// "आफ्नै घरको धारामा पानी कहिले आउँछ भनेर calendar हेर्न नपरे हामी खुसी।"
+// "धारामा पानी कहिले आउँछ भनेर calendar हेर्न नपरे हामी खुसी।"
 export const waterCues = () => {
   const s = scenes();
   return {
     from: s.water,
-    to: s.office,
-    ghar: at("घरको"),
+    to: s.form,
     dhara: at("धारामा"),
     pani: at("पानी कहिले"),
     kahile: at("कहिले आउँछ"),
     cal: at("calendar"),
     napare: at("नपरे", 4),
-    k: at("हामी खुसी", 5),
+    k: at("हामी खुसी", 4),
   };
 };
 
@@ -391,98 +464,6 @@ export const Water: React.FC = () => {
           <Flash at={c.pani} />
         </>
       ) : null}
-    </AbsoluteFill>
-  );
-};
-
-// ---------------------------------------------------------------- S11
-// "अनि सरकारी कार्यालयमा “आज सर आउनुभएको छैन, भोलि आउनुस्” सुन्न नपरे त हामी झन् खुसी!"
-export const officeCues = () => {
-  const s = scenes();
-  return {
-    from: s.office,
-    to: s.law,
-    sarkari: at("अनि सरकारी"),
-    aaja: at("“आज"),
-    sar: at("सर"),
-    bholi: at("भोलि आउनुस्”"),
-    sunna: at("सुन्न"),
-    napare: at("नपरे त"),
-    jhan: at("झन् खुसी!"),
-  };
-};
-
-export const Office: React.FC = () => {
-  const f = useCurrentFrame();
-  const c = officeCues();
-  const ideal = ramp(f, c.sunna, c.sunna + 14, ease.inOut);
-  const b1 = ramp(f, c.aaja, c.aaja + 8, ease.snap);
-  const b2 = ramp(f, c.bholi, c.bholi + 8, ease.snap);
-  const shake = useShake([c.bholi], 12, 10);
-  const mins = 11 * 60 + (f - c.from) * 0.8;
-  return (
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, #cdbf9f 0%, #b9a983 60%, #8b7652 100%)", transform: `translate(${shake.x}px, ${shake.y}px)` }}>
-      {/* wall, clock, sign */}
-      <div style={{ position: "absolute", right: 60, top: 296, display: "flex", justifyContent: "flex-end" }}>
-        <div style={{ padding: "8px 30px 12px", background: "#14306b", borderRadius: 10, color: "#fff", fontFamily: F.dev, fontWeight: 800, fontSize: 36, boxShadow: "0 10px 24px rgba(0,0,0,.3)" }}>शाखा अधिकृत कक्ष</div>
-      </div>
-      <div style={{ position: "absolute", right: 70, top: 400 }}>
-        <AnalogClock minutes={mins} sec={(f * 2) % 60} size={190} />
-      </div>
-      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        {/* window light */}
-        <rect x={70} y={420} width={300} height={320} rx={10} fill="#e9f2fb" stroke="#8b7652" strokeWidth={8} />
-        <path d="M 220 420 L 220 740 M 70 580 L 370 580" stroke="#8b7652" strokeWidth={6} />
-        {/* the chair */}
-        <g transform="translate(540 1000)">
-          <rect x={-120} y={-260} width={240} height={250} rx={36} fill="#3a2a22" />
-          <rect x={-104} y={-244} width={208} height={220} rx={28} fill="#4d3a2f" />
-          {/* the jacket on the chair (the famous sign) */}
-          {ideal < 0.5 ? (
-            <g opacity={1 - ideal * 2}>
-              <path d="M -110 -250 L -30 -262 L 0 -200 L 30 -262 L 110 -250 L 126 -40 L 70 -40 L 60 -160 L 20 -60 L -20 -60 L -60 -160 L -70 -40 L -126 -40 Z" fill="#2b3550" />
-              <path d="M -30 -262 L 0 -200 L 30 -262" fill="none" stroke="#1b2236" strokeWidth={4} />
-            </g>
-          ) : null}
-          <rect x={-150} y={-20} width={300} height={40} rx={18} fill="#2c201a" />
-          <rect x={-12} y={20} width={24} height={110} fill="#1c1d22" />
-          <path d="M -110 160 L 0 120 L 110 160" fill="none" stroke="#1c1d22" strokeWidth={12} strokeLinecap="round" />
-        </g>
-        {/* desk */}
-        <rect x={60} y={1080} width={960} height={60} rx={8} fill="#7a5232" />
-        <rect x={60} y={1140} width={960} height={180} fill="#5c3c25" />
-        <g transform="translate(540 1072)">
-          <rect x={-140} y={-46} width={280} height={52} rx={6} fill="#14306b" />
-          <text y={-11} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={30} fill="#fff">शाखा अधिकृत</text>
-        </g>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <rect key={i} x={130 + (i % 2) * 6} y={1056 - i * 24} width={170} height={22} rx={3} fill={["#d9c9a0", "#e8dcbc", "#c9b27e", "#e1d2ae", "#efe3c4"][i]} stroke="#8d7a55" strokeWidth={1.5} />
-        ))}
-      </svg>
-
-      {/* bubbles from the next desk */}
-      {b1 > 0 && ideal < 1 ? (
-        <div style={{ position: "absolute", left: 60, top: 760, opacity: Math.min(1, b1 * 1.5) * (1 - ideal), transform: `scale(${interpolate(b1, [0, 1], [0.6, 1])})`, transformOrigin: "0% 100%" }}>
-          <div style={{ padding: "16px 30px 22px", borderRadius: "34px 34px 34px 6px", background: "#fff", boxShadow: "0 18px 40px -14px rgba(0,0,0,.5)", fontFamily: F.dev, fontWeight: 800, fontSize: 52, color: V.ink }}>आज सर आउनुभएको छैन।</div>
-        </div>
-      ) : null}
-      {b2 > 0 && ideal < 1 ? (
-        <div style={{ position: "absolute", right: 70, top: 640, opacity: Math.min(1, b2 * 1.5) * (1 - ideal), transform: `scale(${interpolate(b2, [0, 1], [1.5, 1])}) rotate(${3 * (1 - b2)}deg)`, transformOrigin: "100% 100%" }}>
-          <div style={{ padding: "14px 34px 22px", borderRadius: "34px 34px 6px 34px", background: V.red, boxShadow: "0 18px 40px -14px rgba(0,0,0,.5)", fontFamily: F.dev, fontWeight: 800, fontSize: 64, color: "#fff" }}>भोलि आउनुस्!</div>
-        </div>
-      ) : null}
-
-      {/* the counter that works (imagined) */}
-      {ideal > 0 ? (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 560, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, opacity: ideal }}>
-          <div style={{ padding: "16px 34px 20px", borderRadius: 24, background: "#0b2a1c", border: `3px solid ${V.greenHi}`, boxShadow: `0 0 40px rgba(34,181,115,${0.4 + 0.2 * Math.sin(f / 4)})`, textAlign: "center" }}>
-            <div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 30, color: "#b9f5d6" }}>टोकन नं.</div>
-            <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 92, color: V.greenHi, lineHeight: 1 }}>०२४ → काउन्टर ३</div>
-          </div>
-          <div style={{ padding: "8px 28px 12px", borderRadius: 999, background: V.green, color: "#fff", fontFamily: F.dev, fontWeight: 800, fontSize: 40 }}>अधिकृत उपस्थित · सेवा सुरु ✓</div>
-        </div>
-      ) : null}
-      <Tag light at={c.from + 4} top={1520} left={60}>{ideal > 0.5 ? "कल्पना: यस्तो भए" : "व्यंग्य · प्रतिनिधिमूलक दृश्य"}</Tag>
     </AbsoluteFill>
   );
 };

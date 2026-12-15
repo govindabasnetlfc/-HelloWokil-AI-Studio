@@ -9,7 +9,8 @@ import { News, Support } from "./News";
 import { Range } from "./kit";
 import { Server } from "./Server";
 import { KhushiIntro, KhushiStamps, MeterTrack, Pothole, Traffic } from "./Khushi";
-import { Form, Office, Pharmacy, Water } from "./Khushi2";
+import { Form, Pharmacy, Water } from "./Khushi2";
+import { Portal } from "./Portal";
 import { Law } from "./Law";
 import { Future } from "./Future";
 import { Rocket } from "./Rocket";
@@ -17,7 +18,7 @@ import { Cta, Ending } from "./Ending";
 import { scenes, reelDuration } from "./timing";
 import { Sound } from "./Sound";
 
-export const NARRATION = "narration/silicon-valley/take-a/audio.mp3";
+export const NARRATION = "narration/silicon-valley/take-b/audio.mp3";
 
 export const SiliconValleyReel: React.FC = () => {
   useTrafficFonts();
@@ -32,14 +33,14 @@ export const SiliconValleyReel: React.FC = () => {
       {seq(0, s.news, "01 hook", <Hook />)}
       <Range a={s.news} b={s.support}><News /></Range>
       <Range a={s.support} b={s.server}><Support /></Range>
-      <Range a={s.server} b={s.khushi}><Server /></Range>
+      <Range a={s.server} b={s.portal}><Server /></Range>
+      <Range a={s.portal} b={s.khushi}><Portal /></Range>
       <Range a={s.khushi} b={s.traffic}><KhushiIntro /></Range>
       <Range a={s.traffic} b={s.pothole}><Traffic /></Range>
       <Range a={s.pothole} b={s.pharmacy}><Pothole /></Range>
-      <Range a={s.pharmacy} b={s.form}><Pharmacy /></Range>
-      <Range a={s.form} b={s.water}><Form /></Range>
-      <Range a={s.water} b={s.office}><Water /></Range>
-      <Range a={s.office} b={s.law}><Office /></Range>
+      <Range a={s.pharmacy} b={s.water}><Pharmacy /></Range>
+      <Range a={s.water} b={s.form}><Water /></Range>
+      <Range a={s.form} b={s.law}><Form /></Range>
       <Range a={s.khushi} b={s.law}><MeterTrack /><KhushiStamps /></Range>
       <Range a={s.law} b={s.future}><Law /></Range>
       <Range a={s.future} b={s.rocket}><Future /></Range>

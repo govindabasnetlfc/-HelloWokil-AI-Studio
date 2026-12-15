@@ -97,12 +97,13 @@ export const WarmBg: React.FC = () => (
   <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 30%, #fff4de 0%, #f0dcb8 55%, #d9bf93 100%)" }} />
 );
 
-// "नेपालीको खुसी" meter: six segments, one per "हामी खुसी". A playful device, labelled as such.
+// "नेपालीको खुसी" meter: one segment per "हामी खुसी" (v2: four, then "झन् खुसी"). A playful device, labelled as such.
 export const KhushiMeter: React.FC<{ lit: number[]; at: number; scale?: number; x?: number; y?: number }> = ({ lit, at, scale = 1, x = 40, y = 250 }) => {
   const f = useCurrentFrame();
   const inP = ramp(f, at, at + 12);
   const n = lit.filter((l) => f >= l).length;
-  const allOn = lit.length === 6 && f >= lit[5];
+  const last = lit[lit.length - 1];
+  const allOn = f >= last;
   return (
     <div
       style={{
@@ -122,12 +123,12 @@ export const KhushiMeter: React.FC<{ lit: number[]; at: number; scale?: number; 
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: F.dev, fontWeight: 800, fontSize: 32, color: V.ink, lineHeight: 1 }}>
         नेपालीको खुसी
-        <span style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 30, color: n ? V.green : "#9aa3b5" }}>{["०", "१", "२", "३", "४", "५", "६"][n]}/६</span>
+        <span style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 30, color: n ? V.green : "#9aa3b5" }}>{"०१२३४५६७८९"[n]}/{"०१२३४५६७८९"[lit.length]}</span>
       </div>
       <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
         {lit.map((l, i) => {
           const p = ramp(f, l, l + 8, ease.snap);
-          const pulse = allOn ? 0.5 + 0.5 * Math.sin((f - lit[5]) * 0.35 - i * 0.6) : 0;
+          const pulse = allOn ? 0.5 + 0.5 * Math.sin((f - last) * 0.35 - i * 0.6) : 0;
           return (
             <div
               key={i}

@@ -4,8 +4,9 @@ import { F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { Flash } from "../traffic-jam/Chrome";
 import geo from "../safe-nepal/geo.json";
 import { A, CAP } from "./assets";
-import { Crop, DataLines, Media, Slam, Tag, TechBg, V, has, useShake } from "./kit";
+import { Crop, DataLines, MediaAt, Tag, TechBg, V, has, useShake } from "./kit";
 import { at, scenes } from "./timing";
+import { GovChat } from "./Chat";
 
 // S04 "तर सरकार, संसारको data नेपालमा राख्ने तयारी गर्दै गर्दा हाम्रो यातायात कार्यालयको server पनि
 // अलिकति चलाइदिनुस् न!"  The world's data streams into Nepal on a dotted globe; on "हाम्रो" a flash
@@ -15,7 +16,7 @@ export const serverCues = () => {
   const s = scenes();
   return {
     from: s.server,
-    to: s.khushi,
+    to: s.portal,
     tar: at("तर सरकार"),
     sarkar: at("सरकार,"),
     world: at("संसारको data"),
@@ -239,7 +240,7 @@ export const Server: React.FC = () => {
         <AbsoluteFill style={{ transform: `scale(${1 + dive * 2.4})`, transformOrigin: "50% 52%" }}>
           <TechBg glow={1.2} />
           <AbsoluteFill style={{ opacity: 0.55 * (1 - globeIn * 0.7) }}>
-            <Media src={A.dcRack} grade="tech" zoom={[1.1, 1.2]} dur={c.world - c.from} fallback={<DataLines speed={1.6} opacity={0.8} seed={5} />} />
+            <MediaAt a={c.from} b={c.world} src={A.dcRack} grade="tech" zoom={[1.1, 1.2]} fallback={<DataLines speed={1.6} opacity={0.8} seed={5} />} />
           </AbsoluteFill>
           <DataLines speed={1.2} opacity={0.4} seed={7} />
           {globeIn > 0 ? (
@@ -247,8 +248,7 @@ export const Server: React.FC = () => {
               <DataGlobe lon0={-30 + 114 * turn + (f - c.world) * 0.04} lat0={10 + 14 * turn} R={400} cx={540} cy={1000} arcs={arcs} land={land} f={f} />
             </AbsoluteFill>
           ) : null}
-          <Slam text="तर" at={c.tar} size={150} top={420} color="#fff" out={c.world - 6} />
-          <Slam text="सरकार," at={c.sarkar} size={150} top={590} color={V.cyanHi} out={c.world - 6} shadow="0 0 50px rgba(52,214,255,.6)" />
+          <GovChat at={c.tar - 4} out={c.world - 6} top={330} words={[["तर", c.tar], ["सरकार,", c.sarkar]]} seen={c.sarkar + 10} typing={[c.sarkar + 13, c.world - 4]} />
           {f >= c.world ? (
             <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", opacity: ramp(f, c.world, c.world + 8) }}>
               <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 70, color: "#eafcff" }}>संसारको <span style={{ fontFamily: F.en, color: V.cyan }}>DATA</span></div>

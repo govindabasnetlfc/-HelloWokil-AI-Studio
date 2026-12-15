@@ -23,7 +23,7 @@ def at(phrase, nth=1):
             if seen == nth: return W[i]["s"]
     raise SystemExit("missing " + phrase)
 
-VOICE_END = 89.7
+VOICE_END = 88.55  # take B (v2); v1 was 89.7
 TOTAL = (round(VOICE_END * FPS) + 30 + 105) / FPS
 N = int(TOTAL * SR)
 t = np.arange(N) / SR

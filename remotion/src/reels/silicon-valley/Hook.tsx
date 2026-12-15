@@ -2,13 +2,13 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { A } from "./assets";
-import { DataLines, Media, TechBg, V, useShake } from "./kit";
+import { DataLines, Media, Tag, TechBg, V, useShake } from "./kit";
 import { at } from "./timing";
 
 // S01 "सरकारको सपना Silicon Valley, जनताको सपना खाल्डोबिनाको Kathmandu Valley!"
 // Frame 0: the tech world fills the screen with its title already up (works as a still).
-// On "जनताको" the lower half of the glass world falls away and Kathmandu's dug-up road is
-// underneath. Both "VALLEY" words sit at the same place in their half (y 760 / 1720).
+// On "जनताको" the lower half of the glass world falls away and the owner's real pothole road
+// (Sankhamul–Tinkune) is underneath; the top is the owner's tech-campus aerial. Both "VALLEY" words sit at the same place in their half (y 760 / 1720).
 export const hookCues = () => ({
   sarkar: at("सरकारको सपना"),
   silicon: at("Silicon"),
@@ -60,9 +60,10 @@ export const Hook: React.FC = () => {
   const top = (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <TechBg />
-      <Media src={A.dcAisle} grade="tech" zoom={[1.08 * push, 1.16 * push]} dur={c.end} fallback={null} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(2,8,20,.55) 0%, rgba(2,8,20,.15) 35%, rgba(2,8,20,.35) 70%, rgba(2,8,20,.7) 100%)" }} />
-      <DataLines speed={1.4} opacity={0.75} />
+      <Media src={A.uCampus} grade="cool" zoom={[1.1 * push, 1.2 * push]} panY={[0, -60]} dur={c.end} from={0.3} fallback={<Media src={A.dcAisle} grade="tech" zoom={[1.08 * push, 1.16 * push]} dur={c.end} />} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(2,8,20,.6) 0%, rgba(2,8,20,.2) 35%, rgba(2,8,30,.4) 70%, rgba(2,8,20,.75) 100%)" }} />
+      <AbsoluteFill style={{ background: "rgba(20,90,160,.18)", mixBlendMode: "screen" }} />
+      <DataLines speed={1.4} opacity={0.5} />
     </AbsoluteFill>
   );
 
@@ -70,7 +71,7 @@ export const Hook: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: V.techBg, opacity: 1 - outro * 0.0 }}>
       {/* BOTTOM: Kathmandu, under the glass */}
       <AbsoluteFill style={{ top: 960, height: 960, overflow: "hidden", transform: `translate(${bump.x}px, ${bump.y}px)` }}>
-        <Media src={A.ktmDug} grade="warm" zoom={[1.12, 1.2]} dur={c.end - c.janta} from={0.4} fallback={<AbsoluteFill style={{ background: "#b9976a" }} />} style={{ height: 960 }} />
+        <Media src={A.uPothole} grade="warm" zoom={[1.12, 1.2]} dur={c.end} from={6.0} pos="center 62%" fallback={<Media src={A.ktmDug} grade="warm" zoom={[1.12, 1.2]} dur={c.end} from={0.4} />} style={{ height: 960 }} />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(40,24,8,.55) 0%, rgba(40,24,8,0) 30%, rgba(30,18,6,.35) 62%, rgba(20,12,4,.82) 100%)" }} />
         {/* dust drifting across */}
         <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 30% 80%, rgba(230,200,150,.28), rgba(0,0,0,0) 70%)", transform: `translateX(${Math.sin(f / 20) * 40}px)` }} />
@@ -100,6 +101,9 @@ export const Hook: React.FC = () => {
           boxShadow: `0 0 24px ${V.cyan}, 0 0 40px rgba(255,180,94,.7)`,
         }}
       />
+
+      <Tag at={4} top={84} left={36}>प्रतिनिधिमूलक दृश्य</Tag>
+      {divider > 0.5 ? <Tag at={c.janta + 6} top={986} left={36}>शंखमूल–तिनकुने, काठमाडौं</Tag> : null}
 
       {/* titles */}
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${titleY}px) scale(${titleS})`, transformOrigin: "50% 30%" }}>

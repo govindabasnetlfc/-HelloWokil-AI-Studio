@@ -117,6 +117,19 @@ All are 960 px renditions with metadata stripped. CC BY and CC BY-SA require the
 | Pexels 4124963 (sunrise over Kathmandu) | Usable spare; 34436793 kept instead |
 | Pexels 35613942, 18863230 (sunsets) | Weaker or location unclear |
 
+## The owner's clips (v2, 15 Dec 2026)
+
+Sent by the owner in chat on 15 Dec 2026 as four .mov files (social-media downloads; original creators not known). Processing: ffmpeg only (no AI upscaler installed): crop of burnt-in text and phone UI, 30 fps, light denoise (`hqdn3d`, `nlmeans` on the low-resolution clip), Lanczos scale to 1080 px wide, light sharpening (`cas`), x264 CRF 15. Kept in `remotion/public/footage/silicon-valley/user/`.
+
+| File | Owner's video | What it shows | Changes | Used in |
+| --- | --- | --- | --- | --- |
+| `sankhamul-tinkune-potholes-pov.mp4` | 1st | Bike POV over a potholed, muddy road; the clip's own caption said "In Between Sankhamul And Tinkune" | caption cropped off (top 70 px); 1080×1418 | Hook (lower half, from 6 s) and the pothole line (from 0.15 s), labelled "शंखमूल–तिनकुने, काठमाडौं · सामाजिक सञ्जालबाट" |
+| `silicon-valley-campus-aerial.mp4` | 2nd | 3D-map style aerial of a tech campus; Hindi subtitles at the bottom; an iPhone Control Centre appears from 13.3 s | subtitles cropped off; only 0–12 s used | Hook (upper half) and the FUTURE half, labelled "प्रतिनिधिमूलक दृश्य" |
+| `office-queue-nepal.mp4` | 3rd | A long queue of people holding papers outside a brick building, one man sitting on the ground | none; 1080×1818 | The "लाइन बस्न नपरे त हामी झन् खुसी!" climax, labelled "सामाजिक सञ्जालबाट · प्रतिनिधिमूलक दृश्य" |
+| `rural-life-children-water-school.mp4` → `rural-life-children-water-school-faceblur.mp4` | 4th | A small child carrying a jerrycan; school children lining up; a mud road and a bike in the mud; a woman with a doko on stone steps; a TikTok end card | 576×630 source cleaned and scaled to 1080×1182; the child's face softly blurred (0–1.46 s, tracked by hand); the school line-ups (many children's faces) and the TikTok card are not used | The ending "हिजोभन्दा आज जिन्दगी…": child (0–1.2 s), mud road (4.0 s), bike (5.4 s), doko (12.1 s), in a framed card |
+
+Flags: permission and credit from each original creator before posting; the campus in the 2nd clip is not identified (looks like a 3D map, so its imagery may need the map provider's credit); the 4th clip came through TikTok.
+
 ## Licence notes
 
 - **Pexels Licence:** free for commercial use, editing allowed, attribution not required. Not allowed: showing identifiable people in a bad light, implying endorsement, selling unaltered copies, redistributing on stock sites.

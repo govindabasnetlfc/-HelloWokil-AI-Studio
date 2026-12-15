@@ -5,7 +5,7 @@ import { CAP } from "./assets";
 import { Crop, Mark, Tag, V } from "./kit";
 import { at, scenes } from "./timing";
 
-// S12 "संविधानको धारा ५१ मा समेत सरकारी सेवा सुविधामा नागरिकको सहज पहुँच सुनिश्चित गर्ने राज्यको नीति छ।"
+// S12 "संविधानको धारा ५१ मा समेत सरकारी सेवा सुविधामा जनताको सहज पहुँच सुनिश्चित गर्ने राज्यको नीति छ।"
 // The official text (Constitution of Nepal, Law Commission PDF): Article 51(ख)(४), marked word by
 // word as it is spoken. Then the honest limit: a state policy, not a right a court can enforce
 // (Article 55). HelloWokil navy + gold.
@@ -18,7 +18,7 @@ export const lawCues = () => {
     dhara: at("धारा ५१"),
     sarkari: at("सरकारी सेवा"),
     suvidha: at("सुविधामा"),
-    nagarik: at("नागरिकको"),
+    nagarik: at("जनताको"),
     sahaj: at("सहज पहुँच"),
     sunis: at("सुनिश्चित"),
     rajya: at("राज्यको नीति"),

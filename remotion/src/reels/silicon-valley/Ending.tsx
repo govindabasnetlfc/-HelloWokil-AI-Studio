@@ -2,16 +2,15 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, clamp, ease, ramp } from "../traffic-jam/theme";
 import { LOGO_SRC } from "../traffic-jam/Chrome";
-import { KtmView } from "../traffic-jam/CharKtm";
-import { legReach, PROP, SidePerson, walkPose, type SidePose } from "../traffic-jam/RigSide";
 import { A } from "./assets";
-import { CITIZEN, CITIZEN_HEAD, Media, V, has } from "./kit";
+import { Media, MediaAt, V } from "./kit";
 import { at, scenes } from "./timing";
 
-// S15 "देश कति विकसित भयो भन्ने कुरा विदेशबाट कति खर्बको investment आयो भनेर मात्रै नाप्ने हो र?
+// S15 "देश कति विकसित भयो भनेर विदेशी investment ले मात्रै नाप्ने हो र?
 // एउटा सामान्य नेपालीको जिन्दगी हिजोभन्दा आज कति सजिलो भयो भनेर पनि नापौँ न।"
-// A gold counter of "खर्बौँको INVESTMENT" and a ruler; on "हो र?" it gives way to three questions,
-// then the citizen on his rooftop at sunset and the closing line, left to breathe.
+// A gold counter of "खर्बौँको INVESTMENT" and a ruler; on "हो र?" it gives way to the owner's real
+// video of everyday life (a child carrying water, a mud road, a doko on stone steps; the child's
+// face softly blurred) in a framed card, three questions, then the closing line.
 export const endingCues = () => {
   const s = scenes();
   return {
@@ -19,8 +18,8 @@ export const endingCues = () => {
     to: s.cta,
     desh: at("देश कति"),
     vikas: at("विकसित"),
-    bides: at("विदेशबाट"),
-    kharba: at("खर्बको"),
+    bides: at("विदेशी", 2),
+    kharba: at("विदेशी", 2) + 4,
     inv: at("investment", 2),
     napne: at("नाप्ने"),
     hora: at("हो र?"),
@@ -32,6 +31,15 @@ export const endingCues = () => {
     napau: at("नापौँ"),
   };
 };
+
+// Video 4 shots: [start, end] in frames from the home cut, source in-point (s), zoom. The school
+// line-ups (many children's faces) and the TikTok end card are left out.
+const SEGS: [number, number, number, number][] = [
+  [0, 36, 0.0, 1.0], // a small child carrying a jerrycan (face softly blurred in the file; cut at 1.67 s)
+  [36, 74, 4.0, 1.0], // the mud road (shot 3.9–6.63 s)
+  [74, 108, 5.4, 1.0], // a bike in the mud (same shot, ends before 6.63 s)
+  [108, 999, 12.1, 1.05], // a doko on stone steps (shot from 12.03 s)
+];
 
 const DIG = "०१२३४५६७८९";
 const groupNe = (n: number) => {
@@ -70,8 +78,6 @@ export const Ending: React.FC = () => {
     ["सेवा सहज भएको छ?", c.euta + 18],
     ["जिन्दगी सजिलो भएको छ?", c.jindagi + 4],
   ];
-  const pose: SidePose = { ...walkPose(0.25, { stride: 2, swing: 3, lean: 0 }), head: -6 };
-  const hip = -Math.max(legReach(pose.legN, PROP.adult).low, legReach(pose.legF, PROP.adult).low);
   return (
     <AbsoluteFill style={{ background: "radial-gradient(90% 55% at 50% 35%, #13284f 0%, #0b1730 55%, #050b18 100%)", overflow: "hidden" }}>
       {/* part 1: the investment counter and the ruler */}
@@ -82,7 +88,7 @@ export const Ending: React.FC = () => {
           </div>
           {counterIn > 0 ? (
             <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center", opacity: counterIn * (1 - qTurn * 0.75), transform: `scale(${1 - qTurn * 0.15})` }}>
-              <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 36, letterSpacing: 6, color: "#C9D3E6" }}>विदेशबाट</div>
+              <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 40, letterSpacing: 2, color: "#C9D3E6" }}>विदेशी</div>
               <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 104, color: "#FFE2A0", textShadow: "0 0 40px rgba(232,185,84,.5)", lineHeight: 1.1 }}>रु. {groupNe(cnt)}</div>
               <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 64, color: "#fff", opacity: ramp(f, c.kharba, c.kharba + 8) }}>
                 खर्बौँको <span style={{ fontFamily: F.en, color: "#E8B954" }}>INVESTMENT</span>
@@ -104,30 +110,21 @@ export const Ending: React.FC = () => {
       {/* part 2: home at sunset */}
       {home > 0 ? (
         <AbsoluteFill style={{ opacity: home }}>
-          {has(A.ktmSunset) ? (
-            <Media src={A.ktmSunset} grade="amber" zoom={[1.05, 1.12]} dur={c.to - c.euta} />
-          ) : (
-            <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-              <rect width={1080} height={1920} fill="#3b5d93" />
-              <g transform="translate(-560 260) scale(1.55)">
-                <KtmView dawn={0.9 - 0.25 * ramp(f, c.euta, c.to)} f={f} id="sv-end-ktm" lights={0.5 + 0.5 * ramp(f, c.hijo, c.to)} />
-              </g>
-            </svg>
-          )}
-          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,14,30,.55) 0%, rgba(10,14,30,0) 35%, rgba(20,10,10,.15) 65%, rgba(10,6,10,.7) 100%)" }} />
-          {/* rooftop railing + the citizen, looking at the city */}
-          <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-            <rect x={0} y={1470} width={1080} height={450} fill="#2a1d1a" />
-            <rect x={0} y={1460} width={1080} height={16} fill="#4a332b" />
-            {Array.from({ length: 13 }, (_, i) => <rect key={i} x={20 + i * 85} y={1330} width={12} height={140} fill="#3a2924" />)}
-            <rect x={0} y={1322} width={1080} height={14} rx={6} fill="#4a332b" />
-            <g transform={`translate(${300 + (1 - home) * -40} 1466) scale(0.9)`}>
-              <ellipse cx={0} cy={0} rx={110} ry={12} fill="#000" opacity={0.3} />
-              <g transform={`translate(0 ${hip})`}>
-                <SidePerson id="sv-end-p" pose={pose} outfit={CITIZEN} head={CITIZEN_HEAD} f={f} />
-              </g>
-            </g>
-          </svg>
+          {/* the owner's video 4: everyday life, as a montage in a framed card over its own blurred fill */}
+          {SEGS.map(([a0, b0, from, zoom], k) => {
+            const a = c.euta - 6 + a0, b = k === SEGS.length - 1 ? c.to : c.euta - 6 + b0;
+            return (
+              <MediaAt key={k} a={a} b={b} src={A.uRural} grade="warm" zoom={[zoom * 1.25, zoom * 1.32]} from={from} blur={26} fallback={<Media src={A.ktmSunset} grade="amber" zoom={[1.05, 1.12]} dur={b - a} />} />
+            );
+          })}
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,10,20,.78) 0%, rgba(8,10,20,.45) 40%, rgba(8,10,20,.6) 100%)" }} />
+          <div style={{ position: "absolute", left: 90, top: 640, width: 900, height: 985, borderRadius: 34, overflow: "hidden", border: "4px solid rgba(255,226,160,.85)", boxShadow: "0 40px 90px -30px rgba(0,0,0,.9)", transform: `scale(${interpolate(home, [0, 1], [0.92, 1])})` }}>
+            {SEGS.map(([a0, b0, from, zoom], k) => {
+              const a = c.euta - 6 + a0, b = k === SEGS.length - 1 ? c.to : c.euta - 6 + b0;
+              return <MediaAt key={k} a={a} b={b} src={A.uRural} grade="warm" zoom={[zoom, zoom * 1.06]} from={from} fadeIn={k ? 4 : 0} fallback={null} />;
+            })}
+            <div style={{ position: "absolute", left: 18, bottom: 16, padding: "4px 14px 6px", borderRadius: 10, background: "rgba(6,11,24,.62)", color: "#C9D3E6", fontFamily: F.dev, fontWeight: 600, fontSize: 22 }}>सामाजिक सञ्जालबाट · प्रतिनिधिमूलक दृश्य</div>
+          </div>
           {/* the three questions, then the closing line */}
           <div style={{ position: "absolute", left: 70, right: 70, top: 300, display: "flex", flexDirection: "column", gap: 18, opacity: 1 - final }}>
             {Q.map(([q, a]) => {

@@ -1,7 +1,7 @@
 import data from "./words.json";
 import { FPS } from "../traffic-jam/theme";
 
-// Silicon Valley vs Kathmandu Valley reel: word timings of the approved Viraj take (seconds, from
+// Silicon Valley vs Kathmandu Valley reel: word timings of the approved Viraj take (take B, v2 script) (seconds, from
 // the ElevenLabs character timestamps via scripts/tools/display-words.py; "एकाउन्न मा" shown as "५१ मा").
 // Every beat is looked up here by its spoken words, so a new take only needs a new words.json.
 export type Word = { w: string; s: number; e: number };
@@ -38,8 +38,8 @@ export const endOf = (phrase: string, nth = 1): number => {
   return toFrame(r.e);
 };
 
-// The take's last sound ends at 89.68 s (silencedetect −40 dB).
-export const VOICE_END = toFrame(89.7);
+// Take B (v2 script): the last sound ends at 88.51 s (silencedetect −40 dB).
+export const VOICE_END = toFrame(88.55);
 export const HOLD = 30; // the final question breathes for 1 s before the logo
 export const CTA_FRAMES = 105; // 3.5 s logo + features + launch
 export const reelDuration = () => VOICE_END + HOLD + CTA_FRAMES;
@@ -50,13 +50,13 @@ export const scenes = () => ({
   news: at("नेपालमा अब") - 4,
   support: at("बिल्कुल") - 3,
   server: at("तर सरकार") - 3,
+  portal: at("यहाँ त") - 3,
   khushi: at("हामी नेपाली जनतालाई") - 3,
   traffic: at("आधा घण्टाको") - 3,
   pothole: at("एउटा खाल्डो") - 3,
-  pharmacy: at("डाक्टरले") - 3,
-  form: at("Online form") - 3,
-  water: at("आफ्नै घरको") - 3,
-  office: at("अनि सरकारी") - 3,
+  pharmacy: at("अस्पतालमा बिहानैदेखि") - 3, // hospital queue, then the pharmacy
+  water: at("धारामा पानी") - 3,
+  form: at("अनि Online") - 3, // the "झन् खुसी" climax
   law: at("संविधानको") - 4,
   future: at("सरकार, देशको") - 4,
   rocket: at("हामीले चन्द्रमामा") - 3,

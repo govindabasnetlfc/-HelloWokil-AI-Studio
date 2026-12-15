@@ -22,6 +22,11 @@ export const A = {
   ktmSunset: "silicon-valley/kathmandu-aerial-sunset-haze.mp4",
   tap: "silicon-valley/dripping-rusty-tap-close-up.mp4",
   printer: "silicon-valley/printer-page-printing-charts.mp4",
+  // The owner's four clips (social media, sources in the footage log; cropped, cleaned, 1080 wide)
+  uCampus: "silicon-valley/user/silicon-valley-campus-aerial.mp4", // video 2: tech campus aerial (3D map style)
+  uPothole: "silicon-valley/user/sankhamul-tinkune-potholes-pov.mp4", // video 1: Sankhamul–Tinkune, bike POV
+  uQueue: "silicon-valley/user/office-queue-nepal.mp4", // video 3: a long queue with papers
+  uRural: "silicon-valley/user/rural-life-children-water-school-faceblur.mp4", // video 4: child's face softly blurred
 };
 
 // Real page captures (public/reels/silicon-valley/captures/).

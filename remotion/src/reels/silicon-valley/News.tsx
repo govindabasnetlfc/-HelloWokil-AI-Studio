@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { F, ease, ramp } from "../traffic-jam/theme";
 import nepal from "../women-safety/nepal-outline.json";
 import { A, CAP } from "./assets";
-import { Card, Chip, Crop, DataLines, Media, Tag, TechBg, V, has, usePop } from "./kit";
+import { Card, Chip, Crop, DataLines, MediaAt, Tag, TechBg, V, has, usePop } from "./kit";
 import { at, scenes } from "./timing";
 
 // S02 "नेपालमा अब साढे तीन खर्ब रुपैयाँसम्मको विदेशी लगानीमा AI Data Center बनाउने प्रस्ताव आएको छ।"
@@ -182,7 +182,7 @@ export const Support: React.FC = () => {
       <TechBg glow={1.1} />
       {has(A.ktmHimalaya) ? (
         <AbsoluteFill style={{ opacity: 0.32 * mapIn }}>
-          <Media src={A.ktmHimalaya} grade="tech" zoom={[1.1, 1.18]} dur={c.to - c.from} />
+          <MediaAt a={c.from} b={c.to} src={A.ktmHimalaya} grade="tech" zoom={[1.1, 1.18]} />
         </AbsoluteFill>
       ) : null}
       <AbsoluteFill style={{ background: "radial-gradient(80% 50% at 50% 35%, rgba(34,181,115,.12), rgba(0,0,0,0) 70%)" }} />
