@@ -18,7 +18,7 @@ import { Cta, Ending } from "./Ending";
 import { scenes, reelDuration } from "./timing";
 import { Sound } from "./Sound";
 
-export const NARRATION = "narration/silicon-valley/take-b/audio.mp3";
+export const NARRATION = "narration/silicon-valley/take-d/audio.wav";
 
 export const SiliconValleyReel: React.FC = () => {
   useTrafficFonts();
@@ -47,7 +47,7 @@ export const SiliconValleyReel: React.FC = () => {
       <Range a={s.rocket} b={s.ending}><Rocket /></Range>
       <Range a={s.ending} b={s.cta}><Ending /></Range>
       {seq(s.cta, s.end, "15 cta", <Cta />)}
-      <Captions hidden={[[0, s.news]]} hideFrom={s.cta} />
+      <Captions hidden={[[0, s.news + 6]]} hideFrom={s.cta} />
       <Logo hideFrom={s.cta} />
       <Grain opacity={0.05} />
       <Audio src={staticFile(NARRATION)} />

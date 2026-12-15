@@ -5,11 +5,11 @@ import { F, ease, ramp } from "../traffic-jam/theme";
 import { Slam, Tag, V, useShake } from "./kit";
 import { at, scenes } from "./timing";
 
-// S04b (v2) "यहाँ त सरकारी website मा २० जना एकैचोटि छिरे पनि server बस्छ। Customer care मा फोन गर्‍यो,
+// S04b (v3) "यहाँ त सरकारी website मा २० जना एकैचोटि छिरे पनि server down हुन्छ। Customer care मा फोन गर्‍यो,
 // घन्टी बज्छ, बज्छ… कोही उठाउँदैन।"
-// A: a (fictional) government portal counts its visitors up to 20, the load bar goes red, and the
-// server rack literally sits down on a plastic chair. B: a call to "Customer care" rings and rings;
-// nobody answers. Both are satire and labelled so.
+// A: a (fictional) government portal counts its visitors up to 20, the load bar goes red, SERVER DOWN,
+// and the server rack loses power and falls over on "down". B: a call to "Customer care" rings and
+// rings; nobody answers. Both are satire and labelled so.
 export const portalCues = () => {
   const s = scenes();
   return {
@@ -20,8 +20,8 @@ export const portalCues = () => {
     bis: at("२० जना"),
     ekai: at("एकैचोटि"),
     chhire: at("छिरे"),
-    server: at("server बस्छ।"),
-    bas: at("बस्छ।"),
+    server: at("server down"),
+    dn: at("down"),
     cust: at("Customer care"),
     phone: at("फोन"),
     ghanti: at("घन्टी"),
@@ -42,27 +42,24 @@ const Person: React.FC<{ p: number; col: string; jit: number }> = ({ p, col, jit
   </svg>
 );
 
-// A server rack that "sits down" on a red plastic chair on "बस्छ".
-const Rack: React.FC<{ f: number; sit: number; down: number }> = ({ f, sit, down }) => {
-  const sweat = down > 0 ? (f % 24) / 24 : 0;
+// A server rack: its lights go red on "server", then it loses power and falls over on "down".
+const Rack: React.FC<{ f: number; red: number; fall: number; dn: number }> = ({ f, red, fall, dn }) => {
+  const dead = fall > 0.5;
+  const puff = ramp(f, dn + 6, dn + 22, ease.out);
   return (
     <svg width={1080} height={460} viewBox="0 0 1080 460" style={{ position: "absolute", left: 0, top: 1060 }}>
-      {/* floor */}
       <rect x={0} y={400} width={1080} height={60} fill="#0a1426" />
-      {/* the plastic chair slides in */}
-      <g transform={`translate(${interpolate(sit, [0, 1], [1300, 540])} 300)`} opacity={sit > 0 ? 1 : 0}>
-        <path d="M -95 -10 L 95 -10 L 85 10 L -85 10 Z" fill="#d62828" />
-        <path d="M -80 10 L -100 100 M 80 10 L 100 100 M -60 10 L -70 100 M 60 10 L 70 100" stroke="#b51f1f" strokeWidth={12} strokeLinecap="round" />
-        <path d="M -85 -10 L -95 -150 Q 0 -175 95 -150 L 85 -10" fill="#e23a3a" stroke="#b51f1f" strokeWidth={6} />
-        {[-50, -15, 20, 55].map((x) => (
-          <rect key={x} x={x - 8} y={-140} width={16} height={100} rx={6} fill="#b51f1f" opacity={0.5} />
-        ))}
-      </g>
-      {/* the rack: stands, then drops onto the chair */}
-      <g transform={`translate(540 ${interpolate(down, [0, 1], [390, 300])}) rotate(${down * -4})`}>
-        <rect x={-110} y={-330} width={220} height={330} rx={16} fill="#1a2740" stroke="#4f6b9a" strokeWidth={4} />
+      {/* dust where it lands */}
+      {puff > 0 && puff < 1
+        ? [0, 1, 2, 3, 4].map((i) => (
+            <circle key={i} cx={650 + 60 + i * 60} cy={392 - puff * (10 + (i % 2) * 14)} r={10 + puff * 26} fill="#9aa7bf" opacity={(1 - puff) * 0.45} />
+          ))
+        : null}
+      {/* pivots on its bottom-right corner */}
+      <g transform={`translate(540 400) translate(110 0) rotate(${fall * 86}) translate(-110 0)`}>
+        <rect x={-110} y={-330} width={220} height={330} rx={16} fill={dead ? "#141d2e" : "#1a2740"} stroke="#4f6b9a" strokeWidth={4} />
         {Array.from({ length: 6 }, (_, i) => {
-          const blink = down > 0 ? (Math.floor(f / 6 + i) % 2 === 0 ? V.red : "#5a1b1f") : Math.floor(f / 4 + i * 3) % 3 === 0 ? V.greenHi : "#1f6b49";
+          const blink = dead ? "#2a1013" : red > 0 ? (Math.floor(f / 6 + i) % 2 === 0 ? V.red : "#5a1b1f") : Math.floor(f / 4 + i * 3) % 3 === 0 ? V.greenHi : "#1f6b49";
           return (
             <g key={i}>
               <rect x={-92} y={-312 + i * 52} width={184} height={40} rx={6} fill="#0d1628" stroke="#2e4470" strokeWidth={2} />
@@ -71,15 +68,20 @@ const Rack: React.FC<{ f: number; sit: number; down: number }> = ({ f, sit, down
             </g>
           );
         })}
-        {/* face of the tired server */}
-        {down > 0 ? (
-          <g opacity={down}>
+        {/* the server's face: worried, then knocked out */}
+        {red > 0 ? (
+          <g opacity={red}>
             <rect x={-70} y={-140} width={140} height={70} rx={14} fill="#0d1628" />
-            <path d="M -42 -112 q 10 -8 20 0 M 22 -112 q 10 -8 20 0" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />
+            {dead ? (
+              <path d="M -46 -120 l 18 16 m 0 -16 l -18 16 M 28 -120 l 18 16 m 0 -16 l -18 16" stroke="#fff" strokeWidth={5} strokeLinecap="round" />
+            ) : (
+              <path d="M -42 -112 q 10 -8 20 0 M 22 -112 q 10 -8 20 0" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />
+            )}
             <path d="M -20 -86 q 20 -12 40 0" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />
-            <path d={`M 96 ${-300 + sweat * 60} q 10 16 0 24 q -10 -8 0 -24`} fill="#9cefff" opacity={1 - sweat} />
           </g>
         ) : null}
+        {/* a spark as the power dies */}
+        {fall > 0.2 && fall < 1 ? <path d="M -20 -340 l 14 -26 l 6 18 l 16 -30" stroke="#ffd23f" strokeWidth={5} fill="none" strokeLinecap="round" opacity={1 - fall} /> : null}
       </g>
     </svg>
   );
@@ -94,9 +96,8 @@ export const Portal: React.FC = () => {
   const count = Math.round(interpolate(f, [c.web - 2, c.bis + 4], [1, 20], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease.inOut }));
   const load = interpolate(f, [c.web, c.chhire + 4], [0.12, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease.in });
   const down = ramp(f, c.server - 2, c.server + 4, ease.snap);
-  const sit = ramp(f, c.server - 10, c.server - 2, ease.out);
-  const drop = ramp(f, c.bas, c.bas + 6, ease.in);
-  const shakeA = useShake([c.bas + 4], 16, 12);
+  const fall = ramp(f, c.dn, c.dn + 8, ease.in);
+  const shakeA = useShake([c.dn + 7], 16, 12);
   // B: the call
   const ringsAt = [c.ghanti, c.baj1, c.baj2, c.baj2 + 14];
   const rings = ringsAt.filter((r) => f >= r).length;
@@ -158,10 +159,12 @@ export const Portal: React.FC = () => {
               </div>
             </div>
           </div>
-          <Rack f={f} sit={sit} down={drop} />
-          {drop > 0 ? (
-            <div style={{ position: "absolute", left: 640, top: 1120, opacity: ramp(f, c.bas + 2, c.bas + 8), transform: `rotate(6deg) scale(${interpolate(ramp(f, c.bas + 2, c.bas + 10, ease.snap), [0, 1], [1.5, 1])})` }}>
-              <div style={{ padding: "8px 24px 14px", borderRadius: "28px 28px 28px 6px", background: V.yellow, fontFamily: F.dev, fontWeight: 800, fontSize: 52, color: "#2a1a05", boxShadow: "0 14px 34px rgba(0,0,0,.45)" }}>server बस्यो!</div>
+          <Rack f={f} red={down} fall={fall} dn={c.dn} />
+          {fall > 0.6 ? (
+            <div style={{ position: "absolute", left: 110, top: 1150, opacity: ramp(f, c.dn + 7, c.dn + 12), transform: `rotate(-5deg) scale(${interpolate(ramp(f, c.dn + 7, c.dn + 15, ease.snap), [0, 1], [1.5, 1])})` }}>
+              <div style={{ padding: "8px 24px 14px", borderRadius: "28px 28px 6px 28px", background: V.yellow, fontFamily: F.dev, fontWeight: 800, fontSize: 52, color: "#2a1a05", boxShadow: "0 14px 34px rgba(0,0,0,.45)" }}>
+                फेरि <span style={{ fontFamily: F.en }}>down!</span>
+              </div>
             </div>
           ) : null}
           <Tag at={c.from + 6} top={1520} left={40}>व्यंग्य · काल्पनिक पोर्टल</Tag>

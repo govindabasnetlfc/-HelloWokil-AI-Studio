@@ -38,8 +38,8 @@ export const endOf = (phrase: string, nth = 1): number => {
   return toFrame(r.e);
 };
 
-// Take B (v2 script): the last sound ends at 88.51 s (silencedetect −40 dB).
-export const VOICE_END = toFrame(88.55);
+// Take D (v3): take B with the new hook, the "server down" sentence and the serious "हामी खुसी" section spliced in at real pauses; the last sound ends at 92.49 s.
+export const VOICE_END = toFrame(92.53);
 export const HOLD = 30; // the final question breathes for 1 s before the logo
 export const CTA_FRAMES = 105; // 3.5 s logo + features + launch
 export const reelDuration = () => VOICE_END + HOLD + CTA_FRAMES;

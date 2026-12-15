@@ -1,6 +1,6 @@
-# HelloWokil "Silicon Valley vs Kathmandu Valley" reel: notes, sources, flags, caption (draft v2, 15 Dec 2026)
+# HelloWokil "Silicon Valley vs Kathmandu Valley" reel: notes, sources, flags, caption (draft v3, 15 Dec 2026)
 
-Status: **review draft v2**. Owner's feedback on v1 (15 Dec): remove the government-office line; after the transport-server line add the government websites that crash, customer care and emergency lines that nobody answers, and hospital queues; less drama in the hook, a bit of joke and a bit of anger; use the owner's four videos; enhance the video quality. Later the same day: the emergency-call climax "didn't work", so "Online form … लाइन बस्न नपरे" became the "झन् खुसी" climax; and the "सरकार, सरकार" parts felt cringe, so the big words were replaced by a chat to "सरकार". Rendered to `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4`. **Waiting for the owner's review; don't publish.**
+Status: **review draft v3**. Owner's feedback on v2 (15 Dec): people skip the start because they don't know "Silicon Valley", so the hook is now "सरकारको सपना अर्बौँको Data Center, जनताको सपना खोला तर्न एउटा सानो पुल। बस्!" (the owner's pick of three drafts) over the owner's Herne Katha tuin clip in the very first frame; say "server down" instead of "server बस्छ"; the "हामी खुसी" lines sounded not serious enough, so that section is re-voiced in a serious, calm tone; the present part keeps the Kathmandu road (the tuin clip moved to the hook, as the owner asked). Earlier, v2: Owner's feedback on v1 (15 Dec): remove the government-office line; after the transport-server line add the government websites that crash, customer care and emergency lines that nobody answers, and hospital queues; less drama in the hook, a bit of joke and a bit of anger; use the owner's four videos; enhance the video quality. Later the same day: the emergency-call climax "didn't work", so "Online form … लाइन बस्न नपरे" became the "झन् खुसी" climax; and the "सरकार, सरकार" parts felt cringe, so the big words were replaced by a chat to "सरकार". Rendered to `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4`. **Waiting for the owner's review; don't publish.**
 
 ## Files
 
@@ -8,59 +8,67 @@ Status: **review draft v2**. Owner's feedback on v1 (15 Dec): remove the governm
 | --- | --- |
 | Video (1080×1920, 30 fps, H.264, AAC) | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` |
 | Thumbnail | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley-thumbnail.png` (composition `SVKThumb`, unchanged from v1) |
-| Voiceover | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley-voiceover.mp3` (source `remotion/public/narration/silicon-valley/take-b/audio.mp3`) |
+| Voiceover | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley-voiceover.mp3` (source `remotion/public/narration/silicon-valley/take-d/audio.wav`: take B with three spliced parts, see Voice) |
 | Subtitles | `exports/HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.srt` (47 entries, on the real word times) |
-| Script | `remotion/public/narration/silicon-valley/script-v2-locked.txt` (spoken), `script-tts-v2.txt` (with tone tags and "एकाउन्न"); v1 in `script-locked.txt` |
+| Script | `remotion/public/narration/silicon-valley/script-v3-locked.txt` (spoken); voice texts with tags `script-tts-v2.txt` (take B) and `tts-v3-hook.txt`, `tts-v3-server.txt`, `tts-v3-khushi.txt`; v2 in `script-v2-locked.txt`, v1 in `script-locked.txt` |
 | Remotion project | `remotion/src/reels/silicon-valley/` (compositions `SiliconValleyReel`, `SVKThumb`) |
-| Footage and licence log | `exports/silicon-valley-footage-log.md` (now with the owner's four clips) |
+| Footage and licence log | `exports/silicon-valley-footage-log.md` (the owner's four clips and the Herne Katha tuin clip) |
 | Music bed and own SFX | `remotion/scripts/silicon-valley/sound.py` → `remotion/public/reels/silicon-valley/audio/bed.wav` and `remotion/public/sfx/silicon-valley/` |
 
-## Script v2 (spoken, as approved on 15 Dec)
+## Script v3 (spoken)
 
-सरकारको सपना Silicon Valley, जनताको सपना खाल्डोबिनाको Kathmandu Valley! नेपालमा अब साढे तीन खर्ब रुपैयाँसम्मको विदेशी लगानीमा AI Data Center बनाउने प्रस्ताव आएको छ। बिल्कुल बनाउनुपर्छ। देशमा investment आउँछ, रोजगारी सिर्जना हुन सक्छ, economy grow हुन्छ। तर सरकार, संसारको data नेपालमा राख्ने तयारी गर्दै गर्दा हाम्रो यातायात कार्यालयको server पनि अलिकति चलाइदिनुस् न! **यहाँ त सरकारी website मा बीस जना एकैचोटि छिरे पनि server बस्छ। Customer care मा फोन गर्‍यो, घन्टी बज्छ, बज्छ… कोही उठाउँदैन।** हामी नेपाली जनतालाई खुसी बनाउन त्यति ठूलो कुरा गर्नै पर्दैन के। आधा घण्टाको बाटोमा डेढ घण्टा जाममा बस्न नपरे हामी खुसी। एउटा खाल्डो छल्न खोज्दा अर्को खाल्डोमा bike नपरे हामी खुसी। **अस्पतालमा बिहानैदेखि लाइन बस्न नपरे, लेखेको औषधि अस्पतालमै पाए हामी खुसी।** धारामा पानी कहिले आउँछ भनेर calendar हेर्न नपरे हामी खुसी। **अनि Online form भरेपछि फेरि print गरेर लाइन बस्न नपरे त हामी झन् खुसी!** संविधानको धारा ५१ मा समेत सरकारी सेवा सुविधामा **जनताको** सहज पहुँच सुनिश्चित गर्ने राज्यको नीति छ। सरकार, देशको future बनाउँदै गर्दा हाम्रो present पनि अलिकति सहज बनाइदिनुस् न। हामीले चन्द्रमामा रकेट पठाइदिनुस् भनेका छैनौँ। एम्बुलेन्समा अस्पताल जाँदै गरेको मान्छे जाममै नअड्कियोस् भनेका हौँ। देश कति विकसित भयो भनेर विदेशी investment ले मात्रै नाप्ने हो र? एउटा सामान्य नेपालीको जिन्दगी हिजोभन्दा आज कति सजिलो भयो भनेर पनि नापौँ न।
+**सरकारको सपना अर्बौँको Data Center, जनताको सपना खोला तर्न एउटा सानो पुल। बस्!** नेपालमा अब साढे तीन खर्ब रुपैयाँसम्मको विदेशी लगानीमा AI Data Center बनाउने प्रस्ताव आएको छ। बिल्कुल बनाउनुपर्छ। देशमा investment आउँछ, रोजगारी सिर्जना हुन सक्छ, economy grow हुन्छ। तर सरकार, संसारको data नेपालमा राख्ने तयारी गर्दै गर्दा हाम्रो यातायात कार्यालयको server पनि अलिकति चलाइदिनुस् न! यहाँ त सरकारी website मा बीस जना एकैचोटि छिरे पनि **server down हुन्छ।** Customer care मा फोन गर्‍यो, घन्टी बज्छ, बज्छ… कोही उठाउँदैन। हामी नेपाली जनतालाई खुसी बनाउन त्यति ठूलो कुरा गर्नै पर्दैन के। आधा घण्टाको बाटोमा डेढ घण्टा जाममा बस्न नपरे हामी खुसी। एउटा खाल्डो छल्न खोज्दा अर्को खाल्डोमा bike नपरे हामी खुसी। अस्पतालमा बिहानैदेखि लाइन बस्न नपरे, लेखेको औषधि अस्पतालमै पाए हामी खुसी। धारामा पानी कहिले आउँछ भनेर calendar हेर्न नपरे हामी खुसी। अनि Online form भरेपछि फेरि print गरेर लाइन बस्न नपरे त हामी झन् खुसी! संविधानको धारा ५१ मा समेत सरकारी सेवा सुविधामा जनताको सहज पहुँच सुनिश्चित गर्ने राज्यको नीति छ। सरकार, देशको future बनाउँदै गर्दा हाम्रो present पनि अलिकति सहज बनाइदिनुस् न। हामीले चन्द्रमामा रकेट पठाइदिनुस् भनेका छैनौँ। एम्बुलेन्समा अस्पताल जाँदै गरेको मान्छे जाममै नअड्कियोस् भनेका हौँ। देश कति विकसित भयो भनेर विदेशी investment ले मात्रै नाप्ने हो र? एउटा सामान्य नेपालीको जिन्दगी हिजोभन्दा आज कति सजिलो भयो भनेर पनि नापौँ न।
 
-(Bold = new or changed in v2. The government-office line and the emergency-call line are out. "नागरिकको" → "जनताको" to match the Constitution's own word. Shortened from v1: "अहिले", "आफ्नै घरको", "त्यही form", "डाक्टरले … pharmacy", "विदेशबाट कति खर्बको investment आयो".)
+(Bold = changed in v3. v2's hook was "सरकारको सपना Silicon Valley, जनताको सपना खाल्डोबिनाको Kathmandu Valley!" and its server line ended "server बस्छ।". The "हामी खुसी" section has the same words, now voiced in a serious tone.)
 
 ## Voice
 
-- **Viraj** (ElevenLabs, eleven_v4, Nepali; the approved "V" voice, not Ram – Clear). One full take (`take-b`), no splices, no speed change, no silences cut. Settings as the owner liked on the Emergency Response reel: stability 0.6, style 0.1, seed 777. 1,625 characters (with tags); about 5,250 credits left afterwards.
-- Tone tags, light on purpose: hook "conversational, dry humor, slight smile" (v1's "slightly dramatic" is gone); "तर सरकार…" "dry, sarcastic"; website and customer care "mildly frustrated, deadpan"; the "हामी खुसी" list "light, playful"; the climax "playful, building"; धारा ५१ "clear, serious"; ending "warm, sincere, slower".
-- "धारा ५१" was written "धारा एकाउन्न" for the voice so it is not read "एक्कावन"; speech-to-text of the take reads "धारा ५१" (`take-b/stt.txt`). Every word of the script is in the transcript.
-- Length: the voice is **88.5 s**; with a 1 s hold and the 3.5 s CTA the reel is **93.1 s** (v1: 94.2 s).
+- **Viraj** (ElevenLabs, eleven_v4, Nepali; not Ram – Clear), stability 0.6, style 0.1, seed 777 throughout, no speed change, no silences cut.
+- v3 is `take-d`: the v2 take B with three new pieces spliced in, each cut inside a real pause (silencedetect −40 dB) and matched in level to the part it replaces:
+  1. the hook (0–6.5 s), tag "dry, slightly annoyed";
+  2. the server sentence ("…server down हुन्छ।"), tag "mildly frustrated, deadpan" (as v2);
+  3. the whole "हामी खुसी" section ("हामी नेपाली जनतालाई…" to "…झन् खुसी!"), tags "serious, measured" / "serious, matter-of-fact" / "serious, firm" (v2 had "light, playful"). It is 1.6 s longer than v2's.
+- Speech-to-text of each new piece matches every word (it writes "अरबौँको", "बाइक", "क्यालेन्डर", "अनलाइन फर्म" in Devanagari).
+- Credits: v3 used about 300 (hook 100, server 97 and खुसी section 528 characters of text; the account went from 6,204 to 5,901 left).
+- Length: the voice is **92.5 s**; with a 1 s hold and the 3.5 s CTA the reel is **97.0 s** (v2: 93.1 s).
 
 ## Scenes (on the real word times)
 
 | # | Time | What is on screen |
 | --- | --- | --- |
-| 01 | 0–5.6 s | Split hook. Top: the owner's tech-campus aerial (video 2) under a cool tint, "सरकारको सपना SILICON VALLEY" (labelled प्रतिनिधिमूलक दृश्य). On "जनताको" the lower half falls away: the owner's real Sankhamul–Tinkune pothole road (video 1), "जनताको सपना" + yellow "खाल्डोबिनाको", "KATHMANDU VALLEY". |
-| 02 | 5.6–12.1 s | As v1: the real Bizmandu and Khabarhub cards, "US$ 2–2.5 BILLION · करिब साढे तीन खर्ब रुपैयाँसम्म", stamp **प्रस्तावित**, "LOA मात्र · समझदारी (MoU) भएको छैन". |
-| 03 | 12.1–17.8 s | As v1: "बिल्कुल ✓", Nepal's outline over the Kathmandu Valley–Himalaya view (now playing, not a still frame), the possible-benefits chain. |
-| 04 | 17.8–25.5 s | **New:** instead of big "तर / सरकार," words, a chat card to a contact "सरकार · ● Online": "तर सरकार," → "Seen ✓✓" → "typing…". Then as v1: the data globe, the old office PC "SERVER DOWN", the real Onlinekhabar transport-server report (२०८३ असार ३०, "पुरानो खबर"), split "संसारको DATA vs हाम्रो SERVER". |
-| 04b | 25.5–34.1 s | **New.** A fictional "सरकारी सेवा पोर्टल" counts visitors 1 → **२० जना** on "२०", the load bar goes red, "SERVER DOWN · 503", and the server rack literally sits down on a red plastic chair: "server बस्यो!". Then a phone calls "Customer Care (काल्पनिक नम्बर)": rings counted on each "बज्छ", "तपाईंको कल हाम्रो लागि महत्त्वपूर्ण छ…", then "Call ended" and "कोही उठाउँदैन।". Both labelled व्यंग्य. |
-| 05 | 34.1–38.1 s | As v1: Kathmandu rooftops, "खुसी बनाउन ~~ठूलो कुरा~~ पर्दैन!", the "नेपालीको खुसी" meter, now **५ steps**. |
-| 06 | 38.1–41.8 s | As v1: the real Kathmandu traffic jam (now playing from its in-point), ३० vs ९० मिनेट. Meter १/५. |
-| 07 | 41.8–45.7 s | **New:** the owner's real bike POV between Sankhamul and Tinkune, "एउटा छल्दा…" "अर्को!", a jolt and "धड्याम!" on "खाल्डोमा", then a dream card "सपना: खाल्डोबिनाको बाटो ✓". Meter २/५. |
-| 08 | 45.7–51.3 s | **New:** a hospital ticket counter before dawn (illustration), clock "बिहान ४:३० → ५:४५", "लाइनमा १२ → ६३ जना", the line empties on "नपरे,". Then as v1: the real Kantipur Bir Hospital pharmacy headline and the prescription filled at the hospital pharmacy. Meter ३/५. |
-| 10 | 51.3–55.3 s | As v1: the dripping tap, "कहिले आउँछ?", calendar and KUKL's real schedule, "धारा खोल्यो। पानी आयो।". Meter ४/५. |
-| 11 | 55.3–60.5 s | **The climax.** The fictional portal: typing, Submit, "✓ SUBMITTED SUCCESSFULLY… तर… यसको print लिएर आउनुहोला।", the real printer, then the owner's real queue video (video 3) full screen, "ONLINE चाहिँ कहाँ भयो?", and "हामी झन् खुसी!" with the meter full (५/५) and confetti. |
-| 12 | 60.5–67.5 s | As v1: the official text of धारा ५१(ख)(४) with marker sweeps ("जनताको समान र सहज पहुँच"), "राज्यको नीति", धारा ५५. |
-| 13 | 67.5–72.9 s | **New:** the chat to "सरकार" again ("सरकार, 🙏", Seen ✓✓, typing… then "…जवाफ आएन।") instead of a big "सरकार,"; FUTURE (the owner's campus video) over PRESENT (Kathmandu road), merging on "सहज". |
-| 14 | 72.9–79.7 s | As v1: the NASA launch crossed out, the ambulance corridor. |
-| 15 | 79.7–89.6 s | "देश कति विकसित भयो?", the investment counter and ruler, "हो र?"; then **the owner's video 4** in a gold-framed card over its own blurred fill: a small child carrying a jerrycan (face softly blurred), the mud road, a bike in the mud, a woman with a doko on stone steps; "समय बचेको छ? सेवा सहज भएको छ? जिन्दगी सजिलो भएको छ?" and "हिजोभन्दा आज जिन्दगी कति सजिलो भयो?" |
-| CTA | 89.6–93.1 s | As v1: logo, features, "Launching December 16", "14-Day Free Trial", "Book a Free Demo". |
+| 01 | 0–6.8 s | **New (v3).** Frame 0: the owner's Herne Katha clip full screen, an adult and school children crossing a fast river in a tuin; over it a glowing data-centre card (stock racks, labelled प्रतिनिधिमूलक दृश्य): "सरकारको सपना", "अर्बौँको" and "DATA CENTER" on the spoken words. On "जनताको" the card flies away; the source's close shot plays at full width over its own blurred fill (every face stays in frame), "जनताको सपना", "खोला तर्न एउटा" and a yellow "सानो पुल"; a gold line bridge is drawn on "पुल"; "बस्!" lands as a red stamp with a shake. Credit "स्रोत: हेर्ने कथा (विद्या चापागाईं)" top left. River sound synthesized here. |
+| 02 | 6.8–13.2 s | As v1: the real Bizmandu and Khabarhub cards, "US$ 2–2.5 BILLION · करिब साढे तीन खर्ब रुपैयाँसम्म", stamp **प्रस्तावित**, "LOA मात्र · समझदारी (MoU) भएको छैन". |
+| 03 | 13.2–19.0 s | As v1: "बिल्कुल ✓", Nepal's outline over the Kathmandu Valley–Himalaya view (now playing, not a still frame), the possible-benefits chain. |
+| 04 | 19.0–26.8 s | **New:** instead of big "तर / सरकार," words, a chat card to a contact "सरकार · ● Online": "तर सरकार," → "Seen ✓✓" → "typing…". Then as v1: the data globe, the old office PC "SERVER DOWN", the real Onlinekhabar transport-server report (२०८३ असार ३०, "पुरानो खबर"), split "संसारको DATA vs हाम्रो SERVER". |
+| 04b | 26.8–36.4 s | **New.** A fictional "सरकारी सेवा पोर्टल" counts visitors 1 → **२० जना** on "२०", the load bar goes red, "SERVER DOWN · 503"; **v3:** on "down" the server rack loses power, falls over with X eyes and a puff of dust, "फेरि down!" (the plastic chair is gone). Then a phone calls "Customer Care (काल्पनिक नम्बर)": rings counted on each "बज्छ", "तपाईंको कल हाम्रो लागि महत्त्वपूर्ण छ…", then "Call ended" and "कोही उठाउँदैन।". Both labelled व्यंग्य. |
+| 05 | 36.4–41.0 s | (v3: the voice of 05–11 is the new serious take.) As v1: Kathmandu rooftops, "खुसी बनाउन ~~ठूलो कुरा~~ पर्दैन!", the "नेपालीको खुसी" meter, now **५ steps**. |
+| 06 | 41.0–45.3 s | As v1: the real Kathmandu traffic jam (now playing from its in-point), ३० vs ९० मिनेट. Meter १/५. |
+| 07 | 45.3–49.5 s | **New:** the owner's real bike POV between Sankhamul and Tinkune, "एउटा छल्दा…" "अर्को!", a jolt and "धड्याम!" on "खाल्डोमा", then a dream card "सपना: खाल्डोबिनाको बाटो ✓". Meter २/५. |
+| 08 | 49.5–55.1 s | **New:** a hospital ticket counter before dawn (illustration), clock "बिहान ४:३० → ५:४५", "लाइनमा १२ → ६३ जना", the line empties on "नपरे,". Then as v1: the real Kantipur Bir Hospital pharmacy headline and the prescription filled at the hospital pharmacy. Meter ३/५. |
+| 10 | 55.1–59.3 s | As v1: the dripping tap, "कहिले आउँछ?", calendar and KUKL's real schedule, "धारा खोल्यो। पानी आयो।". Meter ४/५. |
+| 11 | 59.3–64.5 s | **The climax.** The fictional portal: typing, Submit, "✓ SUBMITTED SUCCESSFULLY… तर… यसको print लिएर आउनुहोला।", the real printer, then the owner's real queue video (video 3) full screen, "ONLINE चाहिँ कहाँ भयो?", and "हामी झन् खुसी!" with the meter full (५/५) and confetti. |
+| 12 | 64.5–71.4 s | As v1: the official text of धारा ५१(ख)(४) with marker sweeps ("जनताको समान र सहज पहुँच"), "राज्यको नीति", धारा ५५. |
+| 13 | 71.4–76.8 s | **New:** the chat to "सरकार" again ("सरकार, 🙏", Seen ✓✓, typing… then "…जवाफ आएन।") instead of a big "सरकार,"; FUTURE (the owner's campus video) over PRESENT (Kathmandu road), merging on "सहज". |
+| 14 | 76.8–83.7 s | As v1: the NASA launch crossed out, the ambulance corridor. |
+| 15 | 83.7–93.5 s | "देश कति विकसित भयो?", the investment counter and ruler, "हो र?"; then **the owner's video 4** in a gold-framed card over its own blurred fill: a small child carrying a jerrycan (face softly blurred), the mud road, a bike in the mud, a woman with a doko on stone steps; "समय बचेको छ? सेवा सहज भएको छ? जिन्दगी सजिलो भएको छ?" and "हिजोभन्दा आज जिन्दगी कति सजिलो भयो?" |
+| CTA | 93.5–97.0 s | As v1: logo, features, "Launching December 16", "14-Day Free Trial", "Book a Free Demo". |
+
+Also fixed in v3: the marker on "जनताको सहज पहुँच" in scene 12 was keyed to the hook's "जनताको" in v2 (it showed already drawn); it now sweeps on the spoken word.
 
 Also fixed in v2: six stock clips (Himalaya view, rooftops, traffic, network cables, the Kathmandu road, the future half) were placed on the reel's absolute timeline in v1, so they showed a frozen frame from far past their in-point; each now plays from its own in-point with a slow camera move.
 
 ## Flags for you (please decide)
 
-1. **Permission for your four videos**: they are social-media clips (video 4 came through TikTok). Before posting, please get permission and credit from each creator, or tell me the credit line.
+1. **Permission for your four videos and the Herne Katha clip**: they are social-media clips (video 4 came through TikTok; the tuin clip is from Herne Katha, Bidhya Chapagain, credited on screen as "स्रोत: हेर्ने कथा (विद्या चापागाईं)"). Before posting, please get permission from each creator. Please also check the Nepali spelling of the name.
+1a. **Children in the hook**: the tuin clip shows school children's faces clearly (not blurred, since you picked it for the opening). OK, or blur?
 2. **Children in video 4**: I used only the child carrying water (face softly blurred) and left out the school line-ups. OK, or blur more / drop the child?
 3. **Video 2**: the campus is not identified and looks like 3D map imagery; it is labelled "प्रतिनिधिमूलक दृश्य". If you know the source, I'll add it.
-4. **"बीस जना छिरे पनि server बस्छ" and "कोही उठाउँदैन"**: satire, not measured facts; labelled "व्यंग्य" on screen.
+4. **"बीस जना छिरे पनि server down हुन्छ" and "कोही उठाउँदैन"**: satire, not measured facts; labelled "व्यंग्य" on screen.
 5. **"AI Data Center"** (green data centre in all reports), **साढे तीन खर्ब** (≈ ३.७ खर्ब at US$2.5 bn), **MoU vs LOA**: unchanged from v1 (see v1 notes below in Sources).
-6. **Length**: 93.1 s (voice 88.5 s). The CTA can be cut to about 1.5 s for ≈ 91 s if you want.
+6. **Length**: 97.0 s (voice 92.5 s); the serious खुसी section added 1.6 s and the longer hook and server line about 2.3 s. The CTA can be cut to about 1.5 s for ≈ 95 s if you want.
+6a. **Thumbnail** still says "Silicon Valley vs Kathmandu Valley" (unchanged); tell me if it should say "सरकारको सपना vs जनताको सपना" like the new hook.
 7. **HelloWokil app capture of धारा ५१**: still needs a fresh login token.
-8. Please listen for: "एकाउन्न" (धारा ५१), "गर्‍यो", "उठाउँदैन", "बिहानैदेखि", "नअड्कियोस्".
+8. Please listen for: "अर्बौँको", "बस्!", "एकाउन्न" (धारा ५१), "गर्‍यो", "उठाउँदैन", "बिहानैदेखि", "नअड्कियोस्", and the two splice points (before "हामी नेपाली" and after "झन् खुसी!").
 
 ## Sources
 

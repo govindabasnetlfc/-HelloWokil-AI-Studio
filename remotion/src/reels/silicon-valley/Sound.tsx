@@ -51,12 +51,14 @@ export const Sound: React.FC = () => {
     <>
       <Audio src={staticFile("reels/silicon-valley/audio/bed.wav")} volume={0.3} />
 
-      {/* 01 hook */}
-      <Amb a={0} b={h.janta + 6} n="data-hum" v={0.16} fade={6} />
-      <Sfx at={h.valley1 - 3} n="sn:whoosh-air-soft" v={0.12} />
+      {/* 01 hook: the river under the tuin, the data-centre hum, the billboard flying off, the bridge, "बस्!" */}
+      <Amb a={0} b={h.end + 6} n="river" v={0.22} fade={8} />
+      <Amb a={0} b={h.janta + 8} n="data-hum" v={0.12} fade={6} />
+      <Sfx at={h.data - 3} n="sn:whoosh-air-soft" v={0.1} />
       <Sfx at={h.janta - 3} n="sn:whoosh-cinematic" v={0.16} len={40} />
-      <Sfx at={h.khaldo + 4} n="horn" v={0.1} len={20} />
-      <Sfx at={h.valley2 - 2} n="thud" v={0.22} len={20} />
+      <Sfx at={h.pul} n="sfx/chime.wav" v={0.1} len={40} />
+      <Sfx at={h.bas} n="sn:stamp-thud-substitute-wood-hit" v={0.26} len={14} />
+      <Sfx at={h.bas + 1} n="thud" v={0.18} len={20} />
 
       {/* 02 news, 03 support */}
       <Sfx at={nw.from} n="sn:paper-page-turn-big" v={0.18} len={26} />
@@ -84,7 +86,7 @@ export const Sound: React.FC = () => {
       <Sfx at={po.bis} n="sfx/pop.wav" v={0.14} len={8} />
       <Sfx at={po.server - 2} n="error" v={0.15} len={18} />
       <Sfx at={po.server + 2} n="glitch" v={0.12} len={14} />
-      <Sfx at={po.bas + 4} n="thud" v={0.22} len={20} />
+      <Sfx at={po.dn + 7} n="thud" v={0.22} len={20} />
       <Sfx at={po.cust - 5} n="sfx/swoosh.wav" v={0.12} len={12} />
       <Sfx at={po.phone} n="sfx/click.wav" v={0.16} len={4} />
       {[po.ghanti, po.baj1, po.baj2, po.baj2 + 14].map((x, i) => (

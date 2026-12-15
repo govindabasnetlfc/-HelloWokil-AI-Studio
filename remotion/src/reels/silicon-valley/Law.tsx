@@ -18,7 +18,7 @@ export const lawCues = () => {
     dhara: at("धारा ५१"),
     sarkari: at("सरकारी सेवा"),
     suvidha: at("सुविधामा"),
-    nagarik: at("जनताको"),
+    nagarik: at("जनताको सहज"), // v2 matched the hook's "जनताको" by mistake
     sahaj: at("सहज पहुँच"),
     sunis: at("सुनिश्चित"),
     rajya: at("राज्यको नीति"),
