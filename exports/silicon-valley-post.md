@@ -96,15 +96,15 @@ All captures are in `remotion/public/reels/silicon-valley/captures/`; no page te
 
 ## QC
 
-Checked on the final export `HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` (v3, 15 Dec 2026):
+Checked on the final export `HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` (v3.1, 15 Dec 2026):
 
 | Check | Result |
 | --- | --- |
-| Format | H.264 High, 1080×1920, 30 fps, yuv420p; AAC LC 48 kHz stereo; 97.03 s; 70.1 MB (about 5.8 Mbit/s) |
+| Format | H.264 High, 1080×1920, 30 fps, yuv420p; AAC LC 48 kHz stereo; 97.03 s; 72.0 MB (about 5.9 Mbit/s) |
 | Loudness | −13.8 LUFS integrated, true peak −1.7 dBTP, LRA 2.7 LU |
 | Black frames (`blackdetect` d 0.4) | none |
 | Frozen video (`freezedetect` 2.5 s) | none |
-| Frame strip every 3 s | 32 frames looked at: the tuin from frame 0 with the data-centre card, "जनताको सपना", "खोला तर्न एउटा सानो पुल", the gold bridge and "बस्!"; news; chat to "सरकार"; the portal at २० जना, SERVER DOWN and the rack lying on its side with "फेरि down!"; the hotline; the Khushi meter scenes; hospital queue; water; the form climax with the owner's queue clip; धारा ५१ with the marker now on "जनताको समान र सहज पहुँच" as it is spoken; Future/Present on the Kathmandu road; rocket; ambulance; the investment counter; the rural montage; CTA. No overlaps; logo at the top right throughout |
+| Frame strip every 3 s | hook frames at 0.5, 2.5, 4.0 and 6.3 s from the export: the AI data-centre aisle (labelled) with big "सरकारको सपना / अर्बौँको / DATA / CENTER", then the Herne Katha tuin wide shot full screen with "जनताको सपना", "खोला तर्न एउटा", "सानो पुल" + "बस्!" and the gold bridge; no tuin and no river sound under "सरकारको सपना"; the rest unchanged from v3 (32-frame strip): news; chat to "सरकार"; the portal at २० जना, SERVER DOWN and the rack lying on its side with "फेरि down!"; the hotline; the Khushi meter scenes; hospital queue; water; the form climax with the owner's queue clip; धारा ५१ with the marker now on "जनताको समान र सहज पहुँच" as it is spoken; Future/Present on the Kathmandu road; rocket; ambulance; the investment counter; the rural montage; CTA. No overlaps; logo at the top right throughout |
 | Faces | the child in video 4 is blurred (0–1.2 s); the school children in the Herne Katha clip are not blurred (the owner's pick, flagged); no victim photos; no names of individuals |
 | Subtitles | SRT regenerated from take D (47 entries, last ends 93.66 s); hidden during the hook, where the words are on screen as kinetic type |
 | Voice | take D: take B plus three spliced pieces (hook, server sentence, serious खुसी section), each cut inside a real pause and level-matched; no speed change, no silence cuts; speech-to-text of each new piece matches every word |
