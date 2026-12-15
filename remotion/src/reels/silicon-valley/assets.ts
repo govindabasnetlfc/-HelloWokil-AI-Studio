@@ -4,6 +4,7 @@
 export const A = {
   // World A: tech (stock, labelled "प्रतिनिधिमूलक दृश्य" where it could be mistaken for the project)
   dcAisle: "silicon-valley/data-centre-server-racks-blue-close-up.mp4",
+  dcDolly: "silicon-valley/data-centre-aisle-dolly-vertical-ai-generated.mp4", // AI generated (Pixabay 391370): label it on screen
   dcRack: "silicon-valley/network-cables-blue-led-close-up.mp4",
   svAerial: "silicon-valley/san-francisco-skyline-aerial-dusk.mp4",
   fibre: "silicon-valley/fibre-optic-blue-light-strands.mp4",

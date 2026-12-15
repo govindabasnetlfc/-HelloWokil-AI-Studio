@@ -51,9 +51,8 @@ export const Sound: React.FC = () => {
     <>
       <Audio src={staticFile("reels/silicon-valley/audio/bed.wav")} volume={0.3} />
 
-      {/* 01 hook: the river under the tuin, the data-centre hum, the billboard flying off, the bridge, "बस्!" */}
-      <Amb a={0} b={h.end + 6} n="river" v={0.22} fade={8} />
-      <Amb a={0} b={h.janta + 8} n="data-hum" v={0.12} fade={6} />
+      {/* 01 hook: the data-centre hum, the cut to the tuin, the bridge, "बस्!" (no river sound: the owner's call) */}
+      <Amb a={0} b={h.janta + 4} n="data-hum" v={0.14} fade={6} />
       <Sfx at={h.data - 3} n="sn:whoosh-air-soft" v={0.1} />
       <Sfx at={h.janta - 3} n="sn:whoosh-cinematic" v={0.16} len={40} />
       <Sfx at={h.pul} n="sfx/chime.wav" v={0.1} len={40} />

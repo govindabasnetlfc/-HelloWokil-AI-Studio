@@ -135,7 +135,7 @@ Flags: permission and credit from each original creator before posting; the camp
 
 | File | What it shows | From the owner | Used where | Treatment | Credit on screen | Flags |
 | --- | --- | --- | --- | --- | --- | --- |
-| `remotion/public/footage/silicon-valley/user/herne-katha-tuin-river-crossing.mp4` | An adult and school children crossing a fast river in a tuin (cable basket); wide shot 0–3.575 s, close shot after | Screen recording sent on 15 Dec 2026 ("Screen Recording 2026-12-15 at 15.29.50.mov", 8.9 s, 2510×1368) | The hook, from frame 0 (0–6.8 s): wide shot full screen under the data-centre card, then the close shot at full width over its own blurred fill. (For a draft it sat in the present part; the owner moved it to the opening.) | Cropped to 1900×1368, 30 fps, light denoise, sharpen, contrast and saturation (ffmpeg only); its audio not used | "स्रोत: हेर्ने कथा (विद्या चापागाईं)" (the owner's wording) | The owner credits Herne Katha (Bidhya Chapagain): permission still needed. Children's faces are visible and not blurred (the owner chose this clip): please confirm. The Nepali spelling of the name needs checking |
+| `remotion/public/footage/silicon-valley/user/herne-katha-tuin-river-crossing.mp4` | An adult and school children crossing a fast river in a tuin (cable basket); wide shot 0–3.575 s, close shot after | Screen recording sent on 15 Dec 2026 ("Screen Recording 2026-12-15 at 15.29.50.mov", 8.9 s, 2510×1368) | The hook, on "जनताको सपना" (about 3.0–6.8 s): wide shot only, full screen, played at 0.85×. (Drafts had it in the present part, then from frame 0; the owner chose this place.) | Cropped to 1900×1368, 30 fps, light denoise, sharpen, contrast and saturation (ffmpeg only); its audio (quiet music) not used | "स्रोत: हेर्ने कथा (विद्या चापागाईं)" (the owner's wording) | The owner credits Herne Katha (Bidhya Chapagain): permission still needed. Children's faces are visible and not blurred (the owner chose this clip): please confirm. The Nepali spelling of the name needs checking |
 
 ## Licence notes
 
@@ -146,7 +146,7 @@ Flags: permission and credit from each original creator before posting; the camp
 
 ## Flags for review
 
-1. `data-centre-aisle-dolly-vertical-ai-generated.mp4` is **AI-generated**. Don't present it as a real data centre; consider labelling it or using the real close-ups instead.
+1. `data-centre-aisle-dolly-vertical-ai-generated.mp4` is **AI-generated**. Don't present it as a real data centre; consider labelling it or using the real close-ups instead. v3.1 uses it in the hook under "सरकारको सपना", labelled on screen "AI-निर्मित दृश्य · प्रतिनिधिमूलक".
 2. Both ambulance clips are **not Nepal**. The Hong Kong clip shows "AMBULANCE" and fleet no. "A462". Don't caption either as Nepal.
 3. `stone-spout-water-trickle-into-pot.mp4`: the source doesn't state a location. Don't caption it with a specific place.
 4. `kathmandu-aerial-rise-rooftops-swayambhu-hill.mp4` is titled Kathmandu but is also tagged Pokhara. The hill looks like Swayambhu, but this isn't confirmed.
