@@ -88,7 +88,20 @@ All captures are in `remotion/public/reels/silicon-valley/captures/`; no page te
 
 ## QC
 
-QC_PLACEHOLDER
+Checked on the final export `HelloWokil-Silicon-Valley-Vs-Kathmandu-Valley.mp4` (15 Dec 2026):
+
+| Check | Result |
+| --- | --- |
+| Format | H.264 High, 1080×1920, 30 fps, yuv420p; AAC LC 48 kHz stereo; 93.07 s; 67.7 MB (about 5.8 Mbit/s) |
+| Loudness | −13.8 LUFS integrated, true peak −1.6 dBTP, LRA 2.7 LU |
+| Black frames (`blackdetect` d 0.4) | none |
+| Frozen video (`freezedetect` 2.5 s) | none |
+| Frame strip every 3 s | 31 frames looked at: hook (campus over the pothole road), news, chat to "सरकार", website at २० जना and the server on the chair, the hotline that keeps ringing, Khushi meter, pothole clip, hospital queue (clock ४:३० → ५:४५, लाइनमा १२ → ६३ जना, eased), pharmacy, water, online form, the real queue clip with "हामी झन् खुसी!", धारा ५१, Future with the chat, rocket, ambulance, the investment counter, the rural montage and the CTA. No overlaps, no Control Centre from video 2, logo at the top right throughout |
+| Faces | the child in video 4 is blurred from 0 to 1.2 s (the only close face); no victim photos; no names of individuals |
+| Subtitles | SRT regenerated from take B (47 entries, last ends 89.68 s); words on screen follow the voice word by word (from the take's alignment) |
+| Voice | one Viraj take (take B), no speed change, no silence cuts; the STT transcript of the take matches every word of the locked script |
+| Render note | the first v2 render failed because the music bed file was replaced while it was rendering; the second render is clean |
+| Not checked here | listening for pronunciation (I cannot hear audio): please listen to "एकाउन्न", "जाम्मै", "चलाइदिनुस्" and the English words |
 
 ## Caption (draft v2)
 
