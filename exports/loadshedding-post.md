@@ -88,6 +88,23 @@ Review draft v1, 20 Dec 2026 (पुस ५, २०८३). **Do not publish unt
 
 #लोडसेडिङ #काठमाडौं #HelloWokil
 
-## QC
+## QC (final file, 20 Dec 2026)
 
-(filled in after the final render; see below)
+| Check | Result |
+| --- | --- |
+| Format | 1080×1920, 30 fps, H.264 High, yuv420p, AAC 48 kHz stereo, `+faststart`, 107.63 s, 51 MB (`upload-encode.sh` run) |
+| Loudness | −13.8 LUFS integrated, true peak −1.5 dBTP, LRA 2.7 LU |
+| Black frames (≥0.4 s) | none |
+| Frozen frames (≥2.5 s) | none |
+| Voice | the full approved take, not sped up; visuals and captions placed on its word timestamps |
+| Captions | Mukta, max 38 characters per page, kept clear of the scene content; SRT matches |
+| Logo | outline logo top right from the first frame to the CTA; no box |
+| Real vs illustrative | every illustration, stock clip and proposal labelled on screen |
+| Sources on screen | every news capture and photo has its outlet and date or credit |
+| Hook | the valley goes dark three times within 2.7 s, then "फेरि LOADSHEDDING सुरु भयो त?" |
+| No repeated clips | each clip and photo appears once |
+| No meme sounds | synthesized bed, switch-offs, buzz, notification, paper, impacts |
+| Ending | the valley comes back cluster by cluster, "महसुस" held, then the 3.5 s CTA |
+| Frame check | contact sheets at every 1.5 s. Fixed after the first render: the S04 news card touched the captions; S07 and S09 had half the screen empty for about 4 s (the top panel now starts centred and moves up when the second appears); "महसुसगर्न" spacing on the vote line; the server-rack clip was too dark |
+| Phone readability | headline crops at 46–60 px text size or larger at 1080 width; the SMS text 33–42 px |
+| Not checked by ear | I cannot listen to Nepali audio; pronunciation flags above come from speech-to-text |
