@@ -3,94 +3,105 @@
  "segments": [
   {
    "id": "intro_face",
-   "clip": "IMG_9490",
+   "clip": "IMG_9536",
    "src": "snooker/media/intro_face.mp4",
    "from": 0,
-   "frames": 108,
+   "frames": 96,
    "pieces": [
     [
-     0.3,
-     1.2,
+     0.0,
+     0.8,
      0.5
     ]
    ],
    "crop": [
-    480,
-    956,
+    730,
+    976,
     1040,
     1849
-   ]
+   ],
+   "role": "face",
+   "out": null
   },
   {
    "id": "intro_eyes",
-   "clip": "IMG_9490",
+   "clip": "IMG_9536",
    "src": "snooker/media/intro_eyes.mp4",
-   "from": 108,
-   "frames": 50,
+   "from": 96,
+   "frames": 36,
    "pieces": [
     [
-     1.2,
-     1.62,
+     0.8,
+     1.1,
      0.5
     ]
    ],
    "crop": [
-    670,
-    1204,
-    660,
-    1173
-   ]
+    940,
+    1279,
+    620,
+    1102
+   ],
+   "role": "face",
+   "out": null
   },
   {
    "id": "intro_hand",
-   "clip": "IMG_9490",
+   "clip": "IMG_9536",
    "src": "snooker/media/intro_hand.mp4",
-   "from": 158,
-   "frames": 65,
+   "from": 132,
+   "frames": 36,
    "pieces": [
     [
-     2.3,
-     2.84,
+     1.1,
+     1.4,
      0.5
     ]
    ],
    "crop": [
-    610,
-    1260,
-    900,
-    1600
-   ]
-  },
-  {
-   "id": "intro_wide",
-   "clip": "IMG_9490",
-   "src": "snooker/media/intro_wide.mp4",
-   "from": 223,
-   "frames": 63,
-   "pieces": [
-    [
-     3.2,
-     3.99,
-     0.75
-    ]
+    770,
+    1246,
+    860,
+    1529
    ],
-   "crop": [
-    230,
-    789,
-    1700,
-    3022
-   ]
+   "role": "face",
+   "out": null
   },
   {
    "id": "pot1",
-   "clip": "IMG_9490",
+   "clip": "IMG_9536",
    "src": "snooker/media/pot1.mp4",
-   "from": 286,
-   "frames": 97,
+   "from": 168,
+   "frames": 153,
    "pieces": [
     [
-     3.99,
-     5.6,
+     1.4,
+     1.7,
+     0.5
+    ],
+    [
+     1.7,
+     2.1799999999999997,
+     1.0
+    ],
+    [
+     2.1799999999999997,
+     2.26,
+     0.6
+    ],
+    [
+     2.26,
+     2.46,
+     0.25
+    ],
+    [
+     2.46,
+     2.54,
+     0.6
+    ],
+    [
+     2.54,
+     2.95,
      1.0
     ]
    ],
@@ -100,18 +111,247 @@
     2160,
     3840
    ],
-   "pot": 5.9597,
+   "role": "pot",
+   "out": "whipH",
+   "potIndex": 1,
    "ball": "red",
-   "pocketPan": -0.75,
-   "cue": 4.7667,
-   "coll": 5.2917,
-   "drop": 6.2447
+   "pocket": [
+    0.9,
+    0.7
+   ],
+   "power": 0.8,
+   "slowFrom": 241,
+   "slowTo": 289,
+   "cue": 3.4,
+   "coll": 3.876,
+   "pot": 4.5733,
+   "drop": 4.7733
   },
   {
-   "id": "pot2_face",
+   "id": "pot2",
+   "clip": "IMG_9545",
+   "src": "snooker/media/pot2.mp4",
+   "from": 321,
+   "frames": 135,
+   "pieces": [
+    [
+     0.0,
+     2.25,
+     1.0
+    ]
+   ],
+   "crop": [
+    0,
+    0,
+    2160,
+    3840
+   ],
+   "role": "pot",
+   "out": "pocketBlack",
+   "potIndex": 2,
+   "ball": "red",
+   "pocket": [
+    0.15,
+    0.72
+   ],
+   "power": 0.7,
+   "cue": 6.004,
+   "coll": 6.884,
+   "pot": 6.933,
+   "drop": 7.25
+  },
+  {
+   "id": "pot3",
+   "clip": "IMG_9515",
+   "src": "snooker/media/pot3.mp4",
+   "from": 456,
+   "frames": 183,
+   "pieces": [
+    [
+     0.9,
+     3.95,
+     1.0
+    ]
+   ],
+   "crop": [
+    0,
+    0,
+    2160,
+    3840
+   ],
+   "role": "pot",
+   "out": "zoomThrough",
+   "potIndex": 3,
+   "ball": "red",
+   "pocket": [
+    0.14,
+    0.79
+   ],
+   "power": 0.85,
+   "cue": 8.844,
+   "coll": 9.346,
+   "pot": 10.033,
+   "drop": 10.35
+  },
+  {
+   "id": "pot4_face",
+   "clip": "IMG_9522",
+   "src": "snooker/media/pot4_face.mp4",
+   "from": 639,
+   "frames": 102,
+   "pieces": [
+    [
+     3.7,
+     4.55,
+     0.5
+    ]
+   ],
+   "crop": [
+    858,
+    1101,
+    1000,
+    1778
+   ],
+   "role": "face",
+   "out": null
+  },
+  {
+   "id": "pot4",
+   "clip": "IMG_9522",
+   "src": "snooker/media/pot4.mp4",
+   "from": 741,
+   "frames": 216,
+   "pieces": [
+    [
+     4.55,
+     5.4,
+     1.0
+    ],
+    [
+     5.4,
+     5.48,
+     0.6
+    ],
+    [
+     5.48,
+     5.76,
+     0.25
+    ],
+    [
+     5.76,
+     5.84,
+     0.6
+    ],
+    [
+     5.84,
+     7.2,
+     1.0
+    ]
+   ],
+   "crop": [
+    0,
+    0,
+    2160,
+    3840
+   ],
+   "role": "pot",
+   "out": "flash",
+   "potIndex": 4,
+   "ball": "red",
+   "pocket": [
+    0.7,
+    0.83
+   ],
+   "power": 0.9,
+   "slowFrom": 800,
+   "slowTo": 867,
+   "cue": 12.662,
+   "coll": 12.698,
+   "pot": 14.2133,
+   "drop": 14.7567
+  },
+  {
+   "id": "pot5_face",
+   "clip": "IMG_9490",
+   "src": "snooker/media/pot5_face.mp4",
+   "from": 957,
+   "frames": 84,
+   "pieces": [
+    [
+     0.4,
+     1.1,
+     0.5
+    ]
+   ],
+   "crop": [
+    480,
+    956,
+    1040,
+    1849
+   ],
+   "role": "face",
+   "out": null
+  },
+  {
+   "id": "pot5",
+   "clip": "IMG_9490",
+   "src": "snooker/media/pot5.mp4",
+   "from": 1041,
+   "frames": 179,
+   "pieces": [
+    [
+     3.4,
+     4.95,
+     1.0
+    ],
+    [
+     4.95,
+     5.03,
+     0.6
+    ],
+    [
+     5.03,
+     5.25,
+     0.25
+    ],
+    [
+     5.25,
+     5.33,
+     0.6
+    ],
+    [
+     5.33,
+     5.62,
+     1.0
+    ]
+   ],
+   "crop": [
+    0,
+    0,
+    2160,
+    3840
+   ],
+   "role": "pot",
+   "out": "whipV",
+   "potIndex": 5,
+   "ball": "red",
+   "pocket": [
+    0.06,
+    0.72
+   ],
+   "power": 0.8,
+   "slowFrom": 1142,
+   "slowTo": 1195,
+   "cue": 17.94,
+   "coll": 18.465,
+   "pot": 19.6453,
+   "drop": 20.1847
+  },
+  {
+   "id": "pot6_face",
    "clip": "IMG_9495",
-   "src": "snooker/media/pot2_face.mp4",
-   "from": 383,
+   "src": "snooker/media/pot6_face.mp4",
+   "from": 1220,
    "frames": 84,
    "pieces": [
     [
@@ -125,28 +365,40 @@
     986,
     960,
     1707
-   ]
+   ],
+   "role": "face",
+   "out": null
   },
   {
-   "id": "pot2",
+   "id": "pot6",
    "clip": "IMG_9495",
-   "src": "snooker/media/pot2.mp4",
-   "from": 467,
-   "frames": 91,
+   "src": "snooker/media/pot6.mp4",
+   "from": 1304,
+   "frames": 120,
    "pieces": [
     [
      2.05,
-     2.9,
+     2.86,
      1.0
     ],
     [
-     2.9,
+     2.86,
+     2.94,
+     0.6
+    ],
+    [
+     2.94,
      3.12,
-     0.5
+     0.25
     ],
     [
      3.12,
-     3.34,
+     3.2,
+     0.6
+    ],
+    [
+     3.2,
+     3.4,
      1.0
     ]
    ],
@@ -156,33 +408,52 @@
     2160,
     3840
    ],
-   "pot": 8.9653,
+   "role": "pot",
+   "out": "cueWipe",
+   "potIndex": 6,
    "ball": "brown",
-   "pocketPan": -0.6,
-   "cue": 8.2733,
-   "coll": 8.6053,
+   "pocket": [
+    0.2,
+    0.71
+   ],
+   "power": 0.75,
+   "slowFrom": 1361,
+   "slowTo": 1404,
+   "cue": 22.2233,
+   "coll": 22.5633,
+   "pot": 23.1807,
    "drop": null
   },
   {
-   "id": "pot3",
+   "id": "pot7",
    "clip": "IMG_9492",
-   "src": "snooker/media/pot3.mp4",
-   "from": 558,
-   "frames": 204,
+   "src": "snooker/media/pot7.mp4",
+   "from": 1424,
+   "frames": 254,
    "pieces": [
     [
      1.95,
-     4.02,
+     4.0,
      1.0
     ],
     [
-     4.02,
-     4.32,
-     0.5
+     4.0,
+     4.08,
+     0.6
     ],
     [
-     4.32,
-     5.05,
+     4.08,
+     4.34,
+     0.25
+    ],
+    [
+     4.34,
+     4.42,
+     0.6
+    ],
+    [
+     4.42,
+     5.3,
      1.0
     ]
    ],
@@ -192,22 +463,31 @@
     2160,
     3840
    ],
-   "pot": 11.896,
+   "role": "pot",
+   "out": "dipBlack",
+   "potIndex": 7,
    "ball": "red",
-   "pocketPan": 0.45,
-   "cue": 9.955,
-   "coll": 10.926,
-   "drop": 12.268
+   "pocket": [
+    0.62,
+    0.66
+   ],
+   "power": 1.0,
+   "slowFrom": 1555,
+   "slowTo": 1617,
+   "cue": 24.3883,
+   "coll": 25.3593,
+   "pot": 26.7287,
+   "drop": 27.288
   },
   {
-   "id": "pot4_face",
+   "id": "pot8_face",
    "clip": "IMG_9493",
-   "src": "snooker/media/pot4_face.mp4",
-   "from": 762,
-   "frames": 168,
+   "src": "snooker/media/pot8_face.mp4",
+   "from": 1678,
+   "frames": 192,
    "pieces": [
     [
-     0.7,
+     0.5,
      2.1,
      0.5
     ]
@@ -217,27 +497,39 @@
     831,
     1000,
     1778
-   ]
+   ],
+   "role": "face",
+   "out": null
   },
   {
-   "id": "pot4",
+   "id": "pot8",
    "clip": "IMG_9493",
-   "src": "snooker/media/pot4.mp4",
-   "from": 930,
-   "frames": 125,
+   "src": "snooker/media/pot8.mp4",
+   "from": 1870,
+   "frames": 164,
    "pieces": [
     [
      3.72,
-     5.08,
+     4.9799999999999995,
      1.0
     ],
     [
-     5.08,
-     5.24,
-     0.5
+     4.9799999999999995,
+     5.06,
+     0.6
     ],
     [
-     5.24,
+     5.06,
+     5.26,
+     0.22
+    ],
+    [
+     5.26,
+     5.34,
+     0.6
+    ],
+    [
+     5.34,
      5.64,
      1.0
     ]
@@ -248,24 +540,33 @@
     2160,
     3840
    ],
-   "pot": 17.1,
+   "role": "pot",
+   "out": "bloom",
+   "potIndex": 8,
    "ball": "brown",
-   "pocketPan": -0.1,
-   "cue": 16.2,
-   "coll": 16.802,
-   "drop": 17.486
+   "pocket": [
+    0.37,
+    0.7
+   ],
+   "power": 0.95,
+   "slowFrom": 1954,
+   "slowTo": 2008,
+   "cue": 31.8667,
+   "coll": 32.4967,
+   "pot": 33.1964,
+   "drop": 33.8084
   },
   {
    "id": "reaction",
    "clip": "IMG_9490",
    "src": "snooker/media/reaction.mp4",
-   "from": 1055,
-   "frames": 185,
+   "from": 2034,
+   "frames": 222,
    "pieces": [
     [
      6.95,
      8.8,
-     0.6
+     0.5
     ]
    ],
    "crop": [
@@ -273,34 +574,72 @@
     174,
     1300,
     2311
-   ]
+   ],
+   "role": "reaction",
+   "out": null
   }
  ],
  "pots": [
   {
    "n": 1,
    "ball": "red",
-   "frame": 358,
-   "t": 5.9597
+   "frame": 274,
+   "t": 4.5733,
+   "clip": "IMG_9536"
   },
   {
    "n": 2,
-   "ball": "brown",
-   "frame": 538,
-   "t": 8.9653
+   "ball": "red",
+   "frame": 416,
+   "t": 6.933,
+   "clip": "IMG_9545"
   },
   {
    "n": 3,
    "ball": "red",
-   "frame": 714,
-   "t": 11.896
+   "frame": 602,
+   "t": 10.033,
+   "clip": "IMG_9515"
   },
   {
    "n": 4,
+   "ball": "red",
+   "frame": 853,
+   "t": 14.2133,
+   "clip": "IMG_9522"
+  },
+  {
+   "n": 5,
+   "ball": "red",
+   "frame": 1179,
+   "t": 19.6453,
+   "clip": "IMG_9490"
+  },
+  {
+   "n": 6,
    "ball": "brown",
-   "frame": 1026,
-   "t": 17.1
+   "frame": 1391,
+   "t": 23.1807,
+   "clip": "IMG_9495"
+  },
+  {
+   "n": 7,
+   "ball": "red",
+   "frame": 1604,
+   "t": 26.7287,
+   "clip": "IMG_9492"
+  },
+  {
+   "n": 8,
+   "ball": "brown",
+   "frame": 1992,
+   "t": 33.1964,
+   "clip": "IMG_9493"
   }
  ],
- "videoEnd": 1240
+ "videoEnd": 2256,
+ "satStart": 2037,
+ "linesIn": 2115,
+ "titleFrame": 2240,
+ "totalFrames": 2426
 }

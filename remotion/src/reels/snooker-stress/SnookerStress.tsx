@@ -13,38 +13,63 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
-import timeline from "./timeline.json";
+import timelineJson from "./timeline.json";
 
 /*
- * "STRESS LEVEL: 100%" snooker reel. 1080x1920, 60 fps.
- * Every pot is real (verified frame by frame); the meter drops exactly on the frame the ball
- * goes below the pocket lip. Same shirt, same hall; pots alternate red -> colour like a real break.
+ * "STRESS LEVEL: 100%" snooker reel, v2. 1080x1920, 60 fps, about 40 s.
+ * 8 real pots in the same grey t-shirt (each verified frame by frame). The meter drops on the
+ * frame the ball goes below the pocket lip. Four reds on other tables, then the brick-hall break
+ * red -> brown -> red -> brown. Ball slow motion is motion-interpolated from 60 fps footage.
+ * Everything is driven by timeline.json (written by scripts/snooker/prep.py).
  * Sound is muxed afterwards (scripts/snooker/mix.py), so the composition itself is silent.
  */
 
-export const SNOOKER_FPS = 60;
-export const SNOOKER_FRAMES = 1350; // 22.5 s
-export const TITLE_FRAME = 1232;
+type Seg = {
+  id: string;
+  clip: string;
+  src: string;
+  from: number;
+  frames: number;
+  role: "face" | "pot" | "reaction";
+  out?: string | null;
+  cue?: number;
+  coll?: number;
+  pot?: number;
+  drop?: number | null;
+  pocket?: [number, number];
+  slowFrom?: number;
+  slowTo?: number;
+  potIndex?: number;
+};
+type Timeline = {
+  fps: number;
+  segments: Seg[];
+  videoEnd: number;
+  satStart: number;
+  linesIn: number;
+  titleFrame: number;
+  totalFrames: number;
+};
+const TL = timelineJson as unknown as Timeline;
 
-type Seg = (typeof timeline.segments)[number] & { cue?: number; coll?: number; pot?: number };
-const SEGS = timeline.segments as Seg[];
+export const SNOOKER_FPS = 60;
+export const SNOOKER_FRAMES = TL.totalFrames;
+export const TITLE_FRAME = TL.titleFrame;
+
+const SEGS = TL.segments;
 const seg = (id: string) => SEGS.find((s) => s.id === id)!;
 const F = (t: number) => Math.round(t * SNOOKER_FPS);
-
-const POTS = SEGS.filter((s) => typeof s.pot === "number").map((s) => ({
-  frame: F(s.pot as number),
-  coll: F(s.coll as number),
-  cue: F(s.cue as number),
-  ball: (s as unknown as { ball: string }).ball,
-}));
-const STEP = 100 / POTS.length; // 25 % per pot (4 verified same-outfit pots)
+const POT_SEGS = SEGS.filter((s) => s.role === "pot");
+const POTS = POT_SEGS.map((s) => ({ frame: F(s.pot!), coll: F(s.coll!), cue: F(s.cue!) }));
+const STEP = 100 / POTS.length; // 12.5 % per pot (8 pots)
 const BOOM = POTS[0].cue;
 const FINAL_POT = POTS[POTS.length - 1].frame;
-const SAT_START = FINAL_POT + 45; // matches T_RESOLVE + 0.75 s in mix.py
+const SAT_START = TL.satStart;
 const SAT_END = SAT_START + 54;
 const REACTION = seg("reaction");
-const LINES_IN = 1140;
-const HUD_OUT = 1212;
+const LINES_IN = TL.linesIn;
+const HUD_OUT = TITLE_FRAME - 20;
+const FINAL_FACE = SEGS.find((s) => s.id === "pot8_face")!;
 
 // ---------------------------------------------------------------- fonts
 const FONT = "Barlow Condensed";
@@ -66,8 +91,8 @@ const withAlpha = (c: string, a: number) => {
   const m = c.match(/[\d.]+/g) || ["255", "255", "255"];
   return `rgba(${m[0]}, ${m[1]}, ${m[2]}, ${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 };
-const levelColor = (level: number) =>
-  interpolateColors(100 - level, COLORS.map((_, i) => i * 10), COLORS);
+const levelColor = (level: number) => interpolateColors(100 - level, COLORS.map((_, i) => i * 10), COLORS);
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 function stressAt(frame: number) {
   if (frame < 18) return 0;
@@ -76,24 +101,22 @@ function stressAt(frame: number) {
   for (let i = 0; i < POTS.length; i++) {
     const p = POTS[i].frame;
     if (frame >= p) {
-      level = interpolate(frame, [p, p + 14], [100 - STEP * i, 100 - STEP * (i + 1)], {
-        extrapolateRight: "clamp",
-        easing: Easing.out(Easing.cubic),
-      });
+      level = interpolate(frame, [p, p + 14], [100 - STEP * i, 100 - STEP * (i + 1)], { ...clamp, easing: Easing.out(Easing.cubic) });
     }
   }
   return level;
 }
+const fmtPct = (v: number) => (Math.abs(v - Math.round(v)) < 0.01 ? String(Math.round(v)) : v.toFixed(1));
 
 // heartbeat schedule (same as mix.py) for visual pulses
 const HEARTBEATS: number[] = (() => {
   const out: number[] = [];
-  let t = 0.15;
-  let period = 0.86;
-  while (t < BOOM / SNOOKER_FPS - 0.55) {
+  let t = 0.2;
+  let period = 0.9;
+  while (t < BOOM / SNOOKER_FPS - 0.5) {
     out.push(F(t));
     t += period;
-    period = Math.max(0.62, period * 0.95);
+    period = Math.max(0.7, period * 0.95);
   }
   return out;
 })();
@@ -101,107 +124,174 @@ const beatPulse = (frame: number, beats: number[]) => {
   let v = 0;
   for (const b of beats) {
     const d = frame - b;
-    if (d >= 0 && d < 30) v = Math.max(v, Math.exp(-d / 6) + 0.6 * Math.exp(-Math.max(0, d - 13) / 6) * (d >= 13 ? 1 : 0));
+    if (d >= 0 && d < 30) v = Math.max(v, Math.exp(-d / 6) + (d >= 12 ? 0.6 * Math.exp(-(d - 12) / 6) : 0));
   }
   return v;
 };
 
-// ---------------------------------------------------------------- camera moves per segment
-type Move = { scale: number; ox: number; oy: number; whip?: number; blurX?: number; bright?: number };
+// ---------------------------------------------------------------- camera: zooms + transitions
+type Cam = { scale: number; ox: number; oy: number; whipX: number; whipY: number; blur: number; bright: number };
+const ease = Easing.bezier(0.45, 0, 0.2, 1);
 
-function cameraFor(id: string, f: number, len: number, abs: number): Move {
-  const ease = Easing.bezier(0.45, 0, 0.2, 1);
-  const k = (a: number, b: number, from: number, to: number) =>
-    interpolate(f, [a, b], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
-  switch (id) {
-    case "intro_face":
-      return { scale: k(0, len, 1.0, 1.1), ox: 0.5, oy: 0.4, bright: k(0, 14, 0, 1) };
-    case "intro_eyes":
-      return { scale: k(0, len, 1.02, 1.08), ox: 0.5, oy: 0.4 };
-    case "intro_hand":
-      return { scale: k(0, len, 1.06, 1.0), ox: 0.5, oy: 0.55 };
-    case "intro_wide":
-      return { scale: k(0, len, 1.0, 1.07), ox: 0.5, oy: 0.45 };
-    case "pot1": {
-      const p = POTS[0];
-      const s = interpolate(abs, [p.coll, p.frame + 4], [1, 1.16], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
-      // whip pan out over the last 7 frames
-      const w = interpolate(f, [len - 7, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
-      return { scale: s, ox: 0.08, oy: 0.72, whip: -w, blurX: w * 70 };
-    }
-    case "pot2_face": {
-      const w = interpolate(f, [0, 8], [1, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-      return { scale: k(0, len, 1.1, 1.0), ox: 0.5, oy: 0.42, whip: w, blurX: w * 70 };
-    }
-    case "pot2": {
-      const p = POTS[1];
-      const push = interpolate(abs, [p.coll, p.frame + 6], [1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
-      const zoom = interpolate(f, [len - 12, len], [1, 3.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
-      const dark = interpolate(f, [len - 9, len], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-      return { scale: push * zoom, ox: 0.2, oy: 0.71, bright: dark };
-    }
-    case "pot3": {
-      const p = POTS[2];
-      const open = interpolate(f, [0, 30], [1.14, 1.0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-      const push = interpolate(abs, [p.coll, p.frame + 6], [1, 1.14], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
-      const b = Math.min(
-        interpolate(f, [0, 10], [0, 1], { extrapolateRight: "clamp" }),
-        interpolate(f, [len - 7, len], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-      );
-      return { scale: open * push, ox: 0.62, oy: 0.66, bright: b };
-    }
-    case "pot4_face":
-      return {
-        scale: k(0, len, 1.0, 1.12),
-        ox: 0.5,
-        oy: 0.42,
-        bright: interpolate(f, [0, 8], [0, 1], { extrapolateRight: "clamp" }),
-      };
-    case "pot4": {
-      const p = POTS[3];
-      const s0 = interpolate(f, [0, 20], [1.05, 1.0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-      const push = interpolate(abs, [p.coll, p.frame + 10], [1, 1.24], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
-      return { scale: s0 * push, ox: 0.37, oy: 0.7 };
-    }
-    case "reaction":
-      return { scale: k(0, len, 1.0, 1.08), ox: 0.5, oy: 0.35 };
-    default:
-      return { scale: 1, ox: 0.5, oy: 0.5 };
+function camera(s: Seg, f: number, prevOut: string | null | undefined): Cam {
+  const abs = s.from + f;
+  const len = s.frames;
+  const cam: Cam = { scale: 1, ox: 0.5, oy: 0.45, whipX: 0, whipY: 0, blur: 0, bright: 1 };
+  if (s.role === "face") {
+    cam.scale = interpolate(f, [0, len], [1.0, 1.1], { ...clamp, easing: ease });
+    cam.oy = 0.42;
+    if (s.id === "intro_face") cam.bright = interpolate(f, [0, 16], [0, 1], clamp);
+    if (s.id === "intro_eyes") cam.scale = interpolate(f, [0, len], [1.03, 1.1], clamp);
+    if (s.id === "intro_hand") cam.scale = interpolate(f, [0, len], [1.08, 1.0], clamp);
+  } else if (s.role === "reaction") {
+    cam.scale = interpolate(f, [0, len], [1.0, 1.08], { ...clamp, easing: ease });
+    cam.oy = 0.35;
+  } else {
+    const p = F(s.pot!);
+    const c = F(s.coll!);
+    const [px, py] = s.pocket ?? [0.5, 0.7];
+    cam.ox = px;
+    cam.oy = py;
+    const slow = s.slowFrom !== undefined;
+    const zin = slow ? 1.34 : 1.2;
+    const settle = interpolate(f, [0, 22], [1.05, 1.0], { ...clamp, easing: Easing.out(Easing.cubic) });
+    // push toward the pocket as the object ball travels (deeper during slow motion)
+    const pushStart = slow ? Math.min(c, s.slowFrom! - 10) : c;
+    const push = interpolate(abs, [pushStart, p + 4], [1, zin], { ...clamp, easing: ease });
+    // release: zoom back out after the ball drops
+    const release = interpolate(abs, [p + 10, p + 46], [1, 1.07 / zin], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+    cam.scale = settle * push * release;
   }
+  // ---- outgoing transitions (end of this shot)
+  const outT = (n: number) => interpolate(f, [len - n, len], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  switch (s.out) {
+    case "whipH": {
+      const w = outT(7);
+      cam.whipX = -w;
+      cam.blur = w * 70;
+      break;
+    }
+    case "whipV": {
+      const w = outT(7);
+      cam.whipY = -w;
+      cam.blur = w * 70;
+      break;
+    }
+    case "pocketBlack": {
+      const w = outT(13);
+      cam.scale *= 1 + w * 2.4;
+      cam.bright = Math.min(cam.bright, 1 - interpolate(f, [len - 9, len], [0, 1], clamp));
+      break;
+    }
+    case "zoomThrough": {
+      const w = outT(10);
+      cam.scale *= 1 + w * 0.7;
+      cam.blur = w * 24;
+      cam.ox = 0.5;
+      break;
+    }
+    case "dipBlack":
+      cam.bright = Math.min(cam.bright, interpolate(f, [len - 10, len], [1, 0], clamp));
+      break;
+    default:
+      break;
+  }
+  // ---- incoming transitions (start of this shot)
+  const inT = (n: number) => interpolate(f, [0, n], [1, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  switch (prevOut) {
+    case "whipH": {
+      const w = inT(8);
+      cam.whipX = w;
+      cam.blur = Math.max(cam.blur, w * 70);
+      break;
+    }
+    case "whipV": {
+      const w = inT(8);
+      cam.whipY = w;
+      cam.blur = Math.max(cam.blur, w * 70);
+      break;
+    }
+    case "pocketBlack":
+      cam.bright = Math.min(cam.bright, interpolate(f, [0, 12], [0, 1], clamp));
+      cam.scale *= interpolate(f, [0, 30], [1.14, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+      break;
+    case "zoomThrough": {
+      const w = inT(10);
+      cam.scale *= 1 - w * 0.2;
+      cam.blur = Math.max(cam.blur, w * 24);
+      break;
+    }
+    case "dipBlack":
+      cam.bright = Math.min(cam.bright, interpolate(f, [0, 12], [0, 1], clamp));
+      break;
+    default:
+      break;
+  }
+  return cam;
 }
 
-const Shot: React.FC<{ s: Seg }> = ({ s }) => {
-  const f = useCurrentFrame();
-  const abs = s.from + f;
-  const m = cameraFor(s.id, f, s.frames, abs);
-  const filterId = `whip-${s.id}`;
-  const blur = m.blurX ?? 0;
+const Shot: React.FC<{ s: Seg; prevOut?: string | null; frozenAt?: number }> = ({ s, prevOut, frozenAt }) => {
+  const live = useCurrentFrame();
+  const f = frozenAt ?? live;
+  const m = camera(s, f, prevOut);
+  const filterId = `mb-${s.id}`;
+  const dirX = Math.abs(m.whipX) > 0 ? m.blur : m.whipY !== 0 ? 0 : m.blur;
+  const dirY = Math.abs(m.whipY) > 0 ? m.blur : 0;
+  const useFilter = m.blur > 0.5;
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#000" }}>
-      {blur > 0.5 ? (
+      {useFilter ? (
         <svg width="0" height="0" style={{ position: "absolute" }}>
-          <filter id={filterId} x="-20%" y="0" width="140%" height="100%">
-            <feGaussianBlur stdDeviation={`${blur} 0`} />
+          <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation={`${m.whipX || m.whipY ? dirX : m.blur} ${m.whipX || m.whipY ? dirY : m.blur}`} />
           </filter>
         </svg>
       ) : null}
       <AbsoluteFill
         style={{
-          // whip pan: short travel + scale so the frame edge never shows, the speed comes from the blur
-          transform: `translateX(${(m.whip ?? 0) * 130}px) scale(${1 + Math.abs(m.whip ?? 0) * 0.28})`,
+          // whips: short travel + scale so the frame edge never shows; the speed comes from the blur
+          transform: `translate(${m.whipX * 130}px, ${m.whipY * 220}px) scale(${1 + Math.max(Math.abs(m.whipX), Math.abs(m.whipY)) * 0.3})`,
           transformOrigin: "50% 50%",
-          filter: `${blur > 0.5 ? `url(#${filterId}) ` : ""}brightness(${m.bright ?? 1})`,
+          filter: `${useFilter ? `url(#${filterId}) ` : ""}brightness(${m.bright})`,
         }}
       >
         <AbsoluteFill style={{ transform: `scale(${m.scale})`, transformOrigin: `${m.ox * 100}% ${m.oy * 100}%` }}>
-          <OffthreadVideo
-            src={staticFile(s.src)}
-            muted
-            style={{ width: 1080, height: 1920, objectFit: "cover" }}
-          />
+          <OffthreadVideo src={staticFile(s.src)} muted style={{ width: 1080, height: 1920, objectFit: "cover" }} />
         </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>
+  );
+};
+
+// cue wipe: a dark, slightly glossy diagonal bar (like a cue shaft) sweeps over the cut
+const CueWipes: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <>
+      {SEGS.filter((s) => s.out === "cueWipe").map((s) => {
+        const cut = s.from + s.frames;
+        const d = frame - cut;
+        if (d < -9 || d > 9) return null;
+        const x = interpolate(d, [-9, 9], [-1500, 1500], { easing: Easing.inOut(Easing.cubic) });
+        return (
+          <AbsoluteFill key={s.id} style={{ pointerEvents: "none" }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 540 - 700 + x,
+                top: -400,
+                width: 1400,
+                height: 2720,
+                transform: "rotate(18deg)",
+                background:
+                  "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(10,8,6,0.95) 18%, #1c140c 40%, #6b4a2a 49%, #1c140c 58%, rgba(10,8,6,0.95) 82%, rgba(0,0,0,0) 100%)",
+                filter: "blur(6px)",
+              }}
+            />
+          </AbsoluteFill>
+        );
+      })}
+    </>
   );
 };
 
@@ -210,11 +300,11 @@ const Meter: React.FC = () => {
   const frame = useCurrentFrame();
   const level = stressAt(frame);
   const intro = frame < BOOM;
-  const show = interpolate(frame, [8, 26], [0, 1], { extrapolateRight: "clamp" }) *
-    interpolate(frame, [HUD_OUT, HUD_OUT + 14], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const satT = interpolate(frame, [SAT_START, SAT_END], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+  const show =
+    interpolate(frame, [8, 26], [0, 1], clamp) * interpolate(frame, [HUD_OUT, HUD_OUT + 14], [1, 0], clamp);
+  const satT = interpolate(frame, [SAT_START, SAT_END], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const isSat = frame >= SAT_START - 8;
-  const swapT = interpolate(frame, [SAT_START - 10, SAT_START + 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+  const swapT = interpolate(frame, [SAT_START - 10, SAT_START + 4], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const EMERALD = "#19d68f";
   const color = isSat
     ? interpolateColors(satT, [0, 1], ["#7dffd8", EMERALD])
@@ -223,7 +313,6 @@ const Meter: React.FC = () => {
       : levelColor(level);
   const shown = isSat ? satT * 100 : level;
 
-  // pulse on each pot
   let pulse = 0;
   let lastPot = -1;
   POTS.forEach((p, i) => {
@@ -236,24 +325,14 @@ const Meter: React.FC = () => {
   const boomKick = frame >= BOOM ? Math.exp(-(frame - BOOM) / 5) : 0;
   const hb = intro ? beatPulse(frame, HEARTBEATS) : 0;
   const complete = frame >= FINAL_POT ? Math.exp(-(frame - FINAL_POT) / 10) : 0;
-  const scale = 1 + pulse * 0.06 + hb * 0.02 + boomKick * 0.05 + complete * 0.05;
+  const scale = 1 + pulse * 0.06 + hb * 0.02 + boomKick * 0.04 + complete * 0.05;
 
-  const W = 820;
-  const segs = 4;
-  const gap = 10;
+  const W = 840;
+  const segs = POTS.length;
+  const gap = 8;
   const segW = (W - 64 - gap * (segs - 1)) / segs;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: (1080 - W) / 2,
-        top: 232,
-        width: W,
-        opacity: show,
-        transform: `scale(${scale})`,
-        transformOrigin: "50% 50%",
-      }}
-    >
+    <div style={{ position: "absolute", left: (1080 - W) / 2, top: 232, width: W, opacity: show, transform: `scale(${scale})` }}>
       <div
         style={{
           position: "relative",
@@ -268,14 +347,14 @@ const Meter: React.FC = () => {
         }}
       >
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", height: 74 }}>
-          <div style={{ position: "relative", height: 40, overflow: "hidden", flex: 1 }}>
+          <div style={{ position: "relative", height: 44, overflow: "hidden", flex: 1 }}>
             <div
               style={{
                 position: "absolute",
                 top: -swapT * 44,
                 fontFamily: FONT,
                 fontWeight: 600,
-                fontSize: 34,
+                fontSize: 36,
                 letterSpacing: 7,
                 color: "rgba(255,255,255,0.92)",
                 lineHeight: "44px",
@@ -289,15 +368,14 @@ const Meter: React.FC = () => {
             style={{
               fontFamily: FONT,
               fontWeight: 700,
-              fontSize: 78,
+              fontSize: 80,
               lineHeight: "74px",
               color: "#fff",
               textShadow: `0 0 ${18 + pulse * 30}px ${color}`,
               fontVariantNumeric: "tabular-nums",
-              letterSpacing: 1,
             }}
           >
-            {Math.round(shown)}
+            {fmtPct(Math.round(shown * 2) / 2)}
             <span style={{ fontSize: 46, fontWeight: 500, marginLeft: 2 }}>%</span>
           </div>
         </div>
@@ -313,8 +391,8 @@ const Meter: React.FC = () => {
                 style={{
                   position: "relative",
                   width: segW,
-                  height: 26,
-                  borderRadius: 8,
+                  height: 24,
+                  borderRadius: 7,
                   background: "rgba(255,255,255,0.10)",
                   overflow: "hidden",
                   boxShadow: flash > 0.02 ? `0 0 ${24 * flash}px rgba(255,255,255,${0.9 * flash})` : undefined,
@@ -331,9 +409,7 @@ const Meter: React.FC = () => {
                     boxShadow: `0 0 16px ${color}`,
                   }}
                 />
-                {flash > 0.02 ? (
-                  <div style={{ position: "absolute", inset: 0, background: `rgba(255,255,255,${flash})` }} />
-                ) : null}
+                {flash > 0.02 ? <div style={{ position: "absolute", inset: 0, background: `rgba(255,255,255,${flash})` }} /> : null}
               </div>
             );
           })}
@@ -344,7 +420,7 @@ const Meter: React.FC = () => {
                 top: -6,
                 bottom: -6,
                 width: 120,
-                left: interpolate(frame, [SAT_START, SAT_END + 16], [-160, W], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+                left: interpolate(frame, [SAT_START, SAT_END + 16], [-160, W], clamp),
                 background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent)",
                 mixBlendMode: "screen",
                 transform: "skewX(-20deg)",
@@ -353,13 +429,12 @@ const Meter: React.FC = () => {
           ) : null}
         </div>
       </div>
-      {/* -25% floats */}
       {POTS.map((p, i) => {
         const d = frame - p.frame;
-        if (d < 0 || d > 54) return null;
+        if (d < 0 || d > 54 || frame >= SAT_START) return null;
         const y = interpolate(d, [0, 54], [150, 100], { easing: Easing.out(Easing.cubic) });
         const o = interpolate(d, [0, 5, 36, 54], [0, 1, 1, 0]);
-        const s = interpolate(d, [0, 8], [1.5, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) });
+        const s = interpolate(d, [0, 8], [1.5, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
         return (
           <div
             key={i}
@@ -369,36 +444,34 @@ const Meter: React.FC = () => {
               top: y,
               fontFamily: FONT,
               fontWeight: 700,
-              fontSize: 64,
+              fontSize: 60,
               color: levelColor(100 - STEP * (i + 1)),
               opacity: o,
               transform: `scale(${s})`,
+              transformOrigin: "100% 50%",
               textShadow: "0 4px 24px rgba(0,0,0,0.5)",
             }}
           >
-            −{STEP}%
+            −{fmtPct(STEP)}%
           </div>
         );
       })}
-      {/* sparks from the breaking segment */}
       {POTS.map((p, i) => {
         const d = frame - p.frame;
         if (d < 0 || d > 26) return null;
         const segIdx = segs - 1 - i;
         const cx = 32 + segIdx * (segW + gap) + segW / 2;
-        const cy = 22 + 74 + 14 + 13;
+        const cy = 22 + 74 + 14 + 12;
         return new Array(10).fill(0).map((_, j) => {
           const a = random(`a${i}${j}`) * Math.PI * 2;
           const v = 6 + random(`v${i}${j}`) * 10;
-          const x = cx + Math.cos(a) * v * d;
-          const y = cy + Math.sin(a) * v * d * 0.6 + 0.25 * d * d;
           return (
             <div
               key={`${i}-${j}`}
               style={{
                 position: "absolute",
-                left: x,
-                top: y,
+                left: cx + Math.cos(a) * v * d,
+                top: cy + Math.sin(a) * v * d * 0.6 + 0.25 * d * d,
                 width: 7,
                 height: 7,
                 borderRadius: 2,
@@ -410,7 +483,6 @@ const Meter: React.FC = () => {
           );
         });
       })}
-      {/* completion ring */}
       {frame >= FINAL_POT && frame < FINAL_POT + 40 ? (
         <div
           style={{
@@ -422,7 +494,7 @@ const Meter: React.FC = () => {
             marginLeft: -100,
             marginTop: -100,
             borderRadius: "50%",
-            border: `4px solid #7dffd8`,
+            border: "4px solid #7dffd8",
             transform: `scale(${interpolate(frame - FINAL_POT, [0, 40], [0.5, 6], { easing: Easing.out(Easing.cubic) })})`,
             opacity: interpolate(frame - FINAL_POT, [0, 40], [0.9, 0]),
           }}
@@ -437,13 +509,12 @@ const IntroType: React.FC = () => {
   const frame = useCurrentFrame();
   if (frame > BOOM + 4) return null;
   const level = stressAt(frame);
-  const out = interpolate(frame, [BOOM - 30, BOOM - 14], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const out = interpolate(frame, [BOOM - 30, BOOM - 14], [1, 0], clamp);
   const hb = beatPulse(frame, HEARTBEATS);
   const word = (text: string, start: number, size: number, spacing: number, weight: number) => (
     <div style={{ display: "flex", justifyContent: "center" }}>
       {text.split("").map((ch, i) => {
-        const t = frame - start - i * 2;
-        const p = interpolate(t, [0, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+        const p = interpolate(frame - start - i * 2, [0, 9], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
         return (
           <span
             key={i}
@@ -482,7 +553,7 @@ const IntroType: React.FC = () => {
             marginTop: 6,
             color: "#fff",
             fontVariantNumeric: "tabular-nums",
-            opacity: interpolate(frame, [16, 26], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+            opacity: interpolate(frame, [16, 26], [0, 1], clamp),
             textShadow: `${glitch}px 0 0 rgba(255,40,40,0.85), ${-glitch}px 0 0 rgba(40,220,255,0.6), 0 0 ${40 + hb * 50}px ${red}`,
           }}
         >
@@ -510,7 +581,9 @@ const EightBall: React.FC<{ size: number }> = ({ size }) => (
     </defs>
     <circle cx="50" cy="50" r="48" fill="url(#eb)" />
     <circle cx="50" cy="46" r="20" fill="#f4f1e8" />
-    <text x="50" y="55" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="26" fill="#111">8</text>
+    <text x="50" y="55" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="26" fill="#111">
+      8
+    </text>
     <circle cx="50" cy="50" r="48" fill="url(#ebh)" />
   </svg>
 );
@@ -519,7 +592,7 @@ const EndType: React.FC = () => {
   const frame = useCurrentFrame();
   if (frame < LINES_IN) return null;
   const line = (text: string, start: number, color: string, size: number, glow?: string) => {
-    const p = interpolate(frame - start, [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+    const p = interpolate(frame - start, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
     return (
       <div style={{ overflow: "hidden", height: size * 1.05 }}>
         <div
@@ -540,10 +613,10 @@ const EndType: React.FC = () => {
       </div>
     );
   };
-  const linesOut = interpolate(frame, [TITLE_FRAME - 14, TITLE_FRAME - 2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const titleP = interpolate(frame, [TITLE_FRAME, TITLE_FRAME + 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const loopOut = interpolate(frame, [SNOOKER_FRAMES - 16, SNOOKER_FRAMES - 2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const ballSpin = interpolate(frame, [TITLE_FRAME + 6, TITLE_FRAME + 30], [-200, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const linesOut = interpolate(frame, [TITLE_FRAME - 14, TITLE_FRAME - 2], [1, 0], clamp);
+  const titleP = interpolate(frame, [TITLE_FRAME, TITLE_FRAME + 18], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const loopOut = interpolate(frame, [SNOOKER_FRAMES - 16, SNOOKER_FRAMES - 2], [1, 0], clamp);
+  const ballSpin = interpolate(frame, [TITLE_FRAME + 6, TITLE_FRAME + 30], [-200, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 1160, width: "100%", opacity: linesOut }}>
@@ -610,53 +683,54 @@ const EndType: React.FC = () => {
 // ---------------------------------------------------------------- grade / mood / effects
 const Mood: React.FC = () => {
   const frame = useCurrentFrame();
-  const calm = 1 - stressAt(Math.max(frame, 108)) / 100; // 0 = stressed, 1 = calm
-  const sat = frame >= SAT_START ? 1 : calm;
-  const cool = `rgba(40,110,190,${interpolate(sat, [0, 1], [0.22, 0])})`;
-  const warm = `rgba(255,165,80,${interpolate(sat, [0, 1], [0, 0.2])})`;
+  const calm = frame >= SAT_START ? 1 : 1 - stressAt(Math.max(frame, 108)) / 100;
   return (
     <>
-      <AbsoluteFill style={{ background: cool, mixBlendMode: "soft-light" }} />
-      <AbsoluteFill style={{ background: warm, mixBlendMode: "soft-light" }} />
+      <AbsoluteFill style={{ background: `rgba(40,110,190,${interpolate(calm, [0, 1], [0.22, 0])})`, mixBlendMode: "soft-light" }} />
+      <AbsoluteFill style={{ background: `rgba(255,165,80,${interpolate(calm, [0, 1], [0, 0.2])})`, mixBlendMode: "soft-light" }} />
     </>
   );
 };
 
 const Vignette: React.FC = () => {
   const frame = useCurrentFrame();
-  const strong = frame < BOOM || (frame >= seg("pot4_face").from && frame < seg("pot4").from + 40);
-  const v = strong ? 0.62 : 0.42;
+  const inSlow = POT_SEGS.some((s) => s.slowFrom !== undefined && frame >= s.slowFrom - 6 && frame <= s.slowTo! + 10);
+  const strong = frame < BOOM || (frame >= FINAL_FACE.from && frame < FINAL_FACE.from + FINAL_FACE.frames + 30) || inSlow;
+  const v = strong ? 0.62 : 0.4;
   return (
     <AbsoluteFill
-      style={{
-        background: `radial-gradient(ellipse 75% 60% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,${v}) 100%)`,
-      }}
+      style={{ background: `radial-gradient(ellipse 75% 60% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,${v}) 100%)` }}
     />
   );
 };
 
 const Flashes: React.FC = () => {
   const frame = useCurrentFrame();
-  const boom = interpolate(frame - BOOM, [0, 2, 10], [0, 0.55, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const bloomT = frame - REACTION.from;
-  const bloom = interpolate(bloomT, [-6, 0, 18], [0, 0.65, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const finalPot = interpolate(frame - FINAL_POT, [0, 3, 22], [0, 0.35, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const boom = interpolate(frame - BOOM, [0, 2, 10], [0, 0.45, 0], clamp);
+  const bloom = interpolate(frame - REACTION.from, [-4, 0, 12], [0, 0.42, 0], clamp);
+  const finalPot = interpolate(frame - FINAL_POT, [0, 3, 22], [0, 0.3, 0], clamp);
+  let flash = 0;
+  for (const s of SEGS) {
+    if (s.out === "flash") flash = Math.max(flash, interpolate(frame - (s.from + s.frames), [-3, 0, 7], [0, 0.8, 0], clamp));
+  }
   return (
     <>
-      <AbsoluteFill style={{ background: "#fff", opacity: boom, mixBlendMode: "screen" }} />
+      <AbsoluteFill style={{ background: "#fff", opacity: boom + flash, mixBlendMode: "screen" }} />
       <AbsoluteFill style={{ background: "#ffe3b8", opacity: bloom + finalPot, mixBlendMode: "screen" }} />
     </>
   );
 };
 
-// top & bottom gradients so white type and the HUD stay readable on bright ceilings
 const Shade: React.FC = () => {
   const frame = useCurrentFrame();
-  const endDark = interpolate(frame, [LINES_IN - 10, LINES_IN + 20], [0, 0.35], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) +
-    interpolate(frame, [TITLE_FRAME - 12, TITLE_FRAME + 10], [0, 0.25], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const endDark =
+    interpolate(frame, [LINES_IN - 10, LINES_IN + 20], [0, 0.35], clamp) +
+    interpolate(frame, [TITLE_FRAME - 12, TITLE_FRAME + 10], [0, 0.25], clamp);
   return (
     <>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)" }} />
+      <AbsoluteFill
+        style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)" }}
+      />
       <AbsoluteFill style={{ background: "#000", opacity: endDark }} />
     </>
   );
@@ -665,15 +739,15 @@ const Shade: React.FC = () => {
 // ---------------------------------------------------------------- main
 export const SnookerStress: React.FC = () => {
   const frame = useCurrentFrame();
-  const calm = 1 - stressAt(Math.max(frame, 108)) / 100;
+  const calm = frame >= SAT_START ? 1 : 1 - stressAt(Math.max(frame, 108)) / 100;
   const intro = frame < BOOM;
-  const satBoost = frame >= SAT_START ? 0.06 : 0;
-  const saturate = intro ? 0.42 : 0.72 + 0.4 * calm + satBoost;
+  const saturate = intro ? 0.42 : 0.74 + 0.38 * calm;
   const shake = frame >= BOOM && frame < BOOM + 16 ? Math.exp(-(frame - BOOM) / 4) : 0;
-  const sx = (random(`sx${frame}`) - 0.5) * 22 * shake;
-  const sy = (random(`sy${frame}`) - 0.5) * 22 * shake;
-  const titleBlur = interpolate(frame, [TITLE_FRAME - 16, TITLE_FRAME + 10], [0, 9], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const loopIn = interpolate(frame, [SNOOKER_FRAMES - 16, SNOOKER_FRAMES - 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const sx = (random(`sx${frame}`) - 0.5) * 18 * shake;
+  const sy = (random(`sy${frame}`) - 0.5) * 18 * shake;
+  const titleBlur = interpolate(frame, [TITLE_FRAME - 16, TITLE_FRAME + 10], [0, 9], clamp);
+  const loopIn = interpolate(frame, [SNOOKER_FRAMES - 16, SNOOKER_FRAMES - 1], [0, 1], clamp);
+  const holdFrom = REACTION.from + REACTION.frames;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <AbsoluteFill
@@ -682,20 +756,19 @@ export const SnookerStress: React.FC = () => {
           filter: `saturate(${saturate}) contrast(${intro ? 1.08 : 1.03}) blur(${titleBlur}px)`,
         }}
       >
-        {SEGS.map((s) => (
+        {SEGS.map((s, i) => (
           <Sequence key={s.id} from={s.from} durationInFrames={s.frames} premountFor={30}>
-            <Shot s={s} />
+            <Shot s={s} prevOut={i > 0 ? SEGS[i - 1].out : null} />
           </Sequence>
         ))}
-        {/* hold the last reaction frame under the end title */}
-        <Sequence from={REACTION.from + REACTION.frames} durationInFrames={SNOOKER_FRAMES - REACTION.from - REACTION.frames}>
+        <Sequence from={holdFrom} durationInFrames={SNOOKER_FRAMES - holdFrom}>
           <Freeze frame={REACTION.frames - 1}>
             <Shot s={REACTION} />
           </Freeze>
         </Sequence>
         <Mood />
       </AbsoluteFill>
-      {/* seamless loop: fade into the opening frame */}
+      <CueWipes />
       <Sequence from={SNOOKER_FRAMES - 16}>
         <AbsoluteFill style={{ opacity: loopIn, filter: "saturate(0.42) contrast(1.08) brightness(0.9)" }}>
           <Freeze frame={0}>

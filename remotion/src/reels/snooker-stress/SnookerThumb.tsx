@@ -10,7 +10,7 @@ export const SnookerThumb: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <AbsoluteFill style={{ filter: "saturate(0.8) contrast(1.08)", transform: "scale(1.12)", transformOrigin: "50% 38%" }}>
         <Freeze frame={28}>
-          <OffthreadVideo src={staticFile("snooker/media/pot2_face.mp4")} muted style={{ width: 1080, height: 1920, objectFit: "cover" }} />
+          <OffthreadVideo src={staticFile("snooker/media/pot6_face.mp4")} muted style={{ width: 1080, height: 1920, objectFit: "cover" }} />
         </Freeze>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "rgba(40,110,190,0.18)", mixBlendMode: "soft-light" }} />
@@ -35,12 +35,12 @@ export const SnookerThumb: React.FC = () => {
         >
           100<span style={{ fontSize: 170 }}>%</span>
         </div>
-        <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 26 }}>
-          {[0, 1, 2, 3].map((i) => (
+        <div style={{ display: "flex", gap: 9, justifyContent: "center", marginTop: 26 }}>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
             <div
               key={i}
               style={{
-                width: 170,
+                width: 82,
                 height: 30,
                 borderRadius: 9,
                 background: "linear-gradient(90deg, #d0141e, #ff5a4a)",
