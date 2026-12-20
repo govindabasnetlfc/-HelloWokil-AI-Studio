@@ -81,12 +81,18 @@ Review draft v1, 20 Dec 2026 (पुस ५, २०८३). **Do not publish unt
 
 ## Caption (short, no recap, no emoji)
 
-बिल उठाउने System छ।
-बत्ती गएको खबर दिने System चाहिँ खै?
+Recommended (A):
 
-तपाईंको टोलमा यो हप्ता कति पटक झ्याप्प भयो? Comment मा लेख्नुस्।
+बिल समयमै आउँछ।
+अचानक जाने बत्तीको खबर चाहिँ आउँदैन।
+
+तपाईंको टोलमा आज कति बजे झ्याप्प भयो? Comment मा लेख्नुस्।
 
 #लोडसेडिङ #काठमाडौं #HelloWokil
+
+Alternatives for the first two lines:
+- B: जाडो हरेक वर्ष आउँछ। / तयारी चाहिँ कहिले आउँछ?
+- C: बत्ती गए पनि / बिल चाहिँ कहिल्यै गएन।
 
 ## QC (final file, 20 Dec 2026)
 
