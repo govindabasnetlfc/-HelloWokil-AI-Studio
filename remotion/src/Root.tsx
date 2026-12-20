@@ -28,11 +28,29 @@ import {
 import { CountdownDay9, DAY9_FRAMES, calculateCountdownDay9Metadata } from "./reels/countdown-day9/CountdownDay9";
 import { CountdownDay8, calculateCountdownDay8Metadata } from "./reels/countdown-day8/CountdownDay8";
 import { CountdownDay8b, calculateCountdownDay8bMetadata } from "./reels/countdown-day8b/CountdownDay8b";
+import { SnookerStress, SNOOKER_FPS, SNOOKER_FRAMES } from "./reels/snooker-stress/SnookerStress";
+import { SnookerThumb } from "./reels/snooker-stress/SnookerThumb";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <MyComposition />
+      <Composition
+        id="SnookerStress"
+        component={SnookerStress}
+        durationInFrames={SNOOKER_FRAMES}
+        fps={SNOOKER_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SnookerThumb"
+        component={SnookerThumb}
+        durationInFrames={1}
+        fps={SNOOKER_FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="VerticalTest"
         component={VerticalTest}
