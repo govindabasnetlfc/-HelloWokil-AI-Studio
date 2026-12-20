@@ -79,20 +79,15 @@ Review draft v1, 20 Dec 2026 (पुस ५, २०८३). **Do not publish unt
 11. **The election photo** (2013) shows ordinary voters from a distance; no politicians.
 12. Pronunciation: "बनाउँला", "बत्ती गए", "त्यत्रा" (see Voice).
 
-## Caption (short, no recap, no emoji)
-
-Recommended (A):
+## Caption (your pick, 20 Dec 2026; no emoji)
 
 बिल समयमै आउँछ।
+समयमै नतिरे Fine लाग्छ।
 अचानक जाने बत्तीको खबर चाहिँ आउँदैन।
 
 तपाईंको टोलमा आज कति बजे झ्याप्प भयो? Comment मा लेख्नुस्।
 
 #लोडसेडिङ #काठमाडौं #HelloWokil
-
-Alternatives for the first two lines:
-- B: जाडो हरेक वर्ष आउँछ। / तयारी चाहिँ कहिले आउँछ?
-- C: बत्ती गए पनि / बिल चाहिँ कहिल्यै गएन।
 
 ## QC (final file, 20 Dec 2026)
 
