@@ -4,10 +4,11 @@
 v2 (feedback: music too loud, original clip audio audible, counting too loud):
 * NO continuous clip audio. Every shot gets its own clean, tight sounds placed on the exact frame:
   cue tip, ball-to-ball clack, pocket entry and the drop into the net.
-  - Clacks are each shot's own recording (all 28-34 dB above the room), cut to ~0.1 s and spectrally gated.
   - Where a shot's own cue tip or net drop is too quiet / noisy, the cleanest recording of the same kind
     from the other clips is used instead, pitch and level matched to the shot.
-  - A tiny synthesized layer adds clarity to each clack and the pocket "thup".
+  - Clacks are processed exactly as in v1 (user feedback on v2: the clack sounded like glass): the shot's own
+    recording with its natural room tail, attack lightly enhanced, simple level gate. No synthetic tick layer.
+  - A tiny synthesized "thup" marks the pocket entry.
 * Music: soft, warm and low (pad + felt-piano plucks), well under the snooker sounds.
 * Meter / counting sounds: very quiet, just a soft tick on each pot.
 Usage: python3 mix.py CLEAN_WAV_DIR OUT_WAV
@@ -45,12 +46,16 @@ DROP_SRC = {"IMG_9536": "IMG_9536", "IMG_9545": ("IMG_9536", 2.416), "IMG_9515":
             "IMG_9490": "IMG_9490", "IMG_9495": ("IMG_9490", 5.468), "IMG_9492": "IMG_9492", "IMG_9493": "IMG_9493"}
 
 _cache = {}
+CLEAN_LAG = 1200
 
 
 def load(clip):
     if clip not in _cache:
         w = wave.open(os.path.join(CLEAN_DIR, clip + ".wav"))
-        _cache[clip] = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
+        # the cleaned files (afftdn) run exactly 1200 samples (25 ms) late against the original clips:
+        # measured by cross-correlation for every clip used, so trim it to put each hit on its frame
+        _cache[clip] = x[CLEAN_LAG:]
     return _cache[clip]
 
 
@@ -133,6 +138,42 @@ def repitch(x, ratio):
     return np.interp(idx, np.arange(len(x)), x)
 
 
+def transient_boost(x, amount=1.6):
+    """Emphasise the attack (crisper clack) without changing timing (as in v1)."""
+    hp = fft_filter(x, lo=1800)
+    e = np.abs(hp)
+    k = int(0.004 * SR)
+    e = np.convolve(e, np.ones(k) / k, mode="same")
+    slow = np.convolve(e, np.ones(k * 8) / (k * 8), mode="same") + 1e-6
+    g = np.clip(e / slow, 0, 4)
+    return x + hp * (g - 1).clip(0) * (amount - 1) * 0.5
+
+
+def level_gate(x, thr_db=-46, floor_db=-20):
+    k = int(0.003 * SR)
+    e = np.sqrt(np.convolve(x ** 2, np.ones(k) / k, mode="same")) + 1e-9
+    db = 20 * np.log10(e)
+    g = np.where(db > thr_db, 1.0, 10 ** (floor_db / 20))
+    out = np.empty_like(g); st = g[0]
+    for i in range(len(g)):
+        st = g[i] if g[i] > st else st * 0.9995 + g[i] * 0.0005
+        out[i] = st
+    return x * out
+
+
+def real_clack(clip, t, pre=0.012, post=0.26, fade_out=0.07):
+    """v1 clack: the clip's own ball-to-ball hit with its natural body and room tail."""
+    a = load(clip)
+    a = a / (np.abs(a).max() + 1e-9) * 0.9
+    x = a[int((t - pre) * SR): int((t + post) * SR)].copy()
+    e = np.ones(len(x))
+    na, nf = int(0.004 * SR), int(fade_out * SR)
+    e[:na] = np.linspace(0, 1, na) ** 2
+    e[-nf:] *= np.linspace(1, 0, nf) ** 2
+    x = level_gate(transient_boost(x * e, 2.0))
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def click(level=1.0, f=(3100, 4700, 6900), decay=(110, 160, 230)):
     """Synthesized phenolic-ball 'tick' used under the real clack for clarity."""
     n = int(0.05 * SR); t = np.arange(n) / SR
@@ -190,10 +231,9 @@ for i, s in enumerate(pots):
     else:
         x = cut(cs, ev["cue"], 0.004, min(0.07, ev["coll"] - ev["cue"] - 0.006))
     place(sfx, x, t_cue - 0.004, 0.45 + 0.25 * power, 0.05)
-    # ball-to-ball clack: this shot's own recording + a clean synthetic tick underneath
-    x = cut(clip, ev["coll"], 0.004, 0.11)
-    place(sfx, x, t_coll - 0.004, 0.75 + 0.25 * power, 0.0)
-    place(sfx, click(0.18 * (0.8 + 0.4 * power)), t_coll, 1.0, 0.0)
+    # ball-to-ball clack: this shot's own recording, natural, as in v1 (no synthetic layer)
+    x = real_clack(clip, ev["coll"])
+    place(sfx, x, t_coll - 0.012, 0.75 + 0.25 * power, 0.0)
     # pocket: leather thup on the visual entry, then the net drop
     place(sfx, thup(0.28), t_pot, 1.0, px * 0.8)
     ds = DROP_SRC[clip]
@@ -446,14 +486,13 @@ if ASSETS:
 
     for clip, ev in SRC.items():
         tag = clip.replace("IMG_", "")
-        save(f"real-ball-clack-{tag}", cut(clip, ev["coll"], 0.004, 0.11))
+        save(f"real-ball-clack-{tag}", real_clack(clip, ev["coll"]))
         cs, ds = CUE_SRC[clip], DROP_SRC[clip]
         if not isinstance(cs, tuple):
             save(f"real-cue-tip-{tag}", cut(clip, ev["cue"], 0.004, min(0.07, ev["coll"] - ev["cue"] - 0.006)))
         if not isinstance(ds, tuple):
             save(f"real-pocket-drop-{tag}", cut(clip, ev["drop"], 0.006, 0.26))
     save("real-cue-tip-9045", cut("IMG_9045", 3.815, 0.004, 0.07))
-    save("synth-ball-tick-layer", click(1.0))
     save("synth-pocket-thup", thup(1.0))
     save("synth-heartbeat", heartbeat(1.0))
     save("synth-pot-tick", tick(1.0))

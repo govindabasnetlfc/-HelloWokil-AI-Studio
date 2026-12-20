@@ -1,4 +1,4 @@
-# STRESS LEVEL: 100% — snooker reel (v2)
+# STRESS LEVEL: 100% — snooker reel (v2.1)
 
 Personal project, not HelloWokil. Waiting for review; not published.
 
@@ -36,6 +36,13 @@ Scripts in `remotion/scripts/snooker/`:
   - Slow motion is motion-interpolated from the real 60 fps footage, ramping 1 → 0.6 → 0.25 → 0.6 → 1.
   - The transitions vary: whip pans, a dive into the pocket, a zoom-through, a flash, a cue wipe, a dip to black and a warm bloom.
 
+## v2.1 (your feedback on v2: the collision sounded like glass)
+
+- The ball-to-ball clack is back to the v1 sound. It is each shot's own recording with its natural body and room tail: the attack is lightly enhanced and the level is simply gated.
+- The synthesized "tick" layer and the strong spectral filter on the clack are gone. Those made it sound glassy.
+- All real sounds are now exactly on the picture. The denoised audio files had run 25 ms late (measured against the original clips), and this is now corrected, so every hit lands within about 3 ms of its frame.
+- The picture is unchanged from v2.
+
 ## The edit (all the grey t-shirt, all you)
 
 | # | Clip | Ball | Pot on screen | Into next shot |
@@ -65,7 +72,8 @@ Scripts in `remotion/scripts/snooker/`:
 
 - **Snooker sounds (cue tip, ball clack, pocket drop):** real recordings from your own clips.
   - Each is cut as a short window around a verified event.
-  - Each is then high-passed, FFT-denoised and spectrally gated, which removes voices, hum and room noise.
+  - Cue tips and net drops are high-passed, FFT-denoised and spectrally gated, which removes voices, hum and room noise.
+  - Clacks are kept natural, as in v1: high-passed, lightly denoised, attack enhanced and level-gated.
   - Borrowed cleaner takes:
     - Cue tip for shots 5 and 8: IMG_9045.
     - Net drop for shot 2: IMG_9536.
