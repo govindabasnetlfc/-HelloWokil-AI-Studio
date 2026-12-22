@@ -1,0 +1,2724 @@
+{
+ "note": "Phrase boxes are [x0,y0,x1,y1] in each PNG's own pixels. Web captures: Playwright 645 CSS px wide @2x (from Range.getClientRects). PDF pages: pdftotext word boxes scaled to the 2400 px render (text layer letters are mis-mapped, positions are exact); decision-table JPG boxes are by ink segmentation (approximate, +-6 px).",
+ "pages": {
+  "khabarhub-ncell-income-headline.png": {
+   "source": "https://khabarhub.com/2026/08/994359/",
+   "captured": "2026-12-22T07:06:46.646Z",
+   "size": [
+    1290,
+    1238
+   ],
+   "phraseBoxes": {
+    "एनसेलको आम्दानीको ६० प्रतिशत हिस्सा राज्य कोषमा": [
+     [
+      [
+       60,
+       400,
+       1164,
+       638
+      ],
+      [
+       60,
+       573,
+       967,
+       811
+      ],
+      [
+       60,
+       746,
+       688,
+       984
+      ]
+     ]
+    ],
+    "२४ असार २०८३, बुधबार": [
+     [
+      [
+       80,
+       1146,
+       381,
+       1206
+      ]
+     ]
+    ]
+   }
+  },
+  "khabarhub-ncell-income-period-para.png": {
+   "source": "https://khabarhub.com/2026/08/994359/",
+   "captured": "2026-12-22T07:06:46.646Z",
+   "size": [
+    1022,
+    314
+   ],
+   "phraseBoxes": {
+    "चालु आर्थिक वर्ष २०८२/८३ को पहिलो नौ महिना (साउनदेखि चैत)": [
+     [
+      [
+       16,
+       15,
+       1006,
+       89
+      ]
+     ]
+    ],
+    "पहिलो नौ महिना (साउनदेखि चैत)": [
+     [
+      [
+       498,
+       15,
+       1006,
+       89
+      ]
+     ]
+    ],
+    "कुल आम्दानीको ६०.८१ प्रतिशत": [
+     [
+      [
+       335,
+       85,
+       821,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "khabarhub-ncell-income-total-income-para.png": {
+   "source": "https://khabarhub.com/2026/08/994359/",
+   "captured": "2026-12-22T07:06:46.646Z",
+   "size": [
+    1022,
+    244
+   ],
+   "phraseBoxes": {
+    "कुल २४ अर्ब ३३ करोड रुपैयाँ आम्दानी": [
+     [
+      [
+       390,
+       15,
+       1006,
+       89
+      ]
+     ]
+    ],
+    "२४ अर्ब ३३ करोड रुपैयाँ": [
+     [
+      [
+       473,
+       15,
+       865,
+       89
+      ]
+     ]
+    ],
+    "१४ अर्ब ५९ करोड रुपैयाँ": [
+     [
+      [
+       506,
+       85,
+       875,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "khabarhub-ncell-income-revenue-decline-para.png": {
+   "source": "https://khabarhub.com/2026/08/994359/",
+   "captured": "2026-12-22T07:06:46.646Z",
+   "size": [
+    1022,
+    244
+   ],
+   "phraseBoxes": {
+    "एनसेलको राजस्व १.०५ प्रतिशतले घटेको": [
+     [
+      [
+       732,
+       15,
+       1006,
+       89
+      ],
+      [
+       16,
+       85,
+       379,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "khabarhub-ncell-income-subscribers-para.png": {
+   "source": "https://khabarhub.com/2026/08/994359/",
+   "captured": "2026-12-22T07:06:46.646Z",
+   "size": [
+    1022,
+    384
+   ],
+   "phraseBoxes": {
+    "मोबाइल ब्रोडब्यान्ड ग्राहकको संख्या १ करोड २२ लाख १६ हजार २२५": [
+     [
+      [
+       262,
+       155,
+       1006,
+       229
+      ],
+      [
+       16,
+       225,
+       330,
+       299
+      ]
+     ]
+    ],
+    "फोरजी सेवा उपभोग गर्ने ग्राहक संख्या १ करोड २१ लाख २५ हजार ५५४": [
+     [
+      [
+       699,
+       225,
+       1006,
+       299
+      ],
+      [
+       16,
+       295,
+       757,
+       369
+      ]
+     ]
+    ]
+   }
+  },
+  "khabarhub-ncell-income-telecom-service-fee-para.png": {
+   "source": "https://khabarhub.com/2026/08/994359/",
+   "captured": "2026-12-22T07:06:46.646Z",
+   "size": [
+    1022,
+    104
+   ],
+   "phraseBoxes": {
+    "दूरसञ्चार सेवा शुल्क : २ अर्ब १२ करोड": [
+     [
+      [
+       16,
+       15,
+       576,
+       89
+      ]
+     ]
+    ]
+   }
+  },
+  "khabarhub-ncell-income-fullpage.png": {
+   "source": "https://khabarhub.com/2026/08/994359/",
+   "captured": "2026-12-22T07:06:46.646Z",
+   "size": [
+    1290,
+    12520
+   ],
+   "phraseBoxes": {}
+  },
+  "nta-notice-complaint-registration-masthead.png": {
+   "source": "https://www.nta.gov.np/content/u-b-b",
+   "captured": "2026-12-22T07:07:56.284Z",
+   "size": [
+    1290,
+    658
+   ],
+   "phraseBoxes": {}
+  },
+  "nta-notice-complaint-registration-notice.png": {
+   "source": "https://www.nta.gov.np/content/u-b-b",
+   "captured": "2026-12-22T07:07:56.284Z",
+   "size": [
+    1066,
+    1486
+   ],
+   "phraseBoxes": {
+    "दूरसञ्चार उपभोक्ताहरुसंग सम्बन्धित गुनासो दर्ता गर्ने सम्बन्धी सूचना !": [
+     [
+      [
+       51,
+       98,
+       999,
+       144
+      ]
+     ],
+     [
+      [
+       116,
+       172,
+       950,
+       226
+      ],
+      [
+       403,
+       217,
+       663,
+       271
+      ]
+     ]
+    ],
+    "सम्बन्धित सेवा प्रदायकहरुलाई गुनासो गर्दा पनि समस्या समाधान नभएको खण्डमा": [
+     [
+      [
+       801,
+       380,
+       1015,
+       426
+      ],
+      [
+       51,
+       428,
+       956,
+       474
+      ]
+     ]
+    ],
+    "गुनासो ब्यबस्थापन प्रणाली (Complaint Handling System)": [
+     [
+      [
+       51,
+       668,
+       927,
+       714
+      ]
+     ],
+     [
+      [
+       921,
+       716,
+       1015,
+       762
+      ],
+      [
+       51,
+       764,
+       851,
+       810
+      ]
+     ]
+    ],
+    "कमलादी, काठमाण्डौं": [
+     [
+      [
+       383,
+       1116,
+       665,
+       1162
+      ]
+     ]
+    ],
+    "ntra@nta.gov.np": [
+     [
+      [
+       456,
+       1308,
+       723,
+       1354
+      ]
+     ]
+    ]
+   }
+  },
+  "nta-notice-complaint-registration-fullpage.png": {
+   "source": "https://www.nta.gov.np/content/u-b-b",
+   "captured": "2026-12-22T07:07:56.284Z",
+   "size": [
+    1290,
+    4664
+   ],
+   "phraseBoxes": {}
+  },
+  "nta-notice-consumer-rights-2083-masthead.png": {
+   "source": "https://www.nta.gov.np/content/u-a",
+   "captured": "2026-12-22T07:08:11.258Z",
+   "size": [
+    1290,
+    658
+   ],
+   "phraseBoxes": {}
+  },
+  "nta-notice-consumer-rights-2083-notice.png": {
+   "source": "https://www.nta.gov.np/content/u-a",
+   "captured": "2026-12-22T07:08:11.258Z",
+   "size": [
+    1290,
+    1686
+   ],
+   "phraseBoxes": {
+    "उपभोक्ता हक/हित संरक्षण गरी गुणस्तरीय सेवा प्रवाह गर्ने सम्वन्धमा अत्यन्त जरुरी सूचना": [
+     [
+      [
+       25,
+       98,
+       1221,
+       144
+      ]
+     ],
+     [
+      [
+       47,
+       180,
+       1243,
+       226
+      ]
+     ]
+    ],
+    "सूचना प्रकाशित मिति": [
+     [
+      [
+       411,
+       262,
+       698,
+       308
+      ]
+     ]
+    ],
+    "तोकिएको गुणस्तर वमोजिमको सेवा प्रवाह नभएको": [
+     [
+      [
+       1130,
+       444,
+       1265,
+       490
+      ],
+      [
+       25,
+       494,
+       577,
+       540
+      ]
+     ]
+    ],
+    "Complaint Handling System(CHS)": [
+     [
+      [
+       169,
+       594,
+       726,
+       640
+      ]
+     ]
+    ],
+    "हेलो सरकारको (Hello Sarkar) पोर्टलमा": [
+     [
+      [
+       690,
+       644,
+       1265,
+       690
+      ]
+     ]
+    ],
+    "गुनासो/उजुरीहरूको संख्या उल्लेख्य रूपमा बृद्वी भइरहेको छ": [
+     [
+      [
+       501,
+       694,
+       1265,
+       740
+      ],
+      [
+       25,
+       744,
+       51,
+       790
+      ]
+     ]
+    ],
+    "प्राधिकरणबाट आवश्यक कारवाहीको प्रक्रिया अगाडी बढाइने": [
+     [
+      [
+       922,
+       994,
+       1265,
+       1040
+      ],
+      [
+       25,
+       1044,
+       550,
+       1090
+      ]
+     ]
+    ],
+    "जमल, काठमाडौं ।": [
+     [
+      [
+       564,
+       1340,
+       803,
+       1386
+      ]
+     ]
+    ],
+    "फोन नं. ९७७-०१-५३५५४७४": [
+     [
+      [
+       564,
+       1422,
+       937,
+       1468
+      ]
+     ]
+    ],
+    "ntra@nta.gov.np": [
+     [
+      [
+       667,
+       1504,
+       934,
+       1550
+      ]
+     ]
+    ]
+   }
+  },
+  "nta-notice-consumer-rights-2083-fullpage.png": {
+   "source": "https://www.nta.gov.np/content/u-a",
+   "captured": "2026-12-22T07:08:11.258Z",
+   "size": [
+    1290,
+    4862
+   ],
+   "phraseBoxes": {}
+  },
+  "ntc-official-contact-customer-care.png": {
+   "source": "https://www.ntc.net.np/about-us/contact",
+   "captured": "2026-12-22T07:04:14.348Z",
+   "size": [
+    1290,
+    2010
+   ],
+   "phraseBoxes": {
+    "198": [
+     [
+      [
+       903,
+       1076,
+       988,
+       1148
+      ]
+     ],
+     [
+      [
+       973,
+       1138,
+       1058,
+       1210
+      ]
+     ],
+     [
+      [
+       872,
+       1200,
+       957,
+       1272
+      ]
+     ]
+    ],
+    "1498": [
+     [
+      [
+       933,
+       646,
+       1053,
+       718
+      ]
+     ],
+     [
+      [
+       953,
+       708,
+       1074,
+       780
+      ]
+     ],
+     [
+      [
+       863,
+       769,
+       983,
+       841
+      ]
+     ]
+    ],
+    "Service-Related Query and Complaints": [
+     [
+      [
+       30,
+       370,
+       1069,
+       442
+      ]
+     ]
+    ],
+    "015901498": [
+     [
+      [
+       800,
+       708,
+       1074,
+       780
+      ]
+     ]
+    ],
+    "+97715901498": [
+     [
+      [
+       623,
+       769,
+       983,
+       841
+      ]
+     ]
+    ],
+    "015190198": [
+     [
+      [
+       800,
+       1138,
+       1058,
+       1210
+      ]
+     ]
+    ],
+    "+97715190198": [
+     [
+      [
+       612,
+       1200,
+       957,
+       1272
+      ]
+     ]
+    ],
+    "१९८ र १४९८ मा नेपाल टेलिकमको नेटवर्कबाट कल गर्दा निशुल्क हो": [
+     [
+      [
+       44,
+       1890,
+       1061,
+       1940
+      ]
+     ]
+    ],
+    "roaming.support@ntc.net.np": [
+     [
+      [
+       30,
+       1782,
+       819,
+       1854
+      ]
+     ]
+    ]
+   }
+  },
+  "ntc-official-contact-fullpage.png": {
+   "source": "https://www.ntc.net.np/about-us/contact",
+   "captured": "2026-12-22T07:04:14.348Z",
+   "size": [
+    1290,
+    55426
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-chitwan-loadshedding-headline.png": {
+   "source": "https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/",
+   "captured": "2026-12-22T07:11:45.292Z",
+   "size": [
+    1290,
+    660
+   ],
+   "phraseBoxes": {
+    "लोडसेडिङले मोबाइल सेवामा पर्दै असर": [
+     [
+      [
+       270,
+       257,
+       1031,
+       351
+      ]
+     ]
+    ],
+    "'बिजुली नहुँदा सेवा प्रभावित हुन सक्छ'": [
+     [
+      [
+       772,
+       335,
+       1141,
+       429
+      ],
+      [
+       62,
+       413,
+       430,
+       507
+      ]
+     ]
+    ],
+    "श्रावण ११, २०८२": [
+     [
+      [
+       378,
+       546,
+       621,
+       614
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-chitwan-loadshedding-photo.png": {
+   "source": "https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/",
+   "captured": "2026-12-22T07:11:45.292Z",
+   "size": [
+    1166,
+    660
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-chitwan-loadshedding-ncell-sms-para.png": {
+   "source": "https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/",
+   "captured": "2026-12-22T07:11:45.292Z",
+   "size": [
+    1198,
+    322
+   ],
+   "phraseBoxes": {
+    "मोबाइल टावरहरु सञ्चालनमा समेत असर पर्न सक्ने": [
+     [
+      [
+       783,
+       20,
+       1182,
+       88
+      ],
+      [
+       16,
+       92,
+       328,
+       160
+      ]
+     ]
+    ],
+    "हाम्रा दूरसञ्चार सेवाहरु प्रभावित हुन सक्ने": [
+     [
+      [
+       481,
+       92,
+       1080,
+       160
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-chitwan-loadshedding-backup-rural-para.png": {
+   "source": "https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/",
+   "captured": "2026-12-22T07:11:45.292Z",
+   "size": [
+    1198,
+    466
+   ],
+   "phraseBoxes": {
+    "बीटीएस टावर प्राधिकरणको ग्रिडमा निर्भर छन्": [
+     [
+      [
+       981,
+       20,
+       1182,
+       88
+      ],
+      [
+       16,
+       92,
+       436,
+       160
+      ]
+     ]
+    ],
+    "सहरी क्षेत्र तथा ग्राहक संख्या बढी भएका स्थानहरुमा अपरेटरहरुले ब्याकअप राख्ने गरेका छन्": [
+     [
+      [
+       472,
+       92,
+       1182,
+       160
+      ],
+      [
+       16,
+       164,
+       534,
+       232
+      ]
+     ]
+    ],
+    "पर्याप्त ब्याकअप राखिएको हुँदैन": [
+     [
+      [
+       706,
+       236,
+       1151,
+       304
+      ]
+     ]
+    ],
+    "मोबाइल सेवाको गुणस्तर ज्यादै कमजोर बन्छ": [
+     [
+      [
+       321,
+       380,
+       921,
+       448
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-chitwan-loadshedding-far-tower-para.png": {
+   "source": "https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/",
+   "captured": "2026-12-22T07:11:45.292Z",
+   "size": [
+    1198,
+    322
+   ],
+   "phraseBoxes": {
+    "त्यो टावरमा बिजुली नभए त्योभन्दा टाढाको टावरसँग मोबाइलको सम्पर्क हुन्छ": [
+     [
+      [
+       413,
+       92,
+       1182,
+       160
+      ],
+      [
+       16,
+       164,
+       350,
+       232
+      ]
+     ]
+    ],
+    "भ्वाइस, डेटा र एसएमएस सेवाको गुणस्तर खस्किन्छ": [
+     [
+      [
+       587,
+       164,
+       1182,
+       232
+      ],
+      [
+       16,
+       236,
+       142,
+       304
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-chitwan-loadshedding-wifi-to-data-rush-para.png": {
+   "source": "https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/",
+   "captured": "2026-12-22T07:11:45.292Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "बिजुली नहुँदा राउटर निभेर ब्रोडब्यान्ड इन्टरनेट चल्दैन": [
+     [
+      [
+       16,
+       92,
+       728,
+       160
+      ]
+     ]
+    ],
+    "अधिकांश व्यक्ति मोबाइल डेटामा निर्भर हुन्छन्": [
+     [
+      [
+       952,
+       164,
+       1182,
+       232
+      ],
+      [
+       16,
+       236,
+       397,
+       304
+      ]
+     ]
+    ],
+    "मोबाइल अपरेटरको नेटवर्कमा एक्कासी चाप बढाइदिएर गुणस्तरमा धक्का पुग्छ": [
+     [
+      [
+       586,
+       236,
+       1182,
+       304
+      ],
+      [
+       16,
+       308,
+       469,
+       376
+      ]
+     ]
+    ],
+    "एक्कासी चाप": [
+     [
+      [
+       996,
+       236,
+       1182,
+       304
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-chitwan-loadshedding-fullpage.png": {
+   "source": "https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/",
+   "captured": "2026-12-22T07:11:45.292Z",
+   "size": [
+    1290,
+    10432
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-flood-towers-headline.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1290,
+    582
+   ],
+   "phraseBoxes": {
+    "टावर सञ्चालनमा आए पनि किन उपलब्ध हुन सकिरहेको छैन भरपर्दो मोबाइल सेवा ?": [
+     [
+      [
+       388,
+       257,
+       1162,
+       351
+      ],
+      [
+       62,
+       335,
+       896,
+       429
+      ]
+     ]
+    ],
+    "भदौ १४, २०८३": [
+     [
+      [
+       378,
+       467,
+       593,
+       535
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-flood-towers-photo.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1166,
+    660
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-flood-towers-congestion-para.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "प्रयोगकर्ताको अत्यधिक चाप तथा नेटवर्क कन्जेसनले समस्या उत्पन्न भएको छ": [
+     [
+      [
+       622,
+       235,
+       1182,
+       303
+      ],
+      [
+       16,
+       307,
+       486,
+       375
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-flood-towers-load-shift-para.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1198,
+    250
+   ],
+   "phraseBoxes": {
+    "एउटा टावर बन्द हुँदा त्यसको लोड नजिकैको अर्को टावरमा सर्ने गर्छ": [
+     [
+      [
+       16,
+       19,
+       911,
+       87
+      ]
+     ]
+    ],
+    "५ वटा साइटको ट्राफिक एउटै टावरमा थुप्रिने": [
+     [
+      [
+       16,
+       91,
+       630,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-flood-towers-traffic-quote-para.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "ट्राफिक धान्नै नसक्ने गरी बढेको छ": [
+     [
+      [
+       1006,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       299,
+       159
+      ]
+     ]
+    ],
+    "मोबाइलमा नेटवर्कको टावर देखाए पनि फोन नलाग्ने": [
+     [
+      [
+       487,
+       91,
+       1173,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-flood-towers-data-switched-off-para.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1198,
+    250
+   ],
+   "phraseBoxes": {
+    "ब्याट्री लाइफ बचाउन": [
+     [
+      [
+       551,
+       19,
+       836,
+       87
+      ]
+     ]
+    ],
+    "डेटा सेवा (थ्रीजी र फोरजी) बन्द गरी": [
+     [
+      [
+       1061,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       367,
+       159
+      ]
+     ]
+    ],
+    "टुजी भ्वाइस र एसएमएस": [
+     [
+      [
+       832,
+       91,
+       1170,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-flood-towers-battery-7-9-hours-para.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1198,
+    610
+   ],
+   "phraseBoxes": {
+    "मोबाइल टावरहरू मुख्य रूपमा प्रसारण लाइनको बिजुलीमै निर्भर हुन्छन्": [
+     [
+      [
+       773,
+       18,
+       1182,
+       86
+      ],
+      [
+       16,
+       90,
+       607,
+       158
+      ]
+     ]
+    ],
+    "बिजुली काटिएपछि टावरहरू ब्याट्री ब्याकअपमा चल्न थाले": [
+     [
+      [
+       671,
+       90,
+       1182,
+       158
+      ],
+      [
+       16,
+       162,
+       318,
+       230
+      ]
+     ]
+    ],
+    "ब्याट्रीहरूको क्षमता केवल ७ देखि ९ घण्टा मात्र धान्ने खालको हुन्छ": [
+     [
+      [
+       837,
+       162,
+       1182,
+       230
+      ],
+      [
+       16,
+       234,
+       565,
+       302
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-flood-towers-fullpage.png": {
+   "source": "https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/",
+   "captured": "2026-12-22T07:12:28.650Z",
+   "size": [
+    1290,
+    18826
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-mobile-quality-headline.png": {
+   "source": "https://techpana.com/mobile-network-quality-in-nepal/",
+   "captured": "2026-12-22T07:12:06.379Z",
+   "size": [
+    1290,
+    582
+   ],
+   "phraseBoxes": {
+    "किन सोचेजस्तो गतिलो छैन नेपालको मोबाइल सेवाको गुणस्तर ?": [
+     [
+      [
+       62,
+       257,
+       1123,
+       351
+      ],
+      [
+       62,
+       335,
+       255,
+       429
+      ]
+     ]
+    ],
+    "असार ८, २०८२": [
+     [
+      [
+       485,
+       467,
+       703,
+       535
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-mobile-quality-photo.png": {
+   "source": "https://techpana.com/mobile-network-quality-in-nepal/",
+   "captured": "2026-12-22T07:12:06.379Z",
+   "size": [
+    1166,
+    660
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-mobile-quality-kathmandu-power-complaint-para.png": {
+   "source": "https://techpana.com/mobile-network-quality-in-nepal/",
+   "captured": "2026-12-22T07:12:06.379Z",
+   "size": [
+    1198,
+    322
+   ],
+   "phraseBoxes": {
+    "काठमाडौँमै पनि विद्युत् जाँदा फोन नलाग्ने समस्या": [
+     [
+      [
+       528,
+       92,
+       1182,
+       160
+      ]
+     ]
+    ],
+    "न सेवा प्रदायक, न त नियामक निकाय, कसैले नसुन्ने अवस्था": [
+     [
+      [
+       489,
+       164,
+       1182,
+       232
+      ],
+      [
+       16,
+       236,
+       116,
+       304
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-mobile-quality-qos-bylaw-para.png": {
+   "source": "https://techpana.com/mobile-network-quality-in-nepal/",
+   "captured": "2026-12-22T07:12:06.379Z",
+   "size": [
+    1198,
+    322
+   ],
+   "phraseBoxes": {
+    "'दूरसञ्चार सेवाको गुणस्तर सम्बन्धी विनियमावली २०७९' कार्यान्वयनमा पनि संवेदनशीलता नदेखाएको आरोप छ": [
+     [
+      [
+       351,
+       164,
+       1182,
+       232
+      ],
+      [
+       16,
+       236,
+       741,
+       304
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-mobile-quality-fullpage.png": {
+   "source": "https://techpana.com/mobile-network-quality-in-nepal/",
+   "captured": "2026-12-22T07:12:06.379Z",
+   "size": [
+    1290,
+    16918
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ncell-fine-headline.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1290,
+    582
+   ],
+   "phraseBoxes": {
+    "झन्डै ४ घण्टा नेटवर्क ठप्प": [
+     [
+      [
+       62,
+       257,
+       555,
+       351
+      ]
+     ]
+    ],
+    "एनसेललाई ५० हजार जरिवाना": [
+     [
+      [
+       735,
+       257,
+       1161,
+       351
+      ],
+      [
+       62,
+       335,
+       231,
+       429
+      ]
+     ]
+    ],
+    "५० हजार जरिवाना": [
+     [
+      [
+       975,
+       257,
+       1161,
+       351
+      ],
+      [
+       62,
+       335,
+       231,
+       429
+      ]
+     ]
+    ],
+    "सेवाग्राहीलाई क्षतिपूर्ति दिन नियामकको निर्देशन": [
+     [
+      [
+       259,
+       335,
+       1189,
+       429
+      ]
+     ]
+    ],
+    "पौष ६, २०८३": [
+     [
+      [
+       378,
+       467,
+       566,
+       535
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ncell-fine-photo.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1166,
+    660
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ncell-fine-fine-decision-para.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1198,
+    250
+   ],
+   "phraseBoxes": {
+    "एनसेललाई ५० हजार रुपैयाँ जरिवाना": [
+     [
+      [
+       767,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       132,
+       159
+      ]
+     ]
+    ],
+    "५० हजार रुपैयाँ जरिवाना": [
+     [
+      [
+       943,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       132,
+       159
+      ]
+     ]
+    ],
+    "मीनप्रसाद अर्याल": [
+     [
+      [
+       324,
+       163,
+       553,
+       231
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ncell-fine-outage-time-para.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "५ माघ २०८२": [
+     [
+      [
+       327,
+       19,
+       510,
+       87
+      ]
+     ]
+    ],
+    "बिहान ११:३० बजेदेखि दिउँसो ३:१५ बजेसम्म": [
+     [
+      [
+       524,
+       19,
+       1138,
+       87
+      ]
+     ]
+    ],
+    "११:३०": [
+     [
+      [
+       620,
+       19,
+       707,
+       87
+      ]
+     ]
+    ],
+    "३:१५": [
+     [
+      [
+       945,
+       19,
+       1013,
+       87
+      ]
+     ]
+    ],
+    "३ घण्टा ४५ मिनेट": [
+     [
+      [
+       1163,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       236,
+       159
+      ]
+     ]
+    ],
+    "इन्टरनेट, रिचार्ज, एनसेल एप लगायतका सेवा अवरुद्ध": [
+     [
+      [
+       419,
+       91,
+       1182,
+       159
+      ]
+     ]
+    ],
+    "विनियम ४(१)": [
+     [
+      [
+       181,
+       235,
+       371,
+       303
+      ]
+     ]
+    ],
+    "मोबाइल सेवाको कोर नेटवर्क तथा डेटा नेटवर्क उपलब्धता": [
+     [
+      [
+       524,
+       235,
+       1182,
+       303
+      ],
+      [
+       16,
+       307,
+       152,
+       375
+      ]
+     ]
+    ],
+    "दूरसञ्चार सेवाको गुणस्तर सम्बन्धी विनियमावली, २०७९": [
+     [
+      [
+       527,
+       163,
+       1182,
+       231
+      ],
+      [
+       16,
+       235,
+       101,
+       303
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ncell-fine-law-section-para.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1198,
+    178
+   ],
+   "phraseBoxes": {
+    "‘दूरसञ्चार ऐन, २०५३’ को दफा ४७(१)": [
+     [
+      [
+       16,
+       91,
+       517,
+       159
+      ]
+     ]
+    ],
+    "दफा ४७(१)": [
+     [
+      [
+       355,
+       91,
+       517,
+       159
+      ]
+     ]
+    ],
+    "ग्राहकलाई हानि नोक्सानी पुग्न गएको": [
+     [
+      [
+       313,
+       19,
+       847,
+       87
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ncell-fine-validity-compensation-para.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1198,
+    250
+   ],
+   "phraseBoxes": {
+    "क्षतिपूर्तिको रूपमा प्रभावित ग्राहकलाई सोही अवधि बराबरको सेवा भ्यालिडेसन अवधि थप गर्न लगाउने": [
+     [
+      [
+       1030,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       1182,
+       159
+      ],
+      [
+       16,
+       163,
+       118,
+       231
+      ]
+     ]
+    ],
+    "सोही अवधि बराबरको सेवा भ्यालिडेसन अवधि थप": [
+     [
+      [
+       400,
+       91,
+       1120,
+       159
+      ]
+     ]
+    ],
+    "५० हजार रुपैयाँ जरिवाना": [
+     [
+      [
+       153,
+       163,
+       491,
+       231
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ncell-fine-inline-photo.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1166,
+    508
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ncell-fine-fullpage.png": {
+   "source": "https://techpana.com/ncell-fined-network-outage/",
+   "captured": "2026-12-22T06:58:53.952Z",
+   "size": [
+    1290,
+    9156
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ntc-198-hotline-headline.png": {
+   "source": "https://techpana.com/nepal-telecom-hotline-issue-website-complaints/",
+   "captured": "2026-12-22T07:13:54.104Z",
+   "size": [
+    1290,
+    582
+   ],
+   "phraseBoxes": {
+    "नेपाल टेलिकमको १९८ नम्बरमा समस्या": [
+     [
+      [
+       62,
+       257,
+       834,
+       351
+      ]
+     ]
+    ],
+    "पौष १, २०८३": [
+     [
+      [
+       378,
+       467,
+       564,
+       535
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-198-hotline-website-para.png": {
+   "source": "https://techpana.com/nepal-telecom-hotline-issue-website-complaints/",
+   "captured": "2026-12-22T07:13:54.104Z",
+   "size": [
+    1198,
+    322
+   ],
+   "phraseBoxes": {
+    "complain.ntc.net.np": [
+     [
+      [
+       356,
+       19,
+       692,
+       87
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-198-hotline-complaints-para.png": {
+   "source": "https://techpana.com/nepal-telecom-hotline-issue-website-complaints/",
+   "captured": "2026-12-22T07:13:54.104Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "सेवाग्राहीले १९८ नम्बरमा फोन नउठ्ने, लामो समय प्रतीक्षा गर्नुपर्ने": [
+     [
+      [
+       16,
+       235,
+       894,
+       303
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-198-hotline-fullpage.png": {
+   "source": "https://techpana.com/nepal-telecom-hotline-issue-website-complaints/",
+   "captured": "2026-12-22T07:13:54.104Z",
+   "size": [
+    1290,
+    8646
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ntc-battery-headline.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1290,
+    582
+   ],
+   "phraseBoxes": {
+    "मोबाइलमा फोन नलाग्ने र इन्टरनेट नचल्ने समस्या किन ?": [
+     [
+      [
+       62,
+       257,
+       1164,
+       351
+      ]
+     ]
+    ],
+    "इन्टरनेट नचल्ने": [
+     [
+      [
+       563,
+       257,
+       864,
+       351
+      ]
+     ]
+    ],
+    "मंसिर ४, २०८३": [
+     [
+      [
+       378,
+       467,
+       594,
+       535
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-battery-photo.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1166,
+    660
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ntc-battery-minister-urban-complaints-para.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "सुगम सहरी क्षेत्रमै समेत टेलिकमको मोबाइल तथा इन्टरनेट सेवा कमजोर": [
+     [
+      [
+       267,
+       235,
+       1182,
+       303
+      ],
+      [
+       16,
+       307,
+       123,
+       375
+      ]
+     ]
+    ],
+    "दैनिक गुनासो आउने गरेको": [
+     [
+      [
+       284,
+       307,
+       641,
+       375
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-battery-minister-tower-capacity-para.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1198,
+    250
+   ],
+   "phraseBoxes": {
+    "सबै टावर पूर्ण क्षमतामा सञ्चालन भए/नभएको": [
+     [
+      [
+       676,
+       91,
+       1182,
+       159
+      ],
+      [
+       16,
+       163,
+       124,
+       231
+      ]
+     ]
+    ],
+    "कुन टावरले कति क्षेत्रसम्म प्रभावकारी सेवा दिइरहेको छ": [
+     [
+      [
+       1021,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       598,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-battery-minister-slow-internet-para.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1198,
+    250
+   ],
+   "phraseBoxes": {
+    "फोन नलाग्ने, बारम्बार सेवा अवरुद्ध हुने र इन्टरनेट सुस्त चल्ने": [
+     [
+      [
+       901,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       570,
+       159
+      ]
+     ]
+    ],
+    "इन्टरनेट सुस्त चल्ने": [
+     [
+      [
+       299,
+       91,
+       570,
+       159
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-battery-towers-5000-para.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "करिब पाँच हजार टावरमार्फत": [
+     [
+      [
+       1104,
+       91,
+       1182,
+       159
+      ],
+      [
+       16,
+       163,
+       325,
+       231
+      ]
+     ]
+    ],
+    "थप एक हजार नयाँ टावर": [
+     [
+      [
+       419,
+       235,
+       758,
+       303
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-battery-battery-backup-para.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "विद्युत् आपूर्ति बन्द हुँदा पनि नेटवर्क नियमित राख्न": [
+     [
+      [
+       145,
+       19,
+       871,
+       87
+      ]
+     ]
+    ],
+    "दुई हजार ८०० भन्दा बढी नयाँ ब्याट्रीहरू": [
+     [
+      [
+       186,
+       91,
+       790,
+       159
+      ]
+     ]
+    ],
+    "सहरी क्षेत्रका टावरहरू चारदेखि पाँच घण्टासम्म": [
+     [
+      [
+       1001,
+       163,
+       1182,
+       231
+      ],
+      [
+       16,
+       235,
+       483,
+       303
+      ]
+     ]
+    ],
+    "चारदेखि पाँच घण्टासम्म": [
+     [
+      [
+       150,
+       235,
+       483,
+       303
+      ]
+     ]
+    ],
+    "दुर्गम क्षेत्रका टावरहरू आठदेखि १० घण्टासम्म": [
+     [
+      [
+       534,
+       235,
+       1182,
+       303
+      ]
+     ]
+    ],
+    "कम्पनीको दाबी छ": [
+     [
+      [
+       440,
+       307,
+       683,
+       375
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-battery-md-power-cut-para.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1198,
+    394
+   ],
+   "phraseBoxes": {
+    "संगीता पहाडी अर्याल": [
+     [
+      [
+       480,
+       19,
+       764,
+       87
+      ]
+     ]
+    ],
+    "विद्युत् आपूर्ति अवरुद्ध हुँदा मोबाइल टावरहरू प्रत्यक्ष प्रभावित हुने": [
+     [
+      [
+       571,
+       163,
+       1182,
+       231
+      ],
+      [
+       16,
+       235,
+       277,
+       303
+      ]
+     ]
+    ],
+    "फोन तथा इन्टरनेट सेवामा पटक-पटक समस्या देखिने गरेको": [
+     [
+      [
+       538,
+       235,
+       1182,
+       303
+      ],
+      [
+       16,
+       307,
+       186,
+       375
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-battery-fullpage.png": {
+   "source": "https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/",
+   "captured": "2026-12-22T07:04:48.192Z",
+   "size": [
+    1290,
+    10296
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ntc-income-headline.png": {
+   "source": "https://techpana.com/ntc-earned-nearly-rs-26-billion-in-9-months-net-profit-rs-6-27-billion-through-telecom-services/",
+   "captured": "2026-12-22T07:03:48.286Z",
+   "size": [
+    1290,
+    582
+   ],
+   "phraseBoxes": {
+    "९ महिनामै कमायो करिब २६ अर्ब रुपैयाँ": [
+     [
+      [
+       813,
+       257,
+       1163,
+       351
+      ],
+      [
+       62,
+       335,
+       464,
+       429
+      ]
+     ]
+    ],
+    "करिब २६ अर्ब रुपैयाँ": [
+     [
+      [
+       62,
+       335,
+       464,
+       429
+      ]
+     ]
+    ],
+    "खुद मुनाफा ६ अर्व २७ करोड": [
+     [
+      [
+       492,
+       335,
+       1055,
+       429
+      ]
+     ]
+    ],
+    "बैशाख ३१, २०८३": [
+     [
+      [
+       378,
+       467,
+       623,
+       535
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-income-photo.png": {
+   "source": "https://techpana.com/ntc-earned-nearly-rs-26-billion-in-9-months-net-profit-rs-6-27-billion-through-telecom-services/",
+   "captured": "2026-12-22T07:03:48.286Z",
+   "size": [
+    1166,
+    660
+   ],
+   "phraseBoxes": {}
+  },
+  "techpana-ntc-income-period-para.png": {
+   "source": "https://techpana.com/ntc-earned-nearly-rs-26-billion-in-9-months-net-profit-rs-6-27-billion-through-telecom-services/",
+   "captured": "2026-12-22T07:03:48.286Z",
+   "size": [
+    1198,
+    322
+   ],
+   "phraseBoxes": {
+    "चालु आर्थिक वर्ष २०८२/८३ को तेस्रो त्रैमासिक (चैत मसान्त) सम्मको अपरिष्कृत वित्तीय विवरण": [
+     [
+      [
+       381,
+       91,
+       1182,
+       159
+      ],
+      [
+       16,
+       163,
+       473,
+       231
+      ]
+     ]
+    ],
+    "करिब २६ अर्ब रुपैयाँ आम्दानी": [
+     [
+      [
+       78,
+       235,
+       472,
+       303
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-income-total-income-para.png": {
+   "source": "https://techpana.com/ntc-earned-nearly-rs-26-billion-in-9-months-net-profit-rs-6-27-billion-through-telecom-services/",
+   "captured": "2026-12-22T07:03:48.286Z",
+   "size": [
+    1198,
+    466
+   ],
+   "phraseBoxes": {
+    "कूल सञ्चालन आय २५ अर्ब ९२ करोड ९६ लाख रुपैयाँ": [
+     [
+      [
+       519,
+       19,
+       1182,
+       87
+      ],
+      [
+       16,
+       91,
+       96,
+       159
+      ]
+     ]
+    ],
+    "कम्पनीको कूल आय २८ अर्ब ८५ करोड ४८ लाख रुपैयाँ": [
+     [
+      [
+       587,
+       307,
+       1182,
+       375
+      ],
+      [
+       16,
+       379,
+       174,
+       447
+      ]
+     ]
+    ],
+    "२८ अर्ब ८५ करोड ४८ लाख रुपैयाँ": [
+     [
+      [
+       881,
+       307,
+       1182,
+       375
+      ],
+      [
+       16,
+       379,
+       174,
+       447
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-income-net-profit-para.png": {
+   "source": "https://techpana.com/ntc-earned-nearly-rs-26-billion-in-9-months-net-profit-rs-6-27-billion-through-telecom-services/",
+   "captured": "2026-12-22T07:03:48.286Z",
+   "size": [
+    1198,
+    322
+   ],
+   "phraseBoxes": {
+    "६ अर्ब २७ करोड २९ लाख रुपैयाँ खुद नाफा": [
+     [
+      [
+       16,
+       91,
+       602,
+       159
+      ]
+     ]
+    ],
+    "चैत मसान्तसम्ममा": [
+     [
+      [
+       789,
+       19,
+       1034,
+       87
+      ]
+     ]
+    ]
+   }
+  },
+  "techpana-ntc-income-fullpage.png": {
+   "source": "https://techpana.com/ntc-earned-nearly-rs-26-billion-in-9-months-net-profit-rs-6-27-billion-through-telecom-services/",
+   "captured": "2026-12-22T07:03:48.286Z",
+   "size": [
+    1290,
+    9830
+   ],
+   "phraseBoxes": {}
+  },
+  "nta-qos-bylaw-2079-page5.png": {
+   "source": "https://nta.gov.np/uploads/contents/QoS-Bylaw-2079.pdf#page=5",
+   "phraseBoxes": {
+    "११. क्षतिपूर्ति उपलब्ध गराउनु पर्ने:": [
+     [
+      [
+       290,
+       898,
+       913,
+       972
+      ]
+     ]
+    ],
+    "(३) [sub-regulation 3 whole block]": [
+     [
+      [
+       508,
+       1679,
+       2196,
+       1755
+      ],
+      [
+       399,
+       1791,
+       2196,
+       1866
+      ],
+      [
+       399,
+       1903,
+       2189,
+       1978
+      ]
+     ]
+    ],
+    "मोवाइल डाटा/भ्वाईस प्याकेज": [
+     [
+      [
+       758,
+       1680,
+       1277,
+       1755
+      ]
+     ]
+    ],
+    "सेवा खरिद गरेको": [
+     [
+      [
+       1297,
+       1680,
+       1595,
+       1755
+      ]
+     ]
+    ],
+    "नेटवर्क डाउन": [
+     [
+      [
+       603,
+       1792,
+       845,
+       1866
+      ]
+     ]
+    ],
+    "सेवा प्राप्त गर्न नसकेको": [
+     [
+      [
+       1119,
+       1792,
+       1533,
+       1867
+      ]
+     ]
+    ],
+    "क्षतिपूर्ति दावी गरी माग गरेमा": [
+     [
+      [
+       614,
+       1903,
+       1133,
+       1978
+      ]
+     ]
+    ],
+    "क्षतिपूर्ति दावी": [
+     [
+      [
+       614,
+       1903,
+       846,
+       1978
+      ]
+     ]
+    ],
+    "सेवा शुल्क बापतको उचित क्षतिपूर्ति उपलब्ध गराउनुपर्नेछ (3)": [
+     [
+      [
+       1155,
+       1903,
+       2189,
+       1978
+      ]
+     ]
+    ],
+    "उचित क्षतिपूर्ति": [
+     [
+      [
+       1565,
+       1233,
+       1816,
+       1308
+      ]
+     ],
+     [
+      [
+       1508,
+       1903,
+       1763,
+       1978
+      ]
+     ]
+    ],
+    "(१) नेटवर्क नचलेर": [
+     [
+      [
+       1475,
+       1010,
+       1732,
+       1084
+      ]
+     ]
+    ],
+    "(१) क्षतिपूर्ति मागदावी": [
+     [
+      [
+       1786,
+       1121,
+       2085,
+       1196
+      ]
+     ]
+    ],
+    "(२) काबु बाहिरको परिस्थितिमा": [
+     [
+      [
+       867,
+       1457,
+       1326,
+       1531
+      ]
+     ]
+    ],
+    "(२) [whole]": [
+     [
+      [
+       508,
+       1456,
+       2196,
+       1532
+      ],
+      [
+       399,
+       1568,
+       501,
+       1643
+      ]
+     ]
+    ]
+   },
+   "size": [
+    2400,
+    3395
+   ]
+  },
+  "nta-qos-bylaw-2079-page1.png": {
+   "source": "https://nta.gov.np/uploads/contents/QoS-Bylaw-2079.pdf#page=1",
+   "phraseBoxes": {
+    "प्राधिकरणको मिति २०७९।१०।१६ को निर्णय नं. ४९१५ वाट स्वीकृत": [
+     [
+      [
+       1135,
+       145,
+       2196,
+       206
+      ]
+     ]
+    ],
+    "दूरसञ्चार सेवाको गुणस्तर सम्बन्धी विनियमावली, २०७९ (title)": [
+     [
+      [
+       530,
+       244,
+       1957,
+       352
+      ]
+     ]
+    ],
+    "दूरसञ्चार ऐन, २०५३ को दफा ६२": [
+     [
+      [
+       290,
+       392,
+       944,
+       467
+      ]
+     ]
+    ],
+    "(२) यो विनियमावली मिति २०८०/०१/०१ बाट लागू हुनेछ।": [
+     [
+      [
+       508,
+       888,
+       1600,
+       963
+      ]
+     ]
+    ]
+   },
+   "size": [
+    2400,
+    3395
+   ]
+  },
+  "nta-qos-bylaw-2079-page7-regulation-17-18.png": {
+   "source": "https://nta.gov.np/uploads/contents/QoS-Bylaw-2079.pdf#page=7",
+   "phraseBoxes": {
+    "१७. ग्राहक हित संरक्षण सम्बन्धी व्यवस्था:": [
+     [
+      [
+       290,
+       1257,
+       1061,
+       1332
+      ]
+     ]
+    ],
+    "१७(५) [whole]": [
+     [
+      [
+       508,
+       2471,
+       2196,
+       2546
+      ],
+      [
+       399,
+       2583,
+       734,
+       2657
+      ]
+     ]
+    ],
+    "टोल फ्री नम्बरको व्यवस्था गर्नुपर्नेछ": [
+     [
+      [
+       1884,
+       2472,
+       2196,
+       2546
+      ],
+      [
+       399,
+       2583,
+       734,
+       2657
+      ]
+     ]
+    ],
+    "१८. दण्ड सजाय :": [
+     [
+      [
+       290,
+       2719,
+       646,
+       2794
+      ]
+     ]
+    ],
+    "१८ [whole]": [
+     [
+      [
+       290,
+       2719,
+       2196,
+       2793
+      ],
+      [
+       399,
+       2831,
+       1508,
+       2905
+      ]
+     ]
+    ],
+    "ऐनको दफा ४७ बमोजिम कारबाही": [
+     [
+      [
+       620,
+       2831,
+       1232,
+       2906
+      ]
+     ]
+    ]
+   },
+   "size": [
+    2400,
+    3395
+   ]
+  },
+  "nta-qos-bylaw-2079-page20-4g-throughput.png": {
+   "source": "https://nta.gov.np/uploads/contents/QoS-Bylaw-2079.pdf#page=20",
+   "phraseBoxes": {
+    "(६.१) मोवाइल सेवाको हकमा ... औसत डाउनलोड/ अपलोड गति": [
+     [
+      [
+       377,
+       290,
+       2195,
+       365
+      ],
+      [
+       377,
+       402,
+       1400,
+       477
+      ]
+     ]
+    ],
+    "NMS 4G Download 15 Mbps": [
+     [
+      [
+       1412,
+       1060,
+       2062,
+       1110
+      ]
+     ]
+    ],
+    "NMS 4G Upload 7.5 Mbps": [
+     [
+      [
+       1607,
+       1120,
+       2062,
+       1170
+      ]
+     ]
+    ],
+    "ड्राइभ टेस्ट / नेटवर्क व्यस्त रहने समय": [
+     [
+      [
+       481,
+       1370,
+       992,
+       1630
+      ]
+     ]
+    ],
+    "Drive test 4G Download Urban 20 Mbps": [
+     [
+      [
+       1644,
+       1318,
+       2056,
+       1372
+      ]
+     ]
+    ],
+    "Drive test 4G Download Rural/Highway 10 Mbps": [
+     [
+      [
+       1618,
+       1410,
+       2056,
+       1536
+      ]
+     ]
+    ]
+   },
+   "size": [
+    2400,
+    3395
+   ]
+  },
+  "techpana-ncell-fine-nta-decision-table-original.jpg": {
+   "source": "https://techpana.com/cdn/pressroom-renditions/nta-ncell-techpana.width-1200.jpg (image inside the TechPana Ncell-fine article)",
+   "phraseBoxes": {
+    "मिति २०८२ माघ ५ गते": [
+     [
+      [
+       365,
+       20,
+       645,
+       61
+      ]
+     ]
+    ],
+    "बिहान ११:३० बजेदेखि ३:१५ बजेसम्म": [
+     [
+      [
+       659,
+       20,
+       1092,
+       61
+      ]
+     ]
+    ],
+    "(३ घण्टा ४५ मिनेट)": [
+     [
+      [
+       369,
+       70,
+       589,
+       113
+      ]
+     ]
+    ],
+    "विनियम ४(१)": [
+     [
+      [
+       365,
+       171,
+       516,
+       211
+      ]
+     ]
+    ],
+    "दूरसञ्चार ऐन, २०५३ को दफा ४७(१)": [
+     [
+      [
+       779,
+       272,
+       1093,
+       318
+      ],
+      [
+       368,
+       323,
+       442,
+       368
+      ]
+     ]
+    ],
+    "सोही अवधि बराबरको सेवा Validation अवधि थप": [
+     [
+      [
+       976,
+       323,
+       1093,
+       368
+      ],
+      [
+       365,
+       373,
+       753,
+       414
+      ]
+     ]
+    ],
+    "रु. ५०,०००।-": [
+     [
+      [
+       935,
+       373,
+       1090,
+       414
+      ]
+     ]
+    ],
+    "(अक्षेरुपी पचास हजार रुपैयाँ मात्र) जरिवाना गर्ने": [
+     [
+      [
+       369,
+       424,
+       863,
+       467
+      ]
+     ]
+    ]
+   },
+   "size": [
+    1111,
+    480
+   ]
+  }
+ }
+}

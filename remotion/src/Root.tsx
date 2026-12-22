@@ -35,6 +35,7 @@ import { EmergencyResponseCompositions } from "./reels/emergency-response/Compos
 import { SafeNepalCompositions } from "./reels/safe-nepal/Compositions";
 import { SiliconValleyCompositions } from "./reels/silicon-valley/Compositions";
 import { LoadsheddingCompositions } from "./reels/loadshedding/Compositions";
+import { Internet4GCompositions } from "./reels/internet-4g/Compositions";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -211,6 +212,7 @@ export const RemotionRoot: React.FC = () => {
       <SafeNepalCompositions />
       <SiliconValleyCompositions />
       <LoadsheddingCompositions />
+      <Internet4GCompositions />
     </>
   );
 };

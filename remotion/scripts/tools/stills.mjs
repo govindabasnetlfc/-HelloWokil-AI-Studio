@@ -17,7 +17,9 @@ const pw = "/opt/pw-browsers";
 const dir = fs.readdirSync(pw).find((d) => /^chromium_headless_shell-\d+$/.test(d));
 const browserExecutable = path.join(pw, dir, "chrome-headless-shell-linux64", "chrome-headless-shell");
 fs.mkdirSync(outDir, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+// public/ is large: link it instead of copying it into every temporary bundle, and remove the bundle at the end.
+const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), symlinkPublicDir: true });
+process.on("exit", () => fs.rmSync(serveUrl, { recursive: true, force: true }));
 const composition = await selectComposition({ serveUrl, id, inputProps, browserExecutable });
 console.log("duration", composition.durationInFrames);
 for (const frame of frames) {
