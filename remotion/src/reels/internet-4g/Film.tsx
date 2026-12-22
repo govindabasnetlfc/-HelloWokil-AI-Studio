@@ -715,7 +715,7 @@ export const Outro: React.FC = () => {
         })}
       </div>
       <div style={{ position: "absolute", left: 80, right: 80, top: 1120, display: "flex", flexDirection: "column", gap: 24 }}>
-        {[["14 Days Free Trial", L.yellow, "#0b1a35"], ["Book a Free Demo", "transparent", "#fff"]].map(([t, bg, fg], i) => {
+        {[["7 Days Free Trial", L.yellow, "#0b1a35"], ["Book a Free Demo", "transparent", "#fff"]].map(([t, bg, fg], i) => {
           const p = spring({ frame: f - (a + 24 + i * 6), fps: 30, config: { damping: 11, stiffness: 220 } });
           return <div key={t} style={{ height: 130, borderRadius: 40, display: "flex", alignItems: "center", justifyContent: "center", background: bg, border: i ? "3px solid rgba(255,255,255,.7)" : "none", color: fg, fontFamily: F.en, fontWeight: 800, fontSize: 60, transform: `scale(${f < a + 24 + i * 6 ? 0 : p})`, boxShadow: i ? "none" : "0 0 60px rgba(255,212,71,.45)" }}>{t}</div>;
         })}

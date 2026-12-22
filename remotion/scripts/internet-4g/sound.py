@@ -223,6 +223,15 @@ pad(y, [36, 48, 55, 60, 64, 67, 72], OUTRO, TOTAL, 0.55, 0.45, atk=0.02, rel=1.1
 kick(y, OUTRO, 0.7)
 for k, m in enumerate([72, 76, 79, 84, 88]): note(y, m, OUTRO + 0.08 + k * 0.11, 0.17, dec=2.6, length=2.0)
 
+# even out the sections (plucks are much quieter than pads), keeping some of the arc
+def level(y, target=0.16, amount=0.65, win=2.4):
+    k = int(win * SR); hop = SR // 20
+    e = np.cumsum(np.concatenate([[0.0], y ** 2])); i = np.arange(0, N, hop)
+    a, b = np.clip(i - k // 2, 0, N), np.clip(i + k // 2, 0, N)
+    r = np.sqrt((e[b] - e[a]) / np.maximum(1, b - a))
+    return y * np.interp(np.arange(N), i, np.clip((target / (r + 1e-4)) ** amount, 0.4, 3.2))
+y = level(y)
+
 # duck: −9 dB under speech, back up fast in the gaps
 duck = np.ones(N)
 for w in W: duck[max(0, int((w["s"] - 0.07) * SR)):min(N, int((w["e"] + 0.1) * SR))] = 10 ** (-9 / 20)

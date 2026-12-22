@@ -46,7 +46,7 @@ Hashtags: #HelloWokil #NepalTelecom #Ncell #MobileData #Loadshedding #ConsumerRi
 | 1:55–2:12 | A polite suggestion to NTC and Ncell; the SMS flood | Illustration (labelled example offers) |
 | 2:12–2:17 | Into the corner of the phone: "4G लेखेको हेर्न होइन!" | Graphic |
 | 2:17–2:27 | Back on the roof: which one works in your area? The power returns. Comment and follow | Illustration |
-| 2:27–2:30 | HelloWokil logo, four features, 14 Days Free Trial, Book a Free Demo | Brand card |
+| 2:27–2:30 | HelloWokil logo, four features, 7 Days Free Trial, Book a Free Demo | Brand card |
 
 ## Sources for each claim
 
@@ -71,7 +71,7 @@ Hashtags: #HelloWokil #NepalTelecom #Ncell #MobileData #Loadshedding #ConsumerRi
 5. **No Ncell complaint number is shown**, because none could be verified. The screen says "Ncell को आधिकारिक Care".
 6. **HelloWokil scene:** the regulation is not in HelloWokil's library yet, so the real answer was made by attaching NTA's PDF to Niti AI. The screen says "NTA को PDF हालेर सोधिएको · समय छोट्याइएको". If you upload the PDF to HelloWokil, we can record the direct search instead.
 7. **News photos and captures** (TechPana, Khabarhub) are shown with their branding and dates; permission has not been asked.
-8. **"14 Days Free Trial"** on the last card: please confirm it is still correct.
+8. **"7 Days Free Trial"** on the last card is your change of 22 Dec 2026 (it was 14 days). hellowokil.com still says "Free for 10 days" (checked the same day), so please make the website and the video match before posting.
 9. **Length:** about 2 min 30 s, as agreed for this script.
 10. **Listen for pronunciation:** "विनियम", "क्षतिपूर्ति", "प्राधिकरण", "चढ्नुपर्ने", "मिलाइदिनुस्".
 
@@ -86,4 +86,15 @@ The video does not say that every power cut stops the network, or that every slo
 
 ## QC
 
-_Filled in after the final render._
+Checked on the final file, 22 Dec 2026:
+
+| Check | Result |
+| --- | --- |
+| Format | 1080×1920, 9:16, 30 fps, H.264 High, yuv420p (TV range, BT.709), AAC 48 kHz stereo |
+| Length | 149.6 s (4488 frames), voice not sped up |
+| Loudness | −13.9 LUFS integrated, peak −1.6 dBFS |
+| Black or frozen parts | None found |
+| Pictures | Contact sheets of the whole reel, plus the hands, the phones-to-cars change, the tower cabinet, the 4G close-up and the joins between render parts |
+| Effects against the voice | Measured; the hits on "Down", "Jam!", "५३", "जरिवाना" and "होइन!" were lowered so the words stay on top |
+| App screens | Real Niti AI answer, labelled, no account name visible |
+| Not checked | Nobody has listened to the final mix yet: please listen for pronunciation and for the balance of the effects. Not yet played on a real phone. |

@@ -494,14 +494,14 @@ export const Paid: React.FC = () => {
           <g transform="translate(540 920)"><circle r={128} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth={30} /><circle r={128} fill="none" stroke={L.cyan} strokeWidth={30} strokeLinecap="round" strokeDasharray="210 700" transform={`rotate(${load})`} /></g>
           {/* paid: the money goes in */}
           {[0, 1, 2].map((i) => { const a = c.paisa - 2 + i * 9, p = ramp(f, a, a + 20, ease.inOut); return p > 0 && p < 1 ? <g key={i} transform={`translate(${lerp(-150, 540, p)} ${lerp(1460 - i * 80, 920, p) - 210 * Math.sin(p * Math.PI)}) rotate(${-24 + 50 * p}) scale(${1.05 - 0.75 * p})`}><rect x={-140} y={-72} width={280} height={144} rx={12} fill={["#2f8f63", "#b5563f", "#3b6fb5"][i]} stroke="#fff" strokeWidth={5} /><circle r={42} fill="rgba(255,255,255,.3)" /><text y={22} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={62} fill="#fff">रु.</text></g> : null; })}
-          {f >= c.paid - 2 && <g transform={`translate(540 1260) rotate(-6) scale(${sp(f, c.paid - 2, 10, 250)})`}><rect x={-230} y={-72} width={460} height={144} rx={26} fill="#0f2348" stroke={L.green} strokeWidth={10} /><text y={26} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={76} fill={L.green}>पैसा तिरेको ✓</text></g>}
+          {f >= c.paid - 2 && <g transform={`translate(540 1196) rotate(-6) scale(${sp(f, c.paid - 2, 10, 250)})`}><rect x={-230} y={-72} width={460} height={144} rx={26} fill="#0f2348" stroke={L.green} strokeWidth={10} /><text y={26} textAnchor="middle" fontFamily={F.dev} fontWeight={800} fontSize={76} fill={L.green}>पैसा तिरेको ✓</text></g>}
           {z > 0 && z < 1 && <circle cx={ax} cy={ay} r={52} fill="none" stroke={L.yellow} strokeWidth={6} opacity={1 - z} />}
         </svg>
       </div>
-      {f < c.corner + 4 && <Pop text={"पैसा INTERNET\nचलाउन तिरेको हो।"} at={c.net - 4} out={c.corner - 6} size={96} style={{ position: "absolute", left: 50, right: 50, top: 1330, WebkitTextStroke: "12px #09172F", paintOrder: "stroke" }} />}
-      <Pop text="INTERNET खै?" at={c.g + 9} size={150} color={L.yellow} style={{ position: "absolute", left: 20, right: 20, top: 1040, WebkitTextStroke: "14px #09172F", paintOrder: "stroke", opacity: slam ? 0 : undefined }} />
+      {f < c.corner + 4 && <Pop text={"पैसा INTERNET\nचलाउन तिरेको हो।"} at={c.net - 4} out={c.corner - 6} size={96} style={{ position: "absolute", left: 50, right: 50, top: 1344, WebkitTextStroke: "12px #09172F", paintOrder: "stroke" }} />}
+      <Pop text="INTERNET खै?" at={c.g + 9} size={150} color={L.yellow} style={{ position: "absolute", left: 20, right: 20, top: 1100, WebkitTextStroke: "14px #09172F", paintOrder: "stroke", opacity: slam ? 0 : undefined }} />
       {slam && (
-        <div style={{ position: "absolute", left: 40, right: 40, top: 1030, textAlign: "center", fontFamily: F.dev, fontWeight: 800, lineHeight: 1.12, transform: `scale(${1.5 - 0.5 * sp(f, c.no, 12, 260)})`, WebkitTextStroke: "14px #09172F", paintOrder: "stroke" }}>
+        <div style={{ position: "absolute", left: 40, right: 40, top: 1108, textAlign: "center", fontFamily: F.dev, fontWeight: 800, lineHeight: 1.12, transform: `scale(${1.5 - 0.5 * sp(f, c.no, 12, 260)})`, WebkitTextStroke: "14px #09172F", paintOrder: "stroke" }}>
           <div style={{ fontSize: 124, color: "#fff" }}>4G लेखेको</div><div style={{ fontSize: 164, color: L.red }}>हेर्न होइन!</div>
         </div>
       )}

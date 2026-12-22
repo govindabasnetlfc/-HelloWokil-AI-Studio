@@ -94,7 +94,7 @@ export const Sound: React.FC = () => {
       {/* S07 network dies; validity never does */}
       <Sfx at={va.a} n="whoosh-air-sweep" v={0.1} len={22} />
       <Sfx at={va.down} n="device-fail-glitch" v={0.2} len={26} />
-      <Sfx at={va.down} n="bass-hit-short" v={0.2} len={24} />
+      <Sfx at={va.down} n="bass-hit-short" v={0.1} len={24} />
       <Sfx at={va.no} n="error-click" v={0.13} len={14} />
       <Sfx at={va.but - 6} n="whoosh-fast-sweep" v={0.12} len={20} />
       <Amb a={va.but} b={va.end} n="counter-ticking" v={0.5} i={3} o={3} />
@@ -115,8 +115,8 @@ export const Sound: React.FC = () => {
       <Sfx at={n.swoop} n="whoosh-fast-sweep" v={0.14} len={20} />
       <Amb a={n.network} b={n.battery + 6} n="road-traffic-ambience" v={0.14} i={5} />
       <Sfx at={n.traffic} n="car-horn-small" v={0.12} len={11} />
-      <Sfx at={n.jam} n="car-horn-double" v={0.14} len={24} />
-      <Sfx at={n.jam} n="bass-hit-short" v={0.22} len={26} />
+      <Sfx at={n.jam} n="car-horn-double" v={0.09} len={24} />
+      <Sfx at={n.jam} n="bass-hit-short" v={0.09} len={26} />
 
       {/* S09 tower battery */}
       <Sfx at={n.battery} n="sliding-door-wooden" v={0.11} len={30} />
@@ -146,7 +146,7 @@ export const Sound: React.FC = () => {
       {Array.from({ length: 9 }).map((_, i) => <Sfx key={i} at={inc.nau + i * 2.2} n="s:tick" v={0.3} len={2} />)}
       <Sfx at={inc.ntc - 2} n="papers-rustle" v={0.18} len={14} />
       <Sfx at={inc.ncell - 2} n="papers-rustle" v={0.18} len={14} skip={30} />
-      <Sfx at={inc.slam} n="bass-hit-short" v={0.3} len={29} />
+      <Sfx at={inc.slam} n="bass-hit-short" v={0.13} len={29} />
       <Sfx at={inc.arba} n="s:hit" v={0.24} len={15} />
       <Sfx at={inc.data1 - 2} n="whoosh-air-sweep" v={0.1} len={22} />
       <Sfx at={inc.bechnu} n="phone-tap-select" v={0.1} len={13} />
@@ -170,8 +170,8 @@ export const Sound: React.FC = () => {
       <Sfx at={fi.clock} n="whoosh-air-sweep" v={0.11} len={22} />
       <Amb a={fi.teen} b={fi.rokiyo + 12} n="clock-wall-tick-tock" v={0.16} i={3} o={6} />
       <Sfx at={fi.ncell - 4} n="newspaper-page-turn" v={0.13} len={26} />
-      <Sfx at={fi.stamp} n="bass-hit-short" v={0.24} len={22} />
-      <Sfx at={fi.stamp} n="s:hit" v={0.3} len={15} />
+      <Sfx at={fi.stamp} n="bass-hit-short" v={0.11} len={22} />
+      <Sfx at={fi.stamp} n="s:hit" v={0.15} len={15} />
       <Sfx at={fi.grahak - 2} n="whoosh-quick-accent" v={0.1} len={11} />
       <Sfx at={fi.thapi - 6} n="electric-charge-swell" v={0.12} len={22} />
       <Sfx at={fi.nirnaya} n="success-software-tone" v={0.09} len={24} />
@@ -211,7 +211,7 @@ export const Sound: React.FC = () => {
       {/* S17 into the corner of the phone, then the full stop */}
       <Sfx at={pa.paisa} n="phone-tap-select" v={0.08} len={13} />
       <Sfx at={pa.corner - 2} n="sub-bass-knock-rise" v={0.16} len={32} />
-      <Sfx at={pa.no} n="bass-hit-short" v={0.3} len={18} />
+      <Sfx at={pa.no} n="bass-hit-short" v={0.18} len={18} />
       <Sfx at={pa.no} n="fail-system-beep" v={0.11} len={9} />
 
       {/* CTA: vote, the lights return, comment, follow */}
