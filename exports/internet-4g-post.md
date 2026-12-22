@@ -4,7 +4,7 @@ Review draft, 22 Dec 2026. **Not published; waiting for your approval.** (v2)
 
 | | |
 |---|---|
-| Video | `exports/HelloWokil-4G-Internet-Final.mp4` (1080×1920, 30 fps, H.264, about 2 min 52 s) |
+| Video | `exports/HelloWokil-4G-Internet-Final.mp4` (1080×1920, 30 fps, H.264, about 2 min 50 s) |
 | Thumbnail | `exports/HelloWokil-4G-Internet-thumbnail.png` (composition `I4GThumb`) |
 | Voiceover only | `exports/HelloWokil-4G-Internet-voiceover.mp3` |
 | Subtitles | `exports/HelloWokil-4G-Internet-Final.srt` |
@@ -21,6 +21,8 @@ Review draft, 22 Dec 2026. **Not published; waiting for your approval.** (v2)
 - **New voice** for the office worker, spoken naturally, with real waits.
 - **A more believable story:** glad to have Data → twenty seconds of Loading (shown quickly) → "Shit यार… कस्तो नचल्या यो?" → "ए… बाहिर चल्छ कि?" → balcony → stairs → roof → the tower.
 - **The other voice then asks** "तपाईंलाई नि यस्तै Situation भएको होला, हैन?" over a valley of neighbours, each with a phone in the air.
+- **After your look at the opening preview** ("सुरुको ठीक छ", balcony and roof a little faster): the wait on Loading, the walk to the balcony and the stairs are shorter by about 1.7 s together. The voice's own speed is untouched.
+- **Quieter background under the story** (your feedback: a "swaaa" sound like wind was too big): the wind is gone, and the traffic, room, footstep and power-down sounds and the music are turned down so the voice leads.
 - **Slower changes:** each scene melts or slides into the next in about half a second, the fast wipes and flashes inside scenes are gone or slower, and the narrator now breathes between sentences.
 - **Left out:** the repeated narration "अलिकति भित्रको ठाउँमा… Tower मै चढ्नुपर्ने" with its "Data चलाउने तरिका" card, because the opening now shows it. TechPana's "काठमाडौँमै पनि…" capture went with it.
 
@@ -42,21 +44,21 @@ Hashtags: #HelloWokil #NepalTelecom #Ncell #MobileData #Loadshedding #ConsumerRi
 
 | Time | What you see | Kind |
 |---|---|---|
-| 0:00–0:32 | His meeting runs with the light on; the power goes; Data on, still loading; the balcony; the stairs; the roof beside a tower: "Tower मै चढ्नु?" | Own illustration |
-| 0:32–0:36 | "तपाईंलाई नि?": neighbours on every roof with the same 4G and spinner | Illustration |
-| 0:36–0:44 | "Data किनेको केका लागि?" | Illustration |
-| 0:44–0:52 | Network status DOWN, Data Pack Validity still running | Graphic |
-| 0:52–1:09 | A neighbourhood at night: Wi-Fi off, everyone on mobile data, same tower capacity, a network traffic jam; then the tower battery runs out | Illustration, labelled "उदाहरणका लागि" and "सरल time-lapse · वास्तविक समय होइन" |
-| 1:09–1:19 | NTC's own claim of 4–5 hours of backup, against "५ मिनेटमै Data ठप्प?" | Real capture + example (labelled) |
-| 1:19–1:31 | Income: ५३ अर्बभन्दा बढी; the data shop and the half-built tower | Real captures + symbolic drawing (labelled) |
-| 1:31–1:47 | HelloWokil's Niti AI answering from the NTA PDF, then the official page, विनियम ११(३), with the real words highlighted | Real app screens + official PDF |
-| 1:47–1:58 | The Ncell decision: 3 h 45 min, रु. ५० हजार, equal validity for customers | Real captures + clock |
-| 1:58–2:03 | Slow data is not the same as network down | Graphic |
-| 2:03–2:15 | Keep the time, location and screen recording; complain to the company (NTC 1498); then NTA | Graphic + real NTC and NTA pages |
-| 2:15–2:33 | A polite suggestion to NTC and Ncell; the SMS flood | Illustration (labelled example offers) |
-| 2:33–2:38 | Into the corner of the phone: "4G लेखेको हेर्न होइन!" | Graphic |
-| 2:38–2:49 | Back on the roof: which one works in your area? The power returns. Comment and follow | Illustration |
-| 2:49–2:52 | HelloWokil logo, four features, 7 Days Free Trial, Book a Free Demo | Brand card |
+| 0:00–0:30 | His meeting runs with the light on; the power goes; Data on, still loading; the balcony; the stairs; the roof beside a tower: "Tower मै चढ्नु?" | Own illustration |
+| 0:30–0:33 | "तपाईंलाई नि?": neighbours on every roof with the same 4G and spinner | Illustration |
+| 0:33–0:42 | "Data किनेको केका लागि?" | Illustration |
+| 0:42–0:50 | Network status DOWN, Data Pack Validity still running | Graphic |
+| 0:50–1:07 | A neighbourhood at night: Wi-Fi off, everyone on mobile data, same tower capacity, a network traffic jam; then the tower battery runs out | Illustration, labelled "उदाहरणका लागि" and "सरल time-lapse · वास्तविक समय होइन" |
+| 1:07–1:17 | NTC's own claim of 4–5 hours of backup, against "५ मिनेटमै Data ठप्प?" | Real capture + example (labelled) |
+| 1:17–1:29 | Income: ५३ अर्बभन्दा बढी; the data shop and the half-built tower | Real captures + symbolic drawing (labelled) |
+| 1:29–1:45 | HelloWokil's Niti AI answering from the NTA PDF, then the official page, विनियम ११(३), with the real words highlighted | Real app screens + official PDF |
+| 1:45–1:56 | The Ncell decision: 3 h 45 min, रु. ५० हजार, equal validity for customers | Real captures + clock |
+| 1:56–2:01 | Slow data is not the same as network down | Graphic |
+| 2:01–2:13 | Keep the time, location and screen recording; complain to the company (NTC 1498); then NTA | Graphic + real NTC and NTA pages |
+| 2:13–2:31 | A polite suggestion to NTC and Ncell; the SMS flood | Illustration (labelled example offers) |
+| 2:31–2:36 | Into the corner of the phone: "4G लेखेको हेर्न होइन!" | Graphic |
+| 2:36–2:47 | Back on the roof: which one works in your area? The power returns. Comment and follow | Illustration |
+| 2:47–2:50 | HelloWokil logo, four features, 7 Days Free Trial, Book a Free Demo | Brand card |
 
 ## Sources for each claim
 
@@ -81,7 +83,7 @@ Hashtags: #HelloWokil #NepalTelecom #Ncell #MobileData #Loadshedding #ConsumerRi
 6. **HelloWokil scene:** the regulation is not in HelloWokil's library yet, so the real answer was made by attaching NTA's PDF to Niti AI. The screen says "NTA को PDF हालेर सोधिएको · समय छोट्याइएको". If you upload the PDF to HelloWokil, we can record the direct search instead.
 7. **News photos and captures** (TechPana, Khabarhub) are shown with their branding and dates; permission has not been asked.
 8. **"7 Days Free Trial"** on the last card is your change of 22 Dec 2026 (it was 14 days). hellowokil.com still says "Free for 10 days" (checked the same day), so please make the website and the video match before posting.
-9. **Length:** about 2 min 52 s. The slower pace and the longer opening added about 22 seconds to v1. If you want it shorter, the income part (1:19–1:31) or the suggestion part (2:15–2:33) can go first.
+9. **Length:** about 2 min 50 s. The slower pace and the longer opening added about 20 seconds to v1. If you want it shorter, the income part (1:17–1:29) or the suggestion part (2:13–2:31) can go first.
 10. **Listen for pronunciation:** "विनियम", "क्षतिपूर्ति", "प्राधिकरण", "चढ्नुपर्ने", "मिलाइदिनुस्", and in the opening "ह्या", "नचल्या", "कौसीमा".
 
 11. **"Shit यार"** is in the opening because you asked for it; some viewers or ad reviews may mind it.
@@ -101,11 +103,12 @@ Checked on the final file, 22 Dec 2026:
 
 | Check | Result |
 | --- | --- |
-| Format | 1080×1920, 9:16, 30 fps, H.264 High, yuv420p (TV range, BT.709), AAC 48 kHz stereo |
-| Length | 149.6 s (4488 frames), voice not sped up |
-| Loudness | −13.9 LUFS integrated, peak −1.6 dBFS |
+| Format | 1080×1920, 9:16, 30 fps, H.264 High 4.0, yuv420p (TV range, BT.709), AAC 48 kHz stereo, 87 MB |
+| Length | 170.0 s (5101 frames), voices not sped up |
+| Loudness | −14.0 LUFS integrated, peak −1.7 dBFS |
 | Black or frozen parts | None found |
-| Pictures | Contact sheets of the whole reel, plus the hands, the phones-to-cars change, the tower cabinet, the 4G close-up and the joins between render parts |
-| Effects against the voice | Measured; the hits on "Down", "Jam!", "५३", "जरिवाना" and "होइन!" were lowered so the words stay on top |
+| Pictures | Contact sheets of every scene; the hands, the balcony, stairs and roof, and the joins between render parts |
+| Sound and picture cues | Every cue checked on its word after the timing change |
+| Background under the story | Measured without the voice: 7–8 dB quieter in the dark room, on the roof and with the neighbours, 5 dB on the balcony; the wind is gone |
 | App screens | Real Niti AI answer, labelled, no account name visible |
-| Not checked | Nobody has listened to the final mix yet: please listen for pronunciation and for the balance of the effects. Not yet played on a real phone. |
+| Not checked | Nobody has listened to the final mix yet: please listen for pronunciation and balance. Not yet played on a real phone. |

@@ -29,17 +29,17 @@ export const Sound: React.FC = () => {
   const su = suggestCues(), sm = smsCues(), pa = paidCues(), ct = ctaCues();
   return (
     <>
-      <Audio src={staticFile("reels/internet-4g/audio/bed.wav")} volume={0.27} />
+      <Audio src={staticFile("reels/internet-4g/audio/bed.wav")} volume={(f) => (f > fl.off && f < fl.end ? 0.2 : 0.27)} />
 
       {/* the room: the meeting is running on frame 0, the mains hums … झ्याप्प, and it is really quiet */}
-      <Amb a={0} b={fl.off} n="office-ambience-murmur-keys" v={0.28} i={1} o={1} />
-      <Amb a={0} b={fl.off} n="electric-hum-low-100hz" v={0.05} i={1} o={1} />
+      <Amb a={0} b={fl.off} n="office-ambience-murmur-keys" v={0.11} i={1} o={1} />
+      <Amb a={0} b={fl.off} n="electric-hum-low-100hz" v={0.02} i={1} o={1} />
       <Sfx at={0} n="call-join-tone" v={0.12} len={18} />
       <Sfx at={fl.off} n="light-switch-off-click" v={0.5} len={5} />
       <Sfx at={fl.off} n="l:switch-off" v={0.36} len={27} />
-      <Sfx at={fl.off + 1} n="motor-wind-down-power-off" v={0.22} len={60} />
+      <Sfx at={fl.off + 1} n="motor-wind-down-power-off" v={0.09} len={40} />
       <Sfx at={fl.off + 26} n="call-disconnected-tone" v={0.06} len={28} />
-      <Amb a={fl.off} b={fl.bal} n="room-tone-low" v={0.06} />
+      <Amb a={fl.off} b={fl.bal} n="room-tone-low" v={0.02} />
       <Sfx at={fl.gayo + 24} n="error-negative-tap" v={0.07} len={12} />
 
       {/* his phone: Data on, 4G … and the wait */}
@@ -50,17 +50,15 @@ export const Sound: React.FC = () => {
 
       {/* up, out of the door, the balcony */}
       <Sfx at={fl.rise} n="chair-wood-squeak" v={0.1} len={18} />
-      <Sfx at={fl.rise + 12} n="footsteps-hard-floor-echo" v={0.5} len={30} />
-      <Sfx at={fl.bal - 13} n="sliding-door-light-open" v={0.14} len={34} />
-      <Amb a={fl.bal - 6} b={fl.stairs + 6} n="city-traffic-distant-ambience" v={0.13} i={14} o={10} />
+      <Sfx at={fl.rise + 12} n="footsteps-hard-floor-echo" v={0.36} len={30} />
+      <Sfx at={fl.bal - 13} n="sliding-door-light-open" v={0.09} len={34} />
+      <Amb a={fl.bal - 6} b={fl.stairs + 6} n="city-traffic-distant-ambience" v={0.028} i={14} o={10} />
       <Sfx at={fl.stop + 16} n="phone-tap-soft-tone" v={0.09} len={5} />
 
-      {/* the stairs, the roof */}
-      <Sfx at={fl.stairs - 4} n="footsteps-hard-floor-echo" v={0.95} len={fl.roof - fl.stairs + 6} />
-      <Amb a={fl.roof - 5} b={fl.end} n="rooftop-wind-ambience" v={0.1} i={14} o={10} />
-      <Amb a={fl.roof - 5} b={fl.end} n="city-traffic-distant-ambience" v={0.09} i={14} o={10} />
+      {/* the stairs, the roof: hardly any air under him, the voice comes first */}
+      <Sfx at={fl.stairs - 4} n="footsteps-hard-floor-echo" v={0.6} len={fl.roof - fl.stairs + 6} />
+      <Amb a={fl.roof - 5} b={fl.end} n="city-traffic-distant-ambience" v={0.022} i={14} o={10} />
       <Sfx at={fl.roofline - 6} n="phone-tap-soft-tone" v={0.09} len={5} />
-      <Sfx at={fl.wide} n="whoosh-air-sweep" v={0.07} len={24} />
       {/* every roof has one */}
       {[0, 7, 14, 21, 28, 36].map((d, i) => <Sfx key={d} at={fl.ask + 8 + d} n={i % 2 ? "sms-ping-2-dry-pop" : "sms-ping-1-bubble"} v={0.04} len={9} />)}
 
@@ -85,7 +83,7 @@ export const Sound: React.FC = () => {
       <Sfx at={va.never} n="s:hit" v={0.22} len={15} />
 
       {/* S08 the neighbourhood: blackout wave, phones wake, the jam */}
-      <Sfx at={n.start - 2} n="whoosh-windy-transition" v={0.12} len={50} />
+      <Sfx at={n.start - 2} n="whoosh-windy-transition" v={0.07} len={50} />
       <Amb a={n.start} b={n.swoop} n="city-traffic-distant-ambience" v={0.07} />
       <Sfx at={n.out} n="l:switch-off" v={0.36} len={27} />
       <Sfx at={n.out + 2} n="motor-wind-down-power-off" v={0.2} len={50} />
@@ -198,8 +196,7 @@ export const Sound: React.FC = () => {
       <Sfx at={pa.no} n="fail-system-beep" v={0.11} len={9} />
 
       {/* CTA: vote, the lights return, comment, follow */}
-      <Amb a={ct.a} b={ct.end} n="city-traffic-distant-ambience" v={0.08} />
-      <Amb a={ct.a} b={ct.end} n="rooftop-wind-ambience" v={0.045} />
+      <Amb a={ct.a} b={ct.end} n="city-traffic-distant-ambience" v={0.035} />
       <Sfx at={ct.ntc} n="s:pop" v={0.22} len={6} />
       <Sfx at={ct.ncell} n="s:pop" v={0.22} len={6} />
       <Sfx at={ct.both} n="s:pop" v={0.24} len={6} />

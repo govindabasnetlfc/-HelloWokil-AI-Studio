@@ -29,19 +29,19 @@ const make = () => {
     phoneIn: l3 - 8,
     data: at("Data छ नि") + 4,
     load: l3 + 1,
-    phoneOut: l3 + 39,
+    phoneOut: l3 + 32,
     shit: at("Shit"),
     kasto: at("कस्तो नचल्या"),
     e: at("ए… बाहिर"),
     bahira: at("बाहिर चल्छ"),
-    rise: at("बाहिर चल्छ") + 4,
-    bal: out + 6,
-    stop: out + 40,
+    rise: at("बाहिर चल्छ") + 1,
+    bal: out + 1,
+    stop: out + 28,
     hya2: at("ह्या, यहाँ"),
     hya2e: endOf("पनि चल्दैन त!"),
     kausi: at("कौसीमा त"),
     stairs: endOf("पक्कै चल्छ!") - 2,
-    roof: roofline - 27,
+    roof: roofline - 21,
     roofline,
     uhi: at("उही हो"),
     tower: at("Tower त यहीँ"),
@@ -186,7 +186,7 @@ const PhoneFull: React.FC = () => {
   const c = filmCues();
   const a = c.phoneIn;
   const grow = ramp(f, a, a + 15, ease.inOut) * (1 - ramp(f, c.phoneOut, c.phoneOut + 14, ease.inOut));
-  const waited = Math.min(20, 1 + Math.floor(Math.max(0, f - c.load) / 1.75)); // seconds, shown as a time-lapse
+  const waited = Math.min(20, 1 + Math.floor(Math.max(0, f - c.load) / 1.5)); // seconds, shown as a time-lapse
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(900px 900px at 50% 40%, #1b3a70, #060c1c 75%)", opacity: grow }} />
@@ -277,7 +277,7 @@ const Balcony: React.FC = () => {
   );
 };
 // ---------- stairs: two flights at a run, and daylight at the top ----------
-const SW = 158, SH = 102, SN = 6; // step width, height, and how many he takes
+const SW = 158, SH = 102, SN = 5; // step width, height, and how many he takes
 const Stairs: React.FC = () => {
   const f = useCurrentFrame();
   const c = filmCues();

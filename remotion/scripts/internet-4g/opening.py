@@ -43,7 +43,8 @@ def space(x, rt, wet, seed=3):
     return w
 
 # line starts are "gap after the previous line" in seconds, so every voice keeps its own pace
-GAPS = [0.2, 0.75, 0.65, 2.1, 0.4, 2.5, 0.4, 2.3, 0.6, 0.55]
+# (the waits before lines 4, 6 and 8 are Loading, the walk to the balcony, and the stairs)
+GAPS = [0.2, 0.75, 0.65, 1.75, 0.4, 2.5 - 23 / 30, 0.4, 1.75, 0.6, 0.55]
 SPACE = [(0.28, 0.16)] * 5 + [(0.1, 0.0), (0.7, 0.30), (0.1, 0.0), (0.1, 0.0)]
 
 def build(d):
