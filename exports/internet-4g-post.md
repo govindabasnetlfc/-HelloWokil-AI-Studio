@@ -18,7 +18,7 @@ Review draft, 22 Dec 2026. **Not published; waiting for your approval.**
 ## Caption (draft)
 
 > Phone मा 4G Full. Internet चाहिँ Loading…
-> तपाईंको Area मा बत्ती जाँदा कुन चल्छ? 👇 होइन, Emoji होइन, Area सहित Comment गर्नुस्: NTC, Ncell कि "बत्ती आएपछि दुवै"?
+> बत्ती जाँदा तपाईंको Area मा कुन चल्छ: NTC, Ncell कि "बत्ती आएपछि दुवै"? Area सहित Comment गर्नुस्।
 
 Shorter option:
 
