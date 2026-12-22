@@ -1,11 +1,12 @@
 import React from "react";
 import { Sequence, staticFile } from "remotion";
 import { Audio } from "@remotion/media";
-import { climbCues, ctaCues, filmCues } from "./Film";
-import { boughtCues, insideCues, lawCues, paidCues, smsCues, suggestCues, validityCues } from "./Story";
+import { ctaCues } from "./Film";
+import { filmCues } from "./Opening";
+import { boughtCues, lawCues, paidCues, smsCues, suggestCues, validityCues } from "./Story";
 import { claimCues, fineCues, incomeCues, proofCues, slowCues } from "./Evidence";
 import { netCues } from "./NetCues";
-import { at, scenes } from "./timing";
+import { scenes } from "./timing";
 
 // Every sound sits on a word or an action. Files: the logged Mixkit set in sfx/internet-4g/, "s:" the
 // shared studio set in sfx/, "l:" our synthesized set in sfx/loadshedding/. Music: scripts/internet-4g/sound.py.
@@ -23,73 +24,55 @@ const Amb: React.FC<{ a: number; b: number; n: string; v: number; i?: number; o?
 
 export const Sound: React.FC = () => {
   const s = scenes();
-  const fl = filmCues(), bo = boughtCues(), ins = insideCues(), cl = climbCues(), va = validityCues(), n = netCues();
+  const fl = filmCues(), bo = boughtCues(), va = validityCues(), n = netCues();
   const cm = claimCues(), inc = incomeCues(), la = lawCues(), fi = fineCues(), sl = slowCues(), pr = proofCues();
   const su = suggestCues(), sm = smsCues(), pa = paidCues(), ct = ctaCues();
   return (
     <>
       <Audio src={staticFile("reels/internet-4g/audio/bed.wav")} volume={0.27} />
 
-      {/* S01 the meeting is already running on frame 0 … झ्याप्प */}
-      <Amb a={0} b={fl.off} n="office-ambience-murmur-keys" v={0.3} i={1} o={1} />
-      <Sfx at={0} n="call-join-tone" v={0.17} len={18} />
-      <Sfx at={2} n="laptop-typing-steady" v={0.22} len={16} />
+      {/* the room: the meeting is running on frame 0, the mains hums … झ्याप्प, and it is really quiet */}
+      <Amb a={0} b={fl.off} n="office-ambience-murmur-keys" v={0.28} i={1} o={1} />
+      <Amb a={0} b={fl.off} n="electric-hum-low-100hz" v={0.05} i={1} o={1} />
+      <Sfx at={0} n="call-join-tone" v={0.12} len={18} />
       <Sfx at={fl.off} n="light-switch-off-click" v={0.5} len={5} />
       <Sfx at={fl.off} n="l:switch-off" v={0.36} len={27} />
-      <Sfx at={fl.off + 1} n="motor-wind-down-power-off" v={0.24} len={60} />
-      <Sfx at={fl.off + 14} n="call-disconnected-tone" v={0.09} len={28} />
-      <Amb a={fl.off} b={fl.balcony} n="room-tone-low" v={0.05} />
+      <Sfx at={fl.off + 1} n="motor-wind-down-power-off" v={0.22} len={60} />
+      <Sfx at={fl.off + 26} n="call-disconnected-tone" v={0.06} len={28} />
+      <Amb a={fl.off} b={fl.bal} n="room-tone-low" v={0.06} />
+      <Sfx at={fl.gayo + 24} n="error-negative-tap" v={0.07} len={12} />
 
-      {/* S02 router, phone, "Data छँदै छ नि" → "लौ, चलेन!" */}
-      <Sfx at={fl.router + 2} n="chair-wood-squeak" v={0.09} len={18} />
-      <Sfx at={fl.gone + 3} n="error-negative-tap" v={0.12} len={12} />
-      <Sfx at={fl.phoneIn - 2} n="whoosh-quick-accent" v={0.13} len={11} />
-      <Sfx at={fl.four} n="phone-tap-select" v={0.11} len={13} />
-      <Sfx at={fl.back + 9} n="phone-tap-soft-tone" v={0.14} len={5} />
-      <Sfx at={fl.back + 18} n="phone-tap-soft-tone" v={0.14} len={5} />
-      <Sfx at={at("चलेन!") + 4} n="error-reject-tone" v={0.11} len={26} />
+      {/* his phone: Data on, 4G … and the wait */}
+      <Sfx at={fl.data - 1} n="phone-tap-select" v={0.1} len={13} />
+      <Sfx at={fl.load - 2} n="phone-tap-soft-tone" v={0.1} len={5} />
+      <Sfx at={fl.load + 14} n="phone-tap-soft-tone" v={0.1} len={5} />
+      <Sfx at={fl.phoneOut - 6} n="phone-tap-soft-tone" v={0.1} len={5} />
 
-      {/* S03 balcony, stairs, S04 rooftop */}
-      <Sfx at={fl.balcony - 6} n="sliding-door-light-open" v={0.13} len={34} />
-      <Amb a={fl.balcony - 3} b={fl.stairs} n="city-traffic-distant-ambience" v={0.13} i={5} o={4} />
-      <Sfx at={fl.stop - 1} n="whoosh-air-sweep" v={0.1} len={22} />
-      <Sfx at={at("चलेन?", 1) + 6} n="signal-interference-glitch" v={0.09} len={18} />
-      <Sfx at={fl.stairs - 1} n="footsteps-hard-floor-echo" v={1} len={fl.roof - fl.stairs + 4} />
-      <Sfx at={fl.stairs - 2} n="whoosh-fast-sweep" v={0.12} len={20} />
-      <Amb a={fl.roof - 3} b={s.bought} n="rooftop-wind-ambience" v={0.085} i={6} o={6} />
-      <Amb a={fl.roof - 3} b={s.bought} n="city-traffic-distant-ambience" v={0.09} i={6} o={6} />
-      <Sfx at={fl.roof + 12} n="whoosh-quick-accent" v={0.07} len={11} />
-      <Sfx at={fl.roof + 31} n="whoosh-quick-accent" v={0.07} len={11} />
-      <Sfx at={fl.tower - 4} n="whoosh-air-sweep" v={0.12} len={24} />
-      <Sfx at={fl.punch} n="bass-hit-short" v={0.26} len={29} />
-      <Sfx at={fl.punch + 8} n="fail-system-beep" v={0.1} len={9} />
+      {/* up, out of the door, the balcony */}
+      <Sfx at={fl.rise} n="chair-wood-squeak" v={0.1} len={18} />
+      <Sfx at={fl.rise + 12} n="footsteps-hard-floor-echo" v={0.5} len={30} />
+      <Sfx at={fl.bal - 13} n="sliding-door-light-open" v={0.14} len={34} />
+      <Amb a={fl.bal - 6} b={fl.stairs + 6} n="city-traffic-distant-ambience" v={0.13} i={14} o={10} />
+      <Sfx at={fl.stop + 16} n="phone-tap-soft-tone" v={0.09} len={5} />
+
+      {/* the stairs, the roof */}
+      <Sfx at={fl.stairs - 4} n="footsteps-hard-floor-echo" v={0.95} len={fl.roof - fl.stairs + 6} />
+      <Amb a={fl.roof - 5} b={fl.end} n="rooftop-wind-ambience" v={0.1} i={14} o={10} />
+      <Amb a={fl.roof - 5} b={fl.end} n="city-traffic-distant-ambience" v={0.09} i={14} o={10} />
+      <Sfx at={fl.roofline - 6} n="phone-tap-soft-tone" v={0.09} len={5} />
+      <Sfx at={fl.wide} n="whoosh-air-sweep" v={0.07} len={24} />
+      {/* every roof has one */}
+      {[0, 7, 14, 21, 28, 36].map((d, i) => <Sfx key={d} at={fl.ask + 8 + d} n={i % 2 ? "sms-ping-2-dry-pop" : "sms-ping-1-bubble"} v={0.04} len={9} />)}
 
       {/* S05 bought it for what? */}
       <Sfx at={bo.a} n="whoosh-fast-sweep" v={0.12} len={20} />
       <Sfx at={bo.wifi} n="phone-tap-soft-tone" v={0.12} len={5} />
       <Sfx at={bo.no} n="error-negative-tap" v={0.12} len={11} />
-      <Sfx at={bo.buy - 2} n="phone-tap-select" v={0.12} len={13} />
+      <Sfx at={bo.buy - 2} n="phone-tap-select" v={0.08} len={13} />
       <Sfx at={bo.buy + 6} n="confirmation-tone" v={0.08} len={24} />
       <Amb a={bo.wait - 8} b={bo.spin} n="clock-wall-tick-tock" v={0.12} i={3} o={3} />
       <Sfx at={bo.spin} n="whoosh-quick-accent" v={0.12} len={11} />
       <Sfx at={bo.q} n="s:hit" v={0.24} len={15} />
-
-      {/* S06 inside: bars drop, lights go, the real report slides in */}
-      <Sfx at={ins.a + 4} n="door-creak-open" v={0.09} len={34} />
-      <Sfx at={ins.a + 8} n="footsteps-hard-floor-echo" v={0.8} len={44} skip={20} />
-      <Sfx at={ins.gone} n="error-negative-tap" v={0.11} len={11} />
-      <Sfx at={ins.no} n="fail-system-beep" v={0.1} len={9} />
-      <Sfx at={ins.batti + 5} n="l:switch-off" v={0.34} len={27} />
-      <Sfx at={ins.batti + 8} n="newspaper-page-turn" v={0.14} len={30} />
-
-      {/* S06b the "manual": three ticks, one big no */}
-      <Amb a={cl.a} b={cl.end} n="rooftop-wind-ambience" v={0.07} />
-      <Sfx at={cl.a + 2} n="papers-rustle" v={0.2} len={20} />
-      <Sfx at={cl.s1} n="s:pop" v={0.2} len={6} />
-      <Sfx at={cl.s2} n="s:pop" v={0.2} len={6} />
-      <Sfx at={cl.s3} n="s:pop" v={0.2} len={6} />
-      <Sfx at={cl.no} n="error-reject-tone" v={0.16} len={30} />
-      <Sfx at={cl.no} n="s:hit" v={0.2} len={15} />
 
       {/* S07 network dies; validity never does */}
       <Sfx at={va.a} n="whoosh-air-sweep" v={0.1} len={22} />
@@ -115,14 +98,14 @@ export const Sound: React.FC = () => {
       <Sfx at={n.swoop} n="whoosh-fast-sweep" v={0.14} len={20} />
       <Amb a={n.network} b={n.battery + 6} n="road-traffic-ambience" v={0.14} i={5} />
       <Sfx at={n.traffic} n="car-horn-small" v={0.12} len={11} />
-      <Sfx at={n.jam} n="car-horn-double" v={0.09} len={24} />
-      <Sfx at={n.jam} n="bass-hit-short" v={0.09} len={26} />
+      <Sfx at={n.jam} n="car-horn-double" v={0.06} len={24} />
+      <Sfx at={n.jam} n="bass-hit-short" v={0.06} len={26} />
 
       {/* S09 tower battery */}
       <Sfx at={n.battery} n="sliding-door-wooden" v={0.11} len={30} />
       <Amb a={n.battery + 4} b={n.dead} n="electric-hum-low-100hz" v={0.06} o={2} />
-      <Sfx at={n.bhane - 6} n="battery-low-double-beep" v={0.1} len={13} />
-      <Sfx at={n.bhane + 9} n="battery-low-double-beep" v={0.12} len={13} />
+      <Sfx at={n.bhane - 6} n="battery-low-double-beep" v={0.07} len={13} />
+      <Sfx at={n.bhane + 9} n="battery-low-double-beep" v={0.08} len={13} />
       <Sfx at={n.dead} n="l:switch-off" v={0.36} len={27} />
       <Sfx at={n.dead + 1} n="motor-wind-down-power-off" v={0.2} len={40} />
 
@@ -200,7 +183,7 @@ export const Sound: React.FC = () => {
       <Sfx at={su.net} n="error-click" v={0.1} len={12} />
       <Sfx at={su.tower} n="error-click" v={0.1} len={12} />
       <Sfx at={su.bat} n="error-click" v={0.1} len={12} />
-      <Sfx at={su.fix} n="l:power-up" v={0.24} len={34} />
+      <Sfx at={su.fix} n="l:power-up" v={0.15} len={34} />
 
       {/* S16b SMS, SMS, SMS … and no internet */}
       {["sms-ping-1-bubble", "sms-ping-3-digital", "sms-ping-2-dry-pop", "sms-ping-5-soft-ding", "sms-ping-4-long-pop"].flatMap((q, i) => [0, 1].map((j) => <Sfx key={q + j} at={sm.sms - 8 + (i + j * 5) * 9.5} n={q} v={0.085} len={14} />))}
@@ -220,8 +203,8 @@ export const Sound: React.FC = () => {
       <Sfx at={ct.ntc} n="s:pop" v={0.22} len={6} />
       <Sfx at={ct.ncell} n="s:pop" v={0.22} len={6} />
       <Sfx at={ct.both} n="s:pop" v={0.24} len={6} />
-      <Sfx at={ct.power} n="electronics-power-up-hum" v={0.13} len={46} />
-      <Sfx at={ct.power + 8} n="reconnect-chime-crystal" v={0.2} len={38} />
+      <Sfx at={ct.power} n="electronics-power-up-hum" v={0.08} len={46} />
+      <Sfx at={ct.power + 8} n="reconnect-chime-crystal" v={0.13} len={38} />
       <Sfx at={ct.comment - 10} n="laptop-typing-burst-search" v={0.4} len={26} />
       <Sfx at={ct.follow} n="phone-tap-select" v={0.13} len={13} />
       <Sfx at={s.outro - 3} n="whoosh-air-sweep" v={0.1} len={22} />

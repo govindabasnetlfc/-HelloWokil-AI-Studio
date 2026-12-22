@@ -120,6 +120,7 @@ export type HeroProps = {
   glow?: number;
   glowColor?: string;
   shoes?: boolean;
+  walk?: boolean; // side-on steps: both feet point to screen-right
   hideLegs?: boolean;
   hairLag?: number;
   headOnly?: boolean;
@@ -139,7 +140,7 @@ const limb = (l: number, w0: number, w1: number, bulge = 0) => {
 };
 
 export const Hero: React.FC<HeroProps> = ({
-  id, pose, e, f, breath = 1, mess = 0, crease = 0, light = 1, rim = "#ffd9a8", glow = 0, glowColor, shoes = false, hideLegs = false, hairLag = 0, extraFront, extraFrontL, heldR, heldL, only, hideEar = 0, cordSway, buds = false,
+  id, pose, e, f, breath = 1, mess = 0, crease = 0, light = 1, rim = "#ffd9a8", glow = 0, glowColor, shoes = false, walk = false, hideLegs = false, hairLag = 0, extraFront, extraFrontL, heldR, heldL, only, hideEar = 0, cordSway, buds = false,
 }) => {
   const showLegs = !hideLegs && (only === undefined || only === "legs");
   const showBody = only === undefined || only === "body";
@@ -213,11 +214,12 @@ export const Hero: React.FC<HeroProps> = ({
 
   const leg = (side: "R" | "L") => {
     let [h, k] = side === "R" ? pose.legR : pose.legL;
-    const a = (side === "R" ? pose.legR : pose.legL)[2];
+    let a = (side === "R" ? pose.legR : pose.legL)[2];
     const [ft, fsh] = (side === "R" ? pose.foreLegR : pose.foreLegL) ?? [1, 1];
     const hx = X(side === "R" ? -34 : 34, 0);
     const ikT = side === "R" ? pose.ikLegR : pose.ikLegL;
     if (ikT) [h, k] = ik2(hx, 4, ikT[0], ikT[1], 192 * ft, 182 * fsh, ikT[2]);
+    if (ikT && walk) a -= h + k; // the sole stays flat on the step
     const TL = 192 * ft, SL = 182 * fsh;
     const m = side === "R" ? 1 : -1;
     return (
@@ -229,7 +231,7 @@ export const Hero: React.FC<HeroProps> = ({
           </g>
           <g transform={`translate(0 ${SL}) rotate(${a})`}>
             {/* sock / shoe, foot pointing to +x for m = -1 (screen-right leg) and −x for the other */}
-            <g transform={`scale(${-m} 1)`}>
+            <g transform={`scale(${walk ? 1 : -m} 1)`}>
               {shoes ? (
                 <g>
                   <path d="M -16 -8 C -18 6 -20 16 -18 24 L 62 26 C 72 26 76 20 72 12 C 66 2 46 -2 30 -4 C 16 -6 8 -12 12 -14 Z" fill={CL.shoe} />

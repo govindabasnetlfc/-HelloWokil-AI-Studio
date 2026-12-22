@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { F, clamp, ease, ramp, rand } from "../traffic-jam/theme";
 import { Crop, Doc, L, Motes, Src, useShake } from "./kit";
 import { at, endOf, scenes } from "./timing";
-import { Battery, CAP, Chip, ClockG, Curtain, Glow, GridFloor, Phone, Sparks, StatusBar, StopwatchG, StuckPage, T, TowerG, sheet, sp } from "./EvParts";
+import { Battery, CAP, Chip, ClockG, Glow, GridFloor, Phone, Sparks, StatusBar, StopwatchG, StuckPage, T, TowerG, sheet, sp } from "./EvParts";
 
 // S10 "तर नेपाल टेलिकम आफैँ भन्छ, सहरका Tower मा चारदेखि पाँच घण्टासम्म Backup छ। त्यसो भए बत्ती गएको पाँच
 // मिनेटमै Data किन चल्न छाड्छ त?" Real: TechPana (मंसिर ४, २०८३), headline, meeting photo and the
@@ -69,22 +69,21 @@ export const Claim: React.FC = () => {
   // ---- act 1: the article swings in, the camera dives through it into the paragraph
   const headIn = sp(f, c.from - 4, { damping: 16, stiffness: 150 });
   const photoIn = sp(f, c.telecom - 1, { damping: 15, stiffness: 130 });
-  const dive = ramp(f, c.dive, c.dive + 13, ease.in);
-  const paraIn = ramp(f, c.dive + 3, c.dive + 17, ease.out);
+  const dive = ramp(f, c.dive - 5, c.dive + 11, ease.inOut);
+  const paraIn = ramp(f, c.dive + 6, c.dive + 20, ease.out);
   const drift = (f - c.from) * 0.05;
   const level = interpolate(f, [c.char - 2, c.char + 9, c.paanch, c.ghanta, c.ghantaEnd + 12], [0, 2, 3.2, 4, 5], clamp);
   const batIn = sp(f, c.sahar - 2, { damping: 14, stiffness: 170 });
-  const batY = (1 - ramp(f, c.char - 6, c.char + 5, ease.inOut)) * -210;
+  const batY = (1 - ramp(f, c.char - 9, c.char + 7, ease.inOut)) * -210;
 
   // ---- act 2: face-off
-  const split = sp(f, c.split - 1, { damping: 15, stiffness: 210, mass: 0.9 });
+  const split = ramp(f, c.split - 9, c.split + 8, ease.inOut); // the two halves close in, slowly enough to follow
   const sec = interpolate(f, [c.batti, c.batti + 12, c.minute + 5], [0, 40, 300], clamp);
   const hit = f >= c.minute + 5;
   const dark = f < c.batti ? 0 : [0.9, 0.2, 1, 0.45, 1][Math.min(4, f - c.batti)];
   const fail = ramp(f, c.thappa - 2, c.thappa + 5);
-  const flood = ramp(f, c.to - 9, c.to, ease.in);
   const q = sp(f, c.kina, { damping: 9, stiffness: 210 });
-  const act2 = f >= c.split - 1;
+  const act2 = f >= c.split - 9;
 
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, #071228 0%, ${L.navy} 48%, #04091a 100%)`, overflow: "hidden" }}>
@@ -96,7 +95,7 @@ export const Claim: React.FC = () => {
 
           {/* headline + photo, 3D swing */}
           <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: "50% 42%" }}>
-            <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `translateZ(${dive * 900}px) rotateX(${dive * -10}deg)`, opacity: 1 - ramp(f, c.dive + 6, c.dive + 13) }}>
+            <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `translateZ(${dive * 900}px) rotateX(${dive * -10}deg)`, opacity: 1 - ramp(f, c.dive, c.dive + 9) }}>
               <div style={{ position: "absolute", left: 270, top: 905, width: 760, opacity: Math.min(1, photoIn * 1.5), transform: `translateZ(-60px) translateX(${(1 - photoIn) * 700}px) rotateY(${-16 + (1 - photoIn) * -40 + drift * 1.2}deg) rotateZ(2.2deg)` }}>
                 <Crop src={PHOTO} srcW={1166} crop={[4, 6, 1156, 646]} w={760} style={{ ...sheet, border: "10px solid #fff" }} />
               </div>
@@ -188,16 +187,12 @@ export const Claim: React.FC = () => {
           {/* किन? */}
           {f >= c.kina ? (
             <div style={{ position: "absolute", left: 540 - 190, top: 1040, width: 380, height: 190, borderRadius: 40, background: L.yellow, color: L.ink, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.dev, fontWeight: 800, fontSize: 158, lineHeight: 1, transform: `rotate(-6deg) scale(${q * (1 + 0.03 * Math.sin(f / 2.5))})`, boxShadow: "0 30px 80px -20px rgba(0,0,0,.8), 0 0 90px -10px rgba(255,212,71,.7)" }}>
-              {/* gone before the yellow iris opens out of this card */}
-              <span style={{ transform: "translateY(6px)", opacity: 1 - ramp(f, c.to - 9, c.to - 6) }}>किन?</span>
+              <span style={{ transform: "translateY(6px)" }}>किन?</span>
             </div>
           ) : null}
           <Chip t="Tower चले पनि Network मा भीड हुन सक्छ" at={c.kina + 3} y={1498} size={40} tone="dark" />
         </AbsoluteFill>
       ) : null}
-      {/* flash on the smash cut; yellow flood into the quiz */}
-      <Curtain o={interpolate(f, [c.split - 1, c.split + 1, c.split + 7], [0, 0.75, 0], clamp)} c="#eaf4ff" />
-      {flood > 0 ? <div style={{ position: "absolute", left: 540 - 1250 * flood, top: 1135 - 1250 * flood, width: 2500 * flood, height: 2500 * flood, borderRadius: "50%", background: L.yellow }} /> : null}
     </AbsoluteFill>
   );
 };

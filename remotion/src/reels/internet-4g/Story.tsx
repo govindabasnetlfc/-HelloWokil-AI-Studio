@@ -1,12 +1,11 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame } from "remotion";
-import { F, clamp, ease, ramp } from "../traffic-jam/theme";
+import { AbsoluteFill, spring, useCurrentFrame } from "remotion";
+import { F, ease, ramp } from "../traffic-jam/theme";
 import { HAND } from "../traffic-jam/RigHand";
 import { Hero, type Pose } from "./HeroRig";
-import { askHand, freeHang, phoneNear } from "./moves";
+import { askHand, freeHang } from "./moves";
 import { HX, blinkAt, exprAt } from "./HeroFace";
-import { Tower } from "./Sets";
-import { Crop, Doc, L, Mark, Note, Pop, Src, font, useShake, type Rect } from "./kit";
+import { Doc, L, Note, Pop, Src, font, useShake, type Rect } from "./kit";
 import { Phone, StatusBar } from "./EvParts";
 import { at, scenes } from "./timing";
 
@@ -46,7 +45,7 @@ export const boughtCues = () => ({
   wait: at("कुर्नुपर्ने हो"),
   spin: at("त्यो Data किनेको") - 6,
   q: at("केका लागि"),
-  end: scenes().inside,
+  end: scenes().validity,
 });
 export const Bought: React.FC = () => {
   const f = useCurrentFrame();
@@ -116,80 +115,6 @@ export const Bought: React.FC = () => {
         )}
       </svg>
       <Pop text="DATA किन किनेको?" at={c.spin + 3} size={122} style={{ position: "absolute", left: 40, right: 40, top: 262, WebkitTextStroke: "12px #09172F", paintOrder: "stroke" }} />
-    </AbsoluteFill>
-  );
-};
-
-// ---------- S06: walk one room in, lose the signal ----------
-export const insideCues = () => ({ a: scenes().inside, in: at("भित्रको ठाउँमा"), gone: at("गयो, चल्दैन"), no: at("चल्दैन। बत्ती"), batti: at("बत्ती गयो, झन्"), jhan: at("झन् चल्दैन"), end: scenes().climb });
-export const Inside: React.FC = () => {
-  const f = useCurrentFrame();
-  const c = insideCues();
-  const walk = interpolate(f, [c.a, c.no - 2], [0, 1], { ...clamp, easing: ease.inOut });
-  const x = lerp(196, 800, walk);
-  const dark = f < c.batti + 5 ? 0 : [0.8, 0.2, 0.9][f - c.batti - 5] ?? 1;
-  const st = Math.sin(f * 0.52) * (1 - ramp(f, c.no - 8, c.no - 2));
-  const bars = walk < 0.3 ? 4 : walk < 0.55 ? 3 : walk < 0.85 ? 2 : f < c.batti + 5 ? 1 : 0;
-  const news = sp(f, c.batti + 9, 15, 150);
-  const e = exprAt(f, [[0, HX.lean], [c.no - 4, HX.annoyed, 5], [c.batti + 5, HX.whatthe, 4]]);
-  const cam = 1 + 0.045 * ramp(f, c.a, c.end, (t) => t);
-  const paraCrop: [number, number, number, number] = [0, 0, 1198, 322];
-  return (
-    <AbsoluteFill style={{ background: "#0b1a35" }}>
-      <svg width={1080} height={1920} style={{ transform: `translateY(${-210 * news}px) scale(${cam})`, transformOrigin: "60% 55%" }}>
-        <defs>
-          <linearGradient id="insky" x1={0} x2={0} y1={0} y2={1}><stop offset="0" stopColor="#27406f" /><stop offset="0.7" stopColor="#8a7696" /><stop offset="1" stopColor="#e2a07a" /></linearGradient>
-          <linearGradient id="inw1" x1={0} x2={1}><stop offset="0" stopColor="#dcb88c" /><stop offset="1" stopColor="#c79f74" /></linearGradient>
-          <linearGradient id="inw2" x1={0} x2={1}><stop offset="0" stopColor="#8fa9a0" /><stop offset="1" stopColor="#6d8a83" /></linearGradient>
-        </defs>
-        <rect width={1080} height={1920} y={-200} fill="url(#insky)" />
-        <path d="M -20 1180 L 90 1010 L 190 1110 L 330 960 V 1500 H -20 Z" fill="#6c6f97" opacity={0.7} />
-        <g transform="translate(96 1420)"><Tower f={f} h={960} id="int" on={1 - 0.9 * dark} /></g>
-        {/* the signal, paler behind every wall */}
-        <g>{[0, 1, 2, 3, 4].map((i) => { const r = ((f * 9 + i * 240) % 1200) + 60; return <path key={i} d={`M ${96 + r * 0.5} ${600 - r * 0.87} A ${r} ${r} 0 0 1 ${96 + r * 0.5} ${600 + r * 0.87}`} fill="none" stroke="#a9cdff" strokeWidth={9} opacity={0.75 * (1 - dark) * Math.max(0, 1 - r / 760)} />; })}</g>
-        {/* the cut-away house */}
-        <rect x={300} y={470} width={900} height={50} fill="#7c3b28" /><rect x={280} y={440} width={940} height={36} fill="#a2543a" />
-        <rect x={330} y={520} width={330} height={920} fill="url(#inw1)" /><rect x={692} y={520} width={420} height={920} fill="url(#inw2)" />
-        {/* brick walls */}
-        {[300, 660].map((wx) => <g key={wx}><rect x={wx} y={520} width={34} height={900} fill="#9c4d36" />{Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M ${wx} ${520 + i * 30} H ${wx + 34}`} stroke="#6f3323" strokeWidth={3} />)}</g>)}
-        <rect x={292} y={930} width={50} height={500} fill="#2b1c16" opacity={0.9} /><rect x={652} y={930} width={50} height={500} fill="#2b1c16" opacity={0.9} />
-        {/* front room: lamp, thangka-style frame, sofa */}
-        <path d="M 495 520 V 610" stroke="#3d2a20" strokeWidth={6} /><path d="M 440 660 Q 495 560 550 660 Z" fill="#27314a" /><circle cx={495} cy={664} r={20} fill={dark > 0.5 ? "#59627a" : "#fff1c4"} />
-        <rect x={420} y={760} width={150} height={190} fill="#b98a2e" /><rect x={434} y={774} width={122} height={162} fill="#7f2230" /><path d="M 495 800 L 520 850 H 470 Z M 460 906 Q 495 850 530 906 Z" fill="#f0d9a0" />
-        <g transform="translate(496 1330)"><rect x={-130} y={-70} width={260} height={90} rx={26} fill="#466894" /><rect x={-148} y={-30} width={46} height={80} rx={20} fill="#3a587f" /><rect x={102} y={-30} width={46} height={80} rx={20} fill="#3a587f" /><rect x={-120} y={0} width={240} height={50} rx={12} fill="#54799f" /></g>
-        {/* inner room: shelf of steel pots, a gas stove, a cooker */}
-        <rect x={730} y={790} width={330} height={16} fill="#5b3a28" />{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${780 + i * 76} 790)`}><path d={`M -28 0 L -32 ${-50 - (i % 2) * 16} H 32 L 28 0 Z`} fill={i % 2 ? "#c9d1de" : "#c98b4a"} /><rect x={-36} y={-56 - (i % 2) * 16} width={72} height={8} rx={4} fill="#eef2f8" opacity={0.8} /></g>)}
-        <path d="M 900 520 V 590" stroke="#36424a" strokeWidth={5} /><circle cx={900} cy={610} r={24} fill={dark > 0.5 ? "#59627a" : "#fff1c4"} />
-        <rect x={960} y={1130} width={160} height={300} fill="#4f3527" /><rect x={940} y={1112} width={190} height={24} fill="#d8d2c4" /><g transform="translate(1030 1112)"><path d="M -44 0 V -62 H 44 V 0 Z" fill="#b8c0cd" /><rect x={-50} y={-74} width={100} height={14} rx={7} fill="#8e98a8" /><rect x={-8} y={-94} width={16} height={22} fill="#39445f" /></g>
-        <rect x={-20} y={1430} width={1300} height={40} fill="#c9a077" /><rect x={-20} y={1470} width={1300} height={700} fill="#3b2a26" />
-        {f < c.batti + 8 && <g opacity={1 - dark}><circle cx={495} cy={664} r={190} fill="#ffe2a0" opacity={0.2} /><circle cx={900} cy={610} r={210} fill="#ffe2a0" opacity={0.2} /></g>}
-        <rect x={-20} y={-200} width={1300} height={2300} fill="#060d22" opacity={0.74 * dark} />
-        <g transform={`translate(${x} ${1128 - 8 * Math.abs(st)}) scale(0.98)`}>
-          <Hero id="inh" f={f} e={{ ...e, gx: 0.5, gy: 0.2, lid: e.lid * blinkAt(f, 21, c.a) }} buds shoes light={1 - 0.6 * dark} glow={0.1 + 0.25 * dark} rim={dark > 0.5 ? "#7fb2ff" : "#ffd9a8"}
-            pose={{ ...REST, yaw: 0.42, headYaw: 0.44, spine: 3, head: Math.sin(f / 9) * 1.5, ...phoneNear(f), ...freeHang(f, 24 * st, Math.cos(f * 0.52) * (1 - ramp(f, c.no - 8, c.no - 2))), legR: [-24 * st, 14 + 14 * Math.max(0, st), 0], legL: [24 * st, 14 + 14 * Math.max(0, -st), 0] }} hairLag={3 * st} />
-        </g>
-        {/* his signal bubble */}
-        <g transform={`translate(${Math.min(864, x + 40)} 690)`}>
-          <path d="M -40 66 L -8 116 L 26 66 Z" fill="#09172F" /><rect x={-176} y={-72} width={352} height={144} rx={44} fill="#09172F" stroke={bars > 1 ? L.green : L.red} strokeWidth={6} />
-          {[34, 52, 72, 92].map((h, i) => <rect key={h} x={-138 + i * 30} y={46 - h} width={21} height={h} rx={5} fill={i < bars ? (bars > 1 ? L.green : L.red) : "rgba(255,255,255,.2)"} />)}
-          <text x={8} y={24} fontFamily={F.en} fontWeight={800} fontSize={62} fill="#fff">4G</text>
-          {bars > 2 ? <g transform="translate(130 0)"><Tick s={20} w={12} /></g> : <g transform="translate(130 0)"><Cross s={18} w={12} /></g>}
-        </g>
-      </svg>
-      <Pop text="भित्र पस्यो…" at={c.in} out={c.no - 3} size={96} style={{ position: "absolute", left: 60, right: 240, top: 250, textAlign: "left" }} />
-      <Pop text="चल्दैन!" at={c.no} out={c.batti - 2} size={132} color={L.red} style={{ position: "absolute", left: 60, right: 240, top: 250, textAlign: "left", WebkitTextStroke: "10px #09172F", paintOrder: "stroke" }} />
-      <Pop text="झन् चल्दैन!" at={c.jhan} size={132} color={L.yellow} style={{ position: "absolute", left: 60, right: 200, top: 250, textAlign: "left", WebkitTextStroke: "10px #09172F", paintOrder: "stroke" }} />
-      {news > 0 && (
-        <div style={{ position: "absolute", left: 50, width: 980, top: 1130, borderRadius: 34, overflow: "hidden", background: "#fff", boxShadow: "0 40px 110px rgba(0,0,0,.75)", transform: `translateY(${(1 - news) * 760}px) rotate(${(1 - news) * 5 - 0.6}deg)` }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 30px 4px" }}>
-            <Crop src="reels/internet-4g/captures/techpana-mobile-quality-headline.png" srcW={1290} crop={[436, 26, 404, 112]} w={270} />
-            <span style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 28, color: "#5b6680" }}>असार ८, २०८२</span>
-          </div>
-          <Crop src="reels/internet-4g/captures/techpana-mobile-quality-kathmandu-power-complaint-para.png" srcW={1198} crop={paraCrop} w={940} style={{ margin: "6px 20px 22px" }}>
-            <Mark at={c.batti + 18} dur={13} k={940 / 1198} crop={paraCrop} x={526} y={98} w={660} h={58} color="rgba(255,212,71,.7)" />
-          </Crop>
-        </div>
-      )}
     </AbsoluteFill>
   );
 };

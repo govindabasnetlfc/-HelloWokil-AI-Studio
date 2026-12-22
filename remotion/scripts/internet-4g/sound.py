@@ -92,10 +92,9 @@ def loop(y, a, b, bpm, fn):
     while a + k * d < b - 0.02:
         fn(y, k // 16, k % 16, a + k * d); k += 1
 
-OFF = 18 / FPS
 c = {
-    "balcony": at("यहाँ पनि") - 0.5, "roof": at("हैन,") - 0.36, "punch": 407 / FPS, "bought": at("बत्ती जाँदा Wi-Fi") - 0.2, "ques": at("केका लागि"),
-    "inside": at("अलिकति"), "climb": at("हैन, अब", 2), "climbNo": at("कि क्या हो", 2), "val": at("अचम्म त"), "but": at("तर Data Pack को Validity"), "why": at("आखिर किन"), "batti": at("गयो, टोलभरिको"),
+    "off": at("Hello?") - 0.9, "phone": at("टेन्सन"), "shit": at("Shit"), "balcony": at("ह्या, यहाँ") - 2.2, "stairs": at("कौसीमा त") + 0.9, "roof": at("यहाँ पनि… उही") - 0.9, "punch": at("कि क्या हो?"), "ask": at("तपाईंलाई नि") - 0.3, "bought": at("बत्ती जाँदा Wi-Fi") - 0.2, "ques": at("केका लागि"),
+    "val": at("अचम्म त"), "but": at("तर Data Pack को Validity"), "why": at("आखिर किन"), "batti": at("गयो, टोलभरिको"),
     "swoop": at("अनि सुरु"), "traffic": at("Traffic Jam!"), "battery": at("त्यसमाथि Tower"), "dead": at("कुरै सकियो"), "claim": at("तर नेपाल टेलिकम"), "split": at("त्यसो भए"), "ta": at("त? अनि यिनको"),
     "income": at("अनि यिनको"), "slam": at("५३ अर्बभन्दा"), "infra": at("Data बेच्नुअघि"), "law": at("अब कानुनले"), "rule": at("दूरसञ्चार सेवाको"), "give": at("दिनुपर्छ"),
     "fine": at("पत्यार लागेन"), "clock": at("तीन घण्टा ४५"), "fifty": at("५० हजार"), "grahak": at("ग्राहकको त्यति"), "slow": at("तर Data Slow"), "proof": at("त्यसैले अर्कोपटक"),
@@ -104,9 +103,13 @@ c = {
 }
 y = np.zeros(N)
 
-# 1 — meeting: bright office pluck from frame 0, dropped dead with the power
-for k, m in enumerate([76, 79, 83, 88]): note(y, m, 0.0 + k * 0.13, 0.2, dec=6, length=min(1.0, OFF - k * 0.13))
-pad(y, [52, 59, 64, 67], 0, OFF, 0.5, 0.4, atk=0.02, rel=0.02)
+OFF = c["off"]
+# 1 — the meeting: soft office pluck from frame 0, dropped dead with the power
+def office(y, bar, s, x):
+    line = {0: 64, 3: 67, 6: 71, 8: 76, 11: 71, 14: 67} if bar % 2 == 0 else {0: 60, 3: 64, 6: 67, 8: 72, 11: 67, 14: 64}
+    if s in line and x < OFF - 0.05: note(y, line[s], x, 0.12, dec=8, length=min(0.6, OFF - x))
+loop(y, 0, OFF, 100, office)
+pad(y, [52, 59, 64, 67], 0, OFF, 0.4, 0.3, atk=0.02, rel=0.02)
 # 2 — sneaky tiptoe pizzicato (E minor, 112 bpm): the search for a signal, one step higher per place
 def tiptoe(root, dens=1.0, g=0.17):
     def fn(y, bar, s, x):
@@ -116,13 +119,13 @@ def tiptoe(root, dens=1.0, g=0.17):
         if s % 4 == 2: hat(y, x, 0.03)
         if s in (4, 12) and dens >= 1: snap(y, x, 0.045)
     return fn
-pad(y, [40, 47], OFF + 0.5, c["balcony"], 0.25, 0.05, atk=0.8, rel=0.2)
-loop(y, 85 / FPS, c["balcony"], 112, tiptoe(52, 0.5))
-loop(y, c["balcony"], c["roof"], 112, tiptoe(54))
-loop(y, c["roof"], c["punch"] - 0.12, 112, tiptoe(57, 1, 0.19))
-pad(y, [45, 52, 57, 60], c["roof"], c["punch"] - 0.1, 0.22, 0.2)
-for m in (40, 47, 52, 58, 64): pad(y, [m], c["punch"], c["bought"] + 0.5, 0.42, 0.3, atk=0.01, rel=0.7)
-kick(y, c["punch"], 0.8)
+# silence after the cut (the room is really quiet), a small hopeful step with the phone, then the walk
+loop(y, c["phone"], c["phone"] + 2.0, 112, tiptoe(52, 0.5, 0.13))
+loop(y, c["balcony"], c["stairs"], 112, tiptoe(52, 0.5, 0.13))
+loop(y, c["stairs"], c["roof"], 112, tiptoe(54, 1, 0.15))
+pad(y, [45, 52, 57, 60], c["roof"], c["punch"] - 0.1, 0.18, 0.15, atk=0.6)
+for k, m in enumerate([71, 70, 69, 64]): note(y, m, c["punch"] + 0.95 + k * 0.13, 0.12, dec=8, wood=0.3)
+for m in (40, 47, 52, 59): pad(y, [m], c["ask"], c["bought"] + 0.4, 0.3, 0.2, atk=0.3, rel=0.6)
 # 3 — "for what?": light tension, half-time
 def tense(ch, k16=(0, 10), g=0.12):
     def fn(y, bar, s, x):
@@ -134,10 +137,6 @@ def tense(ch, k16=(0, 10), g=0.12):
     return fn
 A = [[40, 52, 55, 59], [36, 52, 55, 60], [45, 52, 57, 60], [47, 54, 57, 63]]
 loop(y, c["bought"], c["ques"] - 0.1, 104, tense(A))
-loop(y, c["inside"], c["climb"] - 0.1, 104, tense([[40, 47, 52, 55], [41, 48, 53, 57]], (0,), 0.09))
-# 4 — the fence joke: comic walk up, then it stops on "कि क्या हो?"
-loop(y, c["climb"], c["climbNo"] - 0.08, 112, tiptoe(59, 1, 0.2))
-for k, m in enumerate([71, 70, 69, 64]): note(y, m, c["climbNo"] + 0.06 + k * 0.13, 0.17, dec=8, wood=0.3)
 # 5 — network down / validity counting: a clock that never stops
 loop(y, c["val"], c["but"] - 0.1, 104, tense([[40, 47, 52, 58]], (0,), 0.06))
 def ticker(y, bar, s, x):

@@ -72,3 +72,14 @@ export const wave = (f: number, a: number, b: number): Arms => {
     xL: { k: "open", splay: 1, curl: 0.12, lag: 15 * (w(1.5) - w(0.2)) * u },
   };
 };
+
+// Talking with one hand: an easy open palm that beats with the words (not a wave).
+export const gesture = (f: number, a: number, b: number): Arms => {
+  const u = raise(f, a, b), w = (d: number) => Math.sin((f - a) / 6 - d);
+  return {
+    ikL: [lerp(112, 132 + 15 * w(0) * u, u), lerp(-30, -196 - 15 * w(0.6), u), 1],
+    foreL: [lerp(0.9, 0.74, u), lerp(0.95, 0.92, u)],
+    handAbsL: -166 + 11 * w(0.9) * u, // stays upright, so it sinks behind the laptop instead of flapping sideways
+    xL: { k: "open", splay: 0.55, curl: 0.26, lag: 9 * (w(1.4) - w(0.2)) * u },
+  };
+};

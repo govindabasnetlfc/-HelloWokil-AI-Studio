@@ -43,10 +43,9 @@ export const reelDuration = () => VOICE_END + 6 + OUTRO;
 
 // Scene starts (absolute frames), each on a spoken word.
 export const scenes = () => ({
-  film: 0, // S01–S04 meeting → router → balcony → rooftop
+  film: 0, // S01–S04 the room, the balcony, the stairs, the roof (Opening.tsx)
+  ask: at("तपाईंलाई नि") - 9, // "…यस्तै Situation भएको होला, हैन?": every roof has one
   bought: at("बत्ती जाँदा Wi-Fi") - 6, // S05 "Data किनेको केका लागि?"
-  inside: at("अलिकति भित्रको") - 3, // S06 inside / dark house
-  climb: at("हैन, अब", 2) - 3, // S06b callback at the tower fence
   validity: at("अचम्म त") - 3, // S07 network failed, validity counting
   why: at("आखिर किन") - 3, // S08a zoom out
   hood: at("बत्ती गयो, टोलभरिको") - 3, // S08 neighbourhood load + traffic jam

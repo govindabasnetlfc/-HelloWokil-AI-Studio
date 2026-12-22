@@ -9,7 +9,7 @@ import { WORDS, type Word } from "./timing";
 type Page = { words: Word[]; s: number; e: number };
 
 const MAX_CHARS = 38;
-const isEnd = (w: string) => /[।?!]$/.test(w);
+const isEnd = (w: string) => /[।?!—]$/.test(w);
 const isPause = (w: string) => /,$/.test(w);
 
 export const buildPages = (words: Word[] = WORDS): Page[] => {

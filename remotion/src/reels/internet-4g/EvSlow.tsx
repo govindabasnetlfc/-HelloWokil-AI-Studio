@@ -29,8 +29,8 @@ const Stripes: React.FC<{ c: string; x: number }> = ({ c, x }) => (
 export const Slow: React.FC = () => {
   const f = useCurrentFrame();
   const c = slowCues();
-  const inn = ramp(f, c.from - 3, c.from + 6, ease.out);
-  const split = ramp(f, c.auto - 8, c.auto + 6, ease.inOut); // the mint half rises, yellow takes the top
+  const inn = 1; // the reel melts this poster in
+  const split = ramp(f, c.auto - 11, c.auto + 7, ease.inOut); // the mint half rises, yellow takes the top
   const seamY = interpolate(split, [0, 1], [1920, 940]);
   const load = interpolate(f, [c.from, c.to], [0.06, 0.2], clamp) + 0.008 * Math.sin(f / 2);
   const on = ramp(f, c.auto + 4, c.auto + 9, ease.inOut) * (1 - ramp(f, c.hoina, c.hoina + 4, ease.inOut));
@@ -39,7 +39,7 @@ export const Slow: React.FC = () => {
   const lift = split * 1;
   const bounce = no ? Math.sin((f - c.hoina) * 1.5) * 10 * Math.exp(-(f - c.hoina) / 4) : 0;
   const tick = sp(f, c.kshati, { damping: 10, stiffness: 220 });
-  const out = ramp(f, c.to - 8, c.to - 1, ease.inOut);
+  const out = ramp(f, c.to - 12, c.to + 5, ease.inOut);
   // the whole poster shrinks into the screen of the phone that opens the next scene
   const pw = 1080 + (459 - 1080) * out;
   const ph = 1920 + (930 - 1920) * out;

@@ -69,14 +69,18 @@ export const Router: React.FC<{ f: number; on: number; id: string }> = ({ f, on,
 );
 
 // ---------- pendant lamp ----------
-const Pendant: React.FC<{ on: number; sway: number }> = ({ on, sway }) => (
+const Pendant: React.FC<{ on: number; sway: number; ember?: number }> = ({ on, sway, ember = on }) => (
   <g transform={`rotate(${sway})`}>
     <path d="M 0 -500 L 0 0" stroke="#231d1a" strokeWidth={5} />
     <path d="M -14 0 L 14 0 L 20 18 L -20 18 Z" fill="#2c2522" />
     <path d="M -20 18 C -70 30 -104 66 -112 112 L 112 112 C 104 66 70 30 20 18 Z" fill={mixC("#3c3431", "#d98d4a", on)} />
     <path d="M -20 18 C -56 34 -84 66 -92 112 L -112 112 C -104 66 -70 30 -20 18 Z" fill="#fff" opacity={0.14} />
     <ellipse cx={0} cy={112} rx={112} ry={15} fill={mixC("#1d1a1c", "#fff1c9", on)} />
-    <ellipse cx={0} cy={116} rx={30} ry={13} fill={mixC("#6e6a66", "#ffffff", on)} />
+    {/* the bulb: white-hot when lit, an orange thread that dies slowly after the cut */}
+    <circle cx={0} cy={126} r={74} fill="#fff3cf" opacity={0.55 * on} />
+    <ellipse cx={0} cy={124} rx={31} ry={30} fill={mixC("#6e6a66", "#ffffff", on)} stroke={mixC("#8d8a86", "#fff7dd", on)} strokeWidth={2} />
+    <path d="M -10 122 l 5 -12 l 5 12 l 5 -12 l 5 12" fill="none" stroke="#ff8a2a" strokeWidth={4} strokeLinecap="round" opacity={(1 - on) * ember} />
+    <circle cx={0} cy={118} r={26} fill="#ff8a2a" opacity={0.45 * (1 - on) * ember} />
   </g>
 );
 
@@ -103,7 +107,7 @@ const Plant: React.FC<{ f: number; s?: number; seed?: number }> = ({ f, s = 1, s
 
 // ---------- home office, seen from the laptop's side ----------
 // on: mains power 0…1. Children (the actor) stand between the back wall and the desk.
-export const HomeOffice: React.FC<{ f: number; on: number; cam: Cam; id: string; children?: React.ReactNode; lap?: number; simple?: boolean }> = ({ f, on, cam, id, children, lap = 1, simple = false }) => {
+export const HomeOffice: React.FC<{ f: number; on: number; cam: Cam; id: string; children?: React.ReactNode; lap?: number; simple?: boolean; ember?: number }> = ({ f, on, cam, id, children, lap = 1, simple = false, ember }) => {
   const g = (n: string) => `${id}-${n}`;
   const lampSway = Math.sin(f / 40) * 0.7;
   const books: [number, number, string][] = [[26, 128, "#b2443a"], [22, 146, "#2f6f8f"], [34, 120, "#d8a441"], [20, 138, "#445a86"], [28, 150, "#3b7a58"], [24, 116, "#e6dcc6"], [30, 134, "#8c4a35"], [20, 124, "#56607a"]];
@@ -125,6 +129,11 @@ export const HomeOffice: React.FC<{ f: number; on: number; cam: Cam; id: string;
           <stop offset="0.35" stopColor="#ffcf84" stopOpacity={0.42} />
           <stop offset="1" stopColor="#ffb35a" stopOpacity={0} />
         </radialGradient>
+        <linearGradient id={g("cone")} x1={0} x2={0} y1={0} y2={1}>
+          <stop offset="0" stopColor="#ffe6a8" stopOpacity={0.55} />
+          <stop offset="0.5" stopColor="#ffd58c" stopOpacity={0.2} />
+          <stop offset="1" stopColor="#ffd58c" stopOpacity={0} />
+        </linearGradient>
         <radialGradient id={g("scr")}>
           <stop offset="0" stopColor="#9cc8ff" stopOpacity={0.75} />
           <stop offset="0.5" stopColor="#5d95e6" stopOpacity={0.24} />
@@ -151,7 +160,7 @@ export const HomeOffice: React.FC<{ f: number; on: number; cam: Cam; id: string;
         {/* window with the valley at dusk */}
         <g clipPath={`url(#${g("win")})`}>
           <g transform={`translate(${-250 - (cam.x - 540) * 0.18} 185) scale(0.98)`} filter={`url(#${g("soft")})`}>
-            <KtmView dawn={0.34} f={f} id={g("ktm")} lights={0.12 + 0.88 * on} />
+            <KtmView dawn={0.46} f={f} id={g("ktm")} lights={0.03 + 0.97 * on} />
           </g>
           <path d="M 70 330 L 250 330 L 130 970 L 70 970 Z" fill="#fff" opacity={0.05} />
         </g>
@@ -196,12 +205,16 @@ export const HomeOffice: React.FC<{ f: number; on: number; cam: Cam; id: string;
             );
           })}
         </g>
-        <g transform="translate(846 250)"><Pendant on={on} sway={lampSway} /></g>
+        <g transform="translate(846 250)"><Pendant on={on} sway={lampSway} ember={ember} /></g>
+        {/* the cone of light that tells you the mains is there */}
+        <path d="M 740 366 L 952 366 L 1330 1240 L 330 1240 Z" fill={`url(#${g("cone")})`} opacity={on} style={{ mixBlendMode: "screen" }} />
         <ellipse cx={846} cy={420} rx={620} ry={620} fill={`url(#${g("lampg")})`} opacity={on * 0.85} style={{ mixBlendMode: "screen" }} />
       </g>
       {/* the mains goes: a cool dim over the room (never full black) */}
-      <rect x={0} y={0} width={1080} height={1920} fill="#0a1734" opacity={(1 - on) * 0.52} style={{ mixBlendMode: "multiply" }} />
-      <rect x={0} y={0} width={1080} height={1920} fill="#0d2350" opacity={(1 - on) * 0.26} />
+      {(["#0a1734", "#071533"] as const).map((c, i) => (
+        <path key={c} transform={view(cam, 0.82)} d="M -900 -900 H 2100 V 3100 H -900 Z M 74 334 V 966 H 536 V 334 Z" fillRule="evenodd" fill={c} opacity={(1 - on) * (i ? 0.4 : 0.74)} style={i ? undefined : { mixBlendMode: "multiply" }} />
+      ))}
+      <path transform={view(cam, 0.82)} d="M 74 334 V 966 H 536 V 334 Z" fill="#071533" opacity={(1 - on) * 0.22} />
       {/* actor */}
       <g transform={view(cam, 1)}>
         <g>{children}</g>
@@ -209,7 +222,7 @@ export const HomeOffice: React.FC<{ f: number; on: number; cam: Cam; id: string;
         <ellipse cx={500} cy={1270} rx={560} ry={470} fill={`url(#${g("scr")})`} opacity={(0.08 + 0.42 * (1 - on)) * lap} style={{ mixBlendMode: "screen" }} />
       </g>
       {/* desk plane, in front of him */}
-      <g transform={view(cam, 1.12)} style={{ filter: on < 1 ? `brightness(${(0.62 + 0.38 * on).toFixed(3)}) saturate(${(0.7 + 0.3 * on).toFixed(3)})` : undefined }}>
+      <g transform={view(cam, 1.12)} style={{ filter: on < 1 ? `brightness(${(0.4 + 0.6 * on).toFixed(3)}) saturate(${(0.7 + 0.3 * on).toFixed(3)})` : undefined }}>
         <path d="M -300 1452 L 1380 1452 L 1500 2300 L -420 2300 Z" fill={`url(#${g("desk")})`} />
         <path d="M -300 1452 L 1380 1452" stroke="#d39a6b" strokeWidth={5} opacity={0.8} />
         {[1500, 1570, 1660, 1780].map((y, i) => <path key={y} d={`M -300 ${y} C 200 ${y - 10 + i * 5} 800 ${y + 14} 1400 ${y - 4}`} stroke="#3a2214" strokeWidth={2} fill="none" opacity={0.35} />)}

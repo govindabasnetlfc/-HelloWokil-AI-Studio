@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { F, clamp, ease, ramp, rand } from "../traffic-jam/theme";
 import { Crop, Doc, L, useShake } from "./kit";
 import { at, scenes } from "./timing";
-import { ArbaCrore, CAP, Chip, CoinG, Curtain, Rays, Sparks, T, TowerG, devNum, keyed, sheet, sp } from "./EvParts";
+import { ArbaCrore, CAP, Chip, CoinG, Rays, Sparks, T, TowerG, devNum, keyed, sheet, sp } from "./EvParts";
 
 // S11 "अनि यिनको आम्दानी कति छ, थाहा छ? गत आर्थिक वर्षको नौ महिनामै NTC र Ncell को जोड्दा, ५३ अर्बभन्दा बढी!
 // Data बेच्नुअघि, त्यो Data चल्ने Infrastructure पनि बनाउनुपर्ने होइन र?" Real: TechPana (NTC, कूल आय
@@ -445,12 +445,12 @@ export const Income: React.FC = () => {
   const f = useCurrentFrame();
   const c = incomeCues();
   // twelve vertical blinds (the months) turn away from the yellow quiz
-  const blinds = Array.from({ length: 12 }).map((_, i) => ramp(f, c.gata - 8 + i * 0.7, c.gata + 1 + i * 0.7, ease.inOut));
+  const blinds = Array.from({ length: 12 }).map((_, i) => ramp(f, c.gata - 13 + i * 0.7, c.gata + 1 + i * 0.7, ease.inOut));
   const showQuiz = blinds.some((b) => b < 1);
-  const shopIn = ramp(f, c.data1 - 6, c.data1 + 5, ease.inOut);
+  const shopIn = ramp(f, c.data1 - 11, c.data1 + 7, ease.inOut);
   return (
     <AbsoluteFill style={{ background: L.night, overflow: "hidden" }}>
-      {f >= c.gata - 8 && shopIn < 1 ? <Figures f={f} c={c} /> : null}
+      {f >= c.gata - 13 && shopIn < 1 ? <Figures f={f} c={c} /> : null}
       {showQuiz ? (
         <AbsoluteFill style={{ clipPath: blinds[0] <= 0 ? undefined : `polygon(${blinds.map((b, i) => { const x0 = i * 90 + 90 * b; const x1 = i * 90 + 90; return `${x0}px 0px, ${x1}px 0px, ${x1}px 1920px, ${x0}px 1920px, ${x0}px 0px`; }).join(", ")})` }}>
           <Quiz f={f} c={c} />
@@ -464,7 +464,6 @@ export const Income: React.FC = () => {
       ) : null}
       {f >= c.gata + 6 ? <Chip t={LABEL} at={c.gata + 6} y={1494} size={35} tone="dark" /> : null}
       <Chip t="प्रतीकात्मक चित्रण" at={c.data1 + 6} y={140} size={32} tone="dark" style={{ justifyContent: "flex-start" }} />
-      <Curtain o={ramp(f, c.to - 5, c.to, ease.in)} />
     </AbsoluteFill>
   );
 };

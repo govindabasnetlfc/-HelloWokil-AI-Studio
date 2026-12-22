@@ -2,6 +2,8 @@
 
 Date: 22 Dec 2026. Stock footage, stills and sound effects sourced for the HelloWokil vertical reel (1080×1920, 30 fps) about mobile data failing when the power goes out in Nepal.
 
+**v2 (22 Dec 2026):** still no stock footage. The new opening (`Opening.tsx`) is our own Remotion illustration; the voices are Kamal Subedi (office worker) and Viraj (narrator), both ElevenLabs eleven_v4. New in the opening from the Mixkit set listed below: office ambience, light-switch click, chair squeak, sliding door, footsteps, distant traffic and rooftop wind. The music bed was made again for the new timing (`scripts/internet-4g/sound.py`). TechPana's "काठमाडौँमै पनि विद्युत् जाँदा…" capture is no longer in the video.
+
 **What the final reel uses (22 Dec 2026):** the short film and every scene are our own Remotion illustration, real news and official captures, and the real HelloWokil app screens. None of the stock clips or stills below are in the video, because no Nepal tower footage exists on the free libraries and foreign towers would have needed labels. To keep the repository small, the clips and stills were taken out of `remotion/public/`; every source page is listed here if we want one later. The sound effects that are used stayed in `remotion/public/sfx/internet-4g/` (54 files); the unused ones were removed.
 
 **Where the files were when sourced**

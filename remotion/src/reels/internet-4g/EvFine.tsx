@@ -72,22 +72,22 @@ const Paper: React.FC<{ f: number; c: ReturnType<typeof fineCues> }> = ({ f, c }
 export const Fine: React.FC = () => {
   const f = useCurrentFrame();
   const c = fineCues();
-  const tear = ramp(f, c.tear, c.tear + 13, ease.in);
-  const news = f >= c.tear - 1 && f < c.clock + 10;
+  const tear = ramp(f, c.tear - 6, c.tear + 15, ease.inOut);
+  const news = f >= c.tear - 6 && f < c.clock + 10;
   const cardIn = sp(f, c.tear + 1, { damping: 15, stiffness: 140 });
-  const zoomIn = ramp(f, c.clock - 8, c.clock + 4, ease.in);
-  const clockOn = f >= c.clock && f < c.ncell + 8;
-  const clockIn = ramp(f, c.clock + 1, c.clock + 11, ease.out);
+  const zoomIn = ramp(f, c.clock - 12, c.clock + 6, ease.inOut);
+  const clockOn = f >= c.clock - 6 && f < c.ncell + 8;
+  const clockIn = ramp(f, c.clock - 6, c.clock + 9, ease.inOut);
   const time = interpolate(f, [c.teen, c.rokiyo + 8], [11.5, 15.25], { ...clamp, easing: ease.inOut });
-  const clockOut = ramp(f, c.ncell - 4, c.ncell + 6, ease.inOut);
-  const fineOn = f >= c.ncell - 4 && f < c.grahak + 6;
+  const clockOut = ramp(f, c.ncell - 11, c.ncell + 7, ease.inOut);
+  const fineOn = f >= c.ncell - 11 && f < c.grahak + 12;
   const docIn = sp(f, c.ncell - 4, { damping: 15, stiffness: 170 });
   const noteIn = sp(f, c.ncell + 2, { damping: 15, stiffness: 170 });
   const stampY = interpolate(f, [c.stamp - 9, c.stamp, c.stamp + 3, c.stamp + 14], [-900, 0, 0, -1300], { ...clamp, easing: (t) => t });
   const inked = f >= c.stamp;
   const sh = useShake([c.stamp], 30, 12);
-  const flip = ramp(f, c.ra, c.grahak + 5, ease.inOut);
-  const custOn = f >= c.ra;
+  const flip = ramp(f, c.ra - 3, c.grahak + 11, ease.inOut);
+  const custOn = f >= c.ra - 3;
   const W0 = 520; // validity already there
   const WX = 400; // = 3 h 45 min, the same width in both bars
   const drop = ramp(f, c.tyati, c.validity - 4, ease.inOut);
@@ -264,7 +264,7 @@ export const Fine: React.FC = () => {
       ) : null}
 
       {/* paper on top, torn open */}
-      {f < c.tear + 13 ? (
+      {f < c.tear + 15 ? (
         <>
           <AbsoluteFill style={{ clipPath: up, transform: `translateY(${-1150 * tear}px) rotate(${-7 * tear}deg)`, filter: tear > 0 ? "drop-shadow(0 30px 40px rgba(0,0,0,.6))" : undefined }}><Paper f={f} c={c} /></AbsoluteFill>
           <AbsoluteFill style={{ clipPath: down, transform: `translateY(${1150 * tear}px) rotate(${6 * tear}deg)` }}><Paper f={f} c={c} /></AbsoluteFill>

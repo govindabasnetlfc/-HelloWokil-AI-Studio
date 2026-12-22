@@ -1,10 +1,10 @@
-# "4G छ, Internet खै?" reel (v1)
+# "4G छ, Internet खै?" reel (v2)
 
-Review draft, 22 Dec 2026. **Not published; waiting for your approval.**
+Review draft, 22 Dec 2026. **Not published; waiting for your approval.** (v2)
 
 | | |
 |---|---|
-| Video | `exports/HelloWokil-4G-Internet-Final.mp4` (1080×1920, 30 fps, H.264, about 2 min 30 s) |
+| Video | `exports/HelloWokil-4G-Internet-Final.mp4` (1080×1920, 30 fps, H.264, about 2 min 52 s) |
 | Thumbnail | `exports/HelloWokil-4G-Internet-thumbnail.png` (composition `I4GThumb`) |
 | Voiceover only | `exports/HelloWokil-4G-Internet-voiceover.mp3` |
 | Subtitles | `exports/HelloWokil-4G-Internet-Final.srt` |
@@ -13,7 +13,18 @@ Review draft, 22 Dec 2026. **Not published; waiting for your approval.**
 | Research log | `exports/internet-4g-sources.md` |
 | Footage and sound log | `exports/internet-4g-footage-log.md` |
 
-**Voices:** the office worker is Aswin (eleven_v4); the narrator is Viraj (eleven_v4). Neither was sped up; only long pauses were shortened.
+**Voices:** the office worker is Kamal Subedi (eleven_v4, sample A, your pick); the narrator is Viraj (eleven_v4). Neither was sped up. His lines at home have a small room sound, the stairs an echo, the balcony and roof none.
+
+## What changed in v2 (your feedback on v1)
+
+- **The light is really on at the start.** The lamp glows, the router lights are green and the meeting runs. Then the bulb flickers and dies, the room goes dark, and only the dusk outside the window and the phone light him.
+- **New voice** for the office worker, spoken naturally, with real waits.
+- **A more believable story:** glad to have Data → twenty seconds of Loading (shown quickly) → "Shit यार… कस्तो नचल्या यो?" → "ए… बाहिर चल्छ कि?" → balcony → stairs → roof → the tower.
+- **The other voice then asks** "तपाईंलाई नि यस्तै Situation भएको होला, हैन?" over a valley of neighbours, each with a phone in the air.
+- **Slower changes:** each scene melts or slides into the next in about half a second, the fast wipes and flashes inside scenes are gone or slower, and the narrator now breathes between sentences.
+- **Left out:** the repeated narration "अलिकति भित्रको ठाउँमा… Tower मै चढ्नुपर्ने" with its "Data चलाउने तरिका" card, because the opening now shows it. TechPana's "काठमाडौँमै पनि…" capture went with it.
+
+Opening script (approved): `remotion/public/narration/internet-4g/v2/script-opening.txt`.
 
 ## Caption (draft)
 
@@ -31,29 +42,27 @@ Hashtags: #HelloWokil #NepalTelecom #Ncell #MobileData #Loadshedding #ConsumerRi
 
 | Time | What you see | Kind |
 |---|---|---|
-| 0:00–0:14 | The office worker's online meeting drops with the power; router off, data on, still loading; balcony; stairs; rooftop with the phone held up beside a tower: "4G FULL / INTERNET खै?" | Own illustration |
-| 0:14–0:22 | "Data किनेको केका लागि?" | Illustration |
-| 0:22–0:26 | Indoors the bars drop; TechPana's line "काठमाडौँमै पनि विद्युत् जाँदा फोन नलाग्ने समस्या" | Illustration + real capture |
-| 0:26–0:30 | The sarcastic "Data चलाउने तरिका" card, a locked fence, "मजाक हो है! Tower चढ्नु खतरनाक हुन्छ।" | Illustration |
-| 0:30–0:37 | Network status DOWN, Data Pack Validity still running | Graphic |
-| 0:37–0:53 | A neighbourhood at night: Wi-Fi off, everyone on mobile data, same tower capacity, a network traffic jam; then the tower battery runs out | Illustration, labelled "उदाहरणका लागि" and "सरल time-lapse · वास्तविक समय होइन" |
-| 0:53–1:02 | NTC's own claim of 4–5 hours of backup, against "५ मिनेटमै Data ठप्प?" | Real capture + example (labelled) |
-| 1:02–1:13 | Income: ५३ अर्बभन्दा बढी; the data shop and the half-built tower | Real captures + symbolic drawing (labelled) |
-| 1:13–1:29 | HelloWokil's Niti AI answering from the NTA PDF, then the official page, विनियम ११(३), with the real words highlighted | Real app screens + official PDF |
-| 1:29–1:39 | The Ncell decision: 3 h 45 min, रु. ५० हजार, equal validity for customers | Real captures + clock |
-| 1:39–1:44 | Slow data is not the same as network down | Graphic |
-| 1:44–1:55 | Keep the time, location and screen recording; complain to the company (NTC 1498); then NTA | Graphic + real NTC and NTA pages |
-| 1:55–2:12 | A polite suggestion to NTC and Ncell; the SMS flood | Illustration (labelled example offers) |
-| 2:12–2:17 | Into the corner of the phone: "4G लेखेको हेर्न होइन!" | Graphic |
-| 2:17–2:27 | Back on the roof: which one works in your area? The power returns. Comment and follow | Illustration |
-| 2:27–2:30 | HelloWokil logo, four features, 7 Days Free Trial, Book a Free Demo | Brand card |
+| 0:00–0:32 | His meeting runs with the light on; the power goes; Data on, still loading; the balcony; the stairs; the roof beside a tower: "Tower मै चढ्नु?" | Own illustration |
+| 0:32–0:36 | "तपाईंलाई नि?": neighbours on every roof with the same 4G and spinner | Illustration |
+| 0:36–0:44 | "Data किनेको केका लागि?" | Illustration |
+| 0:44–0:52 | Network status DOWN, Data Pack Validity still running | Graphic |
+| 0:52–1:09 | A neighbourhood at night: Wi-Fi off, everyone on mobile data, same tower capacity, a network traffic jam; then the tower battery runs out | Illustration, labelled "उदाहरणका लागि" and "सरल time-lapse · वास्तविक समय होइन" |
+| 1:09–1:19 | NTC's own claim of 4–5 hours of backup, against "५ मिनेटमै Data ठप्प?" | Real capture + example (labelled) |
+| 1:19–1:31 | Income: ५३ अर्बभन्दा बढी; the data shop and the half-built tower | Real captures + symbolic drawing (labelled) |
+| 1:31–1:47 | HelloWokil's Niti AI answering from the NTA PDF, then the official page, विनियम ११(३), with the real words highlighted | Real app screens + official PDF |
+| 1:47–1:58 | The Ncell decision: 3 h 45 min, रु. ५० हजार, equal validity for customers | Real captures + clock |
+| 1:58–2:03 | Slow data is not the same as network down | Graphic |
+| 2:03–2:15 | Keep the time, location and screen recording; complain to the company (NTC 1498); then NTA | Graphic + real NTC and NTA pages |
+| 2:15–2:33 | A polite suggestion to NTC and Ncell; the SMS flood | Illustration (labelled example offers) |
+| 2:33–2:38 | Into the corner of the phone: "4G लेखेको हेर्न होइन!" | Graphic |
+| 2:38–2:49 | Back on the roof: which one works in your area? The power returns. Comment and follow | Illustration |
+| 2:49–2:52 | HelloWokil logo, four features, 7 Days Free Trial, Book a Free Demo | Brand card |
 
 ## Sources for each claim
 
 | Claim in the video | Source |
 |---|---|
 | विनियम ११(३): when a data or voice package can't be used because the network is down and the customer claims it, the provider must give fair compensation | NTA, दूरसञ्चार सेवाको गुणस्तर सम्बन्धी विनियमावली, २०७९, page 5: https://nta.gov.np/uploads/contents/QoS-Bylaw-2079.pdf (approved २०७९।१०।१६, in force from २०८०/०१/०१; we found no amendment) |
-| "काठमाडौँमै पनि विद्युत् जाँदा फोन नलाग्ने समस्या" | TechPana, असार ८, २०८२: https://techpana.com/mobile-network-quality-in-nepal/ |
 | City towers have 4–5 hours of backup (NTC's own statement) | TechPana, मंसिर ४, २०८३: https://techpana.com/nepal-telecom-mobile-network-and-internet-problems-minister-demands-report/ |
 | Everyone moving to mobile data overloads the same towers | TechPana, श्रावण ११, २०८२: https://techpana.com/load-shedding-in-chitwan-affecting-mobile-services/ and भदौ १४, २०८३: https://techpana.com/reliable-mobile-service-still-unavailable-despite-towers-being-restored-in-flood-hit-areas/ |
 | NTC, first nine months of 2082/83: total income २८ अर्ब ८५ करोड ४८ लाख | TechPana, बैशाख ३१, २०८३: https://techpana.com/ntc-earned-nearly-rs-26-billion-in-9-months-net-profit-rs-6-27-billion-through-telecom-services/ |
@@ -72,8 +81,10 @@ Hashtags: #HelloWokil #NepalTelecom #Ncell #MobileData #Loadshedding #ConsumerRi
 6. **HelloWokil scene:** the regulation is not in HelloWokil's library yet, so the real answer was made by attaching NTA's PDF to Niti AI. The screen says "NTA को PDF हालेर सोधिएको · समय छोट्याइएको". If you upload the PDF to HelloWokil, we can record the direct search instead.
 7. **News photos and captures** (TechPana, Khabarhub) are shown with their branding and dates; permission has not been asked.
 8. **"7 Days Free Trial"** on the last card is your change of 22 Dec 2026 (it was 14 days). hellowokil.com still says "Free for 10 days" (checked the same day), so please make the website and the video match before posting.
-9. **Length:** about 2 min 30 s, as agreed for this script.
-10. **Listen for pronunciation:** "विनियम", "क्षतिपूर्ति", "प्राधिकरण", "चढ्नुपर्ने", "मिलाइदिनुस्".
+9. **Length:** about 2 min 52 s. The slower pace and the longer opening added about 22 seconds to v1. If you want it shorter, the income part (1:19–1:31) or the suggestion part (2:15–2:33) can go first.
+10. **Listen for pronunciation:** "विनियम", "क्षतिपूर्ति", "प्राधिकरण", "चढ्नुपर्ने", "मिलाइदिनुस्", and in the opening "ह्या", "नचल्या", "कौसीमा".
+
+11. **"Shit यार"** is in the opening because you asked for it; some viewers or ad reviews may mind it.
 
 The video does not say that every power cut stops the network, or that every slow connection earns compensation.
 
