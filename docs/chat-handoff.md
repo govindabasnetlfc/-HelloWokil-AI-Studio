@@ -69,6 +69,15 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 - Burned-in subtitles: render only the captions as transparent PNGs and overlay them with ffmpeg (`deliver.sh`) instead of a second full render.
 - `public/brand/hello-wokil-logo-clear.png` is the logo without its white sticker edge, for light backgrounds.
 
+## Holiday reel (23 Dec 2026): what to reuse
+
+- `remotion/src/reels/holidays/People.tsx`: a villager in a topi, an employee, a mother, a girl and a student, standing or seated, with expressions and held props. `CitSets.tsx` has the hill bus, bus park, service counter and hotel room (day and night).
+- `Cal.tsx` draws any BS month with red and green days. `year2083.json` holds the 365 days of २०८३ (weekend, holiday, working day).
+- `World.tsx` has a dotted globe (public-domain Natural Earth data) and the unit bar chart.
+- `scripts/holidays/sound.py` makes the music and effects from code (bansuri, madal, stamp, page flip, receipt, bus). In the mix the music sits about 18–20 dB under the voice.
+- When lines are added to an approved take: same voice, speed, stability, style and seed; join only at paragraph pauses and match tone and level (`scripts/holidays/voice.py`).
+- Wikimedia's servers refused downloads that day (429 and a robot-policy message). Don't work around it; use the other free libraries or ask the user for clips.
+
 ## Status of each reel (all waiting for the user's review; none published)
 
 See "Current work" in `CLAUDE.md` for the full list. The latest is the Bir pharmacy reel v3: `exports/bir-pharmacy-reel.mp4` (64.5 s, −14.2 LUFS, upload re-encode done). Its notes, sources and caption are in `exports/bir-pharmacy-post.md`.
