@@ -1,0 +1,1 @@
+najir: 25 shots, errors: ["open: locator.click: Timeout 10000ms exceeded."], api errors: ["401 /api/v1/auth/refresh","429 /api/v1/activity/beat"]

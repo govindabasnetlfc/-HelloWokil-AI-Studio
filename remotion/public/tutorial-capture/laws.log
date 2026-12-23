@@ -1,0 +1,1 @@
+laws: 11 shots, errors: ["constitution: locator.click: Timeout 10000ms exceeded."], api errors: ["429 /api/v1/activity/beat","401 /api/v1/auth/refresh"]

@@ -1,0 +1,590 @@
+{
+ "flow": "t_cases",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-list.png",
+   "sec": 26.24,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "002-f-चलिरहेका-before.png",
+   "sec": 26.42,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 222,
+    "y": 389,
+    "w": 99,
+    "h": 46
+   }
+  },
+  {
+   "file": "003-error-filters.png",
+   "sec": 36.61,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "004-add-open-before.png",
+   "sec": 43.42,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 1424,
+    "y": 182,
+    "w": 115,
+    "h": 40
+   }
+  },
+  {
+   "file": "005-add-dialog.png",
+   "sec": 46.68,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "006-court-before.png",
+   "sec": 48.72,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 544,
+    "y": 193,
+    "w": 512,
+    "h": 48
+   }
+  },
+  {
+   "file": "007-court-typed.png",
+   "sec": 52.92,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "008-court-picked.png",
+   "sec": 55.47,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "009-num-y-1.png",
+   "sec": 61.16,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "0",
+   "box": {
+    "x": 544,
+    "y": 288,
+    "w": 110,
+    "h": 48
+   }
+  },
+  {
+   "file": "010-num-y-2.png",
+   "sec": 62.66,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "07",
+   "box": {
+    "x": 544,
+    "y": 288,
+    "w": 110,
+    "h": 48
+   }
+  },
+  {
+   "file": "011-num-y-3.png",
+   "sec": 65.36,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "079",
+   "box": {
+    "x": 544,
+    "y": 288,
+    "w": 110,
+    "h": 48
+   }
+  },
+  {
+   "file": "012-num-t-1.png",
+   "sec": 69.68,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "R",
+   "box": {
+    "x": 678,
+    "y": 288,
+    "w": 110,
+    "h": 48
+   }
+  },
+  {
+   "file": "013-num-t-2.png",
+   "sec": 71.34,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "RF",
+   "box": {
+    "x": 678,
+    "y": 288,
+    "w": 110,
+    "h": 48
+   }
+  },
+  {
+   "file": "014-num-n-1.png",
+   "sec": 76.43,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "0",
+   "box": {
+    "x": 812,
+    "y": 288,
+    "w": 244,
+    "h": 48
+   }
+  },
+  {
+   "file": "015-num-n-2.png",
+   "sec": 79.06,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "00",
+   "box": {
+    "x": 812,
+    "y": 273,
+    "w": 244,
+    "h": 48
+   }
+  },
+  {
+   "file": "016-num-n-3.png",
+   "sec": 80.48,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "002",
+   "box": {
+    "x": 812,
+    "y": 288,
+    "w": 244,
+    "h": 48
+   }
+  },
+  {
+   "file": "017-num-n-4.png",
+   "sec": 82.95,
+   "url": "https://app.hellowokil.com/cases/all",
+   "typed": "0022",
+   "box": {
+    "x": 812,
+    "y": 273,
+    "w": 244,
+    "h": 48
+   }
+  },
+  {
+   "file": "018-found-1.png",
+   "sec": 89.91,
+   "url": "https://app.hellowokil.com/cases/all",
+   "chars": 2986
+  },
+  {
+   "file": "019-found-2.png",
+   "sec": 95.79,
+   "url": "https://app.hellowokil.com/cases/all",
+   "chars": 2986
+  },
+  {
+   "file": "020-found-3.png",
+   "sec": 101.08,
+   "url": "https://app.hellowokil.com/cases/all",
+   "chars": 2986
+  },
+  {
+   "file": "021-open-case-before.png",
+   "sec": 112.36,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 440,
+    "y": 389,
+    "w": 151,
+    "h": 68
+   }
+  },
+  {
+   "file": "022-case-top.png",
+   "sec": 117.59,
+   "url": "https://app.hellowokil.com/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13"
+  },
+  {
+   "file": "023-case-2.png",
+   "sec": 120.29,
+   "url": "https://app.hellowokil.com/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13"
+  },
+  {
+   "file": "024-case-3.png",
+   "sec": 122.4,
+   "url": "https://app.hellowokil.com/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13"
+  },
+  {
+   "file": "025-date-before.png",
+   "sec": 124.57,
+   "url": "https://app.hellowokil.com/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13",
+   "click": {
+    "x": 845,
+    "y": 738,
+    "w": 108,
+    "h": 36
+   }
+  },
+  {
+   "file": "026-date-open.png",
+   "sec": 127.85,
+   "url": "https://app.hellowokil.com/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13"
+  },
+  {
+   "file": "027-send-before.png",
+   "sec": 128.69,
+   "url": "https://app.hellowokil.com/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13",
+   "click": {
+    "x": 1071,
+    "y": 478,
+    "w": 175,
+    "h": 40
+   }
+  },
+  {
+   "file": "028-send-open.png",
+   "sec": 131.37,
+   "url": "https://app.hellowokil.com/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13"
+  },
+  {
+   "file": "029-calendar.png",
+   "sec": 137.65,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "030-sync-before.png",
+   "sec": 137.86,
+   "url": "https://app.hellowokil.com/cases/calendar",
+   "click": {
+    "x": 1381,
+    "y": 161,
+    "w": 158,
+    "h": 40
+   }
+  },
+  {
+   "file": "031-sync-open.png",
+   "sec": 140.15,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "032-error-clients.png",
+   "sec": 140.51,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "033-documents.png",
+   "sec": 147.78,
+   "url": "https://app.hellowokil.com/cases/documents"
+  },
+  {
+   "file": "034-research.png",
+   "sec": 153.24,
+   "url": "https://app.hellowokil.com/cases/research"
+  },
+  {
+   "file": "035-rnew-before.png",
+   "sec": 153.82,
+   "url": "https://app.hellowokil.com/cases/research",
+   "click": {
+    "x": 1348,
+    "y": 154,
+    "w": 146,
+    "h": 42
+   }
+  },
+  {
+   "file": "036-rnew-open.png",
+   "sec": 156.43,
+   "url": "https://app.hellowokil.com/cases/research"
+  }
+ ],
+ "errors": [
+  "filters: locator.click: Timeout 10000ms exceeded.",
+  "clients: page.goto: net::ERR_ABORTED at https://app.hellowokil.com/clients"
+ ],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "404 /api/v1/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13/court-detail",
+  "404 /api/v1/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13/court-detail",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ],
+ "addDialog": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "नम्बर, पक्ष…"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "०८१"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "CI"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "१२३४"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "नाम लेख्नुहोस् वा छान्नुहोस्…"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ०७८-DP-०१२४ (काठमाडौं जिल्ला), फैसला नं. १२३४५"
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "पात्रो",
+   "मुद्दाहरू",
+   "सेवाग्राही",
+   "कागजात",
+   "अनुसन्धान",
+   "+ मुद्दा थप्नुहोस्",
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "मेरा",
+   "फर्मका सबै",
+   "अदालत सबै अदालत",
+   "हाम्रो पक्ष सबै",
+   "सेवाग्राही सबै",
+   "वर्ष सबै",
+   "सबै ११",
+   "चलिरहेका ८",
+   "यो हप्ता ३",
+   "ध्यान चाहिने ४",
+   "टुङ्गिएका ३",
+   "कार्ड",
+   "सूची",
+   "०८३-DEMO-०१११ चलिरहेको काठमाडौं जिल्ला अ",
+   "०८३-DEMO-०११० चलिरहेको काठमाडौं जिल्ला अ",
+   "०८३-DEMO-०११२ चलिरहेको काठमाडौं जिल्ला अ",
+   "०८२-DEMO-०००५ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००४ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००३ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००२ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००१ मिति नआएको काठमाडौं जिल्ला",
+   "०७९-RF-००२२ फैसला भइसक्यो सर्वोच्च अदालत",
+   "०८१-WF-०००९ फैसला भइसक्यो सर्वोच्च अदालत",
+   "०७५-CP-७२२५ फैसला भइसक्यो काठमाडौं जिल्ल",
+   "मेटाइएका मुद्दा (१५ दिनसम्म राखिन्छ)",
+   "एउटा",
+   "धेरै एकैचोटि",
+   "बन्द गर्नुहोस्",
+   "अदालत छान्नुहोस्",
+   "नम्बर अर्कै ढाँचामा छ? एउटै बाकसमा लेख्न",
+   "नम्बर थाहा छैन? पक्षको नामबाट खोज्नुहोस्",
+   "वादी / निवेदक",
+   "प्रतिवादी / विपक्षी",
+   "बोलेर लेख्नुहोस्",
+   "नेपाली टाइप",
+   "दर्ता मिति: छानिएको छैन",
+   "मुद्दा थप्नुहोस्"
+  ],
+  "dialogs": []
+ },
+ "found": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "नम्बर, पक्ष…"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "०८१"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "CI"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "१२३४"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "नाम लेख्नुहोस् वा छान्नुहोस्…"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ०७८-DP-०१२४ (काठमाडौं जिल्ला), फैसला नं. १२३४५"
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "पात्रो",
+   "मुद्दाहरू",
+   "सेवाग्राही",
+   "कागजात",
+   "अनुसन्धान",
+   "+ मुद्दा थप्नुहोस्",
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "मेरा",
+   "फर्मका सबै",
+   "अदालत सबै अदालत",
+   "हाम्रो पक्ष सबै",
+   "सेवाग्राही सबै",
+   "वर्ष सबै",
+   "सबै ११",
+   "चलिरहेका ८",
+   "यो हप्ता ३",
+   "ध्यान चाहिने ४",
+   "टुङ्गिएका ३",
+   "कार्ड",
+   "सूची",
+   "०८३-DEMO-०१११ चलिरहेको काठमाडौं जिल्ला अ",
+   "०८३-DEMO-०११० चलिरहेको काठमाडौं जिल्ला अ",
+   "०८३-DEMO-०११२ चलिरहेको काठमाडौं जिल्ला अ",
+   "०८२-DEMO-०००५ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००४ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००३ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००२ लेख्न बाँकी काठमाडौं जिल्ल",
+   "०८२-DEMO-०००१ मिति नआएको काठमाडौं जिल्ला",
+   "०७९-RF-००२२ फैसला भइसक्यो सर्वोच्च अदालत",
+   "०८१-WF-०००९ फैसला भइसक्यो सर्वोच्च अदालत",
+   "०७५-CP-७२२५ फैसला भइसक्यो काठमाडौं जिल्ल",
+   "मेटाइएका मुद्दा (१५ दिनसम्म राखिन्छ)",
+   "एउटा",
+   "धेरै एकैचोटि",
+   "बन्द गर्नुहोस्",
+   "यो मुद्दा खोल्नुहोस्",
+   "सर्वोच्च अदालत",
+   "नम्बर अर्कै ढाँचामा छ? एउटै बाकसमा लेख्न",
+   "नम्बर थाहा छैन? पक्षको नामबाट खोज्नुहोस्",
+   "वादी / निवेदक",
+   "प्रतिवादी / विपक्षी",
+   "बोलेर लेख्नुहोस्",
+   "नेपाली टाइप",
+   "दर्ता मिति: चैत २७, २०७९ · सोमबार",
+   "मुद्दा थप्नुहोस्"
+  ],
+  "dialogs": []
+ },
+ "case": {
+  "inputs": [],
+  "files": 0,
+  "buttons": [
+   "मुद्दा",
+   "मुद्दाहरू",
+   "०८३-DEMO-०११०",
+   "गीता देवी अधिकारी",
+   "बदल्नुहोस्",
+   "सेवाग्राहीलाई पठाउनुहोस्",
+   "बनाउनुहोस् ▾",
+   "मुद्दा सच्याउनुहोस् ▾",
+   "म्याद गणना गर्नुहोस्",
+   "किसिम छैन मिलाउनुहोस्",
+   "+ मिति / म्याद",
+   "अर्को तारेख",
+   "मिलाउनुहोस्",
+   "हटाउनुहोस्",
+   "अदालत फेरि हेर्नुहोस्",
+   "+ पक्ष थप्नुहोस्",
+   "अगुवा वकिलबाट हटाउनुहोस्: Ronit Karki",
+   "कागजात अपलोड",
+   "ताकेता-पत्र-नमुना",
+   "हेर्नुहोस्",
+   "डाउनलोड गर्नुहोस्: ताकेता-पत्र-नमुना",
+   "विवरण सम्पादन: ताकेता-पत्र-नमुना",
+   "मेटाउनुहोस्: ताकेता-पत्र-नमुना",
+   "नीति AI ले नजिर र कानून खोजोस्",
+   "तमसुक-नमुना",
+   "डाउनलोड गर्नुहोस्: तमसुक-नमुना",
+   "विवरण सम्पादन: तमसुक-नमुना",
+   "मेटाउनुहोस्: तमसुक-नमुना",
+   "अघिल्लो",
+   "1",
+   "अर्को",
+   "मस्यौदा ०",
+   "अनुसन्धान ०",
+   "नोट ०",
+   "निवेदन",
+   "यो मुद्दाको नयाँ मस्यौदा",
+   "पुरानो मस्यौदा जोड्नुहोस्"
+  ],
+  "dialogs": []
+ },
+ "date": [],
+ "send": [],
+ "rnew": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "अनुसन्धान खोज्नुहोस्"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "जस्तै: राम बहादुर · जग्गा बैना"
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "पात्रो",
+   "मुद्दाहरू",
+   "सेवाग्राही",
+   "कागजात",
+   "अनुसन्धान",
+   "अनुसन्धान गर्नुहोस्",
+   "नयाँ अनुसन्धान",
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "केस ब्रीफ — २२ मंसिर २०८३ मुद्दासँग जोडि",
+   "बन्द गर्नुहोस्",
+   "बोलेर लेख्नुहोस्",
+   "रद्द गर्नुहोस्",
+   "अनुसन्धान बनाउनुहोस्"
+  ],
+  "dialogs": []
+ }
+}

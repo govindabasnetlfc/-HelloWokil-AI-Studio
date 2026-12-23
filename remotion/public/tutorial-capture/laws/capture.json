@@ -1,0 +1,112 @@
+{
+ "flow": "laws",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-acts.png",
+   "sec": 42.78,
+   "url": "https://app.hellowokil.com/laws"
+  },
+  {
+   "file": "002-rules.png",
+   "sec": 55.21,
+   "url": "https://app.hellowokil.com/laws?tab=rules"
+  },
+  {
+   "file": "003-rajpatra.png",
+   "sec": 60.66,
+   "url": "https://app.hellowokil.com/rajpatra"
+  },
+  {
+   "file": "004-notices.png",
+   "sec": 66.15,
+   "url": "https://app.hellowokil.com/court-notices"
+  },
+  {
+   "file": "005-constitution.png",
+   "sec": 72.33,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1"
+  },
+  {
+   "file": "006-type-1.png",
+   "sec": 73.08,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "typed": "२",
+   "box": {
+    "x": 515,
+    "y": 121,
+    "w": 307,
+    "h": 38
+   }
+  },
+  {
+   "file": "007-type-2.png",
+   "sec": 73.33,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "typed": "२०",
+   "box": {
+    "x": 515,
+    "y": 121,
+    "w": 307,
+    "h": 38
+   }
+  },
+  {
+   "file": "008-suggest.png",
+   "sec": 74.43,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "box": {
+    "x": 515,
+    "y": 121,
+    "w": 307,
+    "h": 38
+   },
+   "hit": {
+    "x": 488,
+    "y": 171,
+    "w": 366,
+    "h": 45
+   }
+  },
+  {
+   "file": "009-article-20.png",
+   "sec": 77.15,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20",
+   "head": {
+    "x": 534,
+    "y": 185,
+    "w": 143,
+    "h": 19
+   }
+  },
+  {
+   "file": "010-pdf-before.png",
+   "sec": 84.29,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20",
+   "click": null
+  },
+  {
+   "file": "011-error-constitution.png",
+   "sec": 94.47,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20"
+  }
+ ],
+ "errors": [
+  "constitution: locator.click: Timeout 10000ms exceeded."
+ ],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat"
+ ]
+}

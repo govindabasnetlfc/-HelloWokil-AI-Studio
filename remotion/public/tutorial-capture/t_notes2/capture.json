@@ -1,0 +1,125 @@
+{
+ "flow": "t_notes2",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-notes.png",
+   "sec": 29.93,
+   "url": "https://app.hellowokil.com/notes"
+  },
+  {
+   "file": "002-new-before.png",
+   "sec": 30.82,
+   "url": "https://app.hellowokil.com/notes",
+   "click": {
+    "x": 1426,
+    "y": 90,
+    "w": 108,
+    "h": 44
+   }
+  },
+  {
+   "file": "003-new-open.png",
+   "sec": 35.2,
+   "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f"
+  },
+  {
+   "file": "004-body-1.png",
+   "sec": 36.93,
+   "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f",
+   "typed": "बहसको",
+   "box": {
+    "x": 632,
+    "y": 203,
+    "w": 676,
+    "h": 24
+   }
+  },
+  {
+   "file": "005-body-2.png",
+   "sec": 37.95,
+   "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f",
+   "typed": "बहसको तयारी:",
+   "box": {
+    "x": 632,
+    "y": 203,
+    "w": 676,
+    "h": 24
+   }
+  },
+  {
+   "file": "006-body-3.png",
+   "sec": 38.85,
+   "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f",
+   "typed": "बहसको तयारी: अंशब",
+   "box": {
+    "x": 632,
+    "y": 203,
+    "w": 676,
+    "h": 24
+   }
+  },
+  {
+   "file": "007-body-4.png",
+   "sec": 40.27,
+   "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f",
+   "typed": "बहसको तयारी: अंशबन्डामा छोरी",
+   "box": {
+    "x": 632,
+    "y": 203,
+    "w": 676,
+    "h": 24
+   }
+  },
+  {
+   "file": "008-body-5.png",
+   "sec": 41.34,
+   "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f",
+   "typed": "बहसको तयारी: अंशबन्डामा छोरीको हक",
+   "box": {
+    "x": 632,
+    "y": 203,
+    "w": 676,
+    "h": 24
+   }
+  },
+  {
+   "file": "009-typed.png",
+   "sec": 43.49,
+   "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh"
+ ],
+ "after": {
+  "url": "https://app.hellowokil.com/notes/61c11937-ed80-4e77-9836-cfb71abb093f",
+  "eds": [
+   {
+    "tag": "INPUT",
+    "ph": "नोट खोज्नुहोस्",
+    "ce": false
+   },
+   {
+    "tag": "TEXTAREA",
+    "ph": "शीर्षकविहीन नोट",
+    "ce": false
+   },
+   {
+    "tag": "INPUT",
+    "ph": "+ ट्याग",
+    "ce": false
+   },
+   {
+    "tag": "DIV",
+    "ph": "नोटको बेहोरा",
+    "ce": true
+   }
+  ]
+ }
+}

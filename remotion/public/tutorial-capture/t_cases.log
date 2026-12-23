@@ -1,0 +1,1 @@
+t_cases: 36 shots, errors: ["filters: locator.click: Timeout 10000ms exceeded.","clients: page.goto: net::ERR_ABORTED at https://app.hellowokil.com/clients"], api errors: ["429 /api/v1/activity/beat","401 /api/v1/auth/refresh","404 /api/v1/cases/83f9ba17-221c-45a8-9be7-9975ae7ebd13/court-detail"]

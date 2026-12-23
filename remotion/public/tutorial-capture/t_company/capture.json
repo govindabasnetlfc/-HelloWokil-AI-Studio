@@ -1,0 +1,849 @@
+{
+ "flow": "t_company",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-home.png",
+   "sec": 39.27,
+   "url": "https://app.hellowokil.com/company"
+  },
+  {
+   "file": "002-pick-private-before.png",
+   "sec": 39.55,
+   "url": "https://app.hellowokil.com/company",
+   "click": {
+    "x": 549,
+    "y": 862,
+    "w": 76,
+    "h": 38
+   }
+  },
+  {
+   "file": "003-founders.png",
+   "sec": 42.02,
+   "url": "https://app.hellowokil.com/company"
+  },
+  {
+   "file": "004-three-before.png",
+   "sec": 42.15,
+   "url": "https://app.hellowokil.com/company",
+   "click": {
+    "x": 816,
+    "y": 507,
+    "w": 48,
+    "h": 44
+   }
+  },
+  {
+   "file": "005-three-done.png",
+   "sec": 43.79,
+   "url": "https://app.hellowokil.com/company"
+  },
+  {
+   "file": "006-begin-before.png",
+   "sec": 43.94,
+   "url": "https://app.hellowokil.com/company",
+   "click": {
+    "x": 752,
+    "y": 627,
+    "w": 177,
+    "h": 48
+   }
+  },
+  {
+   "file": "007-step1.png",
+   "sec": 46.27,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "008-type-1.png",
+   "sec": 47.65,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ल",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "009-type-2.png",
+   "sec": 48.52,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ललितपुर महानगर",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "010-type-3.png",
+   "sec": 49.54,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, ",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "011-type-4.png",
+   "sec": 50.55,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने ",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "012-type-5.png",
+   "sec": 51.49,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "013-type-6.png",
+   "sec": 52.59,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड,",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "014-type-7.png",
+   "sec": 53.97,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी पूँजी ५ ला",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "015-type-8.png",
+   "sec": 55.01,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "typed": "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी पूँजी ५ लाख, ३ सञ्चालक।",
+   "box": {
+    "x": 188,
+    "y": 571,
+    "w": 960,
+    "h": 136
+   }
+  },
+  {
+   "file": "016-fill-before.png",
+   "sec": 55.36,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "click": {
+    "x": 1012,
+    "y": 715,
+    "w": 135,
+    "h": 38
+   }
+  },
+  {
+   "file": "017-filling-1.png",
+   "sec": 59.37,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1340
+  },
+  {
+   "file": "018-filling-2.png",
+   "sec": 62.69,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1340
+  },
+  {
+   "file": "019-filling-3.png",
+   "sec": 65.66,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "020-filling-4.png",
+   "sec": 68.65,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "021-filling-5.png",
+   "sec": 71.46,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "022-filling-6.png",
+   "sec": 74.4,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "023-filling-7.png",
+   "sec": 77.28,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "024-filling-8.png",
+   "sec": 80.19,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "025-filling-9.png",
+   "sec": 83.3,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "026-filling-10.png",
+   "sec": 85.95,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "chars": 1692
+  },
+  {
+   "file": "027-filled-1.png",
+   "sec": 86.96,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "028-filled-2.png",
+   "sec": 87.92,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "029-filled-3.png",
+   "sec": 88.85,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "030-filled-4.png",
+   "sec": 89.82,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "031-step2-before.png",
+   "sec": 90.76,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "click": {
+    "x": 618,
+    "y": 258,
+    "w": 444,
+    "h": 44
+   }
+  },
+  {
+   "file": "032-step2.png",
+   "sec": 93.08,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "033-step2-scroll-1.png",
+   "sec": 94.01,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "034-step2-scroll-2.png",
+   "sec": 94.94,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "035-step3-before.png",
+   "sec": 95.83,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426",
+   "click": {
+    "x": 1066,
+    "y": 258,
+    "w": 444,
+    "h": 44
+   }
+  },
+  {
+   "file": "036-step3.png",
+   "sec": 98.1,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "037-step3-scroll-1.png",
+   "sec": 99.03,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  },
+  {
+   "file": "038-step3-scroll-2.png",
+   "sec": 99.96,
+   "url": "https://app.hellowokil.com/company?id=de521963-20c5-4ba7-9bbc-5f79d16cd426"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh"
+ ],
+ "step1": {
+  "inputs": [
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "जस्तै: ललितपुर महानगरपालिका वडा ५ मा “नमूना प्रविधि” कम्पनी, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी ५ लाख, ३ जना सञ्चालक..."
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: नमूना प्रविधि"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "e.g. Namuna"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: गोदावरी नगरपालिका"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: कुपण्डोल"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "कम्पनी दर्ता गर्नुहोस्",
+   "मेरा कम्पनी",
+   "नयाँ सुरु",
+   "१ कम्पनी ४ ४ बाँकी",
+   "२ संस्थापक ६ ६ बाँकी",
+   "३ कागजात",
+   "बदल्नुहोस्",
+   "+ नाम",
+   "+ ठेगाना",
+   "+ के काम गर्ने",
+   "+ पूँजी",
+   "+ सञ्चालक",
+   "बोलेर लेख्नुहोस्",
+   "ने",
+   "✦ AI ले भर्नुहोस्",
+   "EN",
+   "−",
+   "+",
+   "बोलेर भर्नुहोस्",
+   "✦ AI ले उद्देश्य लेखोस्",
+   "आफैँ लेख्नुहोस्",
+   "थप्नुहोस्: सफ्टवेयर, हार्डवेयर, प्रविधि ",
+   "थप्नुहोस्: निजी तथा औद्योगिक प्रतिष्ठान ",
+   "थप्नुहोस्: माग बमोजिम वेब होस्टिङ, डोमेन",
+   "थप्नुहोस्: ई–वाणिज्य, ई–व्यापार र ई–सपिङ",
+   "थप्नुहोस्: सूचना प्रविधि परियोजनाका लागि",
+   "१००",
+   "१०००",
+   "१ लाख",
+   "५ लाख",
+   "१० लाख",
+   "१ करोड",
+   "अर्को: संस्थापक तथा सञ्चालक →",
+   "अर्को खाली ठाउँ भर्नुहोस् →",
+   "कम्पनीको नाम (नेपाली) →",
+   "कम्पनीको नाम (अंग्रेजी) →",
+   "रजिष्टर्ड कार्यालयको ठेगाना →"
+  ],
+  "dialogs": []
+ },
+ "filled": {
+  "inputs": [
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "जस्तै: ललितपुर महानगरपालिका वडा ५ मा “नमूना प्रविधि” कम्पनी, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी ५ लाख, ३ जना सञ्चालक..."
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: नमूना प्रविधि"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "e.g. Namuna"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: गोदावरी नगरपालिका"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: कुपण्डोल"
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "उदा: सफ्टवेयर उत्पादन, वितरण तथा सूचना प्रविधि परामर्श सेवा प्रदान गर्ने..."
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "उदा: सफ्टवेयर उत्पादन, वितरण तथा सूचना प्रविधि परामर्श सेवा प्रदान गर्ने..."
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "उदा: सफ्टवेयर उत्पादन, वितरण तथा सूचना प्रविधि परामर्श सेवा प्रदान गर्ने..."
+   },
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "उदा: सफ्टवेयर उत्पादन, वितरण तथा सूचना प्रविधि परामर्श सेवा प्रदान गर्ने..."
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "कम्पनी दर्ता गर्नुहोस्",
+   "मेरा कम्पनी",
+   "नयाँ सुरु",
+   "१ कम्पनी",
+   "२ संस्थापक ६ ६ बाँकी",
+   "३ कागजात",
+   "बदल्नुहोस्",
+   "+ नाम",
+   "+ ठेगाना",
+   "+ के काम गर्ने",
+   "+ पूँजी",
+   "+ सञ्चालक",
+   "बोलेर लेख्नुहोस्",
+   "ने",
+   "✦ AI ले भर्नुहोस्",
+   "EN",
+   "−",
+   "+",
+   "बोलेर भर्नुहोस्",
+   "×",
+   "+ उद्देश्य थप्नुहोस्",
+   "✦ AI बाट थप",
+   "थप्नुहोस्: सफ्टवेयर, हार्डवेयर, प्रविधि ",
+   "थप्नुहोस्: निजी तथा औद्योगिक प्रतिष्ठान ",
+   "थप्नुहोस्: माग बमोजिम वेब होस्टिङ, डोमेन",
+   "थप्नुहोस्: ई–वाणिज्य, ई–व्यापार र ई–सपिङ",
+   "थप्नुहोस्: सूचना प्रविधि परियोजनाका लागि",
+   "१००",
+   "१०००",
+   "१ लाख",
+   "५ लाख",
+   "१० लाख",
+   "१ करोड",
+   "अर्को: संस्थापक तथा सञ्चालक →",
+   "अर्को खाली ठाउँ भर्नुहोस् →",
+   "संस्थापकको नाम →",
+   "संस्थापकको नागरिकता नं. र जिल्ला →",
+   "संस्थापकको शेयर जारी शेयरसँग मिलेको →"
+  ],
+  "dialogs": []
+ },
+ "step2": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: रामप्रसाद शर्मा"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं-१०"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ५००"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: २७-०१-७५-१२३४५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: हरिलाल शर्मा"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: श्याम श्रेष्ठ"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ललितपुर-५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: २८-०२-७६-५४३२१"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ललितपुर"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: रामप्रसाद शर्मा"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं-१०"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ५००"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: २७-०१-७५-१२३४५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: हरिलाल शर्मा"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: श्याम श्रेष्ठ"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ललितपुर-५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: २८-०२-७६-५४३२१"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ललितपुर"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: रामप्रसाद शर्मा"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं-१०"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ५००"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: २७-०१-७५-१२३४५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: काठमाडौं"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: हरिलाल शर्मा"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: श्याम श्रेष्ठ"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ललितपुर-५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: २८-०२-७६-५४३२१"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: ललितपुर"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: अधिवक्ता सन्तोष भण्डारी"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: १२३४५"
+   },
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "उदा: २०८३ साल कात्तिक २० गते"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "कम्पनी दर्ता गर्नुहोस्",
+   "मेरा कम्पनी",
+   "नयाँ सुरु",
+   "✓ कम्पनी",
+   "२ संस्थापक ६ ६ बाँकी",
+   "३ कागजात",
+   "संस्थापक १ ०%",
+   "संस्थापक २ ०%",
+   "संस्थापक ३ ०%",
+   "जारी शेयर बराबर बाँड्नुहोस्",
+   "हटाउनुहोस्",
+   "बोलेर लेख्नुहोस्",
+   "ने",
+   "बोलेर भर्नुहोस्",
+   "+ संस्थापक थप्नुहोस्",
+   "−",
+   "+",
+   "घटाउनुहोस्",
+   "बढाउनुहोस्",
+   "अधिवक्ता",
+   "नोटरी पब्लिक",
+   "← पछाडि",
+   "हेर्नुहोस् र बनाउनुहोस् →",
+   "अर्को खाली ठाउँ भर्नुहोस् →",
+   "संस्थापकको नाम →",
+   "संस्थापकको नागरिकता नं. र जिल्ला →",
+   "संस्थापकको शेयर जारी शेयरसँग मिलेको →"
+  ],
+  "dialogs": []
+ },
+ "step3": {
+  "inputs": [],
+  "files": 0,
+  "buttons": [
+   "कम्पनी दर्ता गर्नुहोस्",
+   "मेरा कम्पनी",
+   "नयाँ सुरु",
+   "✓ कम्पनी",
+   "✓ संस्थापक ६ ६ बाँकी",
+   "३ कागजात",
+   "बदल्नुहोस्",
+   "← पछाडि",
+   "PDF / छाप्नुहोस्",
+   "Word मा डाउनलोड",
+   "मस्यौदामा राख्नुहोस्",
+   "अर्को खाली ठाउँ भर्नुहोस् →",
+   "संस्थापकको नाम →",
+   "संस्थापकको नागरिकता नं. र जिल्ला →",
+   "संस्थापकको शेयर जारी शेयरसँग मिलेको →"
+  ],
+  "dialogs": []
+ }
+}

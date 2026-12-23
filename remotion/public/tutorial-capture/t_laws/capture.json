@@ -1,0 +1,201 @@
+{
+ "flow": "t_laws",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-acts.png",
+   "sec": 36.38,
+   "url": "https://app.hellowokil.com/laws"
+  },
+  {
+   "file": "002-act-type-1.png",
+   "sec": 38,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अप",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 1086,
+    "h": 54
+   }
+  },
+  {
+   "file": "003-act-type-2.png",
+   "sec": 38.48,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अपरा",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 1086,
+    "h": 54
+   }
+  },
+  {
+   "file": "004-act-type-3.png",
+   "sec": 38.83,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अपराध ",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 1086,
+    "h": 54
+   }
+  },
+  {
+   "file": "005-act-type-4.png",
+   "sec": 39.28,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अपराध २",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 832,
+    "h": 54
+   }
+  },
+  {
+   "file": "006-act-type-5.png",
+   "sec": 39.6,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अपराध २००",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 818,
+    "h": 54
+   }
+  },
+  {
+   "file": "007-act-suggest.png",
+   "sec": 41.32,
+   "url": "https://app.hellowokil.com/laws",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 818,
+    "h": 54
+   }
+  },
+  {
+   "file": "008-act-open.png",
+   "sec": 45.94,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "009-constitution.png",
+   "sec": 52.46,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1"
+  },
+  {
+   "file": "010-c-type-1.png",
+   "sec": 53.33,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "typed": "२",
+   "box": {
+    "x": 515,
+    "y": 121,
+    "w": 307,
+    "h": 38
+   }
+  },
+  {
+   "file": "011-c-type-2.png",
+   "sec": 53.88,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "typed": "२०",
+   "box": {
+    "x": 515,
+    "y": 121,
+    "w": 307,
+    "h": 38
+   }
+  },
+  {
+   "file": "012-c-suggest.png",
+   "sec": 55.25,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-1",
+   "box": {
+    "x": 515,
+    "y": 121,
+    "w": 307,
+    "h": 38
+   }
+  },
+  {
+   "file": "013-c-after-1s.png",
+   "sec": 56.67,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20"
+  },
+  {
+   "file": "014-c-after-3s.png",
+   "sec": 58.8,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20"
+  },
+  {
+   "file": "015-c-after-6s.png",
+   "sec": 62.01,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20"
+  },
+  {
+   "file": "016-c-list-before.png",
+   "sec": 62.73,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20",
+   "click": {
+    "x": 136,
+    "y": 420,
+    "w": 213,
+    "h": 23
+   }
+  },
+  {
+   "file": "017-c-list-done.png",
+   "sec": 67.4,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20"
+  },
+  {
+   "file": "018-pdf-before.png",
+   "sec": 67.83,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-20",
+   "click": {
+    "x": 1243,
+    "y": 132,
+    "w": 91,
+    "h": 17
+   }
+  },
+  {
+   "file": "019-pdf-open.png",
+   "sec": 74.07,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-19"
+  },
+  {
+   "file": "020-pdf-open-2.png",
+   "sec": 78.18,
+   "url": "https://app.hellowokil.com/laws/constitution#dafa-19"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat"
+ ],
+ "actSuggest": [
+  "आज\nनीति AI\nमुद्दा\nमस्यौदा\nकम्पनी",
+  "नजिर\nकानून\nनोट्स\nउपकरण",
+  "सिधै दफामा\nदफा २००\nबदनियतपूर्वक थुनेछेक गर्न नहुने\nमुलुकी अपराध संहिता २०७४\n↵\nअपराध पीडित संरक्षण ऐन २०७५\nयस ऐनमा दफा १ देखि ५४ सम्म मात्र छन्\nनजिकका दफा\nदफा २०१\nमानवोचित न्यूनतम सुविधा नदिई थुनामा राख्न नहुने\nमुलुकी अपराध संहिता २०७४\nदफा २०२\nछाड्ने आदेश भएकोमा थुनी राख्न नहुने\nमुलुकी अपराध संहिता २",
+  "दफा २००\nबदनियतपूर्वक थुनेछेक गर्न नहुने\nमुलुकी अपराध संहिता २०७४\n↵"
+ ],
+ "actOpen": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200",
+ "insideBox": {
+  "x": 515,
+  "y": 76,
+  "w": 307,
+  "h": 38
+ }
+}

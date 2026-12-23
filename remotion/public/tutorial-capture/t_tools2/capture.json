@@ -1,0 +1,375 @@
+{
+ "flow": "t_tools2",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-typing-open-before.png",
+   "sec": 39.25,
+   "url": "https://app.hellowokil.com/tools",
+   "click": {
+    "x": 141,
+    "y": 616,
+    "w": 457,
+    "h": 193
+   }
+  },
+  {
+   "file": "002-typing.png",
+   "sec": 41.74,
+   "url": "https://app.hellowokil.com/typing"
+  },
+  {
+   "file": "003-typing-cleared.png",
+   "sec": 42.3,
+   "url": "https://app.hellowokil.com/typing"
+  },
+  {
+   "file": "004-typing-in-1.png",
+   "sec": 42.83,
+   "url": "https://app.hellowokil.com/typing",
+   "typed": "n",
+   "box": {
+    "x": 241,
+    "y": 443,
+    "w": 598,
+    "h": 263
+   }
+  },
+  {
+   "file": "005-typing-in-2.png",
+   "sec": 42.98,
+   "url": "https://app.hellowokil.com/typing",
+   "typed": "ny",
+   "box": {
+    "x": 241,
+    "y": 443,
+    "w": 598,
+    "h": 263
+   }
+  },
+  {
+   "file": "006-typing-in-3.png",
+   "sec": 43.13,
+   "url": "https://app.hellowokil.com/typing",
+   "typed": "nya",
+   "box": {
+    "x": 241,
+    "y": 443,
+    "w": 598,
+    "h": 263
+   }
+  },
+  {
+   "file": "007-typing-in-4.png",
+   "sec": 43.31,
+   "url": "https://app.hellowokil.com/typing",
+   "typed": "nyay",
+   "box": {
+    "x": 241,
+    "y": 443,
+    "w": 598,
+    "h": 263
+   }
+  },
+  {
+   "file": "008-typing-in-5.png",
+   "sec": 43.46,
+   "url": "https://app.hellowokil.com/typing",
+   "typed": "nyaya",
+   "box": {
+    "x": 241,
+    "y": 443,
+    "w": 598,
+    "h": 263
+   }
+  },
+  {
+   "file": "009-typing-result.png",
+   "sec": 44.48,
+   "url": "https://app.hellowokil.com/typing"
+  },
+  {
+   "file": "010-typing-result-2.png",
+   "sec": 46.13,
+   "url": "https://app.hellowokil.com/typing"
+  },
+  {
+   "file": "011-dictionary-open-before.png",
+   "sec": 52.22,
+   "url": "https://app.hellowokil.com/tools",
+   "click": {
+    "x": 612,
+    "y": 616,
+    "w": 457,
+    "h": 193
+   }
+  },
+  {
+   "file": "012-dictionary.png",
+   "sec": 55.17,
+   "url": "https://app.hellowokil.com/dictionary"
+  },
+  {
+   "file": "013-dictionary-in-1.png",
+   "sec": 55.91,
+   "url": "https://app.hellowokil.com/dictionary",
+   "typed": "ह",
+   "box": {
+    "x": 168,
+    "y": 203,
+    "w": 680,
+    "h": 40
+   }
+  },
+  {
+   "file": "014-dictionary-in-2.png",
+   "sec": 56.47,
+   "url": "https://app.hellowokil.com/dictionary",
+   "typed": "हदम्या",
+   "box": {
+    "x": 168,
+    "y": 203,
+    "w": 680,
+    "h": 40
+   }
+  },
+  {
+   "file": "015-dictionary-in-3.png",
+   "sec": 56.96,
+   "url": "https://app.hellowokil.com/dictionary?q=%E0%A4%B9%E0%A4%A6%E0%A4%AE%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A6",
+   "typed": "हदम्याद",
+   "box": {
+    "x": 168,
+    "y": 203,
+    "w": 680,
+    "h": 40
+   }
+  },
+  {
+   "file": "016-dictionary-result.png",
+   "sec": 59.06,
+   "url": "https://app.hellowokil.com/dictionary?q=%E0%A4%B9%E0%A4%A6%E0%A4%AE%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A6"
+  },
+  {
+   "file": "017-scan-open-before.png",
+   "sec": 65.95,
+   "url": "https://app.hellowokil.com/tools",
+   "click": {
+    "x": 612,
+    "y": 708,
+    "w": 457,
+    "h": 193
+   }
+  },
+  {
+   "file": "018-scan.png",
+   "sec": 68.7,
+   "url": "https://app.hellowokil.com/scan"
+  },
+  {
+   "file": "019-scan-read-1.png",
+   "sec": 71.77,
+   "url": "https://app.hellowokil.com/scan",
+   "chars": 252
+  },
+  {
+   "file": "020-scan-read-2.png",
+   "sec": 74.65,
+   "url": "https://app.hellowokil.com/scan",
+   "chars": 252
+  },
+  {
+   "file": "021-scan-read-3.png",
+   "sec": 77.67,
+   "url": "https://app.hellowokil.com/scan",
+   "chars": 252
+  },
+  {
+   "file": "022-scan-read-4.png",
+   "sec": 80.8,
+   "url": "https://app.hellowokil.com/scan",
+   "chars": 252
+  },
+  {
+   "file": "023-scan-read-5.png",
+   "sec": 83.78,
+   "url": "https://app.hellowokil.com/scan",
+   "chars": 252
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh"
+ ],
+ "d_typing": {
+  "inputs": [
+   {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "ph": "रोमनमा लेख्नुहोस् (जस्तै: namaste, adalat, mudda, sarwoccha adalat)…"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "रोमनबाट नेपाली",
+   "मिति (वि.सं. ↔ ई.सं.)",
+   "Preeti → Unicode",
+   "Unicode → Preeti",
+   "टाइपिङ निर्देशिका",
+   "वर्णमाला",
+   "मेटाउनुहोस्",
+   "ho → हो",
+   "hoina → होइन",
+   "नेपाली कपी गर्नुहोस्",
+   "namaste (नमस्ते)",
+   "mero naam (मेरो नाम)",
+   "ayush khadka (आयुष खड्का)",
+   "nepal sundar chha (नेपाल सुन्दर छ)",
+   "sarwoccha adalat (सर्वोच्च अदालत)",
+   "faisala mudda najir (फैसला मुद्दा नजिर)",
+   "dafa 17 muluki sanhita (दफा १७ मुलुकी सं",
+   "paramadesh aadesh (परमादेश आदेश)",
+   "kathmandu jilla adalat (काठमाडौँ जिल्ला ",
+   "कपी गर्नुहोस्",
+   ".txt डाउनलोड",
+   "Phonetic (ध्वन्यात्मक)",
+   "Traditional (परम्परागत MPP)",
+   "⇧ Shift",
+   "लुकाउनुहोस्",
+   "` ~ ँ",
+   "1 ! १",
+   "2 @ २",
+   "3 # ३",
+   "4 $ ४",
+   "5 % ५",
+   "6 ^ ६",
+   "7 & ७",
+   "8 * ८",
+   "9 ( ९",
+   "0 ) ०",
+   "- _ -",
+   "= + =",
+   "q क् क",
+   "w व् व",
+   "e ऐ ए",
+   "r ऋ र",
+   "t ट त",
+   "y ञ य",
+   "u ऊ उ",
+   "i ई इ",
+   "o औ ओ",
+   "p फ प",
+   "[ { ृ",
+   "] } ं",
+   "a आ अ",
+   "s श स",
+   "d ड द",
+   "f फ् फ",
+   "g घ ग",
+   "h ः ह",
+   "j झ ज",
+   "k ख क",
+   "l ळ ल",
+   "; : ः",
+   "' \" ्",
+   "z झ ज",
+   "x क्ष क्स",
+   "c छ च",
+   "v ॐ व",
+   "b भ ब",
+   "n ण न",
+   "m ङ म",
+   ", श्र ,",
+   ". त्र ।",
+   "/ ? /",
+   "Spacebar (खाली ठाउँ)",
+   "व्यञ्जनवर्ण",
+   "स्वरवर्ण र मात्रा (Vowels & Matras)",
+   "आधा अक्षर र कानूनी उदाहरण"
+  ],
+  "dialogs": []
+ },
+ "d_dictionary": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "कानूनी शब्द खोज्नुहोस्… जस्तै: अदालत, adalat, Court, अंश"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "जुनसुकै शब्द",
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "सबै",
+   "अ",
+   "आ",
+   "इ",
+   "ई",
+   "उ",
+   "ऊ",
+   "ऋ",
+   "ए",
+   "ऐ",
+   "ओ",
+   "औ",
+   "क",
+   "ख",
+   "ग",
+   "घ",
+   "ङ",
+   "च",
+   "छ",
+   "ज",
+   "झ",
+   "ञ",
+   "ट",
+   "ठ",
+   "ड",
+   "ढ",
+   "ण",
+   "त",
+   "थ",
+   "द",
+   "ध",
+   "न",
+   "प",
+   "फ",
+   "ब",
+   "भ",
+   "म",
+   "य",
+   "र",
+   "ल",
+   "व",
+   "श",
+   "ष",
+   "स",
+   "ह",
+   "अदालत",
+   "मुद्दा",
+   "दावी",
+   "अंश",
+   "सम्पत्ति",
+   "अभियुक्त",
+   "प्रतिवादी",
+   "अपिल",
+   "फैसला",
+   "जमानत"
+  ],
+  "dialogs": []
+ },
+ "d_scan": {
+  "inputs": [],
+  "files": 1,
+  "buttons": [
+   "PDF वा फोटो यहाँ तान्नुहोस्, वा थिचेर छा"
+  ],
+  "dialogs": []
+ }
+}

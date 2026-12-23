@@ -1,0 +1,149 @@
+{
+ "flow": "t_notes",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-notes.png",
+   "sec": 32.64,
+   "url": "https://app.hellowokil.com/notes"
+  },
+  {
+   "file": "002-new-before.png",
+   "sec": 33.42,
+   "url": "https://app.hellowokil.com/notes",
+   "click": {
+    "x": 1426,
+    "y": 90,
+    "w": 108,
+    "h": 44
+   }
+  },
+  {
+   "file": "003-new-open.png",
+   "sec": 36.66,
+   "url": "https://app.hellowokil.com/notes/e1b3843e-bd17-47ba-98d9-6884363a76e2"
+  },
+  {
+   "file": "004-typed.png",
+   "sec": 38.16,
+   "url": "https://app.hellowokil.com/notes/e1b3843e-bd17-47ba-98d9-6884363a76e2"
+  },
+  {
+   "file": "005-open-before.png",
+   "sec": 49.83,
+   "url": "https://app.hellowokil.com/notes",
+   "click": {
+    "x": 804,
+    "y": 247,
+    "w": 332,
+    "h": 22
+   }
+  },
+  {
+   "file": "006-opened.png",
+   "sec": 52.98,
+   "url": "https://app.hellowokil.com/notes/b7ca1227-ac57-4e99-a41c-d509625d3a88"
+  },
+  {
+   "file": "007-sar-before.png",
+   "sec": 53.76,
+   "url": "https://app.hellowokil.com/notes/b7ca1227-ac57-4e99-a41c-d509625d3a88",
+   "click": {
+    "x": 88,
+    "y": 209,
+    "w": 243,
+    "h": 45
+   }
+  },
+  {
+   "file": "008-sar-1.png",
+   "sec": 57.52,
+   "url": "https://app.hellowokil.com/notes?filter=summary",
+   "chars": 571
+  },
+  {
+   "file": "009-sar-2.png",
+   "sec": 60.08,
+   "url": "https://app.hellowokil.com/notes?filter=summary",
+   "chars": 571
+  },
+  {
+   "file": "010-sar-3.png",
+   "sec": 62.73,
+   "url": "https://app.hellowokil.com/notes?filter=summary",
+   "chars": 571
+  },
+  {
+   "file": "011-sar-4.png",
+   "sec": 65.3,
+   "url": "https://app.hellowokil.com/notes?filter=summary",
+   "chars": 571
+  },
+  {
+   "file": "012-sar-5.png",
+   "sec": 67.95,
+   "url": "https://app.hellowokil.com/notes?filter=summary",
+   "chars": 571
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ],
+ "newNote": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "search",
+    "ph": "नोट खोज्नुहोस्"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "नयाँ नोट",
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "सबै नोट २",
+   "✦ सार सहित १",
+   "पिन गरिएका ०",
+   "नजिरका नोट ०"
+  ],
+  "dialogs": []
+ },
+ "fieldCount": 0,
+ "opened": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "search",
+    "ph": "नोट खोज्नुहोस्"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "सबै नोट २",
+   "✦ सार सहित १",
+   "पिन गरिएका ०",
+   "नजिरका नोट ०",
+   "सार सहित",
+   "क्रम: पछिल्लो परिवर्तन",
+   "नयाँ नोट",
+   "बन्द गर्नुहोस्",
+   "पिन गर्नुहोस्",
+   "✦ सार",
+   "सम्पादन",
+   "मेटाउनुहोस्"
+  ],
+  "dialogs": []
+ }
+}

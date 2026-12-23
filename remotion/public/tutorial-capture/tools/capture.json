@@ -1,0 +1,104 @@
+{
+ "flow": "tools",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-grid.png",
+   "sec": 28.02,
+   "url": "https://app.hellowokil.com/tools"
+  },
+  {
+   "file": "002-court-fee.png",
+   "sec": 34.97,
+   "url": "https://app.hellowokil.com/tools/court-fee"
+  },
+  {
+   "file": "003-fee-1.png",
+   "sec": 36.24,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=50",
+   "typed": "50",
+   "box": {
+    "x": 253,
+    "y": 587,
+    "w": 584,
+    "h": 56
+   }
+  },
+  {
+   "file": "004-fee-2.png",
+   "sec": 36.64,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=5000",
+   "typed": "5000",
+   "box": {
+    "x": 253,
+    "y": 587,
+    "w": 584,
+    "h": 56
+   }
+  },
+  {
+   "file": "005-fee-3.png",
+   "sec": 37.15,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=500000",
+   "typed": "500000",
+   "box": {
+    "x": 253,
+    "y": 587,
+    "w": 584,
+    "h": 56
+   }
+  },
+  {
+   "file": "006-fee-result.png",
+   "sec": 38.26,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=500000"
+  },
+  {
+   "file": "007-interest.png",
+   "sec": 44.32,
+   "url": "https://app.hellowokil.com/tools/interest"
+  },
+  {
+   "file": "008-land-area.png",
+   "sec": 50.2,
+   "url": "https://app.hellowokil.com/tools/land-area"
+  },
+  {
+   "file": "009-deadlines.png",
+   "sec": 56.35,
+   "url": "https://app.hellowokil.com/tools/deadlines"
+  },
+  {
+   "file": "010-date.png",
+   "sec": 63.01,
+   "url": "https://app.hellowokil.com/tools/date"
+  },
+  {
+   "file": "011-checklist.png",
+   "sec": 68.78,
+   "url": "https://app.hellowokil.com/tools/checklist"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ],
+ "links": [
+  "/tools/court-fee",
+  "/tools/interest",
+  "/tools/land-area",
+  "/tools/deadlines",
+  "/tools/date",
+  "/tools/checklist"
+ ]
+}

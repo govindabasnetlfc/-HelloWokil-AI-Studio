@@ -764,7 +764,7 @@ const flows = {
         const card = page.locator("main a, main button, main [role=button]").filter({ hasText: label }).first();
         await h.click(card, n + "-open"); await h.settle(6000); await h.shot(n); h.log["d_" + n] = await h.dump();
         const inp = page.locator("main textarea, main input[type=text], main input:not([type]), [role=dialog] textarea, [role=dialog] input:not([type=file])").first();
-        if (n === "typing" && (await inp.count())) { await h.type(inp, "nyaya nepal kanun", n + "-in", 6); await sleep(900); await h.shot(n + "-result"); }
+        if (n === "typing" && (await inp.count())) { await inp.fill(""); await sleep(400); await h.shot(n + "-cleared"); await h.type(inp, "nyaya", n + "-in", 5); await sleep(900); await h.shot(n + "-result"); await page.keyboard.type(" ra kanun", { delay: 60 }); await sleep(900); await h.shot(n + "-result-2"); }
         if (n === "dictionary" && (await inp.count())) { await h.type(inp, "हदम्याद", n + "-in", 3); await sleep(1800); await h.shot(n + "-result"); }
         if (n === "scan") {
           const fi = page.locator("input[type=file]").first();
@@ -809,6 +809,36 @@ const flows = {
       if (await item.count()) { await h.click(item, "c-list"); await sleep(3500); await h.shot("c-list-done"); }
       const pdf = page.getByText("मूल PDF", { exact: false }).first();
       await h.click(pdf, "pdf"); await sleep(5000); await h.shot("pdf-open"); await sleep(4000); await h.shot("pdf-open-2");
+    });
+  },
+
+  // Draft, second pass: the finished drafts list (after it loads), one finished plaint, and way 1
+  // generating a real draft from the story.
+  async t_draft2(h) {
+    const { page } = h;
+    await h.step("mine", async () => {
+      await h.go("/drafts?tab=mine");
+      const tab = page.getByText("मेरा मस्यौदा", { exact: true }).first(); if (await tab.count()) { await tab.click().catch(() => {}); }
+      await page.waitForFunction(() => document.querySelectorAll("main a[href^='/drafts/']").length > 2, null, { timeout: 60000 }).catch(() => {});
+      await h.settle(8000); await h.shot("mine");
+      h.log.mine = await page.evaluate(() => [...document.querySelectorAll("main a[href^='/drafts/']")].map((a) => ({ href: a.getAttribute("href"), t: a.innerText.replace(/\s+/g, " ").slice(0, 90) })).slice(0, 20));
+      const first = page.locator("main a[href^='/drafts/']").filter({ hasText: /फिराद/ }).first();
+      if (await first.count()) {
+        await h.click(first, "open"); await h.settle(); await sleep(2500); await h.shot("draft-top"); h.log.draft = await h.dump();
+        for (let i = 1; i <= 4; i++) { await page.mouse.wheel(0, 700); await sleep(800); await h.shot("draft-scroll-" + i); }
+        const w = page.getByRole("button", { name: /Word|डाउनलोड/ }).first();
+        if (await w.count()) { h.log.wordBox = await h.rect(w); await h.click(w, "word"); await sleep(2000); await h.shot("word-open"); await page.keyboard.press("Escape"); }
+      }
+    });
+    await h.step("generate", async () => {
+      await h.go("/drafts/copilot"); const ok = page.getByRole("button", { name: "बुझें" }).first(); if (await ok.count()) { await ok.click(); await sleep(500); }
+      await h.settle(6000);
+      const box = page.locator("main textarea").first();
+      await h.type(box, "विपक्षीले दिएको रु. ५ लाखको चेक बैंकबाट अनादर भयो। काठमाडौं जिल्ला अदालतमा फिरादपत्र चाहियो।", "type", 6);
+      await h.click(page.getByRole("button", { name: /पठाउनुहोस्/ }).last(), "send");
+      h.log.answer = await h.watch("gen", { every: 6000, quiet: 60000, max: 600000 });
+      await page.screenshot({ path: path.join(outDir, "gen-full.png"), fullPage: true });
+      h.log.after = await h.dump();
     });
   },
 
@@ -912,10 +942,8 @@ const flows = {
     const { page } = h;
     await h.go("/company"); await h.shot("home");
     await h.step("start", async () => {
-      // First the kind of company: Private Limited is the first card ("छान्नुहोस् →").
       const card = page.locator("main").getByText("छान्नुहोस्", { exact: false }).first();
-      await h.click(card, "pick-private"); await h.settle(); await h.shot("founders"); h.log.founders = await h.dump();
-      // "कति जना संस्थापक?": pick 3, then start filling in.
+      await h.click(card, "pick-private"); await h.settle(); await h.shot("founders");
       const three = page.locator("main button").filter({ hasText: /^३$/ }).first();
       if (await three.count()) { await h.click(three, "three"); await sleep(600); await h.shot("three-done"); }
       await h.click(page.getByRole("button", { name: /विवरण भर्न सुरु गर्नुहोस्/ }).first(), "begin"); await h.settle(); await h.shot("step1"); h.log.step1 = await h.dump();
@@ -923,20 +951,19 @@ const flows = {
     await h.step("fill", async () => {
       const box = page.locator("main textarea").first();
       await h.type(box, "नमुना प्रविधि, ललितपुर महानगरपालिका वडा ५, सफ्टवेयर बनाउने र बेच्ने, अधिकृत पूँजी १ करोड, जारी पूँजी ५ लाख, ३ सञ्चालक।", "type", 8);
-      await h.click(page.getByRole("button", { name: "विवरणबाट फाराम भर्नुहोस्" }).first(), "fill");
+      await h.click(page.getByRole("button", { name: /AI ले भर्नुहोस्|विवरणबाट फाराम भर्नुहोस्/ }).first(), "fill");
       await h.watch("filling", { every: 2500, quiet: 20000, max: 240000 });
       for (let i = 1; i <= 4; i++) { await page.mouse.wheel(0, 700); await sleep(800); await h.shot("filled-" + i); }
       h.log.filled = await h.dump();
     });
-    await h.step("step2", async () => {
-      const nx = page.getByRole("button", { name: /अर्को|अगाडि|चरण २|संस्थापक/ }).last();
-      if (await nx.count()) { await h.click(nx, "next"); await h.settle(); await h.shot("step2"); h.log.step2 = await h.dump(); await page.mouse.wheel(0, 700); await sleep(800); await h.shot("step2-scroll"); }
-    });
-    await h.step("step3", async () => {
-      await page.mouse.wheel(0, -3000); await sleep(600);
-      const t3 = page.getByText("दस्तावेज समीक्षा").first();
-      if (await t3.count()) { await h.click(t3, "step3"); await h.settle(); await h.shot("step3"); h.log.step3 = await h.dump(); }
-    });
+    for (const [label, n] of [["संस्थापक", "step2"], ["कागजात", "step3"]]) {
+      await h.step(n, async () => {
+        await page.mouse.wheel(0, -4000); await sleep(700);
+        const st = page.locator("main button, main a, main [role=tab]").filter({ hasText: label }).first();
+        await h.click(st, n); await h.settle(); await h.shot(n); h.log[n] = await h.dump();
+        for (let i = 1; i <= 2; i++) { await page.mouse.wheel(0, 700); await sleep(800); await h.shot(n + "-scroll-" + i); }
+      });
+    }
   },
 
   async t_tools(h) {

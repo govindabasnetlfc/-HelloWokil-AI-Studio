@@ -1,0 +1,326 @@
+{
+ "flow": "t_tools",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-grid.png",
+   "sec": 14.85,
+   "url": "https://app.hellowokil.com/tools"
+  },
+  {
+   "file": "002-grid-1.png",
+   "sec": 17.56,
+   "url": "https://app.hellowokil.com/tools"
+  },
+  {
+   "file": "003-grid-2.png",
+   "sec": 19.81,
+   "url": "https://app.hellowokil.com/tools"
+  },
+  {
+   "file": "004-court-fee.png",
+   "sec": 27.06,
+   "url": "https://app.hellowokil.com/tools/court-fee"
+  },
+  {
+   "file": "005-court-fee-scroll.png",
+   "sec": 29.59,
+   "url": "https://app.hellowokil.com/tools/court-fee"
+  },
+  {
+   "file": "006-interest.png",
+   "sec": 36.8,
+   "url": "https://app.hellowokil.com/tools/interest"
+  },
+  {
+   "file": "007-interest-scroll.png",
+   "sec": 39.63,
+   "url": "https://app.hellowokil.com/tools/interest"
+  },
+  {
+   "file": "008-land-area.png",
+   "sec": 48.32,
+   "url": "https://app.hellowokil.com/tools/land-area"
+  },
+  {
+   "file": "009-land-area-scroll.png",
+   "sec": 51.88,
+   "url": "https://app.hellowokil.com/tools/land-area"
+  },
+  {
+   "file": "010-deadlines.png",
+   "sec": 59.06,
+   "url": "https://app.hellowokil.com/tools/deadlines"
+  },
+  {
+   "file": "011-deadlines-scroll.png",
+   "sec": 61.12,
+   "url": "https://app.hellowokil.com/tools/deadlines"
+  },
+  {
+   "file": "012-date.png",
+   "sec": 68.5,
+   "url": "https://app.hellowokil.com/tools/date"
+  },
+  {
+   "file": "013-date-scroll.png",
+   "sec": 70.1,
+   "url": "https://app.hellowokil.com/tools/date"
+  },
+  {
+   "file": "014-checklist.png",
+   "sec": 74.88,
+   "url": "https://app.hellowokil.com/tools/checklist"
+  },
+  {
+   "file": "015-checklist-scroll.png",
+   "sec": 76.83,
+   "url": "https://app.hellowokil.com/tools/checklist"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "429 /api/v1/activity/beat",
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ],
+ "links": [
+  "/tools/court-fee",
+  "/tools/interest",
+  "/tools/land-area",
+  "/tools/deadlines",
+  "/tools/date",
+  "/tools/checklist"
+ ],
+ "d_court-fee": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "०"
+   },
+   {
+    "tag": "INPUT",
+    "type": "range",
+    "ph": "दाबी गरेको रकम"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "हिसाब कपी गर्नुहोस्",
+   "लिङ्क कपी गर्नुहोस्",
+   "फिराद वा प्रतिदाबी",
+   "पुनरावेदन",
+   "पुनरावलोकन वा दोहोर्याउने",
+   "निवेदन, नक्कल र अन्य दस्तुर",
+   "बिगो खुलेको",
+   "एकमुष्ट शुल्कका विषय",
+   "साँवा र ब्याज",
+   "२५ हजार",
+   "१ लाख",
+   "५ लाख",
+   "१० लाख",
+   "२५ लाख",
+   "१ करोड",
+   "कानूनी टिप्पणी (६) ▾"
+  ],
+  "dialogs": []
+ },
+ "d_interest": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": "100000"
+   },
+   {
+    "tag": "INPUT",
+    "type": "range",
+    "ph": "मूलधन"
+   },
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": "10"
+   },
+   {
+    "tag": "INPUT",
+    "type": "range",
+    "ph": "दर"
+   },
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": "1"
+   },
+   {
+    "tag": "INPUT",
+    "type": "range",
+    "ph": "वर्ष"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "उपकरण",
+   "प्रिन्ट",
+   "मुद्दामा सुरक्षित गर्नुहोस्",
+   "साधारण ब्याज",
+   "चक्रीय / कम्पाउन्ड",
+   "५० हजार",
+   "१ लाख",
+   "५ लाख",
+   "१० लाख",
+   "२५ लाख",
+   "५० लाख",
+   "१०% (कानूनी हद)",
+   "१२% (बैंक दर)",
+   "१५%",
+   "१८%",
+   "२४%",
+   "वर्ष अनुसार",
+   "महिना अनुसार",
+   "दिन अनुसार",
+   "सुरु र अन्त्य मिति",
+   "६ महिना (०.५ वर्ष)",
+   "१ वर्ष",
+   "२ वर्ष",
+   "३ वर्ष",
+   "५ वर्ष",
+   "१० वर्ष",
+   "रिसेट गर्नुहोस्",
+   "प्रयोग गरिएको सूत्र र विधि"
+  ],
+  "dialogs": []
+ },
+ "d_land-area": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "उपकरण",
+   "प्रिन्ट",
+   "मुद्दामा सुरक्षित गर्नुहोस्",
+   "पहाडी प्रणाली रोपनी-आना-पैसा-दाम",
+   "तराई प्रणाली बिघा-कट्ठा-धुर-कन्वा",
+   "वर्ग फिट sq ft",
+   "वर्ग मिटर sq m",
+   "एकर 43,560 sq ft",
+   "हेक्टर 10,000 sq m",
+   "-",
+   "+",
+   "३ आना (घडेरी)",
+   "४ आना (१ कट्ठा तुल्य)",
+   "८ आना",
+   "१ रोपनी",
+   "२ रोपनी ४ आना",
+   "५ रोपनी"
+  ],
+  "dialogs": []
+ },
+ "d_deadlines": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": ""
+   },
+   {
+    "tag": "INPUT",
+    "type": "number",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "उपकरण",
+   "प्रिन्ट",
+   "मुद्दामा सुरक्षित गर्नुहोस्",
+   "आजको मिति",
+   "-",
+   "+",
+   "पुस",
+   "देवानी मुद्दा पुनरावेदन म्याद ३० दिन सुर",
+   "लिखित जवाफ / प्रतिउत्तर म्याद २१ दिन म्य",
+   "अन्तरिम आदेश पुनरावेदन / निवेदन १५ दिन त",
+   "सर्वोच्च अदालत पुनरावलोकन ६० दिन सर्वोच्",
+   "लेनदेन मुद्दा फिराद हदम्याद १ वर्ष लिखतम",
+   "म्यादमा थप्नुहोस्",
+   "-७ दिन",
+   "-१ दिन",
+   "+१ दिन",
+   "+७ दिन"
+  ],
+  "dialogs": []
+ },
+ "d_date": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "जस्तै: २०८३-०६-११ वा २०२६-०९-२७"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "ई.सं. → वि.सं.",
+   "वि.सं. → ई.सं.",
+   "आज",
+   "संविधान दिवस (२०७२-०६-०३)",
+   "मिति कपी गर्नुहोस्",
+   "डाउनलोड"
+  ],
+  "dialogs": []
+ },
+ "d_checklist": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "text",
+    "ph": "नयाँ कागजातको नाम लेख्नुहोस्..."
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "उपकरण",
+   "प्रिन्ट",
+   "मुद्दामा सुरक्षित गर्नुहोस्",
+   "देवानी",
+   "फौजदारी",
+   "जग्गा",
+   "रिट",
+   "शुरु भएको छैन",
+   "हटाउनुहोस्",
+   "थप्नुहोस्"
+  ],
+  "dialogs": []
+ }
+}
