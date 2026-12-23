@@ -28,6 +28,14 @@ const FLOWS: Record<string, { steps: Step[] }> = {
   t_notes2: tNotes2 as never, t_company: tCompany as never, tools: tools as never, t_tools2: tTools2 as never, t_tools: tTools as never,
 };
 
+// The address bar text: readable Nepali instead of %E0…, no long ids or query strings.
+const tidyUrl = (u: string) => {
+  let t = u.replace("https://", "");
+  try { t = decodeURIComponent(t); } catch { /* keep as is */ }
+  t = t.replace(/\/[0-9a-f]{8}-[0-9a-f-]{27,}/g, "/…").replace(/[?#].*$/, "");
+  return t.length > 64 ? t.slice(0, 63) + "…" : t;
+};
+
 // S("t_najir", "results") -> the step whose file is "NNN-results.png".
 export const S = (flow: string, name: string): Shot => {
   const steps = FLOWS[flow]?.steps ?? [];
@@ -35,7 +43,7 @@ export const S = (flow: string, name: string): Shot => {
   if (!st || !st.file) throw new Error(`No capture ${flow}/${name}`);
   return {
     src: staticFile(`tutorial-capture/${flow}/${st.file}`),
-    url: (st.url ?? "https://app.hellowokil.com/").replace("https://", ""),
+    url: tidyUrl(st.url ?? "https://app.hellowokil.com/"),
     click: st.click ?? undefined,
     box: st.box ?? undefined,
     w: 1600,
