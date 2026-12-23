@@ -1,0 +1,393 @@
+{
+ "flow": "t_draft2",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-mine.png",
+   "sec": 33.09,
+   "url": "https://app.hellowokil.com/drafts"
+  },
+  {
+   "file": "002-open-before.png",
+   "sec": 33.94,
+   "url": "https://app.hellowokil.com/drafts",
+   "click": {
+    "x": 158,
+    "y": 740,
+    "w": 216,
+    "h": 32
+   }
+  },
+  {
+   "file": "003-draft-top.png",
+   "sec": 39.07,
+   "url": "https://app.hellowokil.com/drafts"
+  },
+  {
+   "file": "004-draft-scroll-1.png",
+   "sec": 40.05,
+   "url": "https://app.hellowokil.com/drafts"
+  },
+  {
+   "file": "005-draft-scroll-2.png",
+   "sec": 41.04,
+   "url": "https://app.hellowokil.com/drafts"
+  },
+  {
+   "file": "006-draft-scroll-3.png",
+   "sec": 42.01,
+   "url": "https://app.hellowokil.com/drafts"
+  },
+  {
+   "file": "007-draft-scroll-4.png",
+   "sec": 43.01,
+   "url": "https://app.hellowokil.com/drafts"
+  },
+  {
+   "file": "008-type-1.png",
+   "sec": 57.32,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "typed": "विपक्षीले दिएको रु",
+   "box": {
+    "x": 447,
+    "y": 756,
+    "w": 790,
+    "h": 35
+   }
+  },
+  {
+   "file": "009-type-2.png",
+   "sec": 58.04,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "typed": "विपक्षीले दिएको रु. ५ लाखको चेक",
+   "box": {
+    "x": 447,
+    "y": 756,
+    "w": 790,
+    "h": 35
+   }
+  },
+  {
+   "file": "010-type-3.png",
+   "sec": 58.79,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "typed": "विपक्षीले दिएको रु. ५ लाखको चेक बैंकबाट अनादर",
+   "box": {
+    "x": 447,
+    "y": 756,
+    "w": 790,
+    "h": 35
+   }
+  },
+  {
+   "file": "011-type-4.png",
+   "sec": 59.55,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "typed": "विपक्षीले दिएको रु. ५ लाखको चेक बैंकबाट अनादर भयो। काठमाडौं",
+   "box": {
+    "x": 447,
+    "y": 756,
+    "w": 790,
+    "h": 35
+   }
+  },
+  {
+   "file": "012-type-5.png",
+   "sec": 60.39,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "typed": "विपक्षीले दिएको रु. ५ लाखको चेक बैंकबाट अनादर भयो। काठमाडौं जिल्ला अदालतमा ",
+   "box": {
+    "x": 447,
+    "y": 756,
+    "w": 790,
+    "h": 35
+   }
+  },
+  {
+   "file": "013-type-6.png",
+   "sec": 61.27,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "typed": "विपक्षीले दिएको रु. ५ लाखको चेक बैंकबाट अनादर भयो। काठमाडौं जिल्ला अदालतमा फिरादपत्र चाहियो।",
+   "box": {
+    "x": 447,
+    "y": 756,
+    "w": 790,
+    "h": 35
+   }
+  },
+  {
+   "file": "014-send-before.png",
+   "sec": 61.44,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "click": {
+    "x": 1201,
+    "y": 799,
+    "w": 36,
+    "h": 36
+   }
+  },
+  {
+   "file": "015-gen-1.png",
+   "sec": 68.53,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "chars": 336
+  },
+  {
+   "file": "016-gen-2.png",
+   "sec": 74.65,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "chars": 528
+  },
+  {
+   "file": "017-gen-3.png",
+   "sec": 80.79,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "chars": 528
+  },
+  {
+   "file": "018-gen-4.png",
+   "sec": 86.92,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "chars": 528
+  },
+  {
+   "file": "019-gen-5.png",
+   "sec": 93.05,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "chars": 528
+  },
+  {
+   "file": "020-gen-6.png",
+   "sec": 99.19,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "chars": 528
+  },
+  {
+   "file": "021-gen-7.png",
+   "sec": 105.32,
+   "url": "https://app.hellowokil.com/drafts/copilot",
+   "chars": 528
+  },
+  {
+   "file": "022-gen-8.png",
+   "sec": 111.42,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "023-gen-9.png",
+   "sec": 117.53,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "024-gen-10.png",
+   "sec": 123.72,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "025-gen-11.png",
+   "sec": 129.82,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "026-gen-12.png",
+   "sec": 135.93,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "027-gen-13.png",
+   "sec": 142.04,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "028-gen-14.png",
+   "sec": 148.14,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "029-gen-15.png",
+   "sec": 154.24,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "030-gen-16.png",
+   "sec": 160.34,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "031-gen-17.png",
+   "sec": 166.44,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  },
+  {
+   "file": "032-gen-18.png",
+   "sec": 172.53,
+   "url": "https://app.hellowokil.com/login?next=%2Fdrafts%2Fcopilot",
+   "chars": 694
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh",
+  "401 /api/v1/activity/beat",
+  "401 /api/v1/credits",
+  "401 /api/v1/activity/beat",
+  "401 /api/v1/activity/config",
+  "401 /api/v1/features",
+  "401 /api/v1/auth/refresh"
+ ],
+ "mine": [
+  {
+   "href": "/drafts/create",
+   "t": "मस्यौदा तयार पार्नुहोस्"
+  },
+  {
+   "href": "/drafts/session/63888934-7a64-4e5c-9008-359767c6f0d1/compose",
+   "t": "गीता देवी अधिकारी विरुद्ध हरि प्रसाद ढकाल"
+  },
+  {
+   "href": "/drafts/session/63888934-7a64-4e5c-9008-359767c6f0d1/compose",
+   "t": "जारी राख्नुहोस्"
+  },
+  {
+   "href": "/drafts/session/63888934-7a64-4e5c-9008-359767c6f0d1/compose",
+   "t": "अधुरो"
+  },
+  {
+   "href": "/drafts/session/0958d906-3d9b-494c-87a9-684014e5bffd/template",
+   "t": "कागजात विश्लेषण"
+  },
+  {
+   "href": "/drafts/session/0958d906-3d9b-494c-87a9-684014e5bffd/template",
+   "t": "जारी राख्नुहोस्"
+  },
+  {
+   "href": "/drafts/session/0958d906-3d9b-494c-87a9-684014e5bffd/template",
+   "t": "अधुरो"
+  },
+  {
+   "href": "/drafts/31149bf9-591c-4e15-8728-6cbeb3768f69",
+   "t": "गीता देवी अधिकारी विरुद्ध हरि प्रसाद ढकाल"
+  },
+  {
+   "href": "/drafts/31149bf9-591c-4e15-8728-6cbeb3768f69",
+   "t": "पढ्नुहोस्"
+  },
+  {
+   "href": "/drafts/31149bf9-591c-4e15-8728-6cbeb3768f69",
+   "t": "स्वीकृत गर्न बाँकी"
+  },
+  {
+   "href": "/drafts/session/3d7ee745-040f-4094-843b-bfca2bd1a09f/template",
+   "t": "फिराद पत्र · लेनदेन बिगो भराउ"
+  },
+  {
+   "href": "/drafts/session/3d7ee745-040f-4094-843b-bfca2bd1a09f/template",
+   "t": "जारी राख्नुहोस्"
+  },
+  {
+   "href": "/drafts/session/3d7ee745-040f-4094-843b-bfca2bd1a09f/template",
+   "t": "अधुरो"
+  },
+  {
+   "href": "/drafts/session/c80b6c2b-e15c-4915-878a-ddc142be16fa/compose?at=kind",
+   "t": "नाम नदिइएको मस्यौदा"
+  },
+  {
+   "href": "/drafts/session/c80b6c2b-e15c-4915-878a-ddc142be16fa/compose?at=kind",
+   "t": "जारी राख्नुहोस्"
+  },
+  {
+   "href": "/drafts/session/c80b6c2b-e15c-4915-878a-ddc142be16fa/compose?at=kind",
+   "t": "अधुरो"
+  },
+  {
+   "href": "/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d",
+   "t": "म फिरादपत्रवाला निम्न प्रकरणहरूमा ल"
+  },
+  {
+   "href": "/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d",
+   "t": "पढ्नुहोस्"
+  },
+  {
+   "href": "/drafts/eb4f6953-5c90-440c-ba86-44a13f585b8d",
+   "t": "स्वीकृत गर्न बाँकी"
+  },
+  {
+   "href": "/drafts/session/58249703-7b4f-406a-9ade-51f866367760/template",
+   "t": "फिराद पत्र"
+  }
+ ],
+ "draft": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "search",
+    "ph": "पक्ष, मुद्दा नं. वा अदालत"
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "मस्यौदा तयार पार्नुहोस्",
+   "मेरा मस्यौदा",
+   "सबै १०",
+   "काम बाँकी १०",
+   "नेपालीमा बोलेर खोज्नुहोस्",
+   "ने",
+   "थप विकल्प",
+   "गीता देवी अधिकारी",
+   "गीता देवी अधिकारी विरुद्ध हरि प्रसाद ढका",
+   "जारी राख्नुहोस्",
+   "थप विकल्प: जोड्ने, नाम फेर्ने, प्रतिलिपि",
+   "कागजात विश्लेषण",
+   "+३ उस्तै",
+   "पढ्नुहोस्",
+   "फिराद पत्र · लेनदेन बिगो भराउ",
+   "नाम नदिइएको मस्यौदा",
+   "म फिरादपत्रवाला निम्न प्रकरणहरूमा ल",
+   "फिराद पत्र",
+   "हटाइएका मस्यौदा हेर्नुहोस्"
+  ],
+  "dialogs": [
+   "फिराद पत्र · लेनदेन बिगो भराउ\n\nअधुरो\nसम्पादित: आज १३:३७\n\nयो मस्यौदा अझै लेखिएको छैन। जारी राखेर पूरा गर्नुहोस्।\n\nजारी राख्नुहोस्\nहटाउनुहोस्"
+  ]
+ },
+ "answer": "नेपालको कानूनी कार्यक्षेत्र\n\nनजिर खोज, नेपाल कानून र अदालतको मस्यौदा — एउटै सुरक्षित ठाउँमा।\n\nनेपाली वकिलका लागि नजिर खोज, अनुसन्धान र मस्यौदा\n\nमुद्दा ट्र्याकिङ: पेशी कहिल्यै नछुट्ने\nमुद्दा नं. हाल्नुहोस्; अदालतको पेशी सूचीबाट पेशी, तारेख र म्याद आफैँ आउँछ।\nसर्वोच्च अदालतका नजिर\nनेपाल कानून पत्रिकाका फैसला र सन्दर्भ छिटो खोज्नुहोस्।\nआधिकारिक ऐन र मस्यौदा ढाँचा\nप्रचलित ऐन, नियमावली र सरकारी अनुसूचीमा आधारित मस्यौदा।\nइन्क्रिप्टेड फर्म गोपनीयता\nक्लाइन्टका कागजात र मुद्दा फर्मभित्रै सुरक्षित रहन्छन्।\nने\nEN\nलगइन गर्नुहोस्\nFree Trial\n१० दिन\nफेरि लगइन गर्नुहोस्\n\nतपाईंको सत्र सकियो। लगइन गरेपछि तपाईं त्यही पृष्ठमा फर्कनुहुन्छ।\n\nइमेल · Email\nपासवर्ड · Password\nपासवर्ड बिर्सनुभयो?\nलगइन गर्नुहोस्",
+ "after": {
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "type": "email",
+    "ph": "lawyer@example.com"
+   },
+   {
+    "tag": "INPUT",
+    "type": "password",
+    "ph": ""
+   }
+  ],
+  "files": 0,
+  "buttons": [
+   "ने",
+   "EN",
+   "लगइन गर्नुहोस्",
+   "Free Trial १० दिन",
+   "पासवर्ड बिर्सनुभयो?",
+   "पासवर्ड देखाउनुहोस्"
+  ],
+  "dialogs": []
+ }
+}
