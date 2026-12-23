@@ -4,7 +4,9 @@
 import re, pathlib
 root = pathlib.Path(__file__).resolve().parents[3]
 s = (root / "exports/hellowokil-tutorial-script.md").read_text()
-body = s[s.index("## भाग १"):s.index("## पोस्ट गर्नुअघि")]
+start = s.index("## भाग १")
+# The parts end at the first "## " heading that is not a part ("## भाग …"), e.g. the checks section.
+body = s[start:start + re.search(r"\n## (?!भाग)", s[start:]).start()]
 out = []
 for block in re.split(r"\n## ", "\n" + body)[1:]:
     paras = []
@@ -23,7 +25,7 @@ for a, b in [("app.hellowokil.com", "एप डट हेलोवकिल ड�
              ('"अपराध २००"', '"अपराध दुई सय"'), ("वडा ५", "वडा पाँच"), ("वि.सं. र ई.सं.", "विक्रम संवत र इस्वी संवत"),
              ('"मिति / म्याद"', '"मिति म्याद"'), ('"PDF / छाप्नुहोस्"', '"PDF वा छाप्नुहोस्"'), ('"Google / फोन पात्रो"', '"Google वा फोन पात्रो"'), ("रोपनी–आना", "रोपनी आना"),
              ("बिघा–कट्ठा", "बिघा कट्ठा"), ('"', ""), ("?:", "?"), ("हेलोवकिल मा", "हेलोवकिलमा"), ("हेलोवकिल को", "हेलोवकिलको"),
-             ("हेलोवकिल ले", "हेलोवकिलले"), ("डट कम मा", "डट कममा")]:
+             ("हेलोवकिल ले", "हेलोवकिलले"), ("हेलोवकिल सँग", "हेलोवकिलसँग"), ("डट कम मा", "डट कममा")]:
     txt = txt.replace(a, b)
 txt = re.sub(r"[ ]+", " ", txt).strip() + "\n"
 (root / "exports/hellowokil-tutorial-tts.txt").write_text(txt)
