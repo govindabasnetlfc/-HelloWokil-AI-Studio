@@ -61,6 +61,14 @@ Before a full render, check stills: `node scripts/tools/stills.mjs <Id> <dir> f1
 
 Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- <slug>` (see `scripts/narration.mjs`, `scripts/render-reel.mjs`).
 
+## Recording the HelloWokil app in 4K (introduction video, 23 Dec 2026)
+
+- `remotion/scripts/introduction/replay.cjs` loads the real app's own code, answers its API calls from answers saved earlier, freezes the clock and films frame by frame. No waiting time, no token needed after the first capture, same result every time. The saved answers hold account data: keep them outside the repository.
+- `deviceScaleFactor` does not make CDP `Page.captureScreenshot` sharper: the clips came out 1440×810. Use `clip: {x: 0, y: scrollY, width, height, scale: 8/3}` for a true 3840×2160. `y` must be the page's scroll position, or a scrolled page films as an empty area. Check the size with ffprobe and compare a few frames before editing.
+- Record without a cursor and save click points and text positions as JSON; the composition draws the cursor, zoom and marker, so timing can change without filming again.
+- Burned-in subtitles: render only the captions as transparent PNGs and overlay them with ffmpeg (`deliver.sh`) instead of a second full render.
+- `public/brand/hello-wokil-logo-clear.png` is the logo without its white sticker edge, for light backgrounds.
+
 ## Status of each reel (all waiting for the user's review; none published)
 
 See "Current work" in `CLAUDE.md` for the full list. The latest is the Bir pharmacy reel v3: `exports/bir-pharmacy-reel.mp4` (64.5 s, −14.2 LUFS, upload re-encode done). Its notes, sources and caption are in `exports/bir-pharmacy-post.md`.

@@ -1,3 +1,7 @@
 
 # Raw stock-footage downloads (trimmed, muted clips next to them are kept)
 remotion/public/footage/*/raw/
+
+# Introduction video: made again by remotion/scripts/introduction/prepare.sh
+remotion/public/introduction/clips/
+remotion/public/introduction/audio/*.wav
