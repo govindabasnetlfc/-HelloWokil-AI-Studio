@@ -50,11 +50,14 @@ export const CHAPTERS = [
   { n: 8, title: "मुद्दा र पेशी", first: "वकिलको सबैभन्दा" },
   { n: 9, title: "नोट्स", first: "मेनुमा नोट्स" },
   { n: 10, title: "कम्पनी दर्ता", first: "सेवाग्राहीलाई नयाँ कम्पनी" },
-  { n: 11, title: "उपकरण", first: null },
-  { n: 12, title: "छिटो टिप्स", first: null },
+  { n: 11, title: "उपकरण", first: "अन्तिम feature, तर" },
+  { n: 12, title: "छिटो टिप्स", first: "बधाई छ" },
 ] as const;
 
 export const VOICE_END = f(VOICE_CUT);
 export const TAIL = 45; // breath after the last available word (parts 11–12 come in a second take)
-export const chapterStarts = () => CHAPTERS.map((c) => (c.first ? Math.max(0, at(c.first) - 8) : Infinity));
+export const chapterStarts = () => CHAPTERS.map((c) => (c.first && find(c.first) ? Math.max(0, at(c.first) - 8) : Infinity));
+// The owner's second take (parts 11–12), placed after part 10 when it is merged into words.json.
+export const TAKE2 = (data as { take2?: { file: string; offset: number } }).take2;
+export const LAST_WORD = f(WORDS[WORDS.length - 1].e);
 export const totalFrames = () => VOICE_END + TAIL;

@@ -138,7 +138,7 @@ export const Browser: React.FC<{ beats: Beat[]; from: number; to: number; hideCu
       <div style={{ height: VIEW.bar, background: "#1b2440", display: "flex", alignItems: "center", gap: 9, paddingLeft: 16 }}>
         {["#ff5f57", "#febc2e", "#28c840"].map((c) => <div key={c} style={{ width: 12, height: 12, borderRadius: 6, background: c }} />)}
         <div style={{ marginLeft: 24, height: 28, minWidth: 520, padding: "0 16px", borderRadius: 14, background: "rgba(255,255,255,.1)", color: "#d8deee", display: "flex", alignItems: "center", fontFamily: fonts.sans, fontSize: 15 }}>
-          🔒&nbsp; {cur.shot.url}
+          <svg width="13" height="15" viewBox="0 0 13 15" style={{ marginRight: 8 }}><rect x="1" y="6.5" width="11" height="8" rx="2" fill="#9fb0d6" /><path d="M3.5 6.5V4.6a3 3 0 0 1 6 0v1.9" fill="none" stroke="#9fb0d6" strokeWidth="1.6" /></svg>{cur.shot.url}
         </div>
       </div>
       <div style={{ position: "absolute", top: VIEW.bar, left: 0, width: 1600, height: 900, overflow: "hidden" }}>
