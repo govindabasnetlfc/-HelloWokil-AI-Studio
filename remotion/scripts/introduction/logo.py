@@ -33,3 +33,11 @@ alpha = np.where(alpha < 0.12, 0, alpha)
 rim = edge & (k > 0.02); col = rgb.copy(); kk = np.clip(k, 0.05, 1)[..., None]
 col = np.where(rim[..., None], np.clip(255 - (255 - rgb) / kk, 0, 255), col)
 res = np.dstack([col, alpha * 255]).round().astype(np.uint8); im2 = Image.fromarray(res, "RGBA"); im2 = im2.crop(im2.getbbox()); im2.save("public/brand/hello-wokil-logo-clear.png"); print(im2.size)
+
+# The same artwork with a thin white edge, so the navy parts can also be read on the dark glass background. Still no box.
+import numpy as np
+from PIL import ImageFilter
+L = Image.open("public/brand/hello-wokil-logo-clear.png").convert("RGBA"); P = 60
+c = Image.new("RGBA", (L.width + 2 * P, L.height + 2 * P)); c.paste(L, (P, P)); a = c.split()[3].point(lambda v: 255 if v > 90 else 0)
+e = np.clip((np.array(a.filter(ImageFilter.GaussianBlur(9))) / 255 - .055) / .05, 0, 1); W = np.full((*e.shape, 4), 255, np.uint8); W[..., 3] = (e * 255).astype(np.uint8)
+Image.alpha_composite(Image.fromarray(W), c).save("public/brand/hello-wokil-logo-light-edge.png", optimize=True)

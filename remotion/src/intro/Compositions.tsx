@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition, useCurrentFrame } from "remotion";
 import { Intro } from "./Intro";
-import { CAPTIONS, CaptionBox } from "./components/Labels";
+import { CAPTIONS, CaptionBox } from "./Captions";
 import { DURATION, FPS, H, W, useFonts } from "./theme";
 
 /** one caption per frame on a transparent background: laid over the finished video, so it is rendered only once */

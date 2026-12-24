@@ -1,0 +1,38 @@
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import { C, ease, easeIn, mix, up, useT } from "../theme";
+import { WIN, WIN_H } from "./Glass";
+
+export type Move = "slats" | "flip" | "fly" | "sweep" | "cube" | "deck" | "shatter" | "cut";
+export type Seg = { id: string; at: number; move: Move; d?: number; el: React.ReactNode };
+const P = 46; // room round a window for its bezel and glow
+const Face: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <div style={{ position: "absolute", left: 0, top: 0, width: WIN.w, height: WIN_H, backfaceVisibility: "hidden", ...style }}>{children}</div>;
+const N = 8;
+/** a piece of a window as its own small sheet of glass; pieces at the rim keep the bezel */
+const Piece: React.FC<{ i: number; n: number; y?: number; m?: number; move: string; o?: number; glow: number; z?: number; children: React.ReactNode }> = ({ i, n, y = 0, m = 1, move, o = 1, glow, z = 0, children }) => { const w = WIN.w / n, h = WIN_H / m; const l = i === 0 ? P : 0, r = i === n - 1 ? P : 0, u = y === 0 ? P : 0, d = y === m - 1 ? P : 0;
+  return <div style={{ position: "absolute", left: i * w - l, top: y * h - u, width: w + l + r + 0.6, height: h + u + d + 0.6, overflow: "hidden", zIndex: z, opacity: o, transformOrigin: `${l + w / 2}px ${u + h / 2}px`, transform: `perspective(1700px) ${move}` }}><div style={{ position: "absolute", left: l - i * w, top: u - y * h, width: WIN.w, height: WIN_H }}>{children}</div>
+    <div style={{ position: "absolute", left: l, right: r, top: u, bottom: d, background: "linear-gradient(115deg, rgba(190,215,255,.8), rgba(255,255,255,.25) 45%, rgba(120,165,255,.65))", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.9)", opacity: glow }} /></div>; };
+const glint = (o: number): React.CSSProperties => ({ position: "absolute", inset: -9, borderRadius: 28, background: "linear-gradient(115deg, rgba(190,215,255,.75), rgba(255,255,255,.2) 45%, rgba(120,165,255,.6))", opacity: o });
+
+/** one window turns into the next. Every feature gets its own move */
+const Turn: React.FC<{ a: React.ReactNode; b: React.ReactNode; p: number; move: Move }> = ({ a, b, p, move }) => { const e = ease(p);
+  if (move === "slats") return <>{Array.from({ length: N }, (_, i) => { const q = ease(Math.min(1, Math.max(0, p * 2.3 - (i / (N - 1)) * 1.3))); const r = q * 180, back = r > 90, arc = Math.sin(q * Math.PI); return <Piece key={i} i={i} n={N} move={`translateZ(${arc * 120}px) rotateY(${back ? r - 180 : r}deg)`} glow={arc * 0.8} z={Math.round(arc * 10)}>{back ? b : a}</Piece>; })}</>;
+  // the old screen turns into 24 plates of clear glass that fly past the viewer; the next one comes up from behind them
+  if (move === "shatter") return <><Face style={{ transform: `scale(${mix(0.72, 1, ease(Math.max(0, p - 0.2) / 0.8))})`, opacity: up(p, 0.24, 0.26) }}>{b}</Face>{Array.from({ length: 24 }, (_, k) => { const i = k % 6, y = Math.floor(k / 6), dx = i - 2.5, dy = y - 1.5, s = ((k * 37) % 17) / 17; const q = Math.min(1, Math.max(0, p * 1.25 - (Math.hypot(dx, dy * 1.4) / 3.3) * 0.16 - s * 0.09)), c = up(q, 0, 0.3), g = easeIn(Math.max(0, q - 0.12) / 0.88); return q >= 1 ? null : <Piece key={k} i={i} n={6} y={y} m={4} z={5 + Math.round(s * 10)} o={(1 - 0.35 * c) * (1 - Math.max(0, q - 0.6) / 0.4)} glow={0.92 * c} move={`translate3d(${dx * 420 * g}px, ${dy * 380 * g}px, ${(260 + s * 700) * g}px) rotateX(${(s - 0.5) * 120 * g + (s - 0.5) * 30 * c}deg) rotateY(${dx * 26 * g + dx * 7 * c}deg) scale(${1 - 0.14 * c})`}>{a}</Piece>; })}</>;
+  if (move === "flip") { const r = e * 180, z = 1 - Math.sin(e * Math.PI) * 0.26; return <div style={{ position: "absolute", left: 0, top: 0, width: WIN.w, height: WIN_H, transformOrigin: "50% 50%", transform: `scale(${z}) rotateY(${r > 90 ? r - 180 : r}deg) rotateZ(${Math.sin(e * Math.PI) * -3}deg)` }}>{r > 90 ? b : a}<div style={glint(Math.sin(e * Math.PI) ** 3 * 0.6)} /></div>; }
+  if (move === "fly") return <><Face style={{ transform: `translateZ(${mix(-2600, 0, e)}px) rotateX(${mix(24, 0, e)}deg)`, opacity: Math.min(1, p * 2.4) }}>{b}</Face><Face style={{ transform: `translateZ(${easeIn(p) * 1500}px)`, opacity: 1 - Math.min(1, p * 1.7) }}>{a}</Face></>;
+  if (move === "cube") { const w = WIN.w + 40; return <div style={{ position: "absolute", left: 0, top: 0, width: WIN.w, height: WIN_H, transformStyle: "preserve-3d", transform: `translateZ(${-w / 2 - Math.sin(e * Math.PI) * 420}px) rotateY(${-90 * e}deg)` }}><Face style={{ transform: `translateZ(${w / 2}px)` }}>{a}</Face><Face style={{ transform: `rotateY(90deg) translateZ(${w / 2}px)` }}>{b}</Face></div>; }
+  if (move === "deck") return <><Face style={{ transform: `translate3d(${-120 * e}px, ${-70 * e}px, ${-700 * e}px) rotateZ(${-3 * e}deg)`, opacity: 1 - Math.max(0, e - 0.35) / 0.65 }}>{a}</Face><Face style={{ transform: `translate3d(${mix(520, 0, e)}px, ${mix(1100, 0, e)}px, ${mix(260, 0, e)}px) rotateZ(${mix(16, 0, e)}deg) rotateY(${mix(-24, 0, e)}deg)` }}>{b}</Face></>;
+  // sweep: a thick glass bar crosses the screen and leaves the next one behind it
+  const L = -520, X = mix(L, WIN.w + 520, e), k = 210; const poly = (x: number) => `polygon(-60px -60px, ${x + k}px -60px, ${x - k}px ${WIN_H + 60}px, -60px ${WIN_H + 60}px)`;
+  return <><Face>{a}</Face><Face style={{ clipPath: poly(X) }}>{b}</Face><div style={{ position: "absolute", left: -60, top: -60, width: WIN.w + 120, height: WIN_H + 120, overflow: "hidden", pointerEvents: "none", opacity: Math.min(1, Math.min(p, 1 - p) * 9) }}><div style={{ position: "absolute", left: X - 130, top: -160, width: 380, height: WIN_H + 460, transform: "skewX(-22.6deg)", backdropFilter: "blur(20px) brightness(1.35) saturate(1.5)", background: "linear-gradient(90deg, rgba(255,255,255,.55), rgba(150,185,255,.14) 14%, rgba(255,255,255,.08) 55%, rgba(120,160,255,.2) 88%, rgba(255,255,255,.75))", borderLeft: "3px solid rgba(255,255,255,.9)", borderRight: "3px solid rgba(255,255,255,.9)", boxShadow: "0 0 90px rgba(110,160,255,.7)" }} /></div></>; };
+
+export const Stage: React.FC<{ segs: Seg[]; end: number; /** push the window back while a document is in front */ away?: number }> = ({ segs, end, away = 0 }) => { const t = useT(); if (t < segs[0].at || t > end) return null;
+  let i = 0; while (i + 1 < segs.length && t >= segs[i + 1].at) i++; const s = segs[i], d = s.d ?? 0.72; const p = s.move === "cut" || i === 0 ? 1 : Math.min(1, (t - s.at) / d); const breathe = 1 + 0.006 * Math.sin(t * 0.5);
+  const flat = (p >= 1 || s.move === "slats" || s.move === "shatter") && away <= 0;
+  return <AbsoluteFill style={{ perspective: 2300, perspectiveOrigin: "38% 46%" }}><div style={{ position: "absolute", left: WIN.x, top: WIN.y, width: WIN.w, height: WIN_H, transformStyle: flat ? undefined : "preserve-3d", transform: flat ? `scale(${breathe})` : `translate3d(${-46 * away}px, ${10 * away}px, ${-560 * away}px) rotateY(${15 * away}deg) scale(${breathe})` }}>
+    {p < 1 ? <Turn a={segs[i - 1].el} b={s.el} p={p} move={s.move} /> : s.el}{away > 0 && <div style={{ position: "absolute", inset: 0, borderRadius: 20, background: `rgba(5,12,32,${0.62 * away})` }} />}</div></AbsoluteFill>; };
+
+/** a thin ring of light that opens when a new part starts */
+export const Pulse: React.FC<{ at: number[] }> = ({ at }) => { const t = useT(); return <>{at.map((a) => { const p = (t - a) / 0.9; return p > 0 && p < 1 ? <div key={a} style={{ position: "absolute", left: 724 - 1300 * up(p, 0, 1), top: 502 - 1300 * up(p, 0, 1), width: 2600 * up(p, 0, 1), height: 2600 * up(p, 0, 1), borderRadius: "50%", border: `${14 * (1 - p)}px solid rgba(150,190,255,${0.35 * (1 - p)})` }} /> : null; })}</>; };
+export { C };

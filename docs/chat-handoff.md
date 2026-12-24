@@ -69,6 +69,17 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 - Burned-in subtitles: render only the captions as transparent PNGs and overlay them with ffmpeg (`deliver.sh`) instead of a second full render.
 - `public/brand/hello-wokil-logo-clear.png` is the logo without its white sticker edge, for light backgrounds.
 
+### Version 2 (24 Dec 2026): kinetic glass, reusable parts
+
+- The owner disliked cropped screens. Film the whole app at 1180×760 (scale 2) and show all of it; ring a complete card (`Ring`) or lift it off the screen (`Lift`) instead of zooming in. Both are in `remotion/src/intro/v2/Glass.tsx`.
+- `v2/Stage.tsx` holds the moves between two windows: slats, cube, sweep, flip, shatter, fly, deck. Pieces that turn on their own need their own `perspective()`; inside a shared `preserve-3d` box Chrome cuts them where they cross and parts go missing.
+- `scripts/introduction/papers.cjs` sets generated documents on real A4 pages (court margin, वादी/प्रतिवादी brackets, citations in blue, blanks in yellow). Keep the app's words; design only the page.
+- Labels over 3D pages must sit outside the 3D box, or the pages cover them.
+- `scripts/introduction/voice.py` fits an approved take to a length by changing only its pauses.
+- Before delivery, compare the start of each spoken phrase in the finished sound with `words.json`. In v2 the lead-in was added twice and the voice was 0.25 s late; stills can't show that.
+- Give layered windows a parent with its own `zIndex`, or their z-index lifts them over cards drawn later.
+- Sounds: glass chimes and soft thumps instead of whooshes. The owner hears wind and wave sounds as noise.
+
 ## Holiday reel (23 Dec 2026): what to reuse
 
 - `remotion/src/reels/holidays/People.tsx`: a villager in a topi, an employee, a mother, a girl and a student, standing or seated, with expressions and held props. `CitSets.tsx` has the hill bus, bus park, service counter and hotel room (day and night).

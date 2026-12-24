@@ -1,13 +1,14 @@
-"""Sound of the introduction video: the narration, a very quiet piano bed and small interface sounds.
+"""Sound of the introduction video: the narration, a light rhythmic bed and small glass and interface sounds.
 Everything except the voice is synthesized here, so there is nothing to license.
     python3 scripts/introduction/sound.py      (from remotion/)  ->  public/introduction/audio/mix.wav"""
 import json, subprocess, sys, os
 import numpy as np
-SR = 48000; DUR = 119.5; N = int(SR * DUR); V0 = 0.45; A = "public/introduction/audio/"
+SR = 48000; DUR = 119.6; N = int(SR * DUR); V0 = 0; A = "public/introduction/audio/"
 rng = np.random.default_rng(7); T = lambda d: np.arange(int(SR * d)) / SR
 db = lambda x: 10 ** (x / 20)
-src = open("src/intro/clips.ts").read(); FROM = {k.strip(): float(v) for k, v in (x.split(":") for x in src.split("ClipName, number> = {")[1].split("}")[0].split(","))}
-CLIP = {k: json.load(open(f"src/intro/clips/{k}.json")) for k in FROM}
+import re
+CLIP = {f.split("/")[-1][:-5]: json.load(open(f)) for f in __import__("glob").glob("src/intro/clips/*.json")}; FROM = {k: v["from"] for k, v in CLIP.items()}
+PANEL = open("src/intro/v2/Panel.tsx").read(); PARTS = [float(x) for x in re.findall(r"from: ([\d.]+), to: [\d.]+,", PANEL.split("FEATURES: Feature[] = [")[1].split("];")[0])]; POINTS = [float(x) for x in re.findall(r'\[([\d.]+), "', PANEL.split("FEATURES: Feature[] = [")[1].split("];")[0])]
 
 def lowpass(x, fc):
     X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR); g = 1 / (1 + (f / fc) ** 4); return np.fft.irfft(X * (g if x.ndim == 1 else g[:, None]), len(x), axis=0)
@@ -22,27 +23,31 @@ def reverb(x, sec=2.6, bright=3800):
     while m < len(x) + n: m *= 2
     return np.fft.irfft(np.fft.rfft(x, m, axis=0) * np.fft.rfft(ir, m, axis=0), m, axis=0)[:len(x)]
 
-# ---- piano bed: slow broken chords, nothing with a beat
-def note(midi, dur=5.0, vel=1.0):
-    f = 440 * 2 ** ((midi - 69) / 12); t = T(dur); x = np.zeros_like(t)
-    for k in range(1, 9):
-        fk = f * k * np.sqrt(1 + 0.00035 * k * k)
-        if fk > 9000: break
-        x += np.sin(2 * np.pi * fk * t + rng.uniform(0, .3)) * (0.62 ** (k - 1)) * np.exp(-t * (0.75 + 0.42 * k) * (f / 330) ** 0.35)
-    x *= np.minimum(1, t / 0.006) * np.minimum(1, (dur - t) / 0.4); return lowpass(x * vel, 2600)
-CH = [[50, 57, 62, 66, 69], [49, 57, 61, 64, 69], [47, 54, 59, 62, 66], [43, 55, 59, 62, 69], [50, 57, 62, 66, 73], [45, 57, 61, 64, 71], [47, 54, 62, 66, 69], [43, 55, 59, 64, 66]]
-BAR = 3.6; music = np.zeros((N, 2)); pad = np.zeros((N, 2))
-for b in range(int(DUR / BAR) + 1):
-    c = CH[b % 8]; t0 = 0.2 + b * BAR; end = t0 > 113
-    if t0 > DUR - 2.5: break
-    for k, (st, n) in enumerate(((0, 0), (0.0, 2), (0.9, 1), (1.35, 3), (1.8, 4), (2.7, 2))):
-        if end and k > 3: continue
-        add(music, note(c[n], 5.5, (0.9 if k == 0 else 0.55) * rng.uniform(.85, 1)), t0 + st * 1.0 + rng.uniform(0, .015), .2, (-.35, .1, -.15, .3, .4, 0)[k])
-    t = T(BAR + 2.4); env = np.minimum(1, t / 1.6) * np.minimum(1, (t[-1] - t) / 2.2)
-    for n, m in enumerate((c[0] + 12, c[2], c[3])):
-        f = 440 * 2 ** ((m - 69) / 12); add(pad, np.stack([np.sin(2 * np.pi * f * (1 + d) * t) for d in (-.0012, .0012)], 1) * env[:, None], t0, .03)
-music = music + reverb(music) * .55 + pad + reverb(pad) * .4
-fade = np.minimum(1, np.arange(N) / SR / 1.2) * np.clip((DUR - .1 - np.arange(N) / SR) / 2.2, 0, 1); music *= fade[:, None]
+# ---- bed: warm chords, a soft pulse and plucked glass; no wind, no waves, nothing that hides the voice
+BPM = 96; BEAT = 60 / BPM; BAR = 4 * BEAT; HIT = 13.12; ZERO = HIT - 5 * BAR  # a bar starts when the name is said
+CH = [[50, 57, 62, 66, 69], [49, 57, 61, 64, 69], [47, 54, 59, 62, 66], [43, 55, 59, 62, 67], [50, 57, 62, 66, 73], [45, 57, 61, 64, 69], [47, 54, 59, 62, 69], [43, 55, 59, 62, 66]]
+hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+def pluck(m, v=1.0, d=1.3): t = T(d); f = hz(m); return lowpass((np.sin(2 * np.pi * f * t) + .34 * np.sin(4 * np.pi * f * t) * np.exp(-t * 7) + .16 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t * 14)) * np.exp(-t * 5.2) * np.minimum(1, t / .003) * np.minimum(1, (d - t) / .2), 4200) * v
+def kick(): t = T(.34); return np.sin(2 * np.pi * np.cumsum(46 + 70 * np.exp(-t * 34)) / SR) * np.exp(-t * 11) * np.minimum(1, t / .002)
+def shaker(): n = int(.06 * SR); return highpass(rng.normal(size=n), 6500) * np.exp(-np.arange(n) / SR * 70) * .5
+def bass(m, d): t = T(d); f = hz(m); return (np.sin(2 * np.pi * f * t) + .22 * np.sin(4 * np.pi * f * t)) * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .08) * np.exp(-t * 1.1)
+music = np.zeros((N, 2)); pad = np.zeros((N, 2)); drums = np.zeros((N, 2)); PAT = [0, 2, 3, 4, 2, 3, 1, 3, 0, 2, 4, 3, 2, 4, 3, 1]
+for b in range(int((DUR - ZERO) / BAR) + 1):
+    t0 = ZERO + b * BAR; c = CH[b % 8]
+    if t0 > 112.6: break
+    full = t0 >= HIT - .05; t = T(BAR + 1.6); env = np.minimum(1, t / .7) * np.minimum(1, (t[-1] - t) / 1.5)
+    for m in (c[0] + 12, c[2], c[3], c[4]): add(pad, np.stack([np.sin(2 * np.pi * hz(m) * (1 + q) * t) + .25 * np.sin(4 * np.pi * hz(m) * (1 - q) * t) for q in (-.0016, .0016)], 1) * env[:, None], t0, .035 if full else .06)
+    for k in range(16):
+        if not full and k % 2: continue
+        add(music, pluck(c[PAT[k]] + 12, (1 if k % 4 == 0 else .62) * rng.uniform(.8, 1)), t0 + k * BEAT / 4 + rng.uniform(0, .006), .15 if full else .27, (-.45, .4, -.2, .25)[k % 4])
+    if full:
+        for q in (0, 1.5, 2.5): add(music, bass(c[0] - (12 if c[0] > 48 else 0), BEAT * 1.1), t0 + q * BEAT, .3)
+        for q in range(4): add(drums, kick(), t0 + q * BEAT, .5 if q % 2 == 0 else .26); add(drums, shaker(), t0 + (q + .5) * BEAT, .1, .25)
+t = T(6.2)
+for m in (38, 50, 57, 62, 66, 69, 74): add(pad, np.sin(2 * np.pi * hz(m) * t) * np.minimum(1, t / .25) * np.exp(-t * .55) * np.minimum(1, (t[-1] - t) / 1.2), 113.95, .13)
+for i, m in enumerate((62, 66, 69, 74, 78, 81, 86)): add(music, pluck(m, 1, 2.4), 113.95 + i * .11, .42, (-.4, .4)[i % 2])
+music = music + reverb(music) * .3 + pad + reverb(pad) * .3 + drums
+fade = np.minimum(1, np.arange(N) / SR / .5) * np.clip((DUR - .08 - np.arange(N) / SR) / 1.6, 0, 1); music *= fade[:, None]
 
 # ---- interface sounds
 fx = np.zeros((N, 2))
@@ -58,31 +63,47 @@ def bell(notes, d=3.4):
     for i, m in enumerate(notes):
         f = 440 * 2 ** ((m - 69) / 12); s = int(i * .085 * SR); tt = t[:len(t) - s]; x[s:] += (np.sin(2 * np.pi * f * tt) + .28 * np.sin(2 * np.pi * 2.76 * f * tt) * np.exp(-tt * 5)) * np.exp(-tt * 1.7) * np.minimum(1, tt / .006)
     return x * np.minimum(1, (d - t) / .5) / len(notes)
+def chime(root=74, d=1.5):  # a sheet of glass touched: a few high partials that do not belong together
+    t = T(d); f = hz(root); x = sum(np.sin(2 * np.pi * f * r * t + p) * np.exp(-t * k) * g for r, p, k, g in ((1, 0, 5, 1), (2.76, 1, 8, .5), (5.4, 2, 12, .26), (8.93, .5, 17, .12))); return x * np.minimum(1, t / .002) * np.minimum(1, (d - t) / .3)
+def thump(): t = T(.4); return np.sin(2 * np.pi * np.cumsum(52 + 60 * np.exp(-t * 26)) / SR) * np.exp(-t * 9) * np.minimum(1, t / .004)
+def shards(n=12, d=.5):
+    x = np.zeros((int((d + 1) * SR), 2))
+    for _ in range(n): c = chime(rng.choice([86, 90, 93, 98]), .7) * rng.uniform(.2, .6); i = int(rng.uniform(0, d) * SR); q = rng.uniform(.2, .8); x[i:i + len(c), 0] += c * q; x[i:i + len(c), 1] += c * (1 - q)
+    return x
 at = lambda c, f: FROM[c] + f / 30
-SHOWN = {"today": (23.3, 31.1), "niti": (31.1, 37.8), "nitians": (37.8, 41.6), "cases": (41.6, 51.1), "draftask": (51.1, 58.25), "draftedit": (60.45, 63.35), "company": (63.35, 67.7), "najir": (69.45, 81.5), "law": (81.5, 87.4), "notes": (87.4, 92.3), "toolfee": (94.3, 97), "tooldead": (94.6, 97), "closing": (108, 115)}
+SHOWN = {"niti": (26.6, 38.2), "cases": (38.9, 50.9), "draftask": (51.4, 59.1), "draftedit": (62.4, 64.6), "company": (65, 71.5), "najir": (72.3, 86.9), "law": (87.5, 93.95), "notes": (94.6, 99.5), "tools": (100, 101.1), "toolfee": (101.1, 102.8), "tooldead": (103, 104.2), "closing": (107.2, 113.7)}
 for c, (a, b) in SHOWN.items():
     for f in CLIP[c]["clicks"]:
-        if a <= at(c, f) <= b: add(fx, click(), at(c, f), db(-17), .1)
-for c, a, b in (("niti", 64, 130), ("draftask", 74, 116), ("draftedit", 66, 90), ("najir", 51, 101), ("law", 36, 66), ("notes", 82, 110), ("toolfee", 14, 38)):
-    t = at(c, a)
-    while t < at(c, b): add(fx, key(), t, db(-27) * rng.uniform(.6, 1), rng.uniform(-.2, .2)); t += rng.uniform(.075, .125)
-add(fx, bell([74, 78, 81, 86]), .35, db(-15)); add(fx, bell([74, 78, 81, 86, 90], 4), 115.3, db(-14))
-for i, t in enumerate((3.75, 4.95, 6.55, 8.55)): add(fx, pop((294, 330, 370, 440)[i]), t, db(-17), (-.3, .3, 0, .3)[i])
-add(fx, glide(.8, 220, 440), 13.5, db(-24)); add(fx, pop(294, .4), 14.3, db(-19)); add(fx, pop(440), 18.7, db(-20)); add(fx, pop(494), 21.1, db(-20))
-for t in (23.3, 31.1, 41.6, 51.1, 58.25, 63.35, 69.45, 81.5, 87.4, 92.3, 97.85, 108.05): add(fx, glide(.38, 300, 380), t - .2, db(-27)); add(fx, pop(262, .22), t + .05, db(-24))
-for t in (75.65,): add(fx, bell([81, 86], 1.6), t, db(-19))
-for t in (67.8, 68.0): add(fx, paper(), t, db(-15), (-.2, .2)[t > 67.9])
-for t in (94.35, 94.6, 94.85, 102.75, 102.89, 103.03): add(fx, pop(rng.choice([330, 370, 392])), t, db(-21))
-for t, d in ((38.45, .8), (62.3, .78), (at("najir", 311) + .5, 1.26), (at("law", 112) + .75, .8)): add(fx, marker(d), t, db(-17))
-for t in (109.75, 111.25): add(fx, pop(392), t, db(-21))
-fx = fx + reverb(fx, 1.3, 5000) * .22
+        if a <= at(c, f) <= b: add(fx, click(), at(c, f), db(-16), .1)
+M = lambda c, m: at(c, CLIP[c]["marks"][m])
+for a, b in ((M("niti", "typing"), M("niti", "typed")), (M("draftask", "typing"), M("draftask", "typed")), (M("najir", "typing"), M("najir", "typed")), (M("law", "typing"), M("law", "suggest") - .15), (M("notes", "typing"), M("notes", "typed"))):
+    t = a
+    while t < b: add(fx, key(), t, db(-27) * rng.uniform(.6, 1), rng.uniform(-.2, .2)); t += rng.uniform(.07, .115)
+add(fx, bell([74, 78, 81, 86]), .3, db(-15)); add(fx, shards(10, .45), .02, db(-27)); add(fx, bell([74, 78, 81, 86, 90], 4), 114.45, db(-14))
+for i, t in enumerate((3.45, 4.52, 6.12, 8.15)): add(fx, thump(), t + .05, db(-17)); add(fx, chime((74, 76, 78, 81)[i]), t + .03, db(-23), (-.3, .3, -.3, .3)[i])
+t = 9.85
+while t < 12.8: add(fx, tick(1250 if int((t - 9.85) / .32) % 2 else 980, .03, 1), t, db(-22)); t += .32
+for i in range(9): add(fx, pop(262 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12, 14][i] / 12), .22), 13.4 + i * .17, db(-22), -.5 + i / 8)
+add(fx, thump(), 13.12, db(-14)); add(fx, chime(81), 15.86, db(-24)); add(fx, chime(74), 17.3, db(-26))
+for i, t in enumerate(PARTS[1:] + [105.55]): add(fx, thump(), t + .3, db(-15)); add(fx, chime((74, 78, 81, 76, 83, 79, 74, 81, 86)[i]), t + .06, db(-21), (-.25, .25)[i % 2]); add(fx, glide(.4, 260, 390), t, db(-28))
+for i in range(8): add(fx, tick(1500 + 90 * i, .03, .8), 26.08 + i * .09, db(-26), -.4 + i * .1)
+add(fx, shards(18, .55), 71.75, db(-22)); add(fx, thump(), 71.85, db(-13))
+for t in POINTS: add(fx, pop(rng.choice([330, 370, 392, 440]), .26), t, db(-21), .35)
+for t in (33.75, 34.28, 60.9, 61.0, 68.0, 68.22, 69.1, 69.32): add(fx, paper(), t, db(-16), rng.uniform(-.3, .3))
+for i in range(22): add(fx, pluck(74 + [0, 4, 7, 12][i % 4], .5, .3), 59.6 + i * .06, db(-26), rng.uniform(-.4, .4))
+for i in range(12): add(fx, tick(1200 + i * 60, .022, .7), 79.2 + i * .045, db(-23))
+add(fx, bell([81, 86], 1.4), 79.72, db(-19))
+for i in range(9): add(fx, pop(330 + 22 * i, .16), 105.55 + i * .045, db(-23), -.5 + i / 8)
+for t in (108.4, 109.9): add(fx, thump(), t, db(-18)); add(fx, chime(78), t, db(-24))
+add(fx, bell([78, 81, 86], 1.6), 112.15, db(-18)); add(fx, click(), 113.05, db(-13)); add(fx, shards(10, .4), 113.85, db(-25)); add(fx, thump(), 114.05, db(-13))
+fx = fx + reverb(fx, 1.1, 5200) * .16
 
 # ---- voice: gentle clean-up only, never faster or slower
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "scripts/introduction/voice.flac", "-af", "highpass=f=78,equalizer=f=260:t=q:w=1.1:g=-1.6,equalizer=f=3300:t=q:w=1.0:g=1.8,acompressor=threshold=-24dB:ratio=2.4:attack=12:release=160:makeup=1.5,deesser=i=0.25", "-ar", str(SR), "-ac", "1", "-f", "f32le", "/tmp/intro-voice.f32"], check=True)
 v = np.fromfile("/tmp/intro-voice.f32", dtype=np.float32).astype(float); os.remove("/tmp/intro-voice.f32")
 v *= db(-19.5) / np.sqrt(np.mean(v[np.abs(v) > db(-45)] ** 2)); voice = np.zeros((N, 2)); add(voice, np.stack([v, v], 1), V0)
-hop = 480; e = np.array([np.sqrt(np.mean(voice[i:i + hop, 0] ** 2)) for i in range(0, N, hop)]); k = np.exp(-.5 * (np.arange(-60, 61) / 22) ** 2); e = np.convolve((e > db(-42)).astype(float), k / k.sum(), "same"); duck = np.interp(np.arange(N), np.arange(len(e)) * hop, 1 - .5 * np.clip(e * 1.6, 0, 1))
-music *= db(-31.5) / np.sqrt(np.mean(music ** 2))
+hop = 480; e = np.array([np.sqrt(np.mean(voice[i:i + hop, 0] ** 2)) for i in range(0, N, hop)]); k = np.exp(-.5 * (np.arange(-60, 61) / 22) ** 2); e = np.convolve((e > db(-42)).astype(float), k / k.sum(), "same"); duck = np.interp(np.arange(N), np.arange(len(e)) * hop, 1 - .52 * np.clip(e * 1.6, 0, 1))
+music *= db(-28.5) / np.sqrt(np.mean(music ** 2))
 mix = voice + music * duck[:, None] + fx
 stems = "--stems" in sys.argv
 def write(x, name): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", A + name], input=x.astype(np.float32).tobytes(), check=True)
