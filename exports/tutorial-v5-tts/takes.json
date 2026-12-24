@@ -27,19 +27,17 @@
  "take-2": [
   "body-login",
   "body-home",
-  "body-najir"
+  "body-najir",
+  "body-niti"
  ],
  "take-3": [
-  "body-niti",
   "body-laws",
-  "body-draft"
+  "body-draft",
+  "body-cases",
+  "body-notes"
  ],
  "take-4": [
-  "body-cases",
-  "body-notes",
-  "body-company"
- ],
- "take-5": [
+  "body-company",
   "body-tools"
  ]
 }

@@ -43,7 +43,7 @@ for n, bid in enumerate(bridge_ids.values(), 1):
     seg[f"body-{bid}"] = "\n\n".join(paras)
 seg["end-one"] = prose(section("F."))
 g = section("G.")
-seg["end-full"] = "\n\n".join(p.strip() for p in g.split("\n", 1)[1].split("\n\n") if p.strip() and not p.strip().startswith(("*(", "---")))
+seg["end-full"] = "\n\n".join(p.strip() for p in g.strip().split("\n", 1)[1].split("\n\n") if p.strip() and not p.strip().startswith(("*(", "---")))
 
 SPELL = [("app.hellowokil.com", "एप डट हेलोवकिल डट कम"), ("HelloWokil", "हेलोवकिल"), ('"२०"', '"बीस"'), (" २० लेख्नुस्", " बीस लेख्नुस्"),
          ("धारा २०", "धारा बीस"), ("दफा २००", "दफा दुई सय"), ('"अपराध २००"', '"अपराध दुई सय"'), ("वडा ५", "वडा पाँच"),
