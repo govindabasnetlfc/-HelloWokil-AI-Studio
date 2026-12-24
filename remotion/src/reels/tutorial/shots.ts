@@ -15,6 +15,8 @@ import tCompany from "../../../public/tutorial-capture/t_company/capture.json";
 import tools from "../../../public/tutorial-capture/tools/capture.json";
 import tTools2 from "../../../public/tutorial-capture/t_tools2/capture.json";
 import tTools from "../../../public/tutorial-capture/t_tools/capture.json";
+import tDeep from "../../../public/tutorial-capture/t_deep/capture.json";
+import tDeep2 from "../../../public/tutorial-capture/t_deep2/capture.json";
 
 // Real HelloWokil app captures (demo account, 23 Dec 2026), 1600×900 CSS px at 2x.
 // Every box below is in those CSS px, as the capture script recorded them.
@@ -26,6 +28,7 @@ const FLOWS: Record<string, { steps: Step[] }> = {
   t_login: tLogin as never, t_home: tHome as never, t_najir: tNajir as never, najir: najir as never, niti: niti as never, doc: doc as never,
   t_laws: tLaws as never, t_draft: tDraft as never, t_draft2: tDraft2 as never, t_cases: tCases as never, t_notes: tNotes as never,
   t_notes2: tNotes2 as never, t_company: tCompany as never, tools: tools as never, t_tools2: tTools2 as never, t_tools: tTools as never,
+  t_deep: tDeep as never, t_deep2: tDeep2 as never, // inner features, 24 Dec 2026
 };
 
 // The address bar text: readable Nepali instead of %E0…, no long ids or query strings.

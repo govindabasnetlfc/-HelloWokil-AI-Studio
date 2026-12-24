@@ -57,10 +57,12 @@ def spell(t):
     for a, b in SPELL:
         t = t.replace(a, b)
     return re.sub(r"[ ]+", " ", t).strip()
+DISPLAY = dict(seg)  # the pieces as written (display forms, quotes kept), for captions and timing
 seg = {k: spell(v) for k, v in seg.items()}
 
 out = root / f"exports/tutorial-{VER}-tts"
 out.mkdir(exist_ok=True)
+(out / "display.json").write_text(json.dumps(DISPLAY, ensure_ascii=False, indent=1) + "\n")
 (out / "segments.json").write_text(json.dumps(seg, ensure_ascii=False, indent=1) + "\n")
 # Takes: the short shared pieces first, then the bodies in order, each take under ~3,500 characters.
 order = ["greet", "full-intro"] + [k for k in seg if k.startswith("open-")] + [k for k in seg if k.startswith("bridge-")] + ["end-one", "end-full"]
