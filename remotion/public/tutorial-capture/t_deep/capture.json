@@ -1,0 +1,415 @@
+{
+ "flow": "t_deep",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-najir-home.png",
+   "sec": 29.88,
+   "url": "https://app.hellowokil.com/najir"
+  },
+  {
+   "file": "002-najir-type-1.png",
+   "sec": 30.43,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jag",
+   "box": {
+    "x": 137,
+    "y": 131,
+    "w": 485,
+    "h": 44
+   }
+  },
+  {
+   "file": "003-najir-type-2.png",
+   "sec": 30.68,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga ",
+   "box": {
+    "x": 137,
+    "y": 131,
+    "w": 485,
+    "h": 44
+   }
+  },
+  {
+   "file": "004-najir-type-3.png",
+   "sec": 30.88,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga kh",
+   "box": {
+    "x": 137,
+    "y": 131,
+    "w": 485,
+    "h": 44
+   }
+  },
+  {
+   "file": "005-najir-type-4.png",
+   "sec": 31.13,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga khich",
+   "box": {
+    "x": 137,
+    "y": 131,
+    "w": 485,
+    "h": 44
+   }
+  },
+  {
+   "file": "006-najir-type-5.png",
+   "sec": 31.42,
+   "url": "https://app.hellowokil.com/najir",
+   "typed": "jagga khichola",
+   "box": {
+    "x": 137,
+    "y": 131,
+    "w": 485,
+    "h": 44
+   }
+  },
+  {
+   "file": "007-najir-results.png",
+   "sec": 34.26,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1"
+  },
+  {
+   "file": "008-sort-before.png",
+   "sec": 41.38,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1",
+   "click": null
+  },
+  {
+   "file": "009-error-najir.png",
+   "sec": 51.5,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1"
+  },
+  {
+   "file": "010-bulletins.png",
+   "sec": 56.75,
+   "url": "https://app.hellowokil.com/bulletins"
+  },
+  {
+   "file": "011-foreign.png",
+   "sec": 62.03,
+   "url": "https://app.hellowokil.com/foreign-najir"
+  },
+  {
+   "file": "012-network-before.png",
+   "sec": 62.18,
+   "url": "https://app.hellowokil.com/foreign-najir",
+   "click": {
+    "x": 1543,
+    "y": 198,
+    "w": 36,
+    "h": 34
+   }
+  },
+  {
+   "file": "013-network-open.png",
+   "sec": 66.96,
+   "url": "https://app.hellowokil.com/foreign-najir?view=graph"
+  },
+  {
+   "file": "014-causelist-before.png",
+   "sec": 72.54,
+   "url": "https://app.hellowokil.com/",
+   "click": {
+    "x": 1333,
+    "y": 89,
+    "w": 129,
+    "h": 36
+   }
+  },
+  {
+   "file": "015-causelist-open.png",
+   "sec": 73.62,
+   "url": "https://app.hellowokil.com/"
+  },
+  {
+   "file": "016-causelist-high-before.png",
+   "sec": 80.74,
+   "url": "https://app.hellowokil.com/",
+   "click": null
+  },
+  {
+   "file": "017-error-causelist.png",
+   "sec": 90.85,
+   "url": "https://app.hellowokil.com/"
+  },
+  {
+   "file": "018-laws-sections.png",
+   "sec": 97.09,
+   "url": "https://app.hellowokil.com/laws"
+  },
+  {
+   "file": "019-laws-type-1.png",
+   "sec": 102.73,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अप",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 1086,
+    "h": 54
+   }
+  },
+  {
+   "file": "020-laws-type-2.png",
+   "sec": 103.02,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अपराध",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 1086,
+    "h": 54
+   }
+  },
+  {
+   "file": "021-laws-type-3.png",
+   "sec": 103.24,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अपराध २",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 832,
+    "h": 54
+   }
+  },
+  {
+   "file": "022-laws-type-4.png",
+   "sec": 103.46,
+   "url": "https://app.hellowokil.com/laws",
+   "typed": "अपराध २००",
+   "box": {
+    "x": 300,
+    "y": 242,
+    "w": 818,
+    "h": 54
+   }
+  },
+  {
+   "file": "023-laws-suggest.png",
+   "sec": 105.36,
+   "url": "https://app.hellowokil.com/laws"
+  },
+  {
+   "file": "024-act.png",
+   "sec": 108.2,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "025-act-more-before.png",
+   "sec": 108.84,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200",
+   "click": {
+    "x": 1532,
+    "y": 76,
+    "w": 48,
+    "h": 38
+   }
+  },
+  {
+   "file": "026-act-more-open.png",
+   "sec": 109.91,
+   "url": "https://app.hellowokil.com/laws/6658be90-be89-5153-9550-bdc4e89dbaf0#dafa-200"
+  },
+  {
+   "file": "027-rajpatra.png",
+   "sec": 115.7,
+   "url": "https://app.hellowokil.com/rajpatra"
+  },
+  {
+   "file": "028-court-notices.png",
+   "sec": 120.83,
+   "url": "https://app.hellowokil.com/court-notices"
+  },
+  {
+   "file": "029-templates.png",
+   "sec": 128.9,
+   "url": "https://app.hellowokil.com/templates?kind=firaad_patra"
+  },
+  {
+   "file": "030-drafts-mine.png",
+   "sec": 134.24,
+   "url": "https://app.hellowokil.com/drafts"
+  },
+  {
+   "file": "031-cases-all.png",
+   "sec": 139.47,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "032-case-add-before.png",
+   "sec": 139.67,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 1424,
+    "y": 268,
+    "w": 115,
+    "h": 40
+   }
+  },
+  {
+   "file": "033-case-add-open.png",
+   "sec": 141.21,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "034-case-bulk-before.png",
+   "sec": 141.71,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 925,
+    "y": 94,
+    "w": 85,
+    "h": 30
+   }
+  },
+  {
+   "file": "035-case-bulk-open.png",
+   "sec": 143.28,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "036-case-one-before.png",
+   "sec": 143.98,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 876,
+    "y": 182,
+    "w": 49,
+    "h": 30
+   }
+  },
+  {
+   "file": "037-case-one-open.png",
+   "sec": 145.5,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "038-case-byname-before.png",
+   "sec": 146.19,
+   "url": "https://app.hellowokil.com/cases/all",
+   "click": {
+    "x": 544,
+    "y": 428,
+    "w": 225,
+    "h": 21
+   }
+  },
+  {
+   "file": "039-case-byname-open.png",
+   "sec": 148.14,
+   "url": "https://app.hellowokil.com/cases/all"
+  },
+  {
+   "file": "040-calendar.png",
+   "sec": 153.94,
+   "url": "https://app.hellowokil.com/cases/calendar"
+  },
+  {
+   "file": "041-documents.png",
+   "sec": 158.76,
+   "url": "https://app.hellowokil.com/cases/documents"
+  },
+  {
+   "file": "042-notes.png",
+   "sec": 163.82,
+   "url": "https://app.hellowokil.com/notes"
+  },
+  {
+   "file": "043-company.png",
+   "sec": 168.95,
+   "url": "https://app.hellowokil.com/company"
+  },
+  {
+   "file": "044-company-scroll.png",
+   "sec": 169.78,
+   "url": "https://app.hellowokil.com/company"
+  },
+  {
+   "file": "045-fee.png",
+   "sec": 174.9,
+   "url": "https://app.hellowokil.com/tools/court-fee"
+  },
+  {
+   "file": "046-fee-5l-before.png",
+   "sec": 175.04,
+   "url": "https://app.hellowokil.com/tools/court-fee",
+   "click": {
+    "x": 371,
+    "y": 631,
+    "w": 65,
+    "h": 32
+   }
+  },
+  {
+   "file": "047-fee-5l-done.png",
+   "sec": 177.3,
+   "url": "https://app.hellowokil.com/tools/court-fee?amount=500000"
+  },
+  {
+   "file": "048-interest.png",
+   "sec": 182.43,
+   "url": "https://app.hellowokil.com/tools/interest"
+  },
+  {
+   "file": "049-interest-comp-before.png",
+   "sec": 182.62,
+   "url": "https://app.hellowokil.com/tools/interest",
+   "click": {
+    "x": 548,
+    "y": 426,
+    "w": 365,
+    "h": 38
+   }
+  },
+  {
+   "file": "050-interest-comp-done.png",
+   "sec": 184.87,
+   "url": "https://app.hellowokil.com/tools/interest"
+  },
+  {
+   "file": "051-deadlines.png",
+   "sec": 190.09,
+   "url": "https://app.hellowokil.com/tools/deadlines"
+  },
+  {
+   "file": "052-checklist.png",
+   "sec": 195.2,
+   "url": "https://app.hellowokil.com/tools/checklist"
+  },
+  {
+   "file": "053-date.png",
+   "sec": 200.33,
+   "url": "https://app.hellowokil.com/tools/date"
+  },
+  {
+   "file": "054-preeti-before.png",
+   "sec": 212.48,
+   "url": "https://app.hellowokil.com/typing",
+   "click": null
+  },
+  {
+   "file": "055-error-tools.png",
+   "sec": 222.57,
+   "url": "https://app.hellowokil.com/typing"
+  }
+ ],
+ "errors": [
+  "najir: locator.click: Timeout 10000ms exceeded.",
+  "causelist: locator.click: Timeout 10000ms exceeded.",
+  "tools: locator.click: Timeout 10000ms exceeded."
+ ],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh",
+  "429 /api/v1/activity/beat",
+  "429 /api/v1/activity/beat"
+ ]
+}

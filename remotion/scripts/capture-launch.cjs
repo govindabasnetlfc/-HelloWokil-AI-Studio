@@ -127,6 +127,96 @@ async function run(fn) {
 const firstInput = (page) => page.locator("main input[type=search], main input[type=text]:not([readonly]), main input:not([type])").first();
 
 const flows = {
+  // Second pass for t_deep: the menus whose first click missed.
+  async t_deep2(h) {
+    const { page } = h;
+    const esc = async () => { await page.keyboard.press("Escape"); await sleep(600); };
+    const any = (name) => page.getByRole("option", { name }).or(page.getByRole("menuitem", { name })).or(page.getByRole("tab", { name })).or(page.getByRole("button", { name, exact: true })).first();
+    await h.step("najir", async () => {
+      await h.go("/najir");
+      await page.getByPlaceholder(/विषय, कानूनी सिद्धान्त/).first().fill("jagga khichola"); await page.keyboard.press("Enter"); await h.settle(); await sleep(1500);
+      await h.shot("najir-results");
+      await h.click(page.getByText("सबैभन्दा मिल्दो पहिले").first(), "sort"); await sleep(600); await h.shot("sort-open");
+      await h.click(any("धेरै उद्धृत पहिले"), "sort-cited"); await h.settle(); await h.shot("sort-cited-done");
+    });
+    await h.step("najir-more", async () => { await h.click(page.getByRole("button", { name: "थप काम" }).first(), "more"); await h.shot("more-open"); await esc(); });
+    await h.step("najir-filter", async () => {
+      await h.click(page.getByRole("button", { name: "फिल्टर" }).first(), "filter"); await sleep(800); await h.shot("filter-open");
+      await page.mouse.move(400, 600); await page.mouse.wheel(0, 500); await sleep(700); await h.shot("filter-scroll"); await esc();
+    });
+    await h.step("najir-count", async () => { await h.click(page.getByRole("button", { name: "यहाँ कति फैसला छन्" }).first(), "count"); await h.shot("count-open"); await esc(); });
+    await h.step("causelist", async () => {
+      await h.go("/"); await h.click(page.getByRole("button", { name: "आजको पेशी सूची" }).first(), "causelist"); await h.shot("causelist-open");
+      await h.click(page.getByRole("dialog").getByText("उच्च", { exact: true }).first(), "causelist-high"); await sleep(800); await h.shot("causelist-high-done"); await esc();
+    });
+    await h.step("preeti", async () => { await h.go("/typing"); await h.click(page.getByText("Preeti → Unicode").first(), "preeti"); await h.shot("preeti-open"); });
+    await h.step("dict", async () => {
+      await h.go("/dictionary"); const d = page.getByPlaceholder(/कानूनी शब्द खोज्नुहोस्/).first();
+      await h.type(d, "adalat", "dict-type", 3); await sleep(1500); await h.shot("dict-result");
+    });
+  },
+
+  // Tutorial v6: the inner features found by scripts/tutorial/explore.cjs (24 Dec). Read-only: opens menus and panels, saves nothing.
+  async t_deep(h) {
+    const { page } = h;
+    const btn = (name, exact = false) => page.getByRole("button", { name, exact }).first();
+    const esc = async () => { await page.keyboard.press("Escape"); await sleep(600); };
+    await h.step("najir", async () => {
+      await h.go("/najir"); await h.shot("najir-home");
+      const box = page.getByPlaceholder(/विषय, कानूनी सिद्धान्त/).first();
+      await h.type(box, "jagga khichola", "najir-type", 5);
+      await page.keyboard.press("Enter"); await h.settle(); await sleep(1500); await h.shot("najir-results");
+      await h.click(btn("सबैभन्दा मिल्दो पहिले"), "sort"); await h.shot("sort-open");
+      await h.click(page.getByText("धेरै उद्धृत पहिले").first(), "sort-cited"); await h.settle(); await h.shot("sort-cited-done");
+      await h.click(btn("थप काम"), "more"); await h.shot("more-open"); await esc();
+      await h.click(btn("फिल्टर"), "filter"); await h.shot("filter-open");
+      await page.mouse.wheel(0, 500); await sleep(700); await h.shot("filter-scroll"); await esc();
+      await h.click(btn("यहाँ कति फैसला छन्"), "count"); await h.shot("count-open"); await esc();
+    });
+    await h.step("bulletin", async () => { await h.go("/bulletins"); await h.shot("bulletins"); });
+    await h.step("foreign", async () => {
+      await h.go("/foreign-najir"); await h.shot("foreign");
+      await h.click(btn("नजिर सञ्जाल"), "network"); await h.settle(); await sleep(2500); await h.shot("network-open");
+    });
+    await h.step("causelist", async () => {
+      await h.go("/"); await h.click(btn("आजको पेशी सूची"), "causelist"); await h.shot("causelist-open");
+      await h.click(page.getByRole("button", { name: "उच्च", exact: true }).first(), "causelist-high"); await h.shot("causelist-high-done"); await esc();
+    });
+    await h.step("laws", async () => {
+      await h.go("/laws"); await page.mouse.wheel(0, 700); await sleep(800); await h.shot("laws-sections");
+      await h.go("/laws"); const box = page.getByPlaceholder(/ऐनको नाम र दफा/).first();
+      await h.type(box, "अपराध २००", "laws-type", 4); await sleep(1800); await h.shot("laws-suggest");
+      await page.keyboard.press("Enter"); await h.settle(); await sleep(1500); await h.shot("act");
+      await h.click(btn("थप", true), "act-more"); await h.shot("act-more-open"); await esc();
+    });
+    await h.step("rajpatra", async () => { await h.go("/rajpatra"); await h.shot("rajpatra"); await h.go("/court-notices"); await h.shot("court-notices"); });
+    await h.step("templates", async () => { await h.go("/templates"); await h.shot("templates"); });
+    await h.step("drafts", async () => { await h.go("/drafts"); await h.shot("drafts-mine"); });
+    await h.step("cases", async () => {
+      await h.go("/cases/all"); await h.shot("cases-all");
+      await h.click(btn("+ मुद्दा थप्नुहोस्"), "case-add"); await h.shot("case-add-open");
+      await h.click(page.getByText("धेरै एकैचोटि").first(), "case-bulk"); await h.shot("case-bulk-open");
+      await h.click(page.getByText("एउटा", { exact: true }).first(), "case-one"); await h.shot("case-one-open");
+      await h.click(page.getByText(/नम्बर थाहा छैन/).first(), "case-byname"); await h.shot("case-byname-open"); await esc();
+      await h.go("/cases/calendar"); await h.shot("calendar");
+      await h.go("/cases/documents"); await h.shot("documents");
+    });
+    await h.step("notes", async () => { await h.go("/notes"); await h.shot("notes"); });
+    await h.step("company", async () => { await h.go("/company"); await h.shot("company"); await page.mouse.wheel(0, 600); await sleep(700); await h.shot("company-scroll"); });
+    await h.step("tools", async () => {
+      await h.go("/tools/court-fee"); await h.shot("fee");
+      await h.click(page.getByRole("button", { name: "५ लाख", exact: true }).first(), "fee-5l"); await sleep(1200); await h.shot("fee-5l-done");
+      await h.go("/tools/interest"); await h.shot("interest");
+      await h.click(page.getByRole("button", { name: "चक्रीय / कम्पाउन्ड" }).first(), "interest-comp"); await sleep(1200); await h.shot("interest-comp-done");
+      await h.go("/tools/deadlines"); await h.shot("deadlines");
+      await h.go("/tools/checklist"); await h.shot("checklist");
+      await h.go("/tools/date"); await h.shot("date");
+      await h.go("/typing"); await h.click(page.getByRole("button", { name: "Preeti → Unicode" }).first(), "preeti"); await h.shot("preeti-open");
+      await h.go("/dictionary"); const d = page.getByPlaceholder(/कानूनी शब्द खोज्नुहोस्/).first();
+      await h.type(d, "adalat", "dict-type", 3); await sleep(1500); await h.shot("dict-result");
+    });
+  },
+
   // Prints what each page offers, to fix selectors quickly while the token is fresh.
   async probe(h) {
     for (const p of ["/najir", "/assistant", "/drafts/copilot", "/company", "/tools", "/laws/constitution", "/cases/all", "/cases/research"]) {

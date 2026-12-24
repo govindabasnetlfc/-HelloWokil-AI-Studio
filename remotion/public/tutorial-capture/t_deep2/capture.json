@@ -1,0 +1,193 @@
+{
+ "flow": "t_deep2",
+ "viewport": {
+  "w": 1600,
+  "h": 900,
+  "scale": 2
+ },
+ "steps": [
+  {
+   "file": "001-najir-results.png",
+   "sec": 27.31,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1"
+  },
+  {
+   "file": "002-sort-before.png",
+   "sec": 27.47,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1",
+   "click": {
+    "x": 862,
+    "y": 194,
+    "w": 120,
+    "h": 31
+   }
+  },
+  {
+   "file": "003-sort-open.png",
+   "sec": 29.15,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1"
+  },
+  {
+   "file": "004-sort-cited-before.png",
+   "sec": 29.34,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&page=1",
+   "click": {
+    "x": 852,
+    "y": 375,
+    "w": 210,
+    "h": 46
+   }
+  },
+  {
+   "file": "005-sort-cited-done.png",
+   "sec": 31.58,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations"
+  },
+  {
+   "file": "006-more-before.png",
+   "sec": 31.7,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations",
+   "click": {
+    "x": 963,
+    "y": 524,
+    "w": 36,
+    "h": 36
+   }
+  },
+  {
+   "file": "007-more-open.png",
+   "sec": 32.73,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations"
+  },
+  {
+   "file": "008-filter-before.png",
+   "sec": 33.46,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations",
+   "click": {
+    "x": 796,
+    "y": 130,
+    "w": 98,
+    "h": 46
+   }
+  },
+  {
+   "file": "009-filter-open.png",
+   "sec": 35.37,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations"
+  },
+  {
+   "file": "010-filter-scroll.png",
+   "sec": 36.24,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations"
+  },
+  {
+   "file": "011-count-before.png",
+   "sec": 37.01,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations",
+   "click": {
+    "x": 324,
+    "y": 195,
+    "w": 28,
+    "h": 28
+   }
+  },
+  {
+   "file": "012-count-open.png",
+   "sec": 38.05,
+   "url": "https://app.hellowokil.com/najir?q=%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE+%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A5%8B%E0%A4%B2%E0%A4%BE&sort=citations"
+  },
+  {
+   "file": "013-causelist-before.png",
+   "sec": 44.45,
+   "url": "https://app.hellowokil.com/",
+   "click": {
+    "x": 1333,
+    "y": 89,
+    "w": 129,
+    "h": 36
+   }
+  },
+  {
+   "file": "014-causelist-open.png",
+   "sec": 45.53,
+   "url": "https://app.hellowokil.com/"
+  },
+  {
+   "file": "015-causelist-high-before.png",
+   "sec": 45.66,
+   "url": "https://app.hellowokil.com/",
+   "click": {
+    "x": 634,
+    "y": 242,
+    "w": 52,
+    "h": 38
+   }
+  },
+  {
+   "file": "016-causelist-high-done.png",
+   "sec": 47.54,
+   "url": "https://app.hellowokil.com/"
+  },
+  {
+   "file": "017-preeti-before.png",
+   "sec": 53.41,
+   "url": "https://app.hellowokil.com/typing",
+   "click": {
+    "x": 605,
+    "y": 247,
+    "w": 187,
+    "h": 40
+   }
+  },
+  {
+   "file": "018-preeti-open.png",
+   "sec": 54.49,
+   "url": "https://app.hellowokil.com/typing?tool=preeti-to-unicode"
+  },
+  {
+   "file": "019-dict-type-1.png",
+   "sec": 60.08,
+   "url": "https://app.hellowokil.com/dictionary",
+   "typed": "ad",
+   "box": {
+    "x": 168,
+    "y": 203,
+    "w": 680,
+    "h": 40
+   }
+  },
+  {
+   "file": "020-dict-type-2.png",
+   "sec": 60.27,
+   "url": "https://app.hellowokil.com/dictionary",
+   "typed": "adal",
+   "box": {
+    "x": 168,
+    "y": 203,
+    "w": 680,
+    "h": 40
+   }
+  },
+  {
+   "file": "021-dict-type-3.png",
+   "sec": 60.45,
+   "url": "https://app.hellowokil.com/dictionary",
+   "typed": "adalat",
+   "box": {
+    "x": 168,
+    "y": 203,
+    "w": 680,
+    "h": 40
+   }
+  },
+  {
+   "file": "022-dict-result.png",
+   "sec": 62.05,
+   "url": "https://app.hellowokil.com/dictionary?q=%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4"
+  }
+ ],
+ "errors": [],
+ "apiErrors": [
+  "401 /api/v1/auth/refresh"
+ ]
+}

@@ -1,11 +1,12 @@
-# Builds the ElevenLabs text for tutorial script v5 (exports/hellowokil-tutorial-script-v5.md).
+# Builds the ElevenLabs text for the tutorial script (v5 or later, same layout).
 # Every piece (greeting, intro, "आज … हेरौँ" lines, bridges, bodies, endings) becomes one paragraph, spelled for the voice.
 # Writes exports/tutorial-v5-tts/: segments.json (id -> text) and take-1…take-4.txt (pieces grouped under ~3,500 characters,
 # so a take never runs long enough to be cut off). Later the takes are cut back into pieces by their word timings.
-#   python3 remotion/scripts/tutorial/make-tts-v5.py
-import json, re, pathlib
+#   python3 remotion/scripts/tutorial/make-tts-v5.py [v5|v6]   (default v5; writes exports/tutorial-<v>-tts/)
+import json, re, pathlib, sys
 root = pathlib.Path(__file__).resolve().parents[3]
-s = (root / "exports/hellowokil-tutorial-script-v5.md").read_text()
+VER = sys.argv[1] if len(sys.argv) > 1 else "v5"
+s = (root / f"exports/hellowokil-tutorial-script-{VER}.md").read_text()
 
 def section(head):
     i = s.index("\n## " + head)
@@ -29,7 +30,7 @@ def table(block):
             rows.append(c)
     return rows
 
-seg = {"greet": prose(section("A.")), "full-intro": prose(section("B."))}
+seg = {"greet": prose(section("A.")), "full-intro": "\n\n".join(p.strip() for p in section("B.").strip().split("\n", 1)[1].split("\n\n") if p.strip())}
 for k, line in table(section("C.")):
     seg[f"open-{k}"] = line
 bridge_ids = {"Login": "login", "आज": "home", "नजिर": "najir", "नीति AI": "niti", "कानून": "laws", "मस्यौदा": "draft",
@@ -58,7 +59,7 @@ def spell(t):
     return re.sub(r"[ ]+", " ", t).strip()
 seg = {k: spell(v) for k, v in seg.items()}
 
-out = root / "exports/tutorial-v5-tts"
+out = root / f"exports/tutorial-{VER}-tts"
 out.mkdir(exist_ok=True)
 (out / "segments.json").write_text(json.dumps(seg, ensure_ascii=False, indent=1) + "\n")
 # Takes: the short shared pieces first, then the bodies in order, each take under ~3,500 characters.
