@@ -1,4 +1,4 @@
-# "Online छ, line पनि छ" reel: TU transcript (script draft v1, 25 Dec 2026; waiting for approval)
+# "Online छ, line पनि छ" reel: TU transcript (script draft v1, 25 Dec 2026; SHELVED by the user: online payment already exists, do not produce)
 
 No audio generated, nothing recorded or published. The bank-line part comes from the user's own experience.
 
