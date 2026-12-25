@@ -1,6 +1,6 @@
-# Startup funding reel (script draft v2, 25 Dec 2026; waiting for approval)
+# Startup funding reel (script draft v3, 25 Dec 2026; waiting for approval)
 
-No audio generated, nothing recorded or published. v2: the user asked for no opening story, the strongest hook first, to the point, a clear HelloWokil use, 1 to 1.5 minutes. v1 ("धितो के छ?" story) is in git history.
+v3: the HelloWokil part felt out of context, so HelloWokil is now the startup in the story. No audio generated, nothing recorded or published. v2: the user asked for no opening story, the strongest hook first, to the point, a clear HelloWokil use, 1 to 1.5 minutes. v1 ("धितो के छ?" story) is in git history.
 
 ## Script (narration)
 
@@ -11,26 +11,26 @@ No audio generated, nothing recorded or published. v2: the user asked for no ope
 
 बैंक भन्छ, “धितो ल्याऊ।” हामीसँग जग्गा होइन, idea छ।
 Investor भन्छ, “हेरौँला।” महिनौँ भयो, हेरेको हेर्‍यै छन्।
-सरकारको ऋणमा घरजग्गा धितो चाहिँदैन, ब्याज तीन प्रतिशत। योजना राम्रो छ। तर पैसा असी करोड, माग्ने तेह्र हजार।
+सरकारको ऋणमा घरजग्गा धितो चाहिँदैन। योजना राम्रो छ। तर पैसा असी करोड, माग्ने तेह्र हजार।
 
-त्यसैले सरकार, तीन वटा काम गर।
+यो अरूको कथा होइन, हाम्रै हो।
+हामी HelloWokil। नेपालको कानुन सबैले बुझून् भनेर नेपालमै बनाएको startup।
+हामीसँग पनि धितो छैन। देखाउन एउटै कुरा छ, हाम्रो काम।
+यही हेर्नुस्: कानुन खोज्ने, नजिर भेट्ने, कम्पनी दर्ताको कागज बनाउने, सबै एउटै ठाउँमा।
+अब भन्नुस्, यो धितो होइन?
+
+हामीजस्ता हजारौँ छन्। त्यसैले सरकार, तीन वटा काम गर।
 एक, कोष बढाऊ।
 दुई, नपाउनेलाई कारण देऊ।
 तीन, startup को सामान पहिला आफैँ किन।
 
-तर त्यो दिन कुरेर नबसौँ। आफ्नो कागज आजै बलियो बनाऔँ।
-कम्पनी दर्ता गर्ने? HelloWokil मा विवरण भर्नुस्, प्रबन्धपत्र र नियमावलीको मस्यौदा तयार।
-Investor ले सम्झौता पठायो? नबुझेको कुरा नीति AI लाई सोध्नुस्, अनि sign गर्नुअघि वकिललाई देखाउनुस्।
-
-HelloWokil ले ऋण दिलाउँदैन। तर कागज नबुझेर कम्पनी गुमाउनु नपरोस्।
-
-हामी पनि startup हौँ। भिख होइन, मौका मागेका हौँ।
-तपाईंलाई केले रोक्यो: धितो, investor कि सरकार? Comment मा एक शब्द लेख्नुस्।
+भिख होइन, मौका मागेका हौँ।
+तपाईंको startup को नाम के हो? Comment मा लेख्नुस्। आज सरकारले होइन, हामी एकअर्कालाई चिनौँ।
 
 ## HelloWokil scenes (real app)
 
-- कम्पनी दर्ता: fill in the details, then the प्रबन्धपत्र and नियमावली drafts. Already filmed for the introduction video with demo company "हिमशिखर डेमो टेक" (`exports/introduction/recordings/`, landscape). The app marks these documents "अधिवक्ताको समीक्षा बाँकी": keep that visible.
-- नीति AI: a real question about a share or investment term. Not recorded yet; needs a fresh token. Show only the answer it really gives.
+- HelloWokil is the example in the story, not an advert: it comes in on "यो अरूको कथा होइन, हाम्रै हो".
+- On "यही हेर्नुस्": quick real app shots, one per phrase: law search, najir search, company registration papers. All exist in `exports/introduction/recordings/` (`10-law`, `09-najir`, `08-company`; landscape, reframe for phone). The company papers show "अधिवक्ताको समीक्षा बाँकी": keep that visible.
 
 ## Checked facts
 
@@ -40,6 +40,7 @@ HelloWokil ले ऋण दिलाउँदैन। तर कागज न�
 
 ## Limits
 
+- "हामीसँग पनि धितो छैन" and the investor line rest on what the user told us about HelloWokil. Do not say HelloWokil applied for this loan or was refused unless the user confirms it.
 - Never say the government loan asks for land as collateral. The "धितो के छ?" line is the bank's ordinary loan.
 - The bank and investor lines are typical examples, not quotes. Use no real bank or investor name.
 - "नौ हजारभन्दा बढीले पाएनन्" = 10,244 − 922 = 9,322.
@@ -47,4 +48,3 @@ HelloWokil ले ऋण दिलाउँदैन। तर कागज न�
 ## Still to check
 
 - 922 and 10,244 in the institute's own notice (iedi.gov.np); whether rejected applicants are given reasons.
-- How well नीति AI answers a question about an investment agreement (test in the app; the login token has expired).
