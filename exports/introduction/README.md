@@ -1,6 +1,14 @@
 # HelloWokil introduction (first-time user onboarding video)
 
-Landscape 16:9, 1920×1080, 30 fps, 1:59.6. **Version 2**, review draft of 24 December 2026. Not published, not embedded, nothing changed in the production app.
+Landscape 16:9, 1920×1080, 30 fps, 1:59.8. **Version 2.1**, review draft of 25 December 2026. Not published, not embedded, nothing changed in the production app.
+
+## What changed from version 2
+
+The owner's feedback: the video is good, but it jumped straight from the introduction to "आज". A bridge of about five seconds (0:17.5 to 0:22.5) now comes first:
+
+- Narration: "आउनुहोस्, HelloWokil मार्फत तपाईंले के–के गर्न सक्नुहुन्छ, छोटकरीमा बुझौँ।" (the line from the owner's first script).
+- Picture: the nine menu tiles open into nine cards, each one says what it is for, "आज" lights up first, and the cards fold down into the menu bar while the app window comes in.
+- To stay under two minutes, the longer pauses after the bridge are about a quarter shorter and the closing logo ends 0.25 s earlier. No spoken word is faster. During those pauses the picture moves up to about 1.5 times as fast; pauses with a document on screen were left alone.
 
 ## What changed from version 1
 
@@ -33,7 +41,9 @@ The editable project is `remotion/src/intro/` (composition `HelloWokilIntroducti
 1. From `remotion/`, run `bash scripts/introduction/prepare.sh`. It makes the editing copies of the recordings and the sound again (they are too large for git).
 2. Change what you want, then render and package with `scripts/introduction/deliver.sh` (the two render commands are written at its top).
 
-Other scripts in `remotion/scripts/introduction/`: `voice.py` (pauses of the approved take), `sound.py` (music, effects, master), `captions.py` (subtitles), `papers.cjs` (the A4 pages), `replay.cjs` and `record.cjs` (the recordings; they need the saved app answers, which hold account data and are not in the repository), `logo.py` (the transparent logo and the version with a thin white edge for dark backgrounds).
+The scenes keep the times they were drawn with; `voice.py` writes `src/intro/warp.json`, which says where each drawn moment sits in the finished video (`useT` is drawn time, `useNow` is video time).
+
+Other scripts in `remotion/scripts/introduction/`: `voice.py` (pauses of the approved take, and the bridge line), `sound.py` (music, effects, master), `captions.py` (subtitles), `papers.cjs` (the A4 pages), `replay.cjs` and `record.cjs` (the recordings; they need the saved app answers, which hold account data and are not in the repository), `logo.py` (the transparent logo and the version with a thin white edge for dark backgrounds).
 
 ## What is on screen
 
@@ -58,14 +68,14 @@ No existing record was changed or deleted. These can stay as a demo workspace or
 
 ## Narration
 
-Voice: Pramisha (ElevenLabs, female, Nepali), model eleven_v4, the same full take as v1, never sped up. **No new credits were used.** Only pauses were changed. To give every feature room inside two minutes, two parts of the v1 narration are left out:
+Voice: Pramisha (ElevenLabs, female, Nepali), model eleven_v4, the same full take as v1, never sped up; only pauses were changed. The bridge line is a separate short take with the same voice and settings (speed 1.05, stability 0.55, similarity 0.85, style 0.1, seed 777), joined in the pauses before and after it. It cost 192 credits; about 980 are left until 1 January 2027. To give every feature room inside two minutes, two parts of the v1 narration are left out:
 
 - "यिनै कामहरूलाई सरल, छिटो र प्रभावकारी बनाउन हामीले विकास गरेका छौँ" (the name and what HelloWokil is stay).
 - The closing summary "हाम्रो उद्देश्य तपाईंको दैनिक कार्यभार कम गर्नु हो, … खर्च गर्न सक्नुहोस्।"
 
 The "यहाँ के सजिलो?" lines are on screen, not spoken. They can be spoken in a new take if the owner approves a script and about 1,000+ credits.
 
-Shortened already in v1: qualifiers like "विशेष रूपमा तयार गरिएको", the line "आउनुहोस्, HelloWokil मार्फत…", "मुद्दाको विश्लेषण गर्न", "सम्झौतापत्र", "प्रतिपादित सिद्धान्त अध्ययन गर्न", "अनुसन्धानका क्रममा भेटिएका महत्वपूर्ण जानकारी", "रणनीति निर्माण" and the line "HelloWokil तपाईंको कानुनी ज्ञान, अनुभव…".
+Shortened already in v1: qualifiers like "विशेष रूपमा तयार गरिएको", "मुद्दाको विश्लेषण गर्न", "सम्झौतापत्र", "प्रतिपादित सिद्धान्त अध्ययन गर्न", "अनुसन्धानका क्रममा भेटिएका महत्वपूर्ण जानकारी", "रणनीति निर्माण" and the line "HelloWokil तपाईंको कानुनी ज्ञान, अनुभव…".
 
 ## The "यहाँ के सजिलो?" lines and where they come from
 

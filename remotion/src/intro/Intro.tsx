@@ -7,7 +7,7 @@ import { Backdrop, K, Lift, Ring, Shine, WIN, Window, glass } from "./v2/Glass";
 import { CornerLogo, FEATURES, Guide, Steps } from "./v2/Panel";
 import { Pulse, Seg, Stage } from "./v2/Stage";
 import { Scene3D, Sheet, Tag } from "./v2/Papers";
-import { LogoIn, Needs, Platform } from "./v2/Opening";
+import { Bridge, LogoIn, Needs, Platform } from "./v2/Opening";
 import { Begin, Finish, Wall } from "./v2/Ending";
 
 const R = (c: ClipName, n: string): Box => CLIPS[c].rects[n];
@@ -20,7 +20,7 @@ const Count: React.FC<{ from: number; to: number }> = ({ from, to }) => { const 
 const preview: Box = { x: 700, y: 121, w: 466, h: 622 };
 /** what fills the window, in order. The move between two parts is different every time */
 const SEGS: Seg[] = [
-  { id: "today", at: 17.2, move: "cut", el: W("today", 18.4, 26.4, <><Ring b={R("today", "day")} from={20.0} to={21.25} n={1} /><Ring b={R("today", "week")} from={21.6} to={23.15} n={2} /><Lift clip="today" b={R("today", "due")} from={23.17} to={25.55} z={1.85} cx={760} cy={330} tilt={-24} /></>) },
+  { id: "today", at: 17.46, move: "cut", el: W("today", 18.4, 26.4, <><Ring b={R("today", "day")} from={20.0} to={21.25} n={1} /><Ring b={R("today", "week")} from={21.6} to={23.15} n={2} /><Lift clip="today" b={R("today", "due")} from={23.17} to={25.55} z={1.85} cx={760} cy={330} tilt={-24} /></>) },
   { id: "niti", at: 26.0, move: "slats", d: 0.95, el: W("niti", 26.6, 38.5, <><Ring b={R("niti", "box")} from={29.1} to={30.72} n={1} /><Ring b={{ x: 240, y: 214, w: 776, h: 379 }} from={32.35} to={33.75} n={2} dim={0.2} /><Ring b={{ x: 244, y: 114, w: 774, h: 486 }} from={35.75} to={37.12} n={3} /><Ring b={R("niti", "acts")} from={37.22} to={38.15} n={4} /></>) },
   { id: "cases", at: 38.25, move: "cube", d: 0.8, el: W("cases", 38.9, 51.2, <><Ring b={R("cases", "number")} from={39.8} to={41.65} n={1} /><Ring b={R("cases", "head")} from={42.75} to={44.02} n={2} /><Ring b={R("cases", "docs")} from={44.3} to={45.42} n={3} /><Ring b={R("cases", "event")} from={45.62} to={47.05} n={4} /><Lift clip="cases" b={{ x: 160, y: 332, w: 306, h: 122 }} from={47.6} to={48.75} z={2.3} cx={600} cy={360} tilt={22} /><Ring b={R("cases", "ways")} from={49.15} to={50.6} n={5} /></>) },
   { id: "draftask", at: 50.9, move: "sweep", d: 0.8, el: W("draftask", 51.5, 60, <><Ring b={R("draftask", "box")} from={52.3} to={55.0} n={1} dim={0.24} /><Ring b={R("draftask", "kinds")} from={55.34} to={57.9} n={2} /><Ring b={{ x: 226, y: 326, w: 632, h: 102 }} from={58.42} to={59.25} n={3} /></>) },
@@ -57,15 +57,15 @@ const Documents: React.FC = () => <><Scene3D>
 
 export const Intro: React.FC<{ subtitles: boolean; sound: boolean }> = ({ subtitles, sound }) => { useFonts(); const t = useT();
   const away = Math.max(...AWAY.map(([a, b]) => Math.min(up(t, a, 0.5, ease), 1 - up(t, b, 0.5, ease))));
-  const arrive = up(t, 17.2, 0.85, ease), lead = t < 18.2 ? { transform: `translate(${mix(236, 0, arrive)}px, ${mix(40, 0, arrive)}px) scale(${mix(0.78, 1, arrive)})`, opacity: up(t, 17.2, 0.4) } : undefined;
+  const arrive = up(t, 17.46, 0.8, ease), lead = t < 18.3 ? { transform: `translate(${mix(236, 0, arrive)}px, ${mix(40, 0, arrive)}px) scale(${mix(0.78, 1, arrive)})`, opacity: up(t, 17.46, 0.3) } : undefined;
   return <AbsoluteFill style={{ background: "#050b1d" }}>
     <Backdrop pulse={[0.5, 13.12, ...PARTS, 105.6, 114]} />
     <LogoIn at={0} to={3.55}><KineticHello /></LogoIn>
-    <Needs join={12.85} /><Platform from={13.05} to={17.75} />
+    <Needs join={12.85} /><Platform from={13.05} to={17.48} />
     <Pulse at={[13.1, ...PARTS, 105.6]} />
     <div style={{ position: "absolute", inset: 0, ...lead }}><Stage segs={SEGS} end={105.95} away={away} /></div>
     {t < 107 && <Guide />}<Documents />
-    <Steps at={13.35} to={105.4} /><CornerLogo from={17.7} to={105.5} />
+    <Steps at={13.35} to={105.4} /><Bridge /><CornerLogo from={17.7} to={105.5} early={18.19} />
     <Wall from={105.5} to={106.95} />
     <ClosingWindow /><Begin /><CornerLogo from={107.2} to={113.8} /><Finish />
     {subtitles && <Subtitles />}{sound && <Audio src={staticFile("introduction/audio/mix.wav")} />}

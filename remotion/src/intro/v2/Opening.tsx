@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { ClipName } from "../clips";
-import { C, FONT, LATIN, back, ease, mix, span, up, useT } from "../theme";
+import { C, FONT, LATIN, back, ease, mix, Real, span, up, useNow, useT } from "../theme";
 import { Kinetic, Logo, Shine, WIN, WIN_H, Window, glass } from "./Glass";
 
 const RAYS = Array.from({ length: 14 }, (_, i) => ({ a: (i / 14) * Math.PI * 2 + (i % 3) * 0.2, r: 620 + ((i * 131) % 420), s: 60 + ((i * 53) % 120) }));
@@ -27,7 +27,15 @@ export const Needs: React.FC<{ join: number }> = ({ join }) => { const t = useT(
   </AbsoluteFill>; };
 const Clock: React.FC<{ at: number }> = ({ at }) => { const t = useT(); const k = Math.max(0, t - at), h = k * 95; return <svg width={330} height={330} viewBox="-100 -100 200 200" style={{ filter: "drop-shadow(0 0 40px rgba(120,165,255,.6))" }}><circle r={94} fill="rgba(255,255,255,.95)" stroke={C.red} strokeWidth={8} />{Array.from({ length: 12 }, (_, i) => <rect key={i} x={-2} y={-84} width={4} height={i % 3 ? 9 : 17} rx={2} fill={C.navy} transform={`rotate(${i * 30})`} />)}<path d={`M0 0L0 -74A74 74 0 ${h % 360 > 180 ? 1 : 0} 1 ${74 * Math.sin(((h % 360) * Math.PI) / 180)} ${-74 * Math.cos(((h % 360) * Math.PI) / 180)}Z`} fill="rgba(227,20,31,.18)" /><rect x={-4.5} y={-50} width={9} height={56} rx={4.5} fill={C.navy} transform={`rotate(${h})`} /><rect x={-3} y={-76} width={6} height={84} rx={3} fill={C.red} transform={`rotate(${h * 6})`} /><circle r={9} fill={C.navy} /></svg>; };
 
-/** the name, what it is and for whom, over the nine menu tiles (they are drawn by Steps) */
-export const Platform: React.FC<{ from: number; to: number }> = ({ from, to }) => { const t = useT(); if (t < from || t > to) return null; const p = up(t, from, 0.6, back), z = up(t, to - 0.5, 0.5, ease);
-  return <AbsoluteFill style={{ opacity: 1 - z, transform: `translateY(${-z * 60}px)` }}><div style={{ position: "absolute", left: 960 - 243, top: 58, padding: "24px 40px 20px", ...glass(40, 0.9), opacity: up(t, from, 0.25), transform: `scale(${mix(0.55, 1, p)})` }}><Logo w={406} style={{ display: "block" }} /><Shine at={from + 0.5} d={1.1} r={40} /></div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 408 }}><Kinetic size={58} weight={700} words={[["नेपाली", 13.94], ["कानुनी", 14.46], ["क्षेत्रका लागि", 14.85]]} style={{ color: C.ice }} /><Kinetic size={124} words={[["AI-powered", 15.86, C.gold], ["Legal", 16.66], ["Platform", 16.98]]} style={{ fontFamily: LATIN, letterSpacing: -4, lineHeight: 1.24 }} /></div></AbsoluteFill>; };
+/** the name, what it is and for whom, over the nine menu tiles (they are drawn by Steps). `to` is in seconds of the finished video: then the logo flies to its corner */
+export const Platform: React.FC<{ from: number; to: number }> = ({ from, to }) => { const t = useT(), n = useNow(); if (t < from || n > to + 0.7) return null; const p = up(t, from, 0.6, back), z = up(n, to, 0.4, ease), q = up(n, to + 0.02, 0.68, ease), s = mix(1, 186 / 406, q);
+  return <AbsoluteFill><div style={{ position: "absolute", left: 960 - 243, top: 58, padding: "24px 40px 20px", opacity: up(t, from, 0.25), transform: `translate(${(1570 - 757) * q}px, ${(38 - 82) * q}px) scale(${mix(0.55, 1, p)})` }}><div style={{ position: "absolute", inset: 0, ...glass(40, 0.9), opacity: 1 - z }}><Shine at={from + 0.5} d={1.1} r={40} /></div><Logo w={406} style={{ display: "block", position: "relative", transformOrigin: "0 0", transform: `scale(${s})` }} /></div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 408, opacity: 1 - z, transform: `translateY(${-z * 70}px) scale(${1 - z * 0.06})` }}><Kinetic size={58} weight={700} words={[["नेपाली", 13.94], ["कानुनी", 14.46], ["क्षेत्रका लागि", 14.85]]} style={{ color: C.ice }} /><Kinetic size={124} words={[["AI-powered", 15.86, C.gold], ["Legal", 16.66], ["Platform", 16.98]]} style={{ fontFamily: LATIN, letterSpacing: -4, lineHeight: 1.24 }} /></div></AbsoluteFill>; };
+
+/** the bridge, on the spoken words: come, what can you do with it, let us see it in short. The answers are on the nine cards (Steps) */
+export const Bridge: React.FC = () => { const n = useNow(); if (n < 17.7 || n > 22.9) return null; const line = (from: number, to: number) => { const z = up(n, to - 0.24, 0.24, ease); return { position: "absolute", left: 0, right: 0, opacity: n < from ? 0 : 1 - z, transform: `translateY(${-z * 46}px)` } as React.CSSProperties; };
+  return <Real.Provider value><AbsoluteFill>
+    <div style={{ ...line(17.7, 18.78), top: 78 }}><Kinetic size={132} words={[["आउनुहोस्", 17.82, C.gold]]} style={{ lineHeight: 1.2 }} /></div>
+    <div style={{ ...line(18.6, 21.68), top: 28 }}><Kinetic size={62} weight={700} words={[["HelloWokil मार्फत", 18.74], ["तपाईंले", 19.7]]} style={{ color: C.ice, lineHeight: 1.3 }} /><Kinetic size={116} words={[["के–के", 20.26, C.gold], ["गर्न", 20.54], ["सक्नुहुन्छ?", 20.82]]} style={{ lineHeight: 1.22 }} /></div>
+    <div style={{ ...line(21.5, 22.66), top: 78 }}><Kinetic size={132} words={[["छोटकरीमा", 21.66], ["बुझौँ", 22.22, C.gold]]} style={{ lineHeight: 1.2 }} /></div>
+  </AbsoluteFill></Real.Provider>; };

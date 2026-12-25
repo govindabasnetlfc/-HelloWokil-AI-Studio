@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Freeze, Img, OffthreadVideo, staticFile } from "remotion";
 import { Box, CLIPS, ClipName } from "../clips";
-import { C, FONT, FPS, H, LATIN, UI_H, UI_W, W, back, ease, mix, span, up, useT } from "../theme";
+import { C, FONT, FPS, H, LATIN, UI_H, UI_W, W, back, ease, mix, span, up, useNow, useT } from "../theme";
 
 /** the app window: the whole filmed screen, never cropped */
 export const WIN = { x: 44, y: 46, w: 1360, bar: 36, r: 20 };
@@ -9,12 +9,12 @@ export const K = WIN.w / UI_W; export const WIN_H = Math.round(UI_H * K) + WIN.b
 
 // ---------------------------------------------------------------- light behind everything
 const SHARDS = Array.from({ length: 11 }, (_, i) => ({ x: (i * 397) % 1920, y: (i * 251) % 1080, s: 70 + ((i * 83) % 190), r: (i * 47) % 90, v: 0.5 + ((i * 7) % 5) / 6, d: 0.35 + ((i * 3) % 4) / 5 }));
-export const Backdrop: React.FC<{ pulse?: number[] }> = ({ pulse = [] }) => { const t = useT(); const hit = Math.max(0, ...pulse.map((p) => (t >= p - 0.35 && t < p + 1.1 ? (t < p ? (t - p + 0.35) / 0.35 : Math.exp(-(t - p) * 3.2)) : 0)));
-  const orb = (x: number, y: number, r: number, c: string, a: number, o: number) => <div style={{ position: "absolute", left: x + Math.sin(t * a + o) * 130 - r, top: y + Math.cos(t * a * 0.8 + o) * 90 - r, width: r * 2, height: r * 2, borderRadius: "50%", background: `radial-gradient(closest-side, ${c}, rgba(0,0,0,0))` }} />;
+export const Backdrop: React.FC<{ pulse?: number[] }> = ({ pulse = [] }) => { const t = useT(), n = useNow(); const hit = Math.max(0, ...pulse.map((p) => (t >= p - 0.35 && t < p + 1.1 ? (t < p ? (t - p + 0.35) / 0.35 : Math.exp(-(t - p) * 3.2)) : 0)));
+  const orb = (x: number, y: number, r: number, c: string, a: number, o: number) => <div style={{ position: "absolute", left: x + Math.sin(n * a + o) * 130 - r, top: y + Math.cos(n * a * 0.8 + o) * 90 - r, width: r * 2, height: r * 2, borderRadius: "50%", background: `radial-gradient(closest-side, ${c}, rgba(0,0,0,0))` }} />;
   return <AbsoluteFill style={{ background: "linear-gradient(150deg, #050b1d 0%, #0a1a44 48%, #0a1230 100%)", overflow: "hidden" }}>
     {orb(260, 180, 760, `rgba(48,102,255,${0.5 + hit * 0.22})`, 0.31, 0)}{orb(1650, 860, 820, `rgba(227,30,60,${0.26 + hit * 0.16})`, 0.27, 2)}{orb(1500, 130, 620, "rgba(80,150,255,.34)", 0.36, 4)}{orb(520, 1010, 640, `rgba(244,190,90,${0.13 + hit * 0.12})`, 0.23, 1)}
-    <div style={{ position: "absolute", left: -400, top: -300, width: 2800, height: 1700, transform: `translateX(${Math.sin(t * 0.16) * 160}px) rotate(-18deg)`, background: "linear-gradient(90deg, rgba(255,255,255,0) 28%, rgba(170,205,255,.07) 34%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 55%, rgba(170,205,255,.055) 62%, rgba(255,255,255,0) 70%)" }} />
-    {SHARDS.map((s, i) => <div key={i} style={{ position: "absolute", left: s.x - s.s / 2, top: ((((s.y - t * 16 * s.v) % (H + 400)) + H + 400) % (H + 400)) - 200, width: s.s, height: s.s, borderRadius: s.s * 0.24, transform: `rotate(${s.r + t * 5 * s.v}deg)`, background: "linear-gradient(135deg, rgba(190,215,255,.13), rgba(255,255,255,.015) 60%)", border: "1.5px solid rgba(200,222,255,.16)", opacity: s.d }} />)}
+    <div style={{ position: "absolute", left: -400, top: -300, width: 2800, height: 1700, transform: `translateX(${Math.sin(n * 0.16) * 160}px) rotate(-18deg)`, background: "linear-gradient(90deg, rgba(255,255,255,0) 28%, rgba(170,205,255,.07) 34%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 55%, rgba(170,205,255,.055) 62%, rgba(255,255,255,0) 70%)" }} />
+    {SHARDS.map((s, i) => <div key={i} style={{ position: "absolute", left: s.x - s.s / 2, top: ((((s.y - n * 16 * s.v) % (H + 400)) + H + 400) % (H + 400)) - 200, width: s.s, height: s.s, borderRadius: s.s * 0.24, transform: `rotate(${s.r + n * 5 * s.v}deg)`, background: "linear-gradient(135deg, rgba(190,215,255,.13), rgba(255,255,255,.015) 60%)", border: "1.5px solid rgba(200,222,255,.16)", opacity: s.d }} />)}
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(2,6,18,.55) 100%)" }} />
   </AbsoluteFill>; };
 

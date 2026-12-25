@@ -3,7 +3,10 @@ Everything except the voice is synthesized here, so there is nothing to license.
     python3 scripts/introduction/sound.py      (from remotion/)  ->  public/introduction/audio/mix.wav"""
 import json, subprocess, sys, os
 import numpy as np
-SR = 48000; DUR = 119.6; N = int(SR * DUR); V0 = 0; A = "public/introduction/audio/"
+SR = 48000; WARP = json.load(open("src/intro/warp.json")); DUR = WARP["duration"]; N = int(SR * DUR); V0 = 0; A = "public/introduction/audio/"
+# cues are written with the time the scenes were drawn with (as in Intro.tsx); new() gives the moment in the finished video
+_K = WARP["knots"]; _I = next(i for i in range(1, len(_K)) if _K[i][1] == _K[i - 1][1])
+def new(t): return t if t < _K[_I][1] else float(np.interp(t, [k[1] for k in _K[_I:]], [k[0] for k in _K[_I:]]))
 rng = np.random.default_rng(7); T = lambda d: np.arange(int(SR * d)) / SR
 db = lambda x: 10 ** (x / 20)
 import re
@@ -13,7 +16,8 @@ PANEL = open("src/intro/v2/Panel.tsx").read(); PARTS = [float(x) for x in re.fin
 def lowpass(x, fc):
     X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR); g = 1 / (1 + (f / fc) ** 4); return np.fft.irfft(X * (g if x.ndim == 1 else g[:, None]), len(x), axis=0)
 def highpass(x, fc): return x - lowpass(x, fc)
-def add(bus, x, t, g=1.0, pan=0.0):
+def add(bus, x, t, g=1.0, pan=0.0, real=False):
+    if bus is globals().get("fx") and not real: t = new(t)
     i = int(t * SR); x = x if x.ndim == 2 else np.stack([x * np.sqrt((1 - pan) / 2), x * np.sqrt((1 + pan) / 2)], 1) * np.sqrt(2) / np.sqrt(2)
     j = max(0, -i); n = min(len(x) - j, N - max(i, 0))
     if n > 0: bus[max(i, 0):max(i, 0) + n] += x[j:j + n] * g
@@ -34,7 +38,7 @@ def bass(m, d): t = T(d); f = hz(m); return (np.sin(2 * np.pi * f * t) + .22 * n
 music = np.zeros((N, 2)); pad = np.zeros((N, 2)); drums = np.zeros((N, 2)); PAT = [0, 2, 3, 4, 2, 3, 1, 3, 0, 2, 4, 3, 2, 4, 3, 1]
 for b in range(int((DUR - ZERO) / BAR) + 1):
     t0 = ZERO + b * BAR; c = CH[b % 8]
-    if t0 > 112.6: break
+    if t0 > new(112.6): break
     full = t0 >= HIT - .05; t = T(BAR + 1.6); env = np.minimum(1, t / .7) * np.minimum(1, (t[-1] - t) / 1.5)
     for m in (c[0] + 12, c[2], c[3], c[4]): add(pad, np.stack([np.sin(2 * np.pi * hz(m) * (1 + q) * t) + .25 * np.sin(4 * np.pi * hz(m) * (1 - q) * t) for q in (-.0016, .0016)], 1) * env[:, None], t0, .035 if full else .06)
     for k in range(16):
@@ -44,8 +48,8 @@ for b in range(int((DUR - ZERO) / BAR) + 1):
         for q in (0, 1.5, 2.5): add(music, bass(c[0] - (12 if c[0] > 48 else 0), BEAT * 1.1), t0 + q * BEAT, .3)
         for q in range(4): add(drums, kick(), t0 + q * BEAT, .5 if q % 2 == 0 else .26); add(drums, shaker(), t0 + (q + .5) * BEAT, .1, .25)
 t = T(6.2)
-for m in (38, 50, 57, 62, 66, 69, 74): add(pad, np.sin(2 * np.pi * hz(m) * t) * np.minimum(1, t / .25) * np.exp(-t * .55) * np.minimum(1, (t[-1] - t) / 1.2), 113.95, .13)
-for i, m in enumerate((62, 66, 69, 74, 78, 81, 86)): add(music, pluck(m, 1, 2.4), 113.95 + i * .11, .42, (-.4, .4)[i % 2])
+for m in (38, 50, 57, 62, 66, 69, 74): add(pad, np.sin(2 * np.pi * hz(m) * t) * np.minimum(1, t / .25) * np.exp(-t * .55) * np.minimum(1, (t[-1] - t) / 1.2), new(113.95), .13)
+for i, m in enumerate((62, 66, 69, 74, 78, 81, 86)): add(music, pluck(m, 1, 2.4), new(113.95) + i * .11, .42, (-.4, .4)[i % 2])
 music = music + reverb(music) * .3 + pad + reverb(pad) * .3 + drums
 fade = np.minimum(1, np.arange(N) / SR / .5) * np.clip((DUR - .08 - np.arange(N) / SR) / 1.6, 0, 1); music *= fade[:, None]
 
@@ -96,6 +100,9 @@ add(fx, bell([81, 86], 1.4), 79.72, db(-19))
 for i in range(9): add(fx, pop(330 + 22 * i, .16), 105.55 + i * .045, db(-23), -.5 + i / 8)
 for t in (108.4, 109.9): add(fx, thump(), t, db(-18)); add(fx, chime(78), t, db(-24))
 add(fx, bell([78, 81, 86], 1.6), 112.15, db(-18)); add(fx, click(), 113.05, db(-13)); add(fx, shards(10, .4), 113.85, db(-25)); add(fx, thump(), 114.05, db(-13))
+# the bridge (seconds of the finished video): the tiles open into cards, each one lights up with what it is for, "आज" goes first, all fold into the menu
+for i in range(9): add(fx, pop(262 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19][i] / 12), .2), 18.32 + i * .2, db(-23), (-.35, 0, .35)[i % 3], True)
+add(fx, glide(.6, 230, 420), 17.52, db(-27), 0, True); add(fx, chime(76), 17.6, db(-25), 0, True); add(fx, chime(81), 20.28, db(-26), 0, True); add(fx, click(), 21.74, db(-17), -.3, True); add(fx, glide(.6, 420, 250), 22.2, db(-27), 0, True); add(fx, thump(), 22.95, db(-16), 0, True)
 fx = fx + reverb(fx, 1.1, 5200) * .16
 
 # ---- voice: gentle clean-up only, never faster or slower

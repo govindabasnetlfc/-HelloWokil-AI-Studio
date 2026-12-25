@@ -79,6 +79,8 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 - Before delivery, compare the start of each spoken phrase in the finished sound with `words.json`. In v2 the lead-in was added twice and the voice was 0.25 s late; stills can't show that.
 - Give layered windows a parent with its own `zIndex`, or their z-index lifts them over cards drawn later.
 - Sounds: glass chimes and soft thumps instead of whooshes. The owner hears wind and wave sounds as noise.
+- Adding a scene to a finished edit (v2.1, 25 Dec 2026): don't renumber every cue. `voice.py` writes `src/intro/warp.json` (finished time → drawn time), `useT()` returns drawn time, `useNow()` finished time, and `sound.py` maps its cues with `new()`. Pictures wait or move a little faster only where nobody speaks.
+- Lead into a list of features with one sentence and an overview of all of them; the owner found a direct jump abrupt.
 
 ## Holiday reel (23 Dec 2026): what to reuse
 

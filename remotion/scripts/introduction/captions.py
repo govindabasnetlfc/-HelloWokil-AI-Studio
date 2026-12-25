@@ -2,7 +2,7 @@
     python3 scripts/introduction/captions.py [srt/vtt output base]   (from remotion/)
 Writes src/intro/captions.json, and <base>.srt and <base>.vtt when a base is given."""
 import json, sys
-V0 = 0; END = 119.4  # words.json already counts from the start of the video
+V0 = 0; END = json.load(open("src/intro/warp.json"))["duration"] - .2  # words.json already counts from the start of the video
 W = json.load(open("src/intro/words.json"))
 LINES = """नमस्कार! हेलोवकिलमा तपाईंलाई स्वागत छ।
 नजिर खोज्न, कानुनी अनुसन्धान गर्न,
@@ -10,6 +10,8 @@ LINES = """नमस्कार! हेलोवकिलमा तपाईं
 तपाईंले दैनिक कति समय खर्च गरिरहनुभएको छ?
 हेलोवकिल,
 नेपाली कानुनी क्षेत्रका लागि AI-powered Legal Platform।
+आउनुहोस्, हेलोवकिल मार्फत तपाईंले
+के–के गर्न सक्नुहुन्छ, छोटकरीमा बुझौँ।
 आज, अर्थात् Dashboard।
 दैनिक काम, पेशी, तारिख र महत्वपूर्ण गतिविधिहरू
 एउटै ठाउँबाट हेर्न सक्नुहुन्छ।
@@ -38,7 +40,7 @@ Client का विवरण, कागजात, पेशी, तारिख
 वा पहिलो मस्यौदा तयार गरेर
 हेलोवकिलको अनुभव सुरु गर्नुहोस्।
 हेलोवकिल। Your AI-powered Legal Workspace.""".split("\n")
-SHOW = {"हेलोवकिलमा": "HelloWokil मा", "हेलोवकिल,": "HelloWokil,", "हेलोवकिलको": "HelloWokil को", "हेलोवकिल।": "HelloWokil।", "एआई,": "AI,", "AI-powered": "AI-Powered"}
+SHOW = {"हेलोवकिलमा": "HelloWokil मा", "हेलोवकिल,": "HelloWokil,", "हेलोवकिल": "HelloWokil", "हेलोवकिलको": "HelloWokil को", "हेलोवकिल।": "HelloWokil।", "एआई,": "AI,", "AI-powered": "AI-Powered"}
 key = lambda w: w.replace("AI-powered", "AI-Powered").strip()
 i = 0; caps = []
 for l in LINES:

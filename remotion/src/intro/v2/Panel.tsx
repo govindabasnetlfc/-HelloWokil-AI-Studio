@@ -1,5 +1,5 @@
 import React from "react";
-import { C, FONT, LATIN, back, ease, mix, span, up, useT } from "../theme";
+import { C, FONT, LATIN, back, ease, mix, span, up, useNow, useT } from "../theme";
 import { glass, Logo, Shine } from "./Glass";
 
 export type Point = [number, string];
@@ -42,13 +42,22 @@ export const Guide: React.FC = () => { const t = useT(); return <>{FEATURES.map(
   </div>; })}</>; };
 
 const SW = 1832 / 9;
-/** the nine menu items along the bottom, always in view; they unfold in the opening and then keep score */
-export const Steps: React.FC<{ at: number; to: number }> = ({ at, to }) => { const t = useT(); const o = 1 - up(t, to, 0.4, ease); if (t < at || o <= 0) return null; const dock = up(t, 17.25, 0.85, ease);
+/** what each one is for, on the bridge cards */
+const FOR = ["दिनभरिको काम हेर्न", "कानुनी प्रश्न सोध्न", "Client र मुद्दा सम्हाल्न", "अदालती लिखत तयार गर्न", "प्रबन्धपत्र, नियमावली बनाउन", "मिल्दो नजिर खोज्न", "ऐन, नियम र दफा हेर्न", "बहसका बुँदा राख्न", "शुल्क, म्याद, मिति निकाल्न"];
+export const CARDS = { open: 17.5, first: 18.3, step: 0.2 };
+/** the nine menu items along the bottom, always in view; they unfold in the opening, open into nine cards for the bridge, and then keep score */
+export const Steps: React.FC<{ at: number; to: number }> = ({ at, to }) => { const t = useT(), now = useNow(); const o = 1 - up(t, to, 0.4, ease); if (t < at || o <= 0) return null;
   return <div style={{ position: "absolute", inset: 0, opacity: o }}>{FEATURES.map((f, i) => { const a = up(t, at + i * 0.17, 0.5, back), vis = up(t, at + i * 0.17, 0.2); const on = t >= f.from && t < f.to, was = t >= f.to, p = Math.min(1, Math.max(0, (t - f.from) / (f.to - f.from)));
-    const bx = 186 + (i % 9) * 172, by = 742, bw = 158, bh = 176; const x = mix(bx, 44 + i * SW + 3, dock), y = mix(by, 984, dock) + (1 - a) * 160 + Math.sin(t * 1.8 + i * 0.7) * 6 * (1 - dock), w = mix(bw, SW - 6, dock), h = mix(bh, 64, dock); const lift = on ? up(t, f.from, 0.35, back) : 0;
-    return <div key={f.n} style={{ position: "absolute", left: x, top: y - lift * 5, width: w, height: h, opacity: vis, transform: `perspective(900px) rotateX(${(1 - a) * -70}deg)`, ...glass(mix(26, 18, dock)), overflow: "hidden" }}>
+    const col = i % 3, row = Math.floor(i / 3), open = up(now, CARDS.open + (col + row) * 0.06, 0.72, ease), dock = up(t, 17.22 + (8 - i) * 0.018, 0.8, ease), g = open * (1 - dock);
+    const lit = up(now, CARDS.first + i * CARDS.step, 0.34, back), seen = up(now, CARDS.first + i * CARDS.step, 0.16), glow = seen * (1 - up(now, CARDS.first + i * CARDS.step + 0.3, 0.55, ease)) * (1 - dock), start = i === 0 ? up(now, 21.72, 0.3) * (1 - dock) : 0;
+    const x = mix(mix(186 + i * 172, 78 + col * 594, open), 44 + i * SW + 3, dock), y = mix(mix(742, 276 + row * 232, open), 984, dock) + (1 - a) * 160 + Math.sin(now * 1.8 + i * 0.7) * mix(6, 3, open) * (1 - dock), w = mix(mix(158, 576, open), SW - 6, dock), h = mix(mix(176, 214, open), 64, dock); const lift = on ? up(t, f.from, 0.35, back) : 0;
+    const box = mix(56, 104, open), ix = mix(mix(158 / 2 - 28, 34, open), 14, dock), iy = mix(mix(28, 55, open), 17, dock), is = mix(box * mix(1, 0.62, open), 30, dock); const tx = mix(mix(79, 166, open), (40 + SW - 6) / 2, dock), white = glow > 0.35;
+    return <div key={f.n} style={{ position: "absolute", left: x, top: y - lift * 5, width: w, height: h, opacity: vis, transform: `perspective(900px) rotateX(${(1 - a) * -70}deg) rotateY(${Math.sin(open * (1 - dock) * Math.PI) * -22}deg) scale(${1 + (Math.sin(Math.min(1, lit) * Math.PI) * 0.045 + start * 0.035) * (1 - dock)})`, zIndex: start > 0 ? 2 : 1, ...glass(mix(mix(26, 34, open), 18, dock), mix(1, 1.35, g)), overflow: "hidden" }}>
+      {glow > 0 && <div style={{ position: "absolute", inset: 0, opacity: glow, background: "linear-gradient(140deg, rgba(255,255,255,.96), rgba(206,223,255,.9))" }} />}{start > 0 && <div style={{ position: "absolute", inset: 0, opacity: start, background: "linear-gradient(100deg, #c60d1a, #ff3a48)" }} />}
       {(on || was) && <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(was ? 1 : p) * 100}%`, background: on ? "linear-gradient(90deg, #c60d1a, #ff3a48)" : "rgba(120,160,255,.2)" }} />}
-      <div style={{ position: "absolute", left: mix(bw / 2 - 28, 14, dock), top: mix(28, 17, dock) }}><Icon n={f.n} s={mix(56, 30, dock)} c={on ? "#fff" : dock < 0.5 ? "#fff" : C.ice} /></div>
-      <div style={{ position: "absolute", left: mix(0, 40, dock), right: 0, bottom: mix(20, 8, dock), textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: mix(32, 28, dock), color: "#fff", whiteSpace: "nowrap", opacity: on || dock < 0.5 ? 1 : 0.82 }}>{f.short}</div></div>; })}</div>; };
+      {g > 0 && <div style={{ position: "absolute", left: ix, top: iy, width: box, height: box, borderRadius: 28, opacity: g, background: "linear-gradient(145deg, #ff4552, #c60d1a)", boxShadow: "inset 0 2px 0 rgba(255,255,255,.45), 0 14px 28px -10px rgba(227,20,31,.8)" }} />}
+      <div style={{ position: "absolute", left: ix + (box - box * mix(1, 0.62, open)) / 2 * (1 - dock), top: iy + (box - box * mix(1, 0.62, open)) / 2 * (1 - dock) }}><Icon n={f.n} s={is} c={on || dock < 0.5 ? "#fff" : C.ice} /></div>
+      <div style={{ position: "absolute", left: tx, bottom: mix(mix(20, 96, open), 8, dock), transform: `translateX(${-50 * (1 - g)}%)`, fontFamily: FONT, fontWeight: 800, fontSize: mix(mix(32, 58, open), 28, dock), color: white ? C.navy : "#fff", whiteSpace: "nowrap", opacity: (on || dock < 0.5 ? 1 : 0.82) * (1 - Math.min(1, 5 * g * (1 - g))) }}>{g > 0.55 ? f.ne : f.short}</div>
+      {g > 0 && <div style={{ position: "absolute", left: 166, top: 119, fontFamily: FONT, fontWeight: 700, fontSize: 39, lineHeight: 1.3, whiteSpace: "nowrap", color: white ? "#b30a16" : start > 0.5 ? "#fff" : C.gold, opacity: seen * (1 - up(t, 17.2, 0.18)), transform: `translateX(${(1 - lit) * 60}px)` }}>{FOR[i]}</div>}</div>; })}</div>; };
 
-export const CornerLogo: React.FC<{ from: number; to: number }> = ({ from, to }) => { const t = useT(); const o = span(t, from, to, 0.5, 0.3); return o > 0 ? <Logo w={186} style={{ position: "absolute", left: PX + PW / 2 - 93, top: 38, opacity: o, transform: `translateY(${(1 - o) * -20}px)` }} /> : null; };
+export const CornerLogo: React.FC<{ from: number; to: number; /** already there from this second of the finished video */ early?: number }> = ({ from, to, early }) => { const t = useT(), now = useNow(); const o = early !== undefined && t < to - 1 ? (now >= early ? 1 : 0) : span(t, from, to, 0.5, 0.3); return o > 0 ? <Logo w={186} style={{ position: "absolute", left: PX + PW / 2 - 93, top: 38, opacity: o, transform: `translateY(${(1 - o) * -20}px)` }} /> : null; };
