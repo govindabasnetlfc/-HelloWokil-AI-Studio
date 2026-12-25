@@ -27,7 +27,7 @@ export const Open: React.FC = () => {
         <Svg>
           <Founder id="op" x={540} y={1960} k={2.0} f={f} e={{ ...e, gy: f < c.no ? -0.9 : -0.6, lid: e.lid * blinkAt(f, 3) }} rim={on > 0.4 ? "#ffe9a0" : "#ff9aa0"} glow={0.5 * Math.min(1, on)} glowColor={G} hideLegs
             pose={{ yaw: 0, headYaw: 0, nod: -8, xR: { k: "open", splay: 0.8, curl: 0.2, thumb: -1 }, xL: { k: "open", splay: 0.8, curl: 0.2, thumb: 1 }, ikR: [-128, -392 + Math.sin(f / 9) * 4, -1], ikL: [128, -392 + Math.sin(f / 9) * 4, 1], handAbsR: 166, handAbsL: -166 }} />
-          <Bulb id="opb" x={540} y={760 + Math.sin(f / 9) * 9} r={205 * b} on={Math.max(0, Math.min(1, on))} label crack={ramp(f, c.no, c.no + 5)} rot={f >= c.no ? 5 : Math.sin(f / 14) * 3} />
+          <Bulb id="opb" x={540} y={788 + Math.sin(f / 9) * 9} r={180 * b} on={Math.max(0, Math.min(1, on))} label crack={ramp(f, c.no, c.no + 5)} rot={f >= c.no ? 5 : Math.sin(f / 14) * 3} />
         </Svg>
       </Push>
       <T t="नेपालमा" at={-9} x={56} w={820} y={128} size={96} align="left" color="#fff" mode="rise" />
@@ -223,7 +223,7 @@ export const Swing: React.FC = () => {
           <div style={{ height: 86, background: L.red }} /><div style={{ fontSize: 100, lineHeight: 1, marginTop: 54, transform: f >= c.mon ? `scaleY(${0.35 + 0.65 * Math.min(1, fl * 2)})` : undefined }}>{M[n]}</div>
         </div>
         <T t="“हेरौँला”" at={c.an} x={40} w={880} y={226} size={160} color={G} mode="drop" />
-        <T t="झुलाउँछन्!" at={c.jh} x={60} w={960} y={1392} size={150} color="#fff" />
+        <T t="झुलाउँछन्!" at={c.jh} x={60} w={960} y={1418} size={140} color="#fff" />
       </AbsoluteFill>}
       <T t="२" at={c.two} x={56} w={150} y={100} size={190} color={G} align="left" out={c.an - 4} />
       <Note at={c.in + 6} style={{ left: z > 0.5 ? 56 : 760, top: z > 0.5 ? 150 : 250, fontSize: 28, padding: "4px 18px 8px" }}>उदाहरण</Note>
