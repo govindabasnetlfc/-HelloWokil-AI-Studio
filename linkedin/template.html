@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8">
+<!-- HelloWokil LinkedIn carousel template (1080×1350). Filled by render.cjs from a post's slides.json. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Liberation Sans",Arial,sans-serif;color:#22344d}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background-color:#fafbfe;
+ background-image:linear-gradient(#e6eaf2 2px,transparent 2px),linear-gradient(90deg,#e6eaf2 2px,transparent 2px);background-size:94px 94px;background-position:-2px 30px;
+ border-top:17px solid #a93947;break-after:page}
+.kick{position:absolute;left:70px;top:66px;font-size:25px;font-weight:700;color:#a2324a;letter-spacing:.2px;text-transform:uppercase;white-space:pre}
+.logo{position:absolute;right:62px;top:24px;width:112px}
+h1{position:absolute;left:70px;right:60px;top:172px;font-size:62px;line-height:78px;letter-spacing:-.6px;color:#22344d}
+h1 b{color:#a2324a;display:block}
+.card{position:absolute;left:70px;right:70px;top:392px;background:#fff;border-radius:24px;border-left:14px solid #a2324a;box-shadow:5px 6px 0 #d5ddea;padding:46px 48px 44px 36px}
+.lab{font-size:26px;font-weight:700;color:#a2324a;text-transform:uppercase;margin-bottom:32px}
+.it{display:flex;gap:26px;margin-bottom:34px}
+.mk{flex:none;width:36px;height:36px;margin-top:2px;border-radius:7px;background:#d8eae4;display:grid;place-items:center}
+.mk.n{background:#22344d;color:#fff;font-weight:700;font-size:21px;border-radius:50%}
+.it h2{font-size:35px;line-height:42px;letter-spacing:-.2px}
+.it p{font-size:29px;line-height:40px;margin-top:8px}
+.roomy .it{margin-bottom:58px}
+.hl{background:#fdecae;border-radius:14px;padding:20px 22px;font-size:31px;line-height:40px;font-weight:700}
+.split{display:flex;gap:22px;margin-bottom:30px}
+.split div{flex:1;background:#eef2f8;border-radius:16px;padding:24px 24px;font-size:27px;line-height:36px}
+.split b{display:block;font-size:30px;margin-bottom:6px}
+.split big{display:block;font-size:62px;line-height:70px;font-weight:700;color:#a2324a;margin-top:14px}
+.prompt{background:#eef2f8;border-radius:16px;padding:30px;font-size:32px;line-height:46px;margin-bottom:32px}
+.src{position:absolute;left:70px;top:1056px;width:780px;font-size:20px;line-height:27px;color:#55657c}
+.num{position:absolute;right:101px;top:1062px;font-size:25px;font-weight:700}
+.sky{position:absolute;left:0;bottom:67px;width:1080px;height:149px;display:block}
+.foot{position:absolute;left:0;right:0;bottom:0;height:68px;background:#172747;color:#fff;font-size:25px;font-weight:500;font-family:Inter,sans-serif}
+.foot span{position:absolute;top:18px;display:flex;gap:9px;align-items:center;line-height:30px}
+@page{size:1080px 1350px;margin:0}
+@media print{html{background:#172747}}
+</style>
+<body></body>
+<script>
+const tick='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="#2c6b57" stroke-width="3.4"/></svg>';
+const globe='<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="14" cy="14" r="12"/><ellipse cx="14" cy="14" rx="5.5" ry="12"/><path d="M2 14h24M4 8h20M4 20h20"/></svg>';
+const win=(xs,ys,w,h)=>ys.map(y=>xs.map(x=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fafbfe"/>`).join('')).join('');
+const sky=`<svg class="sky" viewBox="0 110 1668 230" preserveAspectRatio="none"><g fill="#7590b7" stroke="none">
+<!-- Swayambhu with prayer flags -->
+<path d="M5 340L45 314 62 324 105 282 126 262V222Q126 212 133 207V197L139 186 146 197V207Q153 212 153 222V262L175 282 215 322 232 312 285 340Z"/>
+<path d="M130 226Q80 290 0 316M130 238Q95 295 40 318M150 226Q200 290 285 318M150 238Q185 295 245 318" fill="none" stroke="#7590b7" stroke-width="5"/>
+<!-- scales on books -->
+<path d="M277 282H330L345 268H375L390 282H425V302H380V318H432V340H284V302H277Z"/><rect x="351" y="180" width="15" height="92"/><circle cx="358" cy="177" r="8"/>
+<path d="M305 194Q335 204 358 188Q382 204 412 194" fill="none" stroke="#7590b7" stroke-width="7"/>
+<path d="M308 194L290 238M308 194L328 238M409 194L389 238M409 194L429 238" stroke="#7590b7" stroke-width="3"/><path d="M286 237H333Q330 253 310 253T286 237ZM385 237H432Q429 253 409 253T385 237Z"/>
+<!-- pagoda -->
+<path d="M533 188L540 206Q555 220 580 222L562 238V246Q580 260 601 262L582 272V284Q598 294 616 297L600 306V328H618V340H440V332H465V306L448 297Q468 294 484 284V272L466 262Q488 260 505 246V238L487 222Q512 220 526 206Z"/>${win([474,498,522,546,570],[306],12,20)}
+<!-- court -->
+<path d="M824 124L866 134 846 146 866 164H830V172L900 194 888 208 938 228H1024L1032 242H1024V340H632V242H626L640 228H722L768 208 752 194 824 172Z"/>
+<path d="M740 226L826 200 912 226" fill="none" stroke="#fafbfe" stroke-width="3"/>${win([746,794,842,890],[236],16,86)}${win([648,670,692,714],[258,290],11,15)}${win([926,948,970,992],[258,290],11,15)}<rect x="716" y="329" width="218" height="5" fill="#fafbfe"/>
+<!-- gavel -->
+<g transform="rotate(32 1112 266)"><rect x="1088" y="228" width="48" height="66"/><rect x="1080" y="226" width="64" height="16" rx="6"/><rect x="1080" y="280" width="64" height="16" rx="6"/><rect x="1136" y="255" width="78" height="13" rx="6"/></g><rect x="1050" y="307" width="80" height="14" rx="3"/><rect x="1040" y="324" width="100" height="16" rx="3"/>
+<!-- singha durbar, mountains, dharahara -->
+<path d="M1344 246L1400 216 1416 226 1462 202 1500 230 1516 226 1566 252 1512 238 1494 242 1462 216 1420 238 1402 228 1366 246Z"/>
+<path d="M1210 274L1222 262H1284L1330 240 1378 262H1444L1454 274H1448V312Q1462 300 1490 304V284L1500 278 1508 284H1564L1568 180Q1570 160 1582 158L1585 148 1588 158Q1600 160 1603 180L1610 340H1216V274Z"/>${win([1230,1250,1270,1390,1410,1430],[284,308],11,12)}${win([1302,1325,1348],[282,308],12,14)}
+<path d="M1606 340Q1612 304 1640 304T1668 340Z"/></g><rect x="0" y="336" width="1668" height="6" fill="#7590b7"/></svg>`;
+window.build=(d,logo)=>{document.body.innerHTML=d.slides.map((s,i)=>`<section class="slide"><div class="kick">${d.kicker}</div><img class="logo" src="${logo}">
+<h1>${s.title[0]}<b>${s.title[1]}</b></h1><div class="card ${s.roomy?'roomy':''}"><div class="lab">${s.label}</div>
+${s.prompt?`<div class="prompt">${s.prompt}</div>`:''}
+${s.split?`<div class="split">${s.split.map(c=>`<div><b>${c.head}</b>${c.text}<big>${c.big}</big></div>`).join('')}</div>`:''}
+${(s.items||[]).map((t,k)=>`<div class="it"><span class="mk ${s.numbered?'n':''}">${s.numbered?k+1:tick}</span><div><h2>${t[0]}</h2><p>${t[1]}</p></div></div>`).join('')}
+<div class="hl">${s.highlight}</div></div>
+${s.source?`<div class="src">${s.source}</div>`:''}<div class="num">${i+1}/${d.slides.length}</div>${sky}
+<div class="foot"><span style="left:78px">${globe}hellowokil.com</span><span style="left:412px">${globe}zoteva.com</span></div></section>`).join('')}
+</script>

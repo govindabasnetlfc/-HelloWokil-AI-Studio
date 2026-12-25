@@ -1,0 +1,90 @@
+{
+  "kicker": "Client conversations   /   Family pension",
+  "slides": [
+    {
+      "title": [
+        "We lived apart.",
+        "Do I still get his pension?"
+      ],
+      "label": "What to tell your client",
+      "items": [
+        [
+          "Taking your share isn’t a divorce.",
+          "You can divide property and still be legally married."
+        ],
+        [
+          "A missing name isn’t the final word.",
+          "Being left off the pension papers may not end your claim."
+        ]
+      ],
+      "highlight": "First check: did a court ever end the marriage?",
+      "roomy": true
+    },
+    {
+      "title": [
+        "Two wives. One pension.",
+        "What did the court decide?"
+      ],
+      "label": "The Supreme Court’s order",
+      "split": [
+        {
+          "head": "First wife",
+          "text": "Took her share of the property and lived apart.",
+          "big": "50%"
+        },
+        {
+          "head": "Second wife",
+          "text": "Named on the husband’s pension papers.",
+          "big": "50%"
+        }
+      ],
+      "items": [
+        [
+          "Both were still his legal wives.",
+          "So each gets half, from the date he died."
+        ]
+      ],
+      "highlight": "Property was divided. The marriage wasn’t over.",
+      "source": "Civil service pension case, decided 2083 Bhadra 22.<br>Source: Ratopati, 18 December 2026."
+    },
+    {
+      "title": [
+        "Before you say yes,",
+        "ask for three things."
+      ],
+      "label": "What your client should bring",
+      "numbered": true,
+      "items": [
+        [
+          "Marriage and property papers",
+          "Was property divided, or did a court end the marriage?"
+        ],
+        [
+          "The pension papers",
+          "Who is named, and under which service?"
+        ],
+        [
+          "The pension office’s letter",
+          "What did it decide, and when?"
+        ]
+      ],
+      "highlight": "Then check which pension law applies."
+    },
+    {
+      "title": [
+        "Got the papers?",
+        "Prepare your first answer."
+      ],
+      "label": "Try this prompt in HelloWokil",
+      "prompt": "“My client lived apart from her husband but never divorced. He was a retired civil servant. Can she claim family pension? Show me the law and the cases.”",
+      "items": [
+        [
+          "Read the sources before you advise.",
+          "Leave out names and private details."
+        ]
+      ],
+      "highlight": "Start your free trial at hellowokil.com",
+      "roomy": false
+    }
+  ]
+}
