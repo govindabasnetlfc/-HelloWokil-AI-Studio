@@ -1,11 +1,11 @@
-// HelloWokil leadership iPhone wallpapers v3 (CEO, CTO, COO).
+// HelloWokil leadership iPhone wallpapers v4 (CEO, CTO, COO).
 // Writes one HTML page per wallpaper next to this file, then screenshots each at 1290×2796
 // (iPhone Pro Max size; iOS scales it for smaller phones) into exports/leadership-wallpapers/.
 // Also writes a lock-screen preview sheet with a sample clock (preview only, not a wallpaper).
 // Run: node print/leadership-wallpapers/build.cjs
 //
 // One idea per role, all around the transparent official logo:
-//   CEO  Center stage: the logo under a keynote spotlight on a glossy floor, a red light ring at its base.
+//   CEO  AI ride: an adventure bike drawn by AI nodes on a trail, wireframe Himalaya behind (owner's idea).
 //   CTO  AI core: the logo on a big glass chip, circuits and data pulses running out to the edges.
 //   COO  Orbit: every HelloWokil feature (real menu names) runs on orbits around the logo.
 // The name sits on a frosted glass plate: metallic first name with a red full stop, spaced surname,
@@ -110,69 +110,157 @@ function stars(seed, n, y0, y1, maxR = 3) {
   return s;
 }
 
-// ---------- CEO: Center stage (the logo under a keynote spotlight, on a glossy floor) ----------
+// ---------- CEO: AI ride (an adventure bike drawn by AI nodes, on a trail under wireframe Himalaya) ----------
+// A generic dual-sport bike in the spirit of the owner's request ("Xpulse bike"); no maker's name or logo.
 function ceo(p) {
-  const floor = 1665, cx = W / 2;
-  const lw = 840, lh = (lw * 798) / 1320, lt = floor - lh + 4;
-  const r = rng(41);
+  const r = rng(61);
+  const s = 1.12, ox = 44, oy = 1762 - s * 628;
+  const T = ([x, y]) => [ox + s * x, oy + s * y];
+  const RW = [205, 488], FW = [815, 478];
+  // the bike as polylines in model units (side view, facing right)
+  const closed = {
+    crank: [[450, 360], [505, 340], [585, 345], [615, 380], [610, 440], [570, 470], [480, 470], [445, 430]],
+    cyl: [[560, 345], [598, 290], [652, 302], [628, 372]],
+    skid: [[470, 478], [615, 478], [642, 448], [628, 474]],
+    tank: [[500, 262], [545, 205], [620, 180], [690, 195], [706, 236], [640, 270], [560, 285]],
+    shroud: [[600, 252], [692, 240], [676, 322], [612, 302]],
+    seat: [[320, 262], [560, 226], [588, 232], [562, 268], [330, 288]],
+    tail: [[330, 262], [118, 230], [112, 247], [150, 262], [330, 292]],
+    muffler: [[212, 292], [346, 318], [336, 356], [202, 328]],
+    cowl: [[736, 176], [792, 160], [804, 196], [792, 246], [750, 252]],
+    screen: [[744, 176], [784, 126], [802, 138], [794, 190]],
+    fender: [[742, 256], [884, 270], [874, 288], [758, 282]],
+  };
+  const open = {
+    spine: [[705, 215], [620, 236], [530, 262], [452, 296], [450, 410]],
+    down: [[720, 250], [690, 316], [655, 380], [622, 470], [540, 484], [480, 482], [450, 410]],
+    sub1: [[452, 296], [300, 270], [150, 252]],
+    sub2: [[452, 360], [330, 312], [232, 276]],
+    armTop: [[205, 478], [450, 398]], armBot: [[205, 498], [450, 422]],
+    chainTop: [[205, 450], [455, 405]], chainBot: [[205, 526], [455, 436]],
+    shock: [[330, 440], [425, 300]],
+    exhaust: [[640, 345], [668, 392], [652, 452], [600, 492], [470, 494], [400, 470], [355, 400], [300, 335]],
+    forkA: [[694, 170], [809, 478]], forkB: [[708, 166], [823, 474]],
+    slider: [[760, 330], [818, 478]],
+    clampT: [[688, 172], [730, 160]], clampB: [[704, 226], [744, 214]],
+    bar: [[694, 168], [690, 140], [640, 128], [724, 118]],
+    mirror: [[662, 132], [650, 84]],
+    hanger: [[150, 262], [112, 322]],
+    peg: [[455, 452], [500, 452]],
+  };
+  const key = [[765, 214], RW, FW, [124, 240], [612, 300], [622, 188], [638, 128], [500, 452]];
+
+  // sample nodes along every line
+  const bikeNodes = [];
+  const sampleLine = (pts, closedPath) => {
+    const q = closedPath ? [...pts, pts[0]] : pts;
+    for (let i = 0; i < q.length - 1; i++) {
+      const [x0, y0] = q[i], [x1, y1] = q[i + 1], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 58));
+      for (let k = 0; k < n; k++) bikeNodes.push([x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n]);
+    }
+    if (!closedPath) bikeNodes.push(q[q.length - 1]);
+  };
+  Object.values(closed).forEach((pts) => sampleLine(pts, true));
+  Object.values(open).forEach((pts) => sampleLine(pts, false));
+  const ring = (c, rad, n, off = 0) => Array.from({ length: n }, (_, i) => { const t = (i / n) * Math.PI * 2 + off; return [c[0] + rad * Math.cos(t), c[1] + rad * Math.sin(t)]; });
+  for (const [c, tr, rr] of [[RW, 140, 108], [FW, 150, 118]]) { bikeNodes.push(...ring(c, tr, 18), ...ring(c, rr, 12, 0.1)); }
+
+  const pl = (pts, z) => (z ? "M" : "M") + pts.map((q) => T(q).map(f1).join(",")).join(" L") + (z ? " Z" : "");
+  const bodyPaths = Object.values(closed).map((q) => pl(q, true)).join(" ") + " " + Object.values(open).map((q) => pl(q, false)).join(" ");
+  const circ = (c, rad) => { const [x, y] = T(c); return `M${f1(x - rad * s)},${f1(y)} a${f1(rad * s)},${f1(rad * s)} 0 1,0 ${f1(2 * rad * s)},0 a${f1(rad * s)},${f1(rad * s)} 0 1,0 ${f1(-2 * rad * s)},0`; };
+  let wheels = "";
+  for (const [c, tr, rr] of [[RW, 140, 108], [FW, 150, 118]]) {
+    wheels += circ(c, tr) + " " + circ(c, tr - 26) + " " + circ(c, rr) + " " + circ(c, 22) + " " + circ(c, c === FW ? 52 : 40) + " ";
+    for (let i = 0; i < 18; i++) {
+      const t = (i / 18) * Math.PI * 2, t2 = t + (i % 2 ? 0.22 : -0.22);
+      const a = T([c[0] + 20 * Math.cos(t), c[1] + 20 * Math.sin(t)]), b = T([c[0] + rr * Math.cos(t2), c[1] + rr * Math.sin(t2)]);
+      wheels += `M${f1(a[0])},${f1(a[1])} L${f1(b[0])},${f1(b[1])} `;
+    }
+  }
+  // knobbly tyre blocks
+  let knobs = "";
+  for (const [c, tr] of [[RW, 140], [FW, 150]]) {
+    for (let i = 0; i < 34; i++) {
+      const t = (i / 34) * Math.PI * 2, [x, y] = T([c[0] + (tr - 4) * Math.cos(t), c[1] + (tr - 4) * Math.sin(t)]);
+      knobs += `<rect x="${f1(x - 6)}" y="${f1(y - 5)}" width="12" height="10" rx="2" transform="rotate(${f1((t * 180) / Math.PI)} ${f1(x)} ${f1(y)})"/>`;
+    }
+  }
+  const fills = ["tank", "shroud", "seat", "tail", "cowl", "fender", "muffler", "crank", "cyl", "screen"].map((k) => `<path d="${pl(closed[k], true)}" fill="url(#glass)"/>`).join("");
+  // the AI mesh around the bike
+  const mesh = [];
+  for (let i = 0; i < 120; i++) mesh.push([60 + r() * 940, 60 + r() * 600, r()]);
+  let links = "";
+  const all = bikeNodes;
+  for (const [x, y] of mesh) {
+    const near = all.map(([a, b]) => [Math.hypot(a - x, b - y), a, b]).filter((d) => d[0] < 150).sort((a, b) => a[0] - b[0]).slice(0, 2);
+    for (const [d, a, b] of near) { const [X, Y] = T([x, y]), [A, B] = T([a, b]); links += `<line x1="${f1(X)}" y1="${f1(Y)}" x2="${f1(A)}" y2="${f1(B)}" stroke="#8FB0FF" stroke-opacity="${(0.3 * (1 - d / 150)).toFixed(3)}" stroke-width="1.8"/>`; }
+  }
+  const meshDots = mesh.map(([x, y, q]) => { const [X, Y] = T([x, y]); return `<circle cx="${f1(X)}" cy="${f1(Y)}" r="${(2 + q * 2.6).toFixed(1)}" fill="#BFD0FF" opacity="${(0.15 + q * 0.35).toFixed(2)}"/>`; }).join("");
+  const nodeDots = bikeNodes.map((q) => { const [X, Y] = T(q); return `<circle cx="${f1(X)}" cy="${f1(Y)}" r="3.8" fill="#fff"/>`; }).join("");
+  const keyDots = key.map((q) => { const [X, Y] = T(q); return `<circle cx="${f1(X)}" cy="${f1(Y)}" r="28" fill="${RED}" opacity=".35" filter="url(#kg)"/><circle cx="${f1(X)}" cy="${f1(Y)}" r="12" fill="#000C2C" stroke="#FF3341" stroke-width="5.5"/>`; }).join("");
+  // headlight beam ahead, tail light glow, dust and speed streaks behind
+  const [hx, hy] = T([765, 214]), [tx, ty] = T([124, 240]);
   let dust = "";
-  for (let i = 0; i < 170; i++) {
-    const y = 620 + r() * (floor - 640);
-    const half = 50 + ((y - 620) / (floor - 620)) * 540;
-    const x = cx + (r() * 2 - 1) * half * 0.92;
-    dust += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${(0.8 + r() * 2.6).toFixed(2)}" fill="#fff" opacity="${(0.08 + r() * 0.5).toFixed(2)}"/>`;
+  for (let i = 0; i < 70; i++) {
+    const x = ox + s * (30 + r() * 220) - r() * 60, y = 1762 - Math.pow(r(), 1.6) * 210;
+    dust += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${(1.5 + r() * 4).toFixed(1)}" fill="${r() > 0.85 ? "#FF4A55" : "#DCE6FF"}" opacity="${(0.15 + r() * 0.5).toFixed(2)}"/>`;
   }
-  // floor grid in perspective
-  let grid = "";
-  const vy = 1300, by = 2100;
-  for (let k = -14; k <= 14; k++) {
-    const xb = cx + k * 150, t = (floor - vy) / (by - vy), xf = cx + (xb - cx) * t;
-    grid += `<line x1="${f1(xf)}" y1="${floor}" x2="${f1(xb)}" y2="${by}"/>`;
+  let streaks = "";
+  for (let i = 0; i < 16; i++) {
+    const y = 1230 + r() * 500, x1 = -20, x2 = 60 + r() * 260;
+    streaks += `<line x1="${x1}" y1="${f1(y)}" x2="${f1(x2)}" y2="${f1(y)}" stroke="url(#sk)" stroke-width="${(2 + r() * 3).toFixed(1)}" stroke-linecap="round"/>`;
   }
-  for (let j = 1; j < 9; j++) { const y = floor + Math.pow(j / 9, 1.9) * (by - floor); grid += `<line x1="0" y1="${f1(y)}" x2="${W}" y2="${f1(y)}"/>`; }
-  const ell = (rx, ry, a, b) => { let d = ""; for (let g = a; g <= b; g += 3) { const t = (g * Math.PI) / 180; d += (d ? " L" : "M") + f1(cx + rx * Math.cos(t)) + "," + f1(floor + ry * Math.sin(t)); } return d; };
+  // low-poly wireframe Himalaya behind
+  const ridgePts = [], baseY = 1500;
+  for (let x = -40, i = 0; x <= W + 40; x += 92, i++) ridgePts.push([x + (r() - 0.5) * 30, baseY - 120 - r() * 260 - (i % 3 === 1 ? 120 : 0)]);
+  const lowPts = ridgePts.map(([x]) => [x + 46 + (r() - 0.5) * 30, baseY + 60 + r() * 60]);
+  let tri = "";
+  for (let i = 0; i < ridgePts.length - 1; i++) {
+    const a = ridgePts[i], b = ridgePts[i + 1], c = lowPts[i];
+    tri += `M${f1(a[0])},${f1(a[1])} L${f1(b[0])},${f1(b[1])} L${f1(c[0])},${f1(c[1])} Z `;
+    if (i < lowPts.length - 1) { const d = lowPts[i + 1]; tri += `M${f1(b[0])},${f1(b[1])} L${f1(d[0])},${f1(d[1])} L${f1(c[0])},${f1(c[1])} Z `; }
+  }
+  const mDots = [...ridgePts, ...lowPts].map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="4" fill="#BFD0FF" opacity=".35"/>`).join("");
+  // the trail
+  let trail = "M-20,1764";
+  for (let x = 0; x <= W + 20; x += 40) trail += ` L${x},${f1(1764 + Math.sin(x / 55) * 3 + (r() - 0.5) * 4)}`;
   return `
   <div class="base" style="background:
-    radial-gradient(1100px 600px at 50% ${floor}px, rgba(40,90,220,.42) 0%, rgba(40,90,220,0) 70%),
-    linear-gradient(180deg,#00030C 0%, #000A26 40%, #00103C 60%, #000820 100%)"></div>
+    radial-gradient(1100px 700px at 50% 1450px, rgba(40,90,220,.45) 0%, rgba(40,90,220,0) 66%),
+    radial-gradient(600px 400px at 85% 1500px, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#00030C 0%, #000A26 38%, #001244 58%, #000820 100%)"></div>
   <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
     <defs>
-      <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#E8EEFF" stop-opacity=".1"/><stop offset=".85" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-      <linearGradient id="bmR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${RED}" stop-opacity="0"/><stop offset=".6" stop-color="${RED}" stop-opacity=".28"/><stop offset="1" stop-color="${RED}" stop-opacity=".05"/></linearGradient>
-      <linearGradient id="bmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C7DFF" stop-opacity="0"/><stop offset=".6" stop-color="#4C7DFF" stop-opacity=".3"/><stop offset="1" stop-color="#4C7DFF" stop-opacity=".05"/></linearGradient>
-      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1E52"/><stop offset=".35" stop-color="#040D2A"/><stop offset="1" stop-color="#01061A"/></linearGradient>
-      <linearGradient id="hz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <radialGradient id="pool"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#BFD0FF" stop-opacity=".14"/><stop offset="1" stop-color="#BFD0FF" stop-opacity="0"/></radialGradient>
-      <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <mask id="gm"><rect x="0" y="${floor}" width="${W}" height="${by - floor}" fill="url(#gf)"/></mask>
-      <filter id="b24" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="24"/></filter>
-      <filter id="b8" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
-      <filter id="b14" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="bg" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="kg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="hb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB8FF" stop-opacity=".26"/><stop offset="1" stop-color="#2E62D9" stop-opacity=".06"/></linearGradient>
+      <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9C0FF"/></linearGradient>
+      <linearGradient id="sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DB8FF" stop-opacity="0"/><stop offset="1" stop-color="#DCE6FF" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="trl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF3341" stop-opacity="0"/><stop offset=".35" stop-color="#FF3341" stop-opacity=".9"/><stop offset=".7" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+      <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="mm"><rect x="0" y="880" width="${W}" height="780" fill="url(#mf2)"/></mask>
+      <linearGradient id="mf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".9"/><stop offset=".75" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     </defs>
-    ${stars(5, 90, 0, 900, 2.4)}
-    <polygon points="-160,180 10,180 720,${floor} 400,${floor}" fill="url(#bmR)" filter="url(#b24)"/>
-    <polygon points="${W - 10},180 ${W + 160},180 ${W - 400},${floor} ${W - 720},${floor}" fill="url(#bmB)" filter="url(#b24)"/>
-    <polygon points="${cx - 80},540 ${cx + 80},540 ${cx + 600},${floor} ${cx - 600},${floor}" fill="url(#bm)" filter="url(#b24)"/>
-    <polygon points="${cx - 22},540 ${cx + 22},540 ${cx + 320},${floor} ${cx - 320},${floor}" fill="url(#bm)" opacity=".8" filter="url(#b8)"/>
+    ${stars(5, 110, 0, 1000, 2.4)}
+    <g mask="url(#mm)"><path d="${tri}" fill="rgba(46,98,217,.08)" stroke="#9DB8FF" stroke-opacity=".2" stroke-width="2" stroke-linejoin="round"/>${mDots}</g>
+    <polygon points="${f1(hx + 20)},${f1(hy - 30)} ${W + 40},${f1(hy - 190)} ${W + 40},${f1(hy + 240)} ${f1(hx + 20)},${f1(hy + 30)}" fill="url(#beam)" filter="url(#hb)"/>
+    ${streaks}
+    ${links}${meshDots}
+    <path d="${trail}" stroke="${RED}" stroke-width="18" stroke-opacity=".35" fill="none" filter="url(#bg)"/>
+    <path d="${trail}" stroke="url(#trl)" stroke-width="5" fill="none"/>
     ${dust}
-    <rect x="0" y="${floor}" width="${W}" height="${H - floor}" fill="url(#fl)"/>
-    <g stroke="#9DB8FF" stroke-opacity=".16" stroke-width="2" mask="url(#gm)">${grid}</g>
-    <rect x="0" y="${floor - 1}" width="${W}" height="3" fill="url(#hz)"/>
-    <ellipse cx="${cx}" cy="${floor + 10}" rx="640" ry="120" fill="url(#pool)"/>
-    <ellipse cx="${cx}" cy="${floor + 4}" rx="380" ry="20" fill="#000" opacity=".55" filter="url(#b8)"/>
-    <path d="${ell(480, 66, 180, 360)}" stroke="${RED}" stroke-width="16" stroke-opacity=".35" fill="none" filter="url(#b14)"/>
-    <path d="${ell(480, 66, 180, 360)}" stroke="#FF4A55" stroke-width="4" stroke-opacity=".7" fill="none"/>
+    ${fills}
+    <path d="${bodyPaths} ${wheels}" stroke="#5B8BFF" stroke-width="11" stroke-opacity=".45" fill="none" filter="url(#bg)" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${bodyPaths} ${wheels}" stroke="url(#bl)" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#DCE6FF" opacity=".75">${knobs}</g>
+    ${nodeDots}
+    <circle cx="${f1(hx)}" cy="${f1(hy)}" r="${f1(30 * s)}" fill="#fff" opacity=".9"/><circle cx="${f1(hx)}" cy="${f1(hy)}" r="70" fill="#fff" opacity=".35" filter="url(#kg)"/>
+    <circle cx="${f1(tx)}" cy="${f1(ty)}" r="40" fill="${RED}" opacity=".6" filter="url(#kg)"/>
+    ${keyDots}
   </svg>
-  <img class="abs" src="${LOGO}" style="left:${cx - lw / 2}px;top:${floor + 2}px;width:${lw}px;transform:scaleY(-1);opacity:.22;filter:blur(2px);
-    -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 42%);mask-image:linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 42%)"/>
-  ${logo(lt, lw)}
-  <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
-    <defs><filter id="b14f" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-      <linearGradient id="rf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B00714"/><stop offset=".5" stop-color="#FF3341"/><stop offset="1" stop-color="#B00714"/></linearGradient></defs>
-    <path d="${ell(480, 66, 0, 180)}" stroke="${RED}" stroke-width="22" stroke-opacity=".5" fill="none" filter="url(#b14f)"/>
-    <path d="${ell(480, 66, 0, 180)}" stroke="url(#rf)" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="${ell(480, 66, 30, 150)}" stroke="#fff" stroke-width="2.5" stroke-opacity=".8" fill="none" transform="translate(0 -3)"/>
-  </svg>
+  ${logo(770, 560)}
   ${plate(p)}
   <div class="vignette"></div>${grain}`;
 }
