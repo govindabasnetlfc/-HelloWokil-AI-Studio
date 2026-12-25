@@ -13,14 +13,14 @@ No audio generated, nothing recorded or published. The bank-line part comes from
 अनि यो online चाहिँ केको लागि थियो?
 
 बल्खु पुगेँ। बिहानैदेखि line।
-कसैलाई form बुझाउनु छ, कसैलाई पैसा तिर्नु छ। सय रुपैयाँको voucher काट्न, आधा दिनको line।
-तरकारी पसलमा बीस रुपैयाँको धनियाँ किन्दा QR चल्छ। विश्वविद्यालयमा चाहिँ, “भाइ, voucher लिएर आउनुस्।”
+कसैलाई form बुझाउनु छ, कसैलाई पैसा तिर्नु छ। सानो शुल्कको voucher काट्न, आधा दिनको line।
+तरकारी पसलमा बीस रुपैयाँको धनियाँ किन्दा QR चल्छ। यहाँ चाहिँ एउटा कामलाई QR, अर्को कामलाई, “भाइ, voucher लिएर आउनुस्।”
 
 अगाडिको दाइ झापाबाट, रातभरि bus चढेर। पछाडिकी बहिनीको visa को deadline पर्सि।
 झ्यालबाट आवाज आयो, “भोलि आउनुस्।”
 
 समाधान गाह्रो छ र? तीनवटा कुरा गरे पुग्छ।
-एक, सबै शुल्क QR बाट। तिर्नेबित्तिकै system आफैँले verify गरोस्, voucher बोक्नै नपरोस्।
+एक, transcript मात्र होइन, सबै कामको शुल्क QR बाट। तिर्नेबित्तिकै system आफैँले verify गरोस्, voucher बोक्नै नपरोस्।
 दुई, parcel जस्तै tracking। मेरो transcript कहाँ पुग्यो, phone मै देखियोस्।
 तीन, transcript मै QR। Scan गर्‍यो, सक्कली कि नक्कली, दुई second मा थाहा।
 
@@ -55,13 +55,14 @@ No audio generated, nothing recorded or published. The bank-line part comes from
 
 ## Limits
 
-- Never say "online payment छैन": TU's manual offers Connect IPS. The point is that the queue and the paper stay.
+- Never say "online payment छैन": TU's manual offers Connect IPS and shows a NEPALPAY QR for "TU Exam Controller Office". Never say TU has no QR either. The point is that the queue and the paper stay.
 - दफा ७ gives information within 15 days, NOT the transcript within 15 days.
 - सुशासन ऐन दफा २५ (citizen charter, compensation) speaks of "सरकारी कार्यालय"; whether it covers TU is unclear, so it is left out.
 - The man from Jhapa, the girl with the visa and "भोलि आउनुस्" are a story, not reported people. Label the scene as illustrative.
 
 ## Still to check
 
-- With the user: was their fee for a transcript, or another service? Did they pay at a bank counter, and when? "सय रुपैयाँ" and "आधा दिन" must match.
+- With the user: was their fee for a transcript, or another service? Did they pay at a bank counter, and when? "आधा दिन" must match.
 - Whether TU already has tracking or a QR on the transcript (not found; if it has, change the solutions).
 - The app search "सूचनाको हक" (the login token has expired).
+- Length: about 210 words, so roughly 85-95 s. For 60-70 s, cut the Jhapa/visa lines and the third solution.
