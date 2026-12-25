@@ -1,0 +1,45 @@
+{
+  "kicker": "Client conversations   /   Bitauri land",
+  "slides": [
+    {
+      "title": ["I’ve paid for years.", "Isn’t this land mine?"],
+      "roomy": true,
+      "label": "What to tell your client",
+      "items": [
+        ["Bitauri is a fee for using the land.", "It isn’t the land tax that an owner pays."],
+        ["Paying it doesn’t make you the owner.", "The Supreme Court said so, even after 40 years."]
+      ],
+      "highlight": "First check: what does the receipt say?"
+    },
+    {
+      "title": ["The court said no.", "Then came a new order."],
+      "label": "What happened in 2026",
+      "numbered": true,
+      "items": [
+        ["12 August: the Supreme Court", "Paying Bitauri doesn’t give you ownership."],
+        ["9 October: the government", "Residents can register it for 10% of the minimum value."],
+        ["21 December: the court again", "It fast-tracked a case against that order."]
+      ],
+      "highlight": "The order still stands. The case isn’t decided.",
+      "source": "“Minimum value” means the government’s minimum valuation.<br>Source: Ratopati, reports on the ruling and the pending case."
+    },
+    {
+      "title": ["Client wants to apply?", "Check three things first."],
+      "label": "Before they pay anything",
+      "numbered": true,
+      "items": [
+        ["The receipts", "Do they say land tax (malpot) or Bitauri?"],
+        ["The survey record", "Whose name is on the plot? Is it blank?"],
+        ["The risk", "The court could still cancel the new order."]
+      ],
+      "highlight": "Explain the risk before they pay, buy or borrow."
+    },
+    {
+      "title": ["Got the receipts?", "Prepare your first answer."],
+      "label": "Try this prompt in HelloWokil",
+      "prompt": "“My client has paid Bitauri on a plot for 20 years. It isn’t registered in his name. Does paying make him the owner? Show me the law and the cases.”",
+      "items": [["Read the sources before you advise.", "Check for new orders too. This case is still open."]],
+      "highlight": "Start your free trial at hellowokil.com"
+    }
+  ]
+}
