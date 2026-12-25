@@ -1,6 +1,6 @@
 # HelloWokil introduction (first-time user onboarding video)
 
-Landscape 16:9, 1920×1080, 30 fps, 1:59.8. **Version 2.1**, review draft of 25 December 2026. Not published, not embedded, nothing changed in the production app.
+Landscape 16:9, 1920×1080, 30 fps, 1:59.8. **Version 2.1, final**: the owner approved it on 25 December 2026. Not published and not yet in the app; nothing changed in the production app.
 
 ## What changed from version 2
 
@@ -114,11 +114,11 @@ The bed (soft pulse, bass, plucked glass), the glass chimes and every click, key
 - While Niti AI is answering, `**` marks show for a moment before the heading is formatted.
 - In the answer table the narrow first column breaks the word "आवश्यक" across two lines.
 - The company documents say "ढाँचा: अधिवक्ताको समीक्षा बाँकी" and the court-fee page says "कानूनी जाँच बाँकी". Both are visible in the video.
-- **Please check with the developer:** the deadline tool (म्याद गणना) counts the starting day as day 1. From पुस ८ it gives पुस २८ for 21 days. मुलुकी देवानी कार्यविधि संहिता २०७४, दफा ६२(२) says a हदम्याद given in days is counted from the day after it begins ([official text](https://lawcommission.gov.np/content/13456/civil-code-procedure-2074/)), which would give पुस २९. That section is about हदम्याद; no equally clear line was found for a served म्याद. The app's date is the earlier, safer one, and it is on screen for about one second (1:44).
+- **Please check with the developer:** the deadline tool (म्याद गणना) counts the starting day as day 1. From पुस ८ it gives पुस २८ for 21 days. मुलुकी देवानी कार्यविधि संहिता २०७४, दफा ६२(२) says a हदम्याद given in days is counted from the day after it begins ([official text](https://lawcommission.gov.np/content/13456/civil-code-procedure-2074/)), which would give पुस २९. That section is about हदम्याद; no equally clear line was found for a served म्याद. The app's date is the earlier, safer one, and it is on screen for about one second (1:45).
 - In the same tool the year and day boxes are too narrow at this window width, so their numbers are cut off.
 
-## Waiting for the owner
+## Before it goes into the app
 
-- Listen to the pronunciation once (हेलोवकिल, प्रतिउत्तरपत्र, प्रबन्धपत्र); it was checked by speech-to-text and word timing, not by ear.
-- Approve the two left-out parts of the narration.
-- Approve before it goes into the app.
+- The developer checks the म्याद गणना point above.
+- Use `HelloWokil-Introduction-Web.mp4` (720p for slow connections), the poster as the still picture and the `.vtt` for subtitles.
+- The owner says when it goes in. Approving the video did not publish it.
