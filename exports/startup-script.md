@@ -39,7 +39,7 @@ Investor लाई भेट्नुस्। “हेरौँला” भ�
 ## Checked facts
 
 - 2083/84: 13,142 applications (11,330 online, 1,832 in person), Rs 80 crore budget: https://bankingkhabar.com/archives/171650 , https://nepsetrading.com/news/startup-loan-receives-13142-applications-for-fy-208384
-- 2082/83: 10,244 applications, 966 recommended, 922 got loans, about Rs 1.0579 arba in total (search summaries of news reports; applications also in https://kathmandupost.com/money/2025/11/28/it-startups-dominate-record-10-244-applications-for-subsidised-startup-loans).
+- 2082/83: 10,244 applications, 966 recommended, 922 got loans, about Rs 1.0579 arba in total (see the number check; applications in https://kathmandupost.com/money/2025/11/28/it-startups-dominate-record-10-244-applications-for-subsidised-startup-loans).
 - The loan needs no land or house; the project is the security. 3% interest, Rs 5-20 lakh: https://arthasansar.com/news/84460
 
 ## Limits
@@ -49,6 +49,13 @@ Investor लाई भेट्नुस्। “हेरौँला” भ�
 - The bank and investor lines are typical examples, not quotes. Use no real bank or investor name.
 - "नौ हजारभन्दा बढीले पाएनन्" = 10,244 − 922 = 9,322.
 
+## Number check (25 Dec 2026)
+
+- Read in full: Banking Khabar, NEPSE Trading and Beema Post all give the institute's figures: 13,142 applications this year; 922 entrepreneurs got Rs 1 arba 5 crore 79 lakh in 2082/83. 10,244 applications last year: The Kathmandu Post, from the institute's director.
+- The institute's own site (iedi.gov.np) opened, but its notice page did not show these totals.
+- "परियोजना धितो": the project is the security; no house or land (Artha Sansar, read in full).
+- Do not say the budget was cut: reports of last year's allocation differ (73 or 86 crore) while Rs 1.0579 arba was lent.
+
 ## Still to check
 
-- 922 and 10,244 in the institute's own notice (iedi.gov.np); whether rejected applicants are given reasons.
+- Whether rejected applicants are given reasons. The script asks for it as a demand; it does not claim none are given.
