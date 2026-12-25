@@ -18,5 +18,8 @@ const dir = path.resolve(process.argv[2]);
   for (let i = 0; i < slides.length; i++) await slides[i].screenshot({ path: path.join(dir, `slide-${i + 1}.png`) });
   await p.pdf({ path: path.join(dir, "carousel.pdf"), width: "1080px", height: "1350px", printBackground: true, preferCSSPageSize: true });
   await b.close();
+  // Chrome rounds the page up and leaves a white hairline at the bottom: crop 1pt (same byte length, so offsets hold).
+  const pdf = path.join(dir, "carousel.pdf");
+  fs.writeFileSync(pdf, fs.readFileSync(pdf, "latin1").replace(/\/MediaBox \[0 0 /g, "/MediaBox [0 1 "), "latin1");
   console.log("ok", slides.length, "slides; card ends", low.join(", "));
 })();
