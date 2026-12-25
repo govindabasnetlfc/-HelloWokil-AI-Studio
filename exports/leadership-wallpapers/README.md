@@ -1,11 +1,11 @@
-# HelloWokil leadership wallpaper v2 (iPhone, review draft, २५ डिसेम्बर २०२६)
+# HelloWokil leadership wallpaper v3 (iPhone, review draft, २५ डिसेम्बर २०२६)
 
-तीनवटा iPhone wallpaper: official logo (transparent, कुनै box बिना), brand का रङ (गाढा navy, रातो, सेतो) र हरेकको नाम र पद। v2 मा (तपाईंको feedback: नक्साभन्दा राम्रो idea, text अझ babal) हरेक पदको आफ्नै idea र नयाँ glass name card छ।
+तीनवटा iPhone wallpaper: official logo (transparent, कुनै box बिना), brand का रङ (गाढा navy, रातो, सेतो) र हरेकको नाम र पद। v2 मा (तपाईंको feedback: नक्साभन्दा राम्रो idea, text अझ babal) हरेक पदको आफ्नै idea र नयाँ glass name card छ। v3 मा (तपाईंको feedback: हिमालमाथिको light राम्रो देखिएन, Ayush को पनि राम्रो बनाउनू) CEO र CTO को idea नयाँ छ।
 
 | File | व्यक्ति | Idea |
 | --- | --- | --- |
-| `HelloWokil-Wallpaper-CEO-Pritam.png` | Pritam Thakulla Chhetri, CEO | **North Star:** हिमालको चुचुरोमाथि बाटो देखाउने तारा र प्रकाशका किरण, logo मुनि logo कै रातो swoosh (vision) |
-| `HelloWokil-Wallpaper-CTO-Ayush.png` | Ayush Khadka, CTO | **Neural scales:** AI network का node र line ले बनाएको न्यायको तराजु (कानून + technology) |
+| `HelloWokil-Wallpaper-CEO-Pritam.png` | Pritam Thakulla Chhetri, CEO | **Center stage:** launch event जस्तै spotlight मुनि stage मा logo, चम्किलो भुइँमा logo को प्रतिबिम्ब र आधारमा रातो light ring (leader, बिचमा) |
+| `HelloWokil-Wallpaper-CTO-Ayush.png` | Ayush Khadka, CTO | **AI core:** ठूलो glass chip माथि logo, चारैतिर pin र circuit, रातो line मा data को चम्किलो थोप्लो (technology) |
 | `HelloWokil-Wallpaper-COO-Govinda.png` | Govinda Basnet, COO | **Orbit:** logo वरिपरि घुम्ने कक्षमा HelloWokil का ९ feature (app कै menu का नाम: आज, नीति AI, मुद्दा, मस्यौदा, कम्पनी, नजिर, कानून, नोट्स, उपकरण), सबै काम एकै ठाउँबाट चल्ने (operations) |
 
 Text (तीनै मा उस्तै):

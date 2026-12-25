@@ -1,12 +1,12 @@
-// HelloWokil leadership iPhone wallpapers v2 (CEO, CTO, COO).
+// HelloWokil leadership iPhone wallpapers v3 (CEO, CTO, COO).
 // Writes one HTML page per wallpaper next to this file, then screenshots each at 1290×2796
 // (iPhone Pro Max size; iOS scales it for smaller phones) into exports/leadership-wallpapers/.
 // Also writes a lock-screen preview sheet with a sample clock (preview only, not a wallpaper).
 // Run: node print/leadership-wallpapers/build.cjs
 //
 // One idea per role, all around the transparent official logo:
-//   CEO  North Star: a star over the Himalaya lights the way, the logo's red swoosh rises under it.
-//   CTO  Neural scales: an AI network that draws the scales of justice above the logo.
+//   CEO  Center stage: the logo under a keynote spotlight on a glossy floor, a red light ring at its base.
+//   CTO  AI core: the logo on a big glass chip, circuits and data pulses running out to the edges.
 //   COO  Orbit: every HelloWokil feature (real menu names) runs on orbits around the logo.
 // The name sits on a frosted glass plate: metallic first name with a red full stop, spaced surname,
 // the role in a red pill and the slogan below.
@@ -110,157 +110,148 @@ function stars(seed, n, y0, y1, maxR = 3) {
   return s;
 }
 
-// ---------- mountains (smooth value noise, snowline, rim light) ----------
-function noise1(seed) {
-  const r = rng(seed);
-  const v = Array.from({ length: 64 }, () => r());
-  return (t) => {
-    const i = Math.floor(t), f = t - i, u = (1 - Math.cos(f * Math.PI)) / 2;
-    return v[i & 63] * (1 - u) + v[(i + 1) & 63] * u;
-  };
-}
-function ridge(seed, base, amp, peakX = null) {
-  const n1 = noise1(seed), n2 = noise1(seed + 100), n3 = noise1(seed + 200);
-  const pts = [];
-  for (let x = -40; x <= W + 40; x += 10) {
-    let h = 0.58 * n1(x / 330) + 0.3 * n2(x / 120) + 0.12 * Math.abs(n3(x / 38) - 0.5) * 2;
-    if (peakX !== null) h = Math.max(h, 1.05 - Math.abs(x - peakX) / 520 + 0.08 * n3(x / 30));
-    pts.push([x, base - amp * h]);
-  }
-  return pts;
-}
-const ridgeLine = (pts) => "M" + pts.map(([x, y]) => `${f1(x)},${f1(y)}`).join(" L");
-const ridgePath = (pts, bottom) => `M${pts[0][0]},${bottom} L` + ridgeLine(pts).slice(1) + ` L${pts[pts.length - 1][0]},${bottom} Z`;
-function mountain(pts, id, top, bottom, c0, c1, snow) {
-  const minY = Math.min(...pts.map((q) => q[1]));
-  return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${bottom}"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient>
-    <linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="0" y1="${minY}" x2="0" y2="${minY + snow}"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#DCE6FF" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <path d="${ridgePath(pts, bottom)}" fill="url(#${id})"/>
-    <path d="${ridgePath(pts, bottom)}" fill="url(#${id}s)"/>
-    <path d="${ridgeLine(pts)}" fill="none" stroke="#C9D6FF" stroke-opacity=".38" stroke-width="3" stroke-linejoin="round"/>`;
-}
-
-// a four-point star with long spikes
-function sparkle(cx, cy, long, short, fill) {
-  const k = 0.13;
-  const pts = [
-    [cx, cy - long], [cx + long * k, cy - long * k], [cx + short, cy], [cx + long * k, cy + long * k],
-    [cx, cy + long], [cx - long * k, cy + long * k], [cx - short, cy], [cx - long * k, cy - long * k],
-  ];
-  return `<path d="M${pts.map((q) => q.map(f1).join(",")).join(" L")} Z" fill="${fill}"/>`;
-}
-
-// ---------- CEO: North Star ----------
+// ---------- CEO: Center stage (the logo under a keynote spotlight, on a glossy floor) ----------
 function ceo(p) {
-  const star = [W / 2, 975];
-  const back = ridge(3, 1390, 360, W / 2);
-  const mid = ridge(8, 1470, 230);
-  const front = ridge(13, 1580, 120);
-  const edge = "M -60,1400 C 250,1780 800,1820 1350,1200";
-  const ribbon = edge + " L 1350,1218 C 820,1865 240,1855 -60,1505 Z";
+  const floor = 1665, cx = W / 2;
+  const lw = 840, lh = (lw * 798) / 1320, lt = floor - lh + 4;
+  const r = rng(41);
+  let dust = "";
+  for (let i = 0; i < 170; i++) {
+    const y = 620 + r() * (floor - 640);
+    const half = 50 + ((y - 620) / (floor - 620)) * 540;
+    const x = cx + (r() * 2 - 1) * half * 0.92;
+    dust += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${(0.8 + r() * 2.6).toFixed(2)}" fill="#fff" opacity="${(0.08 + r() * 0.5).toFixed(2)}"/>`;
+  }
+  // floor grid in perspective
+  let grid = "";
+  const vy = 1300, by = 2100;
+  for (let k = -14; k <= 14; k++) {
+    const xb = cx + k * 150, t = (floor - vy) / (by - vy), xf = cx + (xb - cx) * t;
+    grid += `<line x1="${f1(xf)}" y1="${floor}" x2="${f1(xb)}" y2="${by}"/>`;
+  }
+  for (let j = 1; j < 9; j++) { const y = floor + Math.pow(j / 9, 1.9) * (by - floor); grid += `<line x1="0" y1="${f1(y)}" x2="${W}" y2="${f1(y)}"/>`; }
+  const ell = (rx, ry, a, b) => { let d = ""; for (let g = a; g <= b; g += 3) { const t = (g * Math.PI) / 180; d += (d ? " L" : "M") + f1(cx + rx * Math.cos(t)) + "," + f1(floor + ry * Math.sin(t)); } return d; };
   return `
   <div class="base" style="background:
-    radial-gradient(900px 700px at 50% 1000px, rgba(227,16,30,.22) 0%, rgba(227,16,30,0) 70%),
-    radial-gradient(1200px 900px at 50% 1350px, rgba(30,70,170,.55) 0%, rgba(30,70,170,0) 65%),
-    linear-gradient(180deg,#00030C 0%, #000A26 35%, #001446 56%, #000820 100%)"></div>
-  <div class="abs" style="left:${star[0] - 1100}px;top:${star[1] - 1100}px;width:2200px;height:2200px;border-radius:50%;
-    background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.075) 0deg 1.6deg, rgba(255,255,255,0) 1.6deg 9deg);
-    -webkit-mask-image:radial-gradient(closest-side, #000 0%, rgba(0,0,0,.5) 35%, rgba(0,0,0,0) 80%);mask-image:radial-gradient(closest-side, #000 0%, rgba(0,0,0,.5) 35%, rgba(0,0,0,0) 80%)"></div>
+    radial-gradient(1100px 600px at 50% ${floor}px, rgba(40,90,220,.42) 0%, rgba(40,90,220,0) 70%),
+    linear-gradient(180deg,#00030C 0%, #000A26 40%, #00103C 60%, #000820 100%)"></div>
   <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
     <defs>
-      <radialGradient id="sg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="#FFD9DC" stop-opacity=".55"/><stop offset=".5" stop-color="${RED}" stop-opacity=".18"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>
-      <linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030B24"/><stop offset=".45" stop-color="#030B24" stop-opacity=".6"/><stop offset="1" stop-color="#030B24" stop-opacity="0"/></linearGradient>
-      <linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B00714"/><stop offset=".45" stop-color="${RED}"/><stop offset="1" stop-color="#FF4A55"/></linearGradient>
-      <filter id="rg" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
-      <filter id="sb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+      <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#E8EEFF" stop-opacity=".1"/><stop offset=".85" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+      <linearGradient id="bmR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${RED}" stop-opacity="0"/><stop offset=".6" stop-color="${RED}" stop-opacity=".28"/><stop offset="1" stop-color="${RED}" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="bmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C7DFF" stop-opacity="0"/><stop offset=".6" stop-color="#4C7DFF" stop-opacity=".3"/><stop offset="1" stop-color="#4C7DFF" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1E52"/><stop offset=".35" stop-color="#040D2A"/><stop offset="1" stop-color="#01061A"/></linearGradient>
+      <linearGradient id="hz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="pool"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#BFD0FF" stop-opacity=".14"/><stop offset="1" stop-color="#BFD0FF" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="gm"><rect x="0" y="${floor}" width="${W}" height="${by - floor}" fill="url(#gf)"/></mask>
+      <filter id="b24" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="24"/></filter>
+      <filter id="b8" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="b14" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
     </defs>
-    ${stars(5, 200, 0, 1250)}
-    <circle cx="${star[0]}" cy="${star[1]}" r="330" fill="url(#sg)"/>
-    <g filter="url(#sb)">${sparkle(star[0], star[1], 230, 38, "#fff")}</g>
-    ${sparkle(star[0], star[1], 210, 30, "#fff")}
-    ${sparkle(star[0], star[1], 90, 70, "rgba(255,255,255,.9)")}
-    <circle cx="${star[0]}" cy="${star[1]}" r="16" fill="#fff"/>
-    ${mountain(back, "m1", 1000, 1720, "#21448F", "#0A1A48", 140)}
-    ${mountain(mid, "m2", 1180, 1720, "#112B6C", "#061234", 90)}
-    ${mountain(front, "m3", 1360, 1720, "#081B4C", "#030B24", 40)}
-    <rect x="0" y="1710" width="${W}" height="${H - 1710}" fill="url(#fadeDown)"/>
-    <path d="${ribbon}" fill="${RED}" opacity=".55" filter="url(#rg)"/>
-    <path d="${ribbon}" fill="url(#rib)"/>
-    <path d="${edge}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+    ${stars(5, 90, 0, 900, 2.4)}
+    <polygon points="-160,180 10,180 720,${floor} 400,${floor}" fill="url(#bmR)" filter="url(#b24)"/>
+    <polygon points="${W - 10},180 ${W + 160},180 ${W - 400},${floor} ${W - 720},${floor}" fill="url(#bmB)" filter="url(#b24)"/>
+    <polygon points="${cx - 80},540 ${cx + 80},540 ${cx + 600},${floor} ${cx - 600},${floor}" fill="url(#bm)" filter="url(#b24)"/>
+    <polygon points="${cx - 22},540 ${cx + 22},540 ${cx + 320},${floor} ${cx - 320},${floor}" fill="url(#bm)" opacity=".8" filter="url(#b8)"/>
+    ${dust}
+    <rect x="0" y="${floor}" width="${W}" height="${H - floor}" fill="url(#fl)"/>
+    <g stroke="#9DB8FF" stroke-opacity=".16" stroke-width="2" mask="url(#gm)">${grid}</g>
+    <rect x="0" y="${floor - 1}" width="${W}" height="3" fill="url(#hz)"/>
+    <ellipse cx="${cx}" cy="${floor + 10}" rx="640" ry="120" fill="url(#pool)"/>
+    <ellipse cx="${cx}" cy="${floor + 4}" rx="380" ry="20" fill="#000" opacity=".55" filter="url(#b8)"/>
+    <path d="${ell(480, 66, 180, 360)}" stroke="${RED}" stroke-width="16" stroke-opacity=".35" fill="none" filter="url(#b14)"/>
+    <path d="${ell(480, 66, 180, 360)}" stroke="#FF4A55" stroke-width="4" stroke-opacity=".7" fill="none"/>
   </svg>
-  ${logo(1185, 880)}
+  <img class="abs" src="${LOGO}" style="left:${cx - lw / 2}px;top:${floor + 2}px;width:${lw}px;transform:scaleY(-1);opacity:.22;filter:blur(2px);
+    -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 42%);mask-image:linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 42%)"/>
+  ${logo(lt, lw)}
+  <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
+    <defs><filter id="b14f" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      <linearGradient id="rf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B00714"/><stop offset=".5" stop-color="#FF3341"/><stop offset="1" stop-color="#B00714"/></linearGradient></defs>
+    <path d="${ell(480, 66, 0, 180)}" stroke="${RED}" stroke-width="22" stroke-opacity=".5" fill="none" filter="url(#b14f)"/>
+    <path d="${ell(480, 66, 0, 180)}" stroke="url(#rf)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="${ell(480, 66, 30, 150)}" stroke="#fff" stroke-width="2.5" stroke-opacity=".8" fill="none" transform="translate(0 -3)"/>
+  </svg>
   ${plate(p)}
   <div class="vignette"></div>${grain}`;
 }
 
-// ---------- CTO: Neural scales (an AI network that draws the scales of justice) ----------
+// ---------- CTO: AI core (the logo on a big glass chip, circuits running out to the edges) ----------
 function cto(p) {
-  const r = rng(31);
-  // the scales of justice, as line segments
-  const c = W / 2;
-  const beam = [[300, 960], [470, 935], [c, 926], [W - 470, 935], [W - 300, 960]];
-  const lines = [
-    [[c, 800], [c, 1170]], // pillar
-    ...beam.slice(0, -1).map((q, i) => [q, beam[i + 1]]),
-    [[300, 960], [200, 1120]], [[300, 960], [400, 1120]], // left chains
-    [[W - 300, 960], [W - 400, 1120]], [[W - 300, 960], [W - 200, 1120]], // right chains
-    [[540, 1190], [W - 540, 1190]], [[c, 1170], [540, 1190]], [[c, 1170], [W - 540, 1190]], // base
-  ];
-  const pans = [[200, 400], [W - 400, W - 200]].map(([a, b]) => `M${a},1120 Q${(a + b) / 2},1200 ${b},1120`);
-  const keys = [[c, 800], [300, 960], [W - 300, 960], [c, 926], [200, 1120], [400, 1120], [W - 400, 1120], [W - 200, 1120], [540, 1190], [W - 540, 1190]];
-  // nodes along the scales
-  const sNodes = [];
-  for (const [[x0, y0], [x1, y1]] of lines) {
-    const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 44));
-    for (let i = 0; i <= n; i++) sNodes.push([x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n]);
-  }
-  for (const [a, b] of [[200, 400], [W - 400, W - 200]]) {
-    for (let i = 1; i < 6; i++) {
-      const t = i / 6, x = (1 - t) * (1 - t) * a + 2 * (1 - t) * t * ((a + b) / 2) + t * t * b;
-      const y = (1 - t) * (1 - t) * 1120 + 2 * (1 - t) * t * 1200 + t * t * 1120;
-      sNodes.push([x, y]);
+  const r = rng(51);
+  const ch = { x: 225, y: 990, w: 840, h: 610, rad: 64 };
+  const cx = W / 2, cy = ch.y + ch.h / 2;
+  let traces = "", nodes = "", pins = "", pulses = "";
+  const trace = (pts, red) => {
+    const d = "M" + pts.map((q) => q.map(f1).join(",")).join(" L");
+    if (red) {
+      traces += `<path d="${d}" stroke="${RED}" stroke-width="16" fill="none" opacity=".32" filter="url(#tg)" stroke-linejoin="round"/>`;
+      traces += `<path d="${d}" stroke="#FF3341" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const k = 1 + Math.floor(r() * (pts.length - 1)), [ax, ay] = pts[k - 1], [bx, by] = pts[k], t = 0.3 + r() * 0.4;
+      pulses += `<circle cx="${f1(ax + (bx - ax) * t)}" cy="${f1(ay + (by - ay) * t)}" r="9" fill="#fff"/><circle cx="${f1(ax + (bx - ax) * t)}" cy="${f1(ay + (by - ay) * t)}" r="22" fill="#fff" opacity=".35" filter="url(#tg)"/>`;
+    } else {
+      traces += `<path d="${d}" stroke="#9DB8FF" stroke-opacity=".26" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
     }
+    const [ex, ey] = pts[pts.length - 1];
+    nodes += `<circle cx="${f1(ex)}" cy="${f1(ey)}" r="${red ? 14 : 8}" fill="#000C2C" stroke="${red ? "#FF3341" : "rgba(157,184,255,.45)"}" stroke-width="${red ? 6 : 3}"/>`;
+  };
+  // top and bottom pins
+  const nTB = 13, sp = (ch.w - 180) / (nTB - 1);
+  for (let i = 0; i < nTB; i++) {
+    const x = ch.x + 90 + i * sp, side = Math.sign(x - cx) || (r() > 0.5 ? 1 : -1), red = i % 4 === 1;
+    pins += `<rect x="${f1(x - 11)}" y="${ch.y - 44}" width="22" height="48" rx="6" fill="url(#pin)"/><rect x="${f1(x - 11)}" y="${ch.y + ch.h - 4}" width="22" height="48" rx="6" fill="url(#pin)"/>`;
+    const up = ch.y - 44, a = 40 + r() * 120, b = 40 + r() * 110, top = 560 + r() * 260;
+    trace([[x, up], [x, up - a], [x + side * b, up - a - b], [x + side * b, top]], red);
+    const dn = ch.y + ch.h + 44, a2 = 30 + r() * 50, b2 = 30 + r() * 40;
+    const ex = x + side * (b2 + 110 + r() * 200);
+    trace([[x, dn], [x, dn + a2], [x + side * b2, dn + a2 + b2], [ex, dn + a2 + b2]], i % 4 === 3);
   }
-  // the wider neural mesh around it
-  const mesh = [];
-  for (let i = 0; i < 150; i++) {
-    const x = 30 + r() * (W - 60), y = 700 + r() * 1050;
-    mesh.push([x, y, r()]);
+  // left and right pins
+  const nLR = 9, sp2 = (ch.h - 160) / (nLR - 1);
+  for (let i = 0; i < nLR; i++) {
+    const y = ch.y + 80 + i * sp2, s = Math.sign(y - cy) || 1;
+    pins += `<rect x="${ch.x - 44}" y="${f1(y - 11)}" width="48" height="22" rx="6" fill="url(#pin)"/><rect x="${ch.x + ch.w - 4}" y="${f1(y - 11)}" width="48" height="22" rx="6" fill="url(#pin)"/>`;
+    const a = 30 + r() * 60, b = 20 + r() * 60;
+    trace([[ch.x - 44, y], [ch.x - 44 - a, y], [ch.x - 44 - a - b, y + s * b], [-20, y + s * b]], i % 3 === 1);
+    const a2 = 30 + r() * 60, b2 = 20 + r() * 60;
+    trace([[ch.x + ch.w + 44, y], [ch.x + ch.w + 44 + a2, y], [ch.x + ch.w + 44 + a2 + b2, y + s * b2], [W + 20, y + s * b2]], i % 3 === 2);
   }
-  const all = [...sNodes.map((q) => [...q, -1]), ...mesh];
-  let links = "";
-  for (const [x, y] of mesh) {
-    const near = all.map(([a, b]) => [Math.hypot(a - x, b - y), a, b]).filter((d) => d[0] > 1 && d[0] < 230).sort((a, b) => a[0] - b[0]).slice(0, 3);
-    for (const [d, a, b] of near) links += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(a)}" y2="${f1(b)}" stroke="#8FB0FF" stroke-opacity="${(0.32 * (1 - d / 230)).toFixed(3)}" stroke-width="2"/>`;
-  }
-  const meshDots = mesh.map(([x, y, q]) => q > 0.93
-    ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="${RED}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="16" fill="none" stroke="${RED}" stroke-opacity=".4" stroke-width="3"/>`
-    : `<circle cx="${f1(x)}" cy="${f1(y)}" r="${(2.5 + q * 3).toFixed(1)}" fill="#BFD0FF" opacity="${(0.25 + q * 0.4).toFixed(2)}"/>`).join("");
-  const segs = lines.map(([[x0, y0], [x1, y1]]) => `M${x0},${y0} L${x1},${y1}`).join(" ") + " " + pans.join(" ");
-  // binary rain in the dark sky, very faint
-  let rain = "";
-  for (let col = 0; col < 22; col++) {
-    const x = 30 + col * 59, len = 6 + Math.floor(r() * 10), y0 = r() * 500;
-    for (let k = 0; k < len; k++) rain += `<text x="${x}" y="${f1(y0 + k * 40)}" fill="#8FB0FF" fill-opacity="${(0.03 + 0.09 * (k / len)).toFixed(3)}" font-family="JetBrains Mono" font-size="28">${r() > 0.5 ? 1 : 0}</text>`;
-  }
+  let dots = "";
+  for (let y = 30; y < 1800; y += 46) for (let x = 25; x < W; x += 46) dots += `<circle cx="${x}" cy="${y}" r="1.8"/>`;
+  let die = "";
+  for (let x = ch.x + 64; x < ch.x + ch.w - 40; x += 34) die += `<line x1="${x}" y1="${ch.y + 40}" x2="${x}" y2="${ch.y + ch.h - 40}"/>`;
+  for (let y = ch.y + 64; y < ch.y + ch.h - 40; y += 34) die += `<line x1="${ch.x + 40}" y1="${y}" x2="${ch.x + ch.w - 40}" y2="${y}"/>`;
+  const lw = 640, lh = (lw * 798) / 1320;
   return `
   <div class="base" style="background:
-    radial-gradient(1000px 800px at 50% 1050px, rgba(40,90,220,.45) 0%, rgba(40,90,220,0) 65%),
-    radial-gradient(800px 600px at 50% 1500px, rgba(227,16,30,.16) 0%, rgba(227,16,30,0) 70%),
+    radial-gradient(1000px 800px at 50% ${cy}px, rgba(40,90,220,.5) 0%, rgba(40,90,220,0) 66%),
+    radial-gradient(700px 400px at 50% ${ch.y + ch.h + 60}px, rgba(227,16,30,.2) 0%, rgba(227,16,30,0) 70%),
     linear-gradient(180deg,#00030C 0%, #000A26 38%, #001244 58%, #000820 100%)"></div>
   <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
     <defs>
-      <filter id="ng" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
-      <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9FB8FF"/></linearGradient>
+      <filter id="tg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="cs" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="34"/></filter>
+      <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF0FF"/><stop offset=".5" stop-color="#9DB0E0"/><stop offset="1" stop-color="#5B6FA8"/></linearGradient>
+      <linearGradient id="chipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3C86"/><stop offset=".5" stop-color="#0C1E50"/><stop offset="1" stop-color="#071235"/></linearGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#9DB8FF" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".13"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/></linearGradient>
+      <mask id="mt"><rect x="0" y="500" width="${W}" height="1300" fill="url(#fadeTop)"/></mask>
     </defs>
-    ${rain}
-    ${links}${meshDots}
-    <path d="${segs}" stroke="#6E98FF" stroke-width="18" opacity=".45" fill="none" filter="url(#ng)" stroke-linecap="round"/>
-    <path d="${segs}" stroke="url(#sc)" stroke-width="3.5" fill="none" stroke-opacity=".85" stroke-linecap="round"/>
-    ${sNodes.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="#fff"/>`).join("")}
-    ${keys.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" fill="${RED}" opacity=".35" filter="url(#ng)"/><circle cx="${x}" cy="${y}" r="13" fill="#000C2C" stroke="${RED}" stroke-width="6"/>`).join("")}
+    <g fill="#8FB0FF" opacity=".09" mask="url(#mt)">${dots}</g>
+    <g mask="url(#mt)">${traces}${nodes}${pulses}</g>
+    ${pins}
+    <rect x="${ch.x + 10}" y="${ch.y + 40}" width="${ch.w - 20}" height="${ch.h}" rx="${ch.rad}" fill="#000" opacity=".6" filter="url(#cs)"/>
+    <rect x="${ch.x}" y="${ch.y + 18}" width="${ch.w}" height="${ch.h}" rx="${ch.rad}" fill="#040B26"/>
+    <rect x="${ch.x}" y="${ch.y}" width="${ch.w}" height="${ch.h}" rx="${ch.rad}" fill="url(#chipg)" stroke="url(#rim)" stroke-width="3"/>
+    <rect x="${ch.x + 36}" y="${ch.y + 36}" width="${ch.w - 72}" height="${ch.h - 72}" rx="40" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+    <g stroke="#9DB8FF" stroke-opacity=".07" stroke-width="1.5">${die}</g>
+    <circle cx="${ch.x + 76}" cy="${ch.y + 76}" r="13" fill="#fff" opacity=".28"/>
+    <rect x="${ch.x}" y="${ch.y}" width="${ch.w}" height="${ch.h}" rx="${ch.rad}" fill="url(#sheen)"/>
+    <text x="${cx}" y="${ch.y + ch.h - 62}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="27" letter-spacing="9" fill="#fff" fill-opacity=".5">AI · LAW · NEPAL</text>
   </svg>
-  ${logo(1240, 820)}
+  ${logo(cy - lh / 2 - 30, lw)}
   ${plate(p)}
   <div class="vignette"></div>${grain}`;
 }
