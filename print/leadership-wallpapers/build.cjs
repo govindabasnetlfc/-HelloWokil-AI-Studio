@@ -1,4 +1,4 @@
-// HelloWokil leadership iPhone wallpapers v4 (CEO, CTO, COO).
+// HelloWokil leadership iPhone wallpapers v6 (CEO, CTO, COO).
 // Writes one HTML page per wallpaper next to this file, then screenshots each at 1290×2796
 // (iPhone Pro Max size; iOS scales it for smaller phones) into exports/leadership-wallpapers/.
 // Also writes a lock-screen preview sheet with a sample clock (preview only, not a wallpaper).
@@ -6,8 +6,9 @@
 //
 // One idea per role, all around the transparent official logo:
 //   CEO  AI ride: an adventure bike drawn by AI nodes on a trail, wireframe Himalaya behind (owner's idea).
-//   CTO  AI core: the logo on a big glass chip, circuits and data pulses running out to the edges.
-//   COO  Orbit: every HelloWokil feature (real menu names) runs on orbits around the logo.
+//   CTO  The celebration: a faceless player from behind landing the famous jump, number 7, a stadium in lights (owner: "Ronaldo vibe").
+//   COO  Thunder: a war hammer on cracked ground with lightning pouring into it (owner: "Thor vibe").
+// Generic figures only: no real player's face, name or number, no film character's name or logo.
 // The name sits on a frosted glass plate: metallic first name with a red full stop, spaced surname,
 // the role in a red pill and the slogan below.
 const fs = require("fs");
@@ -265,157 +266,278 @@ function ceo(p) {
   <div class="vignette"></div>${grain}`;
 }
 
-// ---------- CTO: AI core (the logo on a big glass chip, circuits running out to the edges) ----------
+// ---------- shared AI-node helpers (screen coordinates) ----------
+const polyD = (pts, z) => "M" + pts.map((q) => q.map(f1).join(",")).join(" L") + (z ? " Z" : "");
+function along(pts, z, step) {
+  const out = [], q = z ? [...pts, pts[0]] : pts;
+  for (let i = 0; i < q.length - 1; i++) {
+    const [x0, y0] = q[i], [x1, y1] = q[i + 1], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / step));
+    for (let k = 0; k < n; k++) out.push([x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n]);
+  }
+  if (!z) out.push(q[q.length - 1]);
+  return out;
+}
+function meshAround(seed, targets, box, n, reach) {
+  const r = rng(seed);
+  let links = "", dots = "";
+  for (let i = 0; i < n; i++) {
+    const x = box[0] + r() * (box[2] - box[0]), y = box[1] + r() * (box[3] - box[1]), q = r();
+    const near = targets.map(([a, b]) => [Math.hypot(a - x, b - y), a, b]).filter((d) => d[0] < reach).sort((a, b) => a[0] - b[0]).slice(0, 2);
+    for (const [d, a, b] of near) links += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(a)}" y2="${f1(b)}" stroke="#8FB0FF" stroke-opacity="${(0.3 * (1 - d / reach)).toFixed(3)}" stroke-width="1.8"/>`;
+    dots += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${(2 + q * 2.6).toFixed(1)}" fill="#BFD0FF" opacity="${(0.15 + q * 0.35).toFixed(2)}"/>`;
+  }
+  return links + dots;
+}
+const nodeDots = (pts, rad = 3.8) => pts.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${rad}" fill="#fff"/>`).join("");
+const keyDots = (pts) => pts.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="${RED}" opacity=".35" filter="url(#kg)"/><circle cx="${f1(x)}" cy="${f1(y)}" r="12" fill="#000C2C" stroke="#FF3341" stroke-width="5.5"/>`).join("");
+const wireDefs = `
+  <filter id="bg" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="kg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="hb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB8FF" stop-opacity=".26"/><stop offset="1" stop-color="#2E62D9" stop-opacity=".06"/></linearGradient>
+  <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9C0FF"/></linearGradient>
+  <linearGradient id="trl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF3341" stop-opacity="0"/><stop offset=".35" stop-color="#FF3341" stop-opacity=".9"/><stop offset=".7" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>`;
+const wireStroke = (d, w = 3.4) => `<path d="${d}" stroke="#5B8BFF" stroke-width="11" stroke-opacity=".45" fill="none" filter="url(#bg)" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${d}" stroke="url(#bl)" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+function groundTrail(seed, y) {
+  const r = rng(seed);
+  let d = `M-20,${y}`;
+  for (let x = 0; x <= W + 20; x += 40) d += ` L${x},${f1(y + Math.sin(x / 55) * 3 + (r() - 0.5) * 4)}`;
+  return `<path d="${d}" stroke="${RED}" stroke-width="18" stroke-opacity=".35" fill="none" filter="url(#bg)"/><path d="${d}" stroke="url(#trl)" stroke-width="5" fill="none"/>`;
+}
+const baseBg = (glowY) => `<div class="base" style="background:
+    radial-gradient(1100px 700px at 50% ${glowY}px, rgba(40,90,220,.45) 0%, rgba(40,90,220,0) 66%),
+    linear-gradient(180deg,#00030C 0%, #000A26 38%, #001244 58%, #000820 100%)"></div>`;
+
+// ---------- CTO: The celebration (a faceless player seen from behind, landing the famous jump, a stadium in lights) ----------
+// Owner asked for a "Ronaldo vibe". A real person's face or photo is not used: only a generic back-view figure,
+// the landing pose with arms spread, a number 7, floodlights, flashes and confetti.
 function cto(p) {
-  const r = rng(51);
-  const ch = { x: 225, y: 990, w: 840, h: 610, rad: 64 };
-  const cx = W / 2, cy = ch.y + ch.h / 2;
-  let traces = "", nodes = "", pins = "", pulses = "";
-  const trace = (pts, red) => {
-    const d = "M" + pts.map((q) => q.map(f1).join(",")).join(" L");
-    if (red) {
-      traces += `<path d="${d}" stroke="${RED}" stroke-width="16" fill="none" opacity=".32" filter="url(#tg)" stroke-linejoin="round"/>`;
-      traces += `<path d="${d}" stroke="#FF3341" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
-      const k = 1 + Math.floor(r() * (pts.length - 1)), [ax, ay] = pts[k - 1], [bx, by] = pts[k], t = 0.3 + r() * 0.4;
-      pulses += `<circle cx="${f1(ax + (bx - ax) * t)}" cy="${f1(ay + (by - ay) * t)}" r="9" fill="#fff"/><circle cx="${f1(ax + (bx - ax) * t)}" cy="${f1(ay + (by - ay) * t)}" r="22" fill="#fff" opacity=".35" filter="url(#tg)"/>`;
-    } else {
-      traces += `<path d="${d}" stroke="#9DB8FF" stroke-opacity=".26" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
-    }
-    const [ex, ey] = pts[pts.length - 1];
-    nodes += `<circle cx="${f1(ex)}" cy="${f1(ey)}" r="${red ? 14 : 8}" fill="#000C2C" stroke="${red ? "#FF3341" : "rgba(157,184,255,.45)"}" stroke-width="${red ? 6 : 3}"/>`;
+  const r = rng(71), G = 1762, cx = W / 2;
+  const J = {
+    head: [cx + 4, 1158], neck: [cx, 1216], sl: [cx - 110, 1248], sr: [cx + 110, 1248],
+    el: [cx - 222, 1314], wl: [cx - 330, 1374], er: [cx + 222, 1314], wr: [cx + 330, 1374],
+    hl: [cx - 62, 1462], hr: [cx + 62, 1462], kl: [cx - 186, 1584], al: [cx - 212, 1728], kr: [cx + 186, 1584], ar: [cx + 212, 1728],
   };
-  // top and bottom pins
-  const nTB = 13, sp = (ch.w - 180) / (nTB - 1);
-  for (let i = 0; i < nTB; i++) {
-    const x = ch.x + 90 + i * sp, side = Math.sign(x - cx) || (r() > 0.5 ? 1 : -1), red = i % 4 === 1;
-    pins += `<rect x="${f1(x - 11)}" y="${ch.y - 44}" width="22" height="48" rx="6" fill="url(#pin)"/><rect x="${f1(x - 11)}" y="${ch.y + ch.h - 4}" width="22" height="48" rx="6" fill="url(#pin)"/>`;
-    const up = ch.y - 44, a = 40 + r() * 120, b = 40 + r() * 110, top = 560 + r() * 260;
-    trace([[x, up], [x, up - a], [x + side * b, up - a - b], [x + side * b, top]], red);
-    const dn = ch.y + ch.h + 44, a2 = 30 + r() * 50, b2 = 30 + r() * 40;
-    const ex = x + side * (b2 + 110 + r() * 200);
-    trace([[x, dn], [x, dn + a2], [x + side * b2, dn + a2 + b2], [ex, dn + a2 + b2]], i % 4 === 3);
+  const add = (q, dx, dy) => [q[0] + dx, q[1] + dy];
+  const quad = (a, b, wa, wb) => {
+    const [x0, y0] = J[a], [x1, y1] = J[b], L = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / L, ny = (x1 - x0) / L;
+    return [[x0 + nx * wa, y0 + ny * wa], [x1 + nx * wb, y1 + ny * wb], [x1 - nx * wb, y1 - ny * wb], [x0 - nx * wa, y0 - ny * wa]];
+  };
+  const limbs = [quad("sl", "el", 25, 18), quad("el", "wl", 18, 12), quad("sr", "er", 25, 18), quad("er", "wr", 18, 12),
+    quad("hl", "kl", 40, 27), quad("kl", "al", 28, 15), quad("hr", "kr", 40, 27), quad("kr", "ar", 28, 15)];
+  const hands = [[add(J.wl, 4, -14), add(J.wl, -44, -4), add(J.wl, -54, 18), add(J.wl, -30, 32), add(J.wl, 6, 14)],
+    [add(J.wr, -4, -14), add(J.wr, 44, -4), add(J.wr, 54, 18), add(J.wr, 30, 32), add(J.wr, -6, 14)]];
+  let fingers = "";
+  for (const [w, sg] of [[J.wl, -1], [J.wr, 1]]) for (let i = 0; i < 4; i++) { const a0 = add(w, sg * (40 + i * 2), -2 + i * 10), a1 = add(w, sg * (70 + i * 3 - (i === 0 ? 8 : 0)), 2 + i * 16); fingers += polyD([a0, a1], false) + " "; }
+  const boots = [[add(J.al, -14, -6), add(J.al, 16, -6), add(J.al, 14, 26), add(J.al, -46, 28), add(J.al, -40, 12)],
+    [add(J.ar, 14, -6), add(J.ar, -16, -6), add(J.ar, -14, 26), add(J.ar, 46, 28), add(J.ar, 40, 12)]];
+  const jersey = [add(J.sl, -26, -10), add(J.neck, -34, 2), add(J.neck, 34, 2), add(J.sr, 26, -10), add(J.sr, 8, 56), add(J.hr, 14, -10), add(J.hl, -14, -10), add(J.sl, -8, 56)];
+  const sleeves = [[add(J.sl, -26, -10), add(J.sl, -8, 56), add(J.sl, -62, 66), add(J.sl, -78, 24)], [add(J.sr, 26, -10), add(J.sr, 8, 56), add(J.sr, 62, 66), add(J.sr, 78, 24)]];
+  const shorts = [add(J.hl, -14, -10), add(J.hr, 14, -10), add(J.hr, 44, 70), add(J.hr, 4, 92), add(J.hr, -30, 46), add(J.hl, 30, 46), add(J.hl, -4, 92), add(J.hl, -44, 70)];
+  const shapes = [...limbs, ...sleeves, jersey, shorts, ...hands, ...boots];
+  const shapeD = shapes.map((q) => polyD(q, true)).join(" ");
+  let meshIn = "";
+  for (const q of limbs) meshIn += polyD([q[0], q[2]], false) + " " + polyD([[(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2], [(q[3][0] + q[2][0]) / 2, (q[3][1] + q[2][1]) / 2]], false) + " ";
+  for (const q of [jersey, shorts]) { const c = q.reduce((m, v) => [m[0] + v[0] / q.length, m[1] + v[1] / q.length], [0, 0]); for (const v of q) meshIn += polyD([c, v], false) + " "; }
+  // head from behind, with a short sharp hairline and the neck
+  const hd = J.head;
+  const headD = `M${hd[0] - 46},${hd[1]} a46,50 0 1,1 92,0 a46,50 0 1,1 -92,0 M${hd[0] - 44},${hd[1] - 6} Q${hd[0]},${hd[1] - 74} ${hd[0] + 44},${hd[1] - 6} M${hd[0] - 30},${hd[1] - 34} Q${hd[0]},${hd[1] - 58} ${hd[0] + 30},${hd[1] - 34} M${hd[0] - 22},${hd[1] + 44} L${hd[0] - 26},${J.neck[1] + 6} M${hd[0] + 22},${hd[1] + 44} L${hd[0] + 26},${J.neck[1] + 6}`;
+  // the number on the back
+  const seven = [[cx - 54, 1292], [cx + 54, 1292], [cx - 8, 1420]];
+  const sevenD = polyD(seven, false) + ` M${cx - 30},1358 L${cx + 28},1358`;
+  const bones = [["head", "neck"], ["neck", "sl"], ["neck", "sr"], ["sl", "el"], ["el", "wl"], ["sr", "er"], ["er", "wr"], ["sl", "hl"], ["sr", "hr"], ["hl", "hr"],
+    ["hl", "kl"], ["kl", "al"], ["hr", "kr"], ["kr", "ar"]];
+  const boneD = bones.map(([a, b]) => polyD([J[a], J[b]], false)).join(" ");
+  const bodyNodes = shapes.flatMap((q) => along(q, true, 46));
+  const keys = [J.sl, J.sr, J.el, J.er, J.wl, J.wr, J.kl, J.kr, J.hl, J.hr];
+  // the stadium: tiers of crowd lights, two floodlight towers, camera flashes, confetti
+  const sc = [cx, 1500];
+  let tiers = "";
+  for (let i = 0; i < 6; i++) {
+    const rx = 680 + i * 95, ry = 250 + i * 46;
+    for (let g = 196; g <= 344; g += 2.2 - i * 0.18) {
+      const t = (g * Math.PI) / 180, x = sc[0] + rx * Math.cos(t), y = sc[1] + ry * Math.sin(t) + (r() - 0.5) * 8;
+      if (x < -10 || x > W + 10) continue;
+      const q = r();
+      tiers += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.6 + q * 2.4)}" fill="${q > 0.93 ? "#FF4A55" : "#DCE6FF"}" opacity="${(0.12 + q * 0.5).toFixed(2)}"/>`;
+    }
+    let d = "";
+    for (let g = 190; g <= 350; g += 4) { const t = (g * Math.PI) / 180; d += (d ? " L" : "M") + f1(sc[0] + rx * Math.cos(t)) + "," + f1(sc[1] + ry * Math.sin(t)); }
+    tiers += `<path d="${d}" stroke="#9DB8FF" stroke-opacity="${0.16 - i * 0.015}" stroke-width="2" fill="none"/>`;
   }
-  // left and right pins
-  const nLR = 9, sp2 = (ch.h - 160) / (nLR - 1);
-  for (let i = 0; i < nLR; i++) {
-    const y = ch.y + 80 + i * sp2, s = Math.sign(y - cy) || 1;
-    pins += `<rect x="${ch.x - 44}" y="${f1(y - 11)}" width="48" height="22" rx="6" fill="url(#pin)"/><rect x="${ch.x + ch.w - 4}" y="${f1(y - 11)}" width="48" height="22" rx="6" fill="url(#pin)"/>`;
-    const a = 30 + r() * 60, b = 20 + r() * 60;
-    trace([[ch.x - 44, y], [ch.x - 44 - a, y], [ch.x - 44 - a - b, y + s * b], [-20, y + s * b]], i % 3 === 1);
-    const a2 = 30 + r() * 60, b2 = 20 + r() * 60;
-    trace([[ch.x + ch.w + 44, y], [ch.x + ch.w + 44 + a2, y], [ch.x + ch.w + 44 + a2 + b2, y + s * b2], [W + 20, y + s * b2]], i % 3 === 2);
+  const tower = (x, y) => {
+    let g = "";
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) g += `<circle cx="${x - 22 + i * 22}" cy="${y - 11 + j * 22}" r="7" fill="#fff"/>`;
+    return `<circle cx="${x}" cy="${y}" r="110" fill="#DCE6FF" opacity=".28" filter="url(#hb)"/>${g}
+      <path d="M${x - 170},${y} L${x + 170},${y} M${x},${y - 120} L${x},${y + 120}" stroke="#fff" stroke-opacity=".22" stroke-width="2.5"/>`;
+  };
+  const beams = `<polygon points="50,790 110,790 ${cx + 40},${G} ${cx - 260},${G}" fill="url(#beamD)" filter="url(#hb)"/>
+    <polygon points="${W - 110},790 ${W - 50},790 ${cx + 260},${G} ${cx - 40},${G}" fill="url(#beamD)" filter="url(#hb)"/>`;
+  let flashes = "";
+  for (let i = 0; i < 26; i++) {
+    const g = 200 + r() * 140, i2 = Math.floor(r() * 6), t = (g * Math.PI) / 180, x = sc[0] + (680 + i2 * 95) * Math.cos(t), y = sc[1] + (250 + i2 * 46) * Math.sin(t);
+    if (x < 0 || x > W) continue;
+    flashes += sparkle(x, y, 16 + r() * 18, 3, "#fff") + `<circle cx="${f1(x)}" cy="${f1(y)}" r="14" fill="#fff" opacity=".35" filter="url(#kg)"/>`;
   }
-  let dots = "";
-  for (let y = 30; y < 1800; y += 46) for (let x = 25; x < W; x += 46) dots += `<circle cx="${x}" cy="${y}" r="1.8"/>`;
-  let die = "";
-  for (let x = ch.x + 64; x < ch.x + ch.w - 40; x += 34) die += `<line x1="${x}" y1="${ch.y + 40}" x2="${x}" y2="${ch.y + ch.h - 40}"/>`;
-  for (let y = ch.y + 64; y < ch.y + ch.h - 40; y += 34) die += `<line x1="${ch.x + 40}" y1="${y}" x2="${ch.x + ch.w - 40}" y2="${y}"/>`;
-  const lw = 640, lh = (lw * 798) / 1320;
+  let confetti = "";
+  for (let i = 0; i < 90; i++) {
+    const x = r() * W, y = 760 + r() * 980, w = 8 + r() * 10, h = 4 + r() * 6, c = r();
+    confetti += `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="1.5" transform="rotate(${f1(r() * 180)} ${f1(x)} ${f1(y)})" fill="${c > 0.6 ? RED : c > 0.25 ? "#FFFFFF" : "#6E98FF"}" opacity="${(0.35 + r() * 0.5).toFixed(2)}"/>`;
+  }
+  const spin = (a0, a1) => { let d = ""; for (let g = a0; g <= a1; g += 3) { const t = (g * Math.PI) / 180, x = cx + 300 * Math.cos(t), y = 1400 + 70 * Math.sin(t) - 0.12 * 300 * Math.cos(t); d += (d ? " L" : "M") + f1(x) + "," + f1(y); } return d; };
+  const spinBack = `<path d="${spin(180, 360)}" stroke="#9DB8FF" stroke-opacity=".35" stroke-width="3" fill="none"/>`;
+  let spinFront = `<path d="${spin(0, 180)}" stroke="${RED}" stroke-width="16" stroke-opacity=".4" fill="none" filter="url(#bg)"/><path d="${spin(0, 180)}" stroke="url(#trl)" stroke-width="5" fill="none"/>`;
+  for (let i = 0; i < 22; i++) { const g = 150 - i * 6, t = (g * Math.PI) / 180, x = cx + 300 * Math.cos(t), y = 1400 + 70 * Math.sin(t) - 0.12 * 300 * Math.cos(t), q = 1 - i / 22; spinFront += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2 + 8 * q)}" fill="${i < 2 ? "#fff" : RED}" opacity="${(0.9 * q).toFixed(2)}"/>`; }
+  let burst = "";
+  for (const fx of [J.al[0], J.ar[0]]) for (let i = 0; i < 26; i++) { const a = Math.PI + r() * Math.PI, d = 30 + r() * 150; burst += `<circle cx="${f1(fx + Math.cos(a) * d)}" cy="${f1(G - 6 + Math.sin(a) * d * 0.45)}" r="${f1(1.6 + r() * 3.6)}" fill="${r() > 0.8 ? "#FF4A55" : "#DCE6FF"}" opacity="${(0.2 + r() * 0.55).toFixed(2)}"/>`; }
+  burst += [J.al[0], J.ar[0]].map((fx) => `<ellipse cx="${f1(fx)}" cy="${G}" rx="120" ry="16" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/><ellipse cx="${f1(fx)}" cy="${G}" rx="190" ry="24" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`).join("");
+  // pitch markings in perspective just above the plate
+  const pitch = `<path d="M-20,${G} L${W + 20},${G}" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+    <ellipse cx="${cx}" cy="${G + 30}" rx="420" ry="44" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>`;
   return `
-  <div class="base" style="background:
-    radial-gradient(1000px 800px at 50% ${cy}px, rgba(40,90,220,.5) 0%, rgba(40,90,220,0) 66%),
-    radial-gradient(700px 400px at 50% ${ch.y + ch.h + 60}px, rgba(227,16,30,.2) 0%, rgba(227,16,30,0) 70%),
-    linear-gradient(180deg,#00030C 0%, #000A26 38%, #001244 58%, #000820 100%)"></div>
+  ${baseBg(1350)}
   <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
-    <defs>
-      <filter id="tg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-      <filter id="cs" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="34"/></filter>
-      <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF0FF"/><stop offset=".5" stop-color="#9DB0E0"/><stop offset="1" stop-color="#5B6FA8"/></linearGradient>
-      <linearGradient id="chipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3C86"/><stop offset=".5" stop-color="#0C1E50"/><stop offset="1" stop-color="#071235"/></linearGradient>
-      <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#9DB8FF" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
-      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".13"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/></linearGradient>
-      <mask id="mt"><rect x="0" y="500" width="${W}" height="1300" fill="url(#fadeTop)"/></mask>
+    <defs>${wireDefs}
+      <radialGradient id="spot"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rim"><stop offset="0" stop-color="#9DB8FF" stop-opacity=".55"/><stop offset=".5" stop-color="#2E62D9" stop-opacity=".22"/><stop offset="1" stop-color="#2E62D9" stop-opacity="0"/></radialGradient>
+      <linearGradient id="beamD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD0FF" stop-opacity=".42"/><stop offset="1" stop-color="#2E62D9" stop-opacity=".16"/></linearGradient>
     </defs>
-    <g fill="#8FB0FF" opacity=".09" mask="url(#mt)">${dots}</g>
-    <g mask="url(#mt)">${traces}${nodes}${pulses}</g>
-    ${pins}
-    <rect x="${ch.x + 10}" y="${ch.y + 40}" width="${ch.w - 20}" height="${ch.h}" rx="${ch.rad}" fill="#000" opacity=".6" filter="url(#cs)"/>
-    <rect x="${ch.x}" y="${ch.y + 18}" width="${ch.w}" height="${ch.h}" rx="${ch.rad}" fill="#040B26"/>
-    <rect x="${ch.x}" y="${ch.y}" width="${ch.w}" height="${ch.h}" rx="${ch.rad}" fill="url(#chipg)" stroke="url(#rim)" stroke-width="3"/>
-    <rect x="${ch.x + 36}" y="${ch.y + 36}" width="${ch.w - 72}" height="${ch.h - 72}" rx="40" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
-    <g stroke="#9DB8FF" stroke-opacity=".07" stroke-width="1.5">${die}</g>
-    <circle cx="${ch.x + 76}" cy="${ch.y + 76}" r="13" fill="#fff" opacity=".28"/>
-    <rect x="${ch.x}" y="${ch.y}" width="${ch.w}" height="${ch.h}" rx="${ch.rad}" fill="url(#sheen)"/>
-    <text x="${cx}" y="${ch.y + ch.h - 62}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="27" letter-spacing="9" fill="#fff" fill-opacity=".5">AI · LAW · NEPAL</text>
+    ${stars(7, 80, 0, 760, 2.2)}
+    ${tiers}
+    ${beams}
+    ${tower(80, 790)}${tower(W - 80, 790)}
+    ${flashes}
+    <ellipse cx="${cx}" cy="1420" rx="560" ry="460" fill="url(#rim)"/>
+    <ellipse cx="${cx}" cy="${G + 6}" rx="520" ry="80" fill="url(#spot)"/>
+    ${pitch}
+    ${groundTrail(73, G)}
+    ${meshAround(72, bodyNodes, [180, 1100, 1110, 1760], 100, 150)}
+    ${spinBack}${burst}
+    <path d="${shapeD}" fill="url(#body)"/>
+    <ellipse cx="${hd[0]}" cy="${hd[1]}" rx="46" ry="50" fill="url(#body)"/>
+    <path d="${meshIn}" stroke="#BFD0FF" stroke-opacity=".28" stroke-width="1.6" fill="none"/>
+    ${wireStroke(shapeD + " " + headD + " " + fingers, 3)}
+    <path d="${boneD}" stroke="#FF6A73" stroke-opacity=".7" stroke-width="2.4" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/>
+    <path d="${sevenD}" stroke="${RED}" stroke-width="30" stroke-opacity=".45" fill="none" filter="url(#bg)" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${sevenD}" stroke="#FF3341" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${sevenD}" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    ${nodeDots(bodyNodes, 3.6)}
+    ${nodeDots(along(seven, false, 30), 4.2)}
+    ${keyDots(keys)}
+    ${spinFront}
+    ${confetti}
   </svg>
-  ${logo(cy - lh / 2 - 30, lw)}
+  ${logo(750, 520)}
   ${plate(p)}
   <div class="vignette"></div>${grain}`;
 }
 
-// ---------- COO: Orbit (every HelloWokil feature runs around the logo) ----------
+// a four-point star with long spikes
+function sparkle(cx, cy, long, short, fill) {
+  const k = 0.13;
+  const pts = [[cx, cy - long], [cx + long * k, cy - long * k], [cx + short, cy], [cx + long * k, cy + long * k], [cx, cy + long], [cx - long * k, cy + long * k], [cx - short, cy], [cx - long * k, cy - long * k]];
+  return `<path d="M${pts.map((q) => q.map(f1).join(",")).join(" L")} Z" fill="${fill}"/>`;
+}
+
+// ---------- COO: Thunder (a war hammer of the storm, standing on cracked ground, lightning pouring into it) ----------
+function bolt(seed, a, b, jag, steps) {
+  const r = rng(seed), pts = [a];
+  for (let i = 1; i < steps; i++) {
+    const t = i / steps, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+    const nx = -(b[1] - a[1]), ny = b[0] - a[0], L = Math.hypot(nx, ny), off = (r() - 0.5) * 2 * jag;
+    pts.push([x + (nx / L) * off, y + (ny / L) * off]);
+  }
+  pts.push(b);
+  return pts;
+}
 function coo(p) {
-  const C = [W / 2, 1290], rot = (-6 * Math.PI) / 180;
-  const orbits = [{ rx: 470, ry: 215 }, { rx: 560, ry: 265 }, { rx: 628, ry: 315 }];
-  const at = (o, deg) => {
-    const t = (deg * Math.PI) / 180, x = o.rx * Math.cos(t), y = o.ry * Math.sin(t);
-    return [C[0] + x * Math.cos(rot) - y * Math.sin(rot), C[1] + x * Math.sin(rot) + y * Math.cos(rot)];
-  };
-  // half ellipse from deg a to b as a path (sampled)
-  const arc = (o, a, b) => {
-    let d = "";
-    for (let g = a; g <= b; g += 3) { const [x, y] = at(o, g); d += (d ? " L" : "M") + f1(x) + "," + f1(y); }
-    return d;
-  };
-  const ring = (o, a, b, w, op) => `<path d="${arc(o, a, b)}" stroke="#BFD0FF" stroke-opacity="${op}" stroke-width="${w}" fill="none"/>`;
-  // ticks on the outer orbit, like a precision dial
-  let ticks = "";
-  const tick = (o, a, b) => {
-    for (let g = a; g < b; g += 4) {
-      const [x0, y0] = at(o, g), [x1, y1] = at({ rx: o.rx + (g % 36 === 0 ? 26 : 12), ry: o.ry + (g % 36 === 0 ? 9 : 4) }, g);
-      ticks += `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="#BFD0FF" stroke-opacity="${g % 36 === 0 ? 0.55 : 0.22}" stroke-width="${g % 36 === 0 ? 3 : 2}"/>`;
-    }
-    return ticks;
-  };
-  // comet trails running along the orbits
-  const comet = (o, head, len, back) => {
-    let s = "";
-    for (let i = 0; i < 26; i++) {
-      const [x, y] = at(o, head - (i * len) / 26), q = 1 - i / 26;
-      s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3 + 7 * q)}" fill="${i < 2 ? "#fff" : RED}" opacity="${(q * (back ? 0.5 : 0.95)).toFixed(2)}"/>`;
-    }
-    return s;
-  };
-  // the real menu names, placed on the orbits (back ones sit above the logo, front ones below)
-  const chips = [
-    ["कानून", 2, 248], ["मस्यौदा", 2, 292], ["नजिर", 1, 213], ["मुद्दा", 1, 327], ["नीति AI", 0, 270],
-    ["आज", 1, 165], ["उपकरण", 1, 24], ["कम्पनी", 2, 118], ["नोट्स", 2, 62],
+  const G = 1724;
+  const x0 = 420, x1 = 870, y0 = 1490, y1 = G, c = 28, d = [62, -46];
+  const front = [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]];
+  const top = [[x0 + c, y0], [x0 + c + d[0], y0 + d[1]], [x1 - c + d[0], y0 + d[1]], [x1 + d[0], y0 + c + d[1]], [x1, y0 + c], [x1 - c, y0]];
+  const side = [[x1, y0 + c], [x1 + d[0], y0 + c + d[1]], [x1 + d[0], y1 - c + d[1]], [x1 - c + d[0] * 0.6, y1 + d[1] * 0.6], [x1, y1 - c]];
+  const k = 34;
+  const inset = [[x0 + c + k, y0 + k], [x1 - c - k, y0 + k], [x1 - k, y0 + c + k], [x1 - k, y1 - c - k], [x1 - c - k, y1 - k], [x0 + c + k, y1 - k], [x0 + k, y1 - c - k], [x0 + k, y0 + c + k]];
+  const bands = [[[x0 + 78, y0], [x0 + 78, y1]], [[x1 - 78, y0], [x1 - 78, y1]], [[x0 + 78, y0], [x0 + 78 + d[0], y0 + d[1]]], [[x1 - 78, y0], [x1 - 78 + d[0], y0 + d[1]]]];
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  // a three-lobed knot (a common Norse and Celtic ornament) inside a ring
+  const L = 74;
+  let knot = `M${mx - L * 0.95},${my} a${L * 0.95},${L * 0.95} 0 1,0 ${L * 1.9},0 a${L * 0.95},${L * 0.95} 0 1,0 ${-L * 1.9},0 `;
+  const knotNodes = [];
+  for (let i = 0; i < 3; i++) {
+    const t1 = ((-90 + i * 120) * Math.PI) / 180, t2 = ((30 + i * 120) * Math.PI) / 180;
+    const A = [mx + L * 0.8 * Math.cos(t1), my + L * 0.8 * Math.sin(t1)], Bp = [mx + L * 0.8 * Math.cos(t2), my + L * 0.8 * Math.sin(t2)];
+    knot += `M${f1(A[0])},${f1(A[1])} A${f1(L * 0.8)},${f1(L * 0.8)} 0 0,1 ${f1(Bp[0])},${f1(Bp[1])} A${f1(L * 0.8)},${f1(L * 0.8)} 0 0,0 ${f1(A[0])},${f1(A[1])} `;
+    knotNodes.push(A);
+  }
+  // handle, grip wrap, pommel and wrist strap
+  const hc = [(x0 + x1 + d[0]) / 2, y0 + d[1] / 2], hw = 52, hTop = 1172;
+  const handle = [[hc[0] - hw / 2, hc[1]], [hc[0] - hw / 2, hTop], [hc[0] + hw / 2, hTop], [hc[0] + hw / 2, hc[1]]];
+  let wrap = "";
+  for (let y = hTop + 26; y < hc[1] - 20; y += 32) wrap += `M${f1(hc[0] - hw / 2)},${f1(y + 16)} L${f1(hc[0] + hw / 2)},${f1(y)} `;
+  const pom = [[hc[0] - 42, hTop], [hc[0] - 34, hTop - 46], [hc[0] + 34, hTop - 46], [hc[0] + 42, hTop]];
+  const strap = `M${f1(hc[0] + 30)},${f1(hTop - 20)} C${f1(hc[0] + 120)},${f1(hTop + 10)} ${f1(hc[0] + 130)},${f1(hTop + 130)} ${f1(hc[0] + 60)},${f1(hTop + 150)} C${f1(hc[0] + 20)},${f1(hTop + 120)} ${f1(hc[0] + 40)},${f1(hTop + 40)} ${f1(hc[0] + 30)},${f1(hTop - 6)}`;
+  const shapes = [[front, true], [top, true], [side, true], [inset, true], ...bands.map((q) => [q, false]), [handle, false], [pom, true]];
+  const hammerD = shapes.map(([q, z]) => polyD(q, z)).join(" ") + " " + wrap + " " + strap + " " + knot;
+  const hammerNodes = [...shapes.flatMap(([q, z]) => along(q, z, 58)), ...knotNodes];
+  const keys = [[mx, my], [x0, y0 + c], [x1 + d[0], y0 + c + d[1]], [hc[0], hTop - 46], [x0 + c + d[0], y0 + d[1]], [x1, y1 - c]];
+  const F = { x0, x1, y0, y1 };
+  // lightning: one great bolt from behind the logo into the pommel, two from the sky corners to the ground
+  const tip = [hc[0], hTop - 50];
+  const bolts = [
+    bolt(81, [610, 860], tip, 34, 11),
+    bolt(82, [60, 820], [250, G], 46, 12),
+    bolt(83, [W - 50, 860], [1080, G], 46, 12),
   ];
-  const chip = ([name, oi, deg]) => {
-    const [x, y] = at(orbits[oi], deg);
-    return `<div class="chip" style="left:${f1(x)}px;top:${f1(y)}px">${name}</div>`;
-  };
-  const isBack = (deg) => deg > 180 && deg < 360;
+  const branches = [
+    bolt(84, bolts[0][5], [480, 1150], 18, 5), bolt(85, bolts[1][5], [40, 1330], 22, 5), bolt(86, bolts[1][8], [380, 1520], 20, 5),
+    bolt(87, bolts[2][4], [1270, 1210], 22, 5), bolt(88, bolts[2][8], [930, 1560], 20, 5),
+  ];
+  // crackling arcs around the head
+  const arcs = [bolt(89, [F.x0 - 10, F.y0 + 30], [F.x0 - 120, F.y0 - 60], 16, 6), bolt(90, [F.x1 + d[0] + 10, F.y0 + d[1] + 40], [F.x1 + 200, F.y0 - 70], 16, 6),
+    bolt(91, [F.x0 + 20, F.y1], [F.x0 - 190, F.y1 - 40], 14, 6), bolt(92, [F.x1 + d[0], F.y1 + d[1]], [F.x1 + 230, F.y1 - 30], 14, 6)];
+  const boltSvg = (pts, w) => `<path d="${polyD(pts, false)}" stroke="${RED}" stroke-width="${w * 6}" stroke-opacity=".35" fill="none" filter="url(#hb)" stroke-linejoin="round"/>
+    <path d="${polyD(pts, false)}" stroke="#8FB0FF" stroke-width="${w * 2.6}" stroke-opacity=".7" fill="none" filter="url(#bg)" stroke-linejoin="round"/>
+    <path d="${polyD(pts, false)}" stroke="#fff" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // shockwave rings and ground cracks
+  const ell = (rx, ry) => `<ellipse cx="${mx + d[0] / 2}" cy="${G}" rx="${rx}" ry="${ry}" fill="none"/>`;
+  const ringNodes = [];
+  for (const [rx, ry] of [[300, 34], [430, 48], [560, 62]]) for (let g = 0; g < 360; g += 12) { const t = (g * Math.PI) / 180; ringNodes.push([mx + d[0] / 2 + rx * Math.cos(t), G + ry * Math.sin(t)]); }
+  const cracks = [bolt(93, [F.x0 + 30, G], [120, G + 26], 8, 7), bolt(94, [F.x1, G], [1180, G + 30], 8, 7), bolt(95, [mx, G], [mx - 160, G + 60], 6, 5), bolt(96, [mx + 40, G], [mx + 230, G + 58], 6, 5)];
+  const rr = rng(97);
+  let debris = "";
+  for (let i = 0; i < 40; i++) {
+    const x = F.x0 - 120 + rr() * (F.x1 - F.x0 + 300), y = G - 10 - Math.pow(rr(), 1.4) * 260, sz = 4 + rr() * 9;
+    debris += `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(sz)}" height="${f1(sz * 0.8)}" transform="rotate(${f1(rr() * 90)} ${f1(x)} ${f1(y)})" fill="${rr() > 0.8 ? "#FF4A55" : "#BFD0FF"}" opacity="${(0.25 + rr() * 0.5).toFixed(2)}"/>`;
+  }
+  // storm clouds: a dim node mesh in the sky corners
+  const cloud = meshAround(98, [[150, 900], [300, 860], [1000, 880], [1150, 840], [80, 1000], [1220, 980]], [0, 760, W, 1100], 90, 260);
   return `
-  <style>
-    .chip{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:Mukta,'Inter Display';font-weight:700;font-size:38px;color:#fff;
-      padding:8px 30px 10px 54px;border-radius:999px;background:linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.07));
-      border:2px solid rgba(255,255,255,.34);box-shadow:inset 0 2px 0 rgba(255,255,255,.4), 0 18px 40px rgba(0,0,0,.45);
-      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-    .chip::before{content:'';position:absolute;left:22px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:${RED};box-shadow:0 0 14px rgba(227,16,30,.95)}
-  </style>
-  <div class="base" style="background:
-    radial-gradient(900px 700px at 50% 1290px, rgba(40,90,220,.5) 0%, rgba(40,90,220,0) 68%),
-    radial-gradient(700px 380px at 50% 1290px, rgba(227,16,30,.18) 0%, rgba(227,16,30,0) 70%),
-    linear-gradient(180deg,#00030C 0%, #000A26 38%, #001244 58%, #000820 100%)"></div>
+  ${baseBg(1500)}
+  <div class="abs" style="left:0;top:0;width:${W}px;height:1300px;background:radial-gradient(700px 420px at 15% 860px, rgba(120,150,255,.12), rgba(0,0,0,0) 70%), radial-gradient(700px 420px at 85% 880px, rgba(120,150,255,.12), rgba(0,0,0,0) 70%)"></div>
   <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
-    <defs><filter id="og" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter></defs>
-    ${stars(9, 190, 0, 1100)}
-    ${[1, 2, 3, 4].map((k) => `<ellipse cx="${C[0]}" cy="${C[1]}" rx="${150 + k * 70}" ry="${70 + k * 32}" transform="rotate(-6 ${C[0]} ${C[1]})" fill="none" stroke="#fff" stroke-opacity="${(0.1 - k * 0.018).toFixed(3)}" stroke-width="2"/>`).join("")}
-    ${orbits.map((o, i) => ring(o, 180, 360, i === 2 ? 3 : 2.5, i === 2 ? 0.5 : 0.35)).join("")}
-    ${tick(orbits[2], 180, 360)}
-    ${comet(orbits[1], 300, 60, true)}${comet(orbits[0], 235, 50, true)}
+    <defs>${wireDefs}</defs>
+    ${stars(9, 90, 0, 900, 2.2)}
+    ${cloud}
+    ${bolts.slice(1).map((q) => boltSvg(q, 4)).join("")}${branches.slice(1).map((q) => boltSvg(q, 2.2)).join("")}
+    <g stroke="#9DB8FF" stroke-opacity=".3" stroke-width="2">${ell(300, 34)}${ell(430, 48)}${ell(560, 62)}</g>
+    <g fill="#DCE6FF" opacity=".5">${ringNodes.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.4"/>`).join("")}</g>
+    ${groundTrail(99, G)}
+    ${cracks.map((q) => `<path d="${polyD(q, false)}" stroke="${RED}" stroke-width="12" stroke-opacity=".4" fill="none" filter="url(#bg)"/><path d="${polyD(q, false)}" stroke="#FF6A73" stroke-width="3" fill="none"/>`).join("")}
+    ${meshAround(100, hammerNodes, [250, 1150, 1100, 1720], 90, 170)}
+    <path d="${polyD(top, true)}" fill="url(#glass)"/><path d="${polyD(side, true)}" fill="rgba(46,98,217,.12)"/><path d="${polyD(front, true)}" fill="rgba(157,184,255,.1)"/>
+    <path d="${polyD(handle, true)}" fill="url(#glass)"/><path d="${polyD(inset, true)}" fill="rgba(157,184,255,.06)"/>
+    ${wireStroke(hammerD, 3.6)}
+    ${nodeDots(hammerNodes, 4)}
+    ${keyDots(keys)}
+    ${arcs.map((q) => boltSvg(q, 2)).join("")}
+    ${debris}
+    ${boltSvg(bolts[0], 6.5)}${boltSvg(branches[0], 2.6)}
+    <circle cx="${tip[0]}" cy="${tip[1]}" r="70" fill="#fff" opacity=".55" filter="url(#hb)"/>
   </svg>
-  ${chips.filter((q) => isBack(q[2])).map(chip).join("")}
-  ${logo(1112, 560)}
-  <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
-    <defs><filter id="og2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter></defs>
-    ${orbits.map((o, i) => `<path d="${arc(o, 0, 180)}" stroke="${RED}" stroke-opacity=".45" stroke-width="12" fill="none" filter="url(#og2)"/>` + ring(o, 0, 180, i === 2 ? 3.5 : 3, i === 2 ? 0.75 : 0.55)).join("")}
-    ${(ticks = "", tick(orbits[2], 0, 180))}
-    ${comet(orbits[2], 160, 70, false)}${comet(orbits[0], 112, 60, false)}${comet(orbits[1], 48, 50, false)}
-  </svg>
-  ${chips.filter((q) => !isBack(q[2])).map(chip).join("")}
+  ${logo(760, 540)}
   ${plate(p)}
   <div class="vignette"></div>${grain}`;
 }
