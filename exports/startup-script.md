@@ -1,41 +1,36 @@
-# "धितो के छ?" startup reel (script draft v1, 25 Dec 2026; waiting for approval)
+# Startup funding reel (script draft v2, 25 Dec 2026; waiting for approval)
 
-No audio generated, nothing recorded or published. Told as "हामी", a small startup's voice.
+No audio generated, nothing recorded or published. v2: the user asked for no opening story, the strongest hook first, to the point, a clear HelloWokil use, 1 to 1.5 minutes. v1 ("धितो के छ?" story) is in git history.
 
 ## Script (narration)
 
-“Idea राम्रो छ। धितो के छ?”
+गत वर्ष दस हजार जनाले सरकारसँग startup ऋण मागे। नौ हजारभन्दा बढीले पाएनन्।
+यसपालि लाइनमा तेह्र हजार छन्।
+अनि भाषणमा भनिन्छ, “युवा विदेश नजाऊ, देशमै केही गर!”
+गर्ने, तर केले?
 
-बैंकमा यही सुनियो। हामीसँग laptop छ, सीप छ, रातभरि नसुतेको आँखा छ। तर लालपुर्जा छैन।
-“त्यसो भए गाह्रो छ, भाइ।”
+बैंक भन्छ, “धितो ल्याऊ।” हामीसँग जग्गा होइन, idea छ।
+Investor भन्छ, “हेरौँला।” महिनौँ भयो, हेरेको हेर्‍यै छन्।
+सरकारको ऋणमा घरजग्गा धितो चाहिँदैन, ब्याज तीन प्रतिशत। योजना राम्रो छ। तर पैसा असी करोड, माग्ने तेह्र हजार।
 
-Investor कहाँ गयौँ। तीन महिना meeting, सात कप कफी।
-अन्तिममा भने, “पाँच लाख दिन्छु। साठी प्रतिशत कम्पनी मेरो।”
-दाइ, लगानी गर्न आउनुभएको कि किन्न?
+त्यसैले सरकार, तीन वटा काम गर।
+एक, कोष बढाऊ।
+दुई, नपाउनेलाई कारण देऊ।
+तीन, startup को सामान पहिला आफैँ किन।
 
-सरकारसँग बिनाधितोको कर्जा छ। राम्रो कुरा हो, ताली।
-तर गत वर्ष दस हजारले मागे, पाए नौ सय बाइसले। यसपालि माग्ने तेह्र हजार नाघे।
-बाँकीले के पाए? “अर्को वर्ष प्रयास गर्नुहोला।”
+तर त्यो दिन कुरेर नबसौँ। आफ्नो कागज आजै बलियो बनाऔँ।
+कम्पनी दर्ता गर्ने? HelloWokil मा विवरण भर्नुस्, प्रबन्धपत्र र नियमावलीको मस्यौदा तयार।
+Investor ले सम्झौता पठायो? नबुझेको कुरा नीति AI लाई सोध्नुस्, अनि sign गर्नुअघि वकिललाई देखाउनुस्।
 
-अनि मञ्चमा भाषण आउँछ, “युवा विदेश नजाऊ, देशमै केही गर!”
-गर्दैछौँ त, सर! तपाईंहरू चाहिँ कहाँ हुनुहुन्छ?
+HelloWokil ले ऋण दिलाउँदैन। तर कागज नबुझेर कम्पनी गुमाउनु नपरोस्।
 
-हामीलाई भिख चाहिएको होइन।
-बैंक, जग्गा मात्र होइन, काम पनि हेर्नुस्।
-Investor, साथ दिनुस्, घाँटी नसमात्नुस्।
-सरकार, नपाउनेलाई कारण त भन्नुस्। अनि हाम्रो सामान पहिलो पटक तपाईं नै किन्नुस्।
+हामी पनि startup हौँ। भिख होइन, मौका मागेका हौँ।
+तपाईंलाई केले रोक्यो: धितो, investor कि सरकार? Comment मा एक शब्द लेख्नुस्।
 
-र साथीहरू, पैसा देखेर हतारमा sign नगर्नुस्। सम्झौता पहिला पढ्नुस्, नबुझे HelloWokil मा सोध्नुस्।
-किनकि हामी पनि startup हौँ। हामीलाई पनि सोधिएको थियो, “धितो के छ?”
+## HelloWokil scenes (real app)
 
-धितो? हाम्रो हिम्मत।
-लेखेर राख्नुस्, एक दिन यही देशले हाम्रो नाम लिन्छ।
-
-तपाईंलाई सबैभन्दा पहिला “हुँदैन” कसले भन्यो? Comment मा लेख्नुस्।
-
-## Alternative hook
-
-“विदेश जान ऋण पाइन्छ। देशमा बस्न पाइँदैन।” (Only if a real source for foreign-employment loans is checked first.)
+- कम्पनी दर्ता: fill in the details, then the प्रबन्धपत्र and नियमावली drafts. Already filmed for the introduction video with demo company "हिमशिखर डेमो टेक" (`exports/introduction/recordings/`, landscape). The app marks these documents "अधिवक्ताको समीक्षा बाँकी": keep that visible.
+- नीति AI: a real question about a share or investment term. Not recorded yet; needs a fresh token. Show only the answer it really gives.
 
 ## Checked facts
 
@@ -46,10 +41,10 @@ Investor, साथ दिनुस्, घाँटी नसमात्नु
 ## Limits
 
 - Never say the government loan asks for land as collateral. The "धितो के छ?" line is the bank's ordinary loan.
-- The bank and investor scenes, "पाँच लाख, साठी प्रतिशत", "तीन महिना, सात कप" and "अर्को वर्ष प्रयास गर्नुहोला" are a story. Label them उदाहरण, use no real bank or investor name.
-- "हामीलाई पनि सोधिएको थियो" must be true for HelloWokil. Confirm with the user or cut it.
+- The bank and investor lines are typical examples, not quotes. Use no real bank or investor name.
+- "नौ हजारभन्दा बढीले पाएनन्" = 10,244 − 922 = 9,322.
 
 ## Still to check
 
 - 922 and 10,244 in the institute's own notice (iedi.gov.np); whether rejected applicants are given reasons.
-- That HelloWokil can really read an agreement and explain it (record it in the app; the login token has expired).
+- How well नीति AI answers a question about an investment agreement (test in the app; the login token has expired).
