@@ -1,17 +1,15 @@
-# Startup funding reel (script draft v3, 25 Dec 2026; waiting for approval)
+# Startup funding reel (script draft v4, 25 Dec 2026; waiting for approval)
 
-v3: the HelloWokil part felt out of context, so HelloWokil is now the startup in the story. No audio generated, nothing recorded or published. v2: the user asked for no opening story, the strongest hook first, to the point, a clear HelloWokil use, 1 to 1.5 minutes. v1 ("धितो के छ?" story) is in git history.
+v4: new hook (the user did not like the numbers-first one). v3: the HelloWokil part felt out of context, so HelloWokil is now the startup in the story. No audio generated, nothing recorded or published. v2: the user asked for no opening story, the strongest hook first, to the point, a clear HelloWokil use, 1 to 1.5 minutes. v1 ("धितो के छ?" story) is in git history.
 
 ## Script (narration)
 
-गत वर्ष दस हजार जनाले सरकारसँग startup ऋण मागे। नौ हजारभन्दा बढीले पाएनन्।
-यसपालि लाइनमा तेह्र हजार छन्।
+नेपालमा startup खोल्न idea चाहिँदैन। बुबाको जग्गा चाहिन्छ।
+पत्याउनुभएन? Idea बोकेर बैंक जानुस्। पहिलो प्रश्न आउँछ, “धितो के छ?”
+Investor भन्छ, “हेरौँला।” महिनौँ भयो, हेरेको हेर्‍यै छन्।
+सरकारको ऋणमा घरजग्गा धितो चाहिँदैन। योजना राम्रो छ। तर गत वर्ष दस हजारले मागे, नौ हजारभन्दा बढीले पाएनन्। यसपालि लाइनमा तेह्र हजार छन्।
 अनि भाषणमा भनिन्छ, “युवा विदेश नजाऊ, देशमै केही गर!”
 गर्ने, तर केले?
-
-बैंक भन्छ, “धितो ल्याऊ।” हामीसँग जग्गा होइन, idea छ।
-Investor भन्छ, “हेरौँला।” महिनौँ भयो, हेरेको हेर्‍यै छन्।
-सरकारको ऋणमा घरजग्गा धितो चाहिँदैन। योजना राम्रो छ। तर पैसा असी करोड, माग्ने तेह्र हजार।
 
 यो अरूको कथा होइन, हाम्रै हो।
 हामी HelloWokil। नेपालको कानुन सबैले बुझून् भनेर नेपालमै बनाएको startup।
@@ -26,6 +24,11 @@ Investor भन्छ, “हेरौँला।” महिनौँ भय�
 
 भिख होइन, मौका मागेका हौँ।
 तपाईंको startup को नाम के हो? Comment मा लेख्नुस्। आज सरकारले होइन, हामी एकअर्कालाई चिनौँ।
+
+## Other hooks offered
+
+- “सरकारसँग startup ऋण माग्ने सय जना, उभिनुस्। अब एकानब्बे जना घर जानुस्।” (922 of 10,244 = 9%)
+- “विदेश जाने भए बधाई छ। देशमै केही गर्ने भए, धितो के छ?”
 
 ## HelloWokil scenes (real app)
 
