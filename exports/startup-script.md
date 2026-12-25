@@ -1,40 +1,33 @@
-# Startup funding reel (script final draft v5, 25 Dec 2026; waiting for approval)
+# Startup funding reel (script final draft v6, 25 Dec 2026; waiting for approval)
 
-v5: polished, ending answers the hook ("मेरो काम"). v4: new hook (the user did not like the numbers-first one). v3: the HelloWokil part felt out of context, so HelloWokil is now the startup in the story. No audio generated, nothing recorded or published. v2: the user asked for no opening story, the strongest hook first, to the point, a clear HelloWokil use, 1 to 1.5 minutes. v1 ("धितो के छ?" story) is in git history.
+v6: the user asked for no HelloWokil mention or example, only the problem, what to do and suggestions. v5: polished, ending answers the hook ("मेरो काम"). v4: new hook (the user did not like the numbers-first one). v3: the HelloWokil part felt out of context, so HelloWokil is now the startup in the story. No audio generated, nothing recorded or published. v2: the user asked for no opening story, the strongest hook first, to the point, a clear HelloWokil use, 1 to 1.5 minutes. v1 ("धितो के छ?" story) is in git history.
 
 ## Script (narration)
 
 नेपालमा startup खोल्न idea चाहिँदैन। बुबाको जग्गा चाहिन्छ।
 पत्याउनुभएन? Idea बोकेर बैंक जानुस्। पहिलो प्रश्न आउँछ, “धितो के छ?”
-Investor लाई भेट्नुस्। “हेरौँला” भन्छन्। महिनौँ हुन्छ, हेरेको हेर्‍यै।
-सरकारले चाहिँ घरजग्गा धितो नमागी ऋण दिन्छ। योजना राम्रो छ।
-तर गत वर्ष दस हजारले मागे, नौ हजारभन्दा बढी खाली हात फर्किए। यसपालि लाइनमा तेह्र हजार छन्।
-अनि भाषणमा सुनिन्छ, “युवा विदेश नजाऊ, देशमै केही गर!”
-गर्दैछौँ त!
 
-यो अरूको कथा होइन, हाम्रै हो।
-हामी HelloWokil। नेपालको कानुन सबैले बुझून् भनेर नेपालमै बनाएको startup।
-हामीसँग लालपुर्जा छैन, काम छ।
-हेर्नुस्: कानुन खोज्ने, नजिर भेट्ने, कम्पनी दर्ताको कागज बनाउने, सबै एउटै ठाउँमा।
+समस्या तीन वटा छन्।
+एक, बैंकले जग्गा हेर्छ, काम हेर्दैन।
+दुई, धेरै investor “हेरौँला” भन्छन्, अनि महिनौँ झुलाउँछन्।
+तीन, सरकारले घरजग्गा धितो नमागी ऋण त दिन्छ। तर गत वर्ष दस हजारले मागे, नौ हजारभन्दा बढी खाली हात फर्किए। यसपालि लाइनमा तेह्र हजार छन्।
 
-हामीजस्ता हजारौँ छन्। त्यसैले सरकार, तीन वटा काम गर।
-एक, कोष बढाऊ।
-दुई, नपाउनेलाई कारण देऊ।
-तीन, startup को सामान पहिला आफैँ किन।
-भिख होइन, मौका देऊ।
+अब गर्ने के?
+बैंक, लालपुर्जासँगै बिक्री, order र ग्राहक पनि हेर।
+Investor, दिने कि नदिने, तीस दिनभित्र भन।
+सरकार, नपाउनेलाई कारण देऊ, अर्को पटक सुधारेर आउँछन्। अनि startup को सामान पहिला आफैँ किन। ग्राहक पाए ऋण नै कम चाहिन्छ।
+अनि हामी? कम्पनी दर्ता गरौँ, हिसाब सफा राखौँ, सानै भए पनि बिक्री आजै सुरु गरौँ।
 
-अनि साथीहरू, अब कसैले “धितो के छ?” सोध्यो भने भन्नुस्, “मेरो काम।”
-तपाईंको startup को नाम के हो? Comment मा लेख्नुस्। आज हामी एकअर्कालाई चिनौँ।
+“विदेश नजाऊ” भन्न सजिलो छ। देशमै टिक्ने बाटो बनाउन गाह्रो।
+भाषण होइन, मौका देऊ।
+
+अब कसैले “धितो के छ?” सोध्यो भने भन्नुस्, “मेरो काम।”
+तपाईंलाई केले रोक्यो: बैंक, investor कि सरकार? Comment मा लेख्नुस्।
 
 ## Other hooks offered
 
 - “सरकारसँग startup ऋण माग्ने सय जना, उभिनुस्। अब एकानब्बे जना घर जानुस्।” (922 of 10,244 = 9%)
 - “विदेश जाने भए बधाई छ। देशमै केही गर्ने भए, धितो के छ?”
-
-## HelloWokil scenes (real app)
-
-- HelloWokil is the example in the story, not an advert: it comes in on "यो अरूको कथा होइन, हाम्रै हो".
-- On "हेर्नुस्": quick real app shots, one per phrase: law search, najir search, company registration papers. All exist in `exports/introduction/recordings/` (`10-law`, `09-najir`, `08-company`; landscape, reframe for phone). The company papers show "अधिवक्ताको समीक्षा बाँकी": keep that visible.
 
 ## Checked facts
 
@@ -44,7 +37,8 @@ Investor लाई भेट्नुस्। “हेरौँला” भ�
 
 ## Limits
 
-- "हामीसँग लालपुर्जा छैन" and the investor line rest on what the user told us about HelloWokil. Do not say HelloWokil applied for this loan or was refused unless the user confirms it.
+- No HelloWokil in the narration. The small logo and end card are the only branding (house style), unless the user wants those out too.
+- The suggestions (30 days, reasons, buying from startups) are our proposals: label them "सुझाव", not law.
 - Never say the government loan asks for land as collateral. The "धितो के छ?" line is the bank's ordinary loan.
 - The bank and investor lines are typical examples, not quotes. Use no real bank or investor name.
 - "नौ हजारभन्दा बढीले पाएनन्" = 10,244 − 922 = 9,322.
