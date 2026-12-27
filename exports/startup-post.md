@@ -79,9 +79,9 @@ Hashtags: #HelloWokil #StartupNepal #नेपालीStartup #Entrepreneur #�
 
 ## Checks done
 
-- 1080×1920, 30 fps, H.264 (yuv420p, TV range), AAC 48 kHz, 4,012 frames, 133.7 s.
-- Checked in the finished file: black frames, frozen picture and silent gaps (results in the delivery message).
-- Sound: −13.8 LUFS, peak −2.1 dB. The voice in the mix sits on its timing (2 ms at 5, 40, 80 and 120 s) and is about 19 dB (median) above music and effects.
+- 1080×1920, 30 fps, H.264 (yuv420p, TV range), AAC 48 kHz, 4,012 frames, 133.7 s, 98.5 MB.
+- No black frames and no frozen picture over 1.2 s in the finished file. No silent gap over 0.3 s. Every join was looked at in the finished file.
+- Sound: −13.8 LUFS, peak −1.8 dB. The voice in the mix sits on its timing (2 ms at 5, 40, 80 and 120 s) and is about 19 dB (median) above music and effects.
 - The take is the one that was transcribed and compared with the locked script (every word matches); v2 only changed its speed and pauses, and all 320 words are still there in order.
 - Stills of every scene and every join were looked at for Nepali text, overlaps, hands and the logo. I cannot listen the way a person does, so please play it once with sound on a phone.
 - The law text, the loan numbers and the TUBIC pages were compared with their sources (table above).
