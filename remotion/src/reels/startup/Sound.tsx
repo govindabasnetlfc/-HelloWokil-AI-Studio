@@ -61,7 +61,7 @@ export const Sound: React.FC = () => {
 
       {/* 11 the same counter again: the question, a held breath, then his work */}
       <Amb a={s.again - 4} b={ag.askEnd} n="office-ambience-murmur-keys" v={0.06} i={10} o={6} />
-      <Sfx at={3543} n="n:paper-page-turn" v={0.12} len={20} />
+      <Sfx at={3470} n="n:paper-page-turn" v={0.12} len={20} />
       <Sfx at={ag.ask} n="h:soft-impact" v={0.24} len={15} />
       <Sfx at={ag.box} n="h:soft-impact" v={0.26} len={15} />
       {ag.slips.map((a) => <Sfx key={a} at={a} n="h:tick-soft" v={0.11} len={4} />)}
@@ -69,86 +69,86 @@ export const Sound: React.FC = () => {
       <Sfx at={ag.hit} n="h:answer-hit" v={0.24} len={45} />
 
       {/* 03 the investor: two bubbles, the floor goes on "अरे", then the hardest word */}
-      <Sfx at={412} n="laptop-typing-steady" v={0.07} len={24} />
-      <Sfx at={445} n="n:phone-message-pop" v={0.14} len={10} />
-      <Sfx at={479} n="n:phone-message-pop" v={0.14} len={10} />
-      <Sfx at={546} n="n:impact-soft-deep" v={0.26} len={26} />
-      {[560, 570].map((a) => <Sfx key={a} at={a} n="h:panel" v={0.11} len={9} />)}
-      <Sfx at={592} n="h:doc-slam" v={0.22} len={18} />
-      <Sfx at={603} n="h:soft-impact" v={0.2} len={15} />
+      <Sfx at={405} n="laptop-typing-steady" v={0.07} len={24} />
+      <Sfx at={438} n="n:phone-message-pop" v={0.14} len={10} />
+      <Sfx at={478} n="n:phone-message-pop" v={0.14} len={10} />
+      <Sfx at={538} n="n:impact-soft-deep" v={0.26} len={26} />
+      {[557, 566].map((a) => <Sfx key={a} at={a} n="h:panel" v={0.11} len={9} />)}
+      <Sfx at={588} n="h:doc-slam" v={0.22} len={18} />
+      <Sfx at={598} n="h:soft-impact" v={0.2} len={15} />
 
       {/* 04 the loop: one note for each stop, climbing, and the wrong note when it comes back */}
-      {[747, 766, 783, 803, 822].map((a, i) => <Sfx key={a} at={a} n={`h:node-${i + 1}`} v={0.17 + i * 0.012} len={15} />)}
-      <Ticks a={674} n={4} gap={9} v={0.08} />
-      <Sfx at={822} n="counter-ticking" v={0.1} len={19} />
+      {[740, 760, 777, 796, 816].map((a, i) => <Sfx key={a} at={a} n={`h:node-${i + 1}`} v={0.17 + i * 0.012} len={15} />)}
+      <Ticks a={665} n={4} gap={9} v={0.08} />
+      <Sfx at={816} n="counter-ticking" v={0.1} len={19} />
 
       {/* 09 the journey */}
-      <Sfx at={2525} n="h:bulb-on" v={0.2} len={15} />
-      <Sfx at={2580} n="h:coin" v={0.14} len={10} /><Sfx at={2592} n="h:coin" v={0.16} len={10} />
-      {[2615, 2629, 2638, 2656, 2669].map((a) => <Sfx key={a} at={a} n="switch-click-quick" v={0.12} len={6} />)}
-      <Sfx at={2626} n="h:coin" v={0.14} len={10} /><Sfx at={2649} n="h:coin" v={0.18} len={10} />
-      <Sfx at={2653} n="h:grow" v={0.12} len={16} />
-      <Sfx at={2692} n="h:sparkle" v={0.17} len={12} />
-      <Sfx at={2751} n="papers-rustle" v={0.12} len={14} />
-      <Sfx at={2759} n="success-software-tone" v={0.13} len={26} />
-      {[2814, 2821, 2829].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.11} len={8} />)}
-      {[2875, 2882, 2888, 2894, 2901].map((a, i) => <Sfx key={a} at={a} n="h:tick-soft" v={0.1 + i * 0.01} len={4} />)}
-      {[2890, 2899, 2910].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.1} len={8} />)}
-      <Sfx at={2922} n="h:sparkle" v={0.16} len={12} />
+      <Sfx at={2493} n="h:bulb-on" v={0.2} len={15} />
+      <Sfx at={2548} n="h:coin" v={0.14} len={10} /><Sfx at={2560} n="h:coin" v={0.16} len={10} />
+      {[2575, 2597, 2606, 2624, 2637].map((a) => <Sfx key={a} at={a} n="switch-click-quick" v={0.12} len={6} />)}
+      <Sfx at={2594} n="h:coin" v={0.14} len={10} /><Sfx at={2617} n="h:coin" v={0.18} len={10} />
+      <Sfx at={2621} n="h:grow" v={0.12} len={16} />
+      <Sfx at={2660} n="h:sparkle" v={0.17} len={12} />
+      <Sfx at={2719} n="papers-rustle" v={0.12} len={14} />
+      <Sfx at={2727} n="success-software-tone" v={0.13} len={26} />
+      {[2782, 2789, 2797].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.11} len={8} />)}
+      {[2839, 2850, 2856, 2862, 2869].map((a, i) => <Sfx key={a} at={a} n="h:tick-soft" v={0.1 + i * 0.01} len={4} />)}
+      {[2858, 2867, 2878].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.1} len={8} />)}
+      <Sfx at={2889} n="h:sparkle" v={0.16} len={12} />
 
       {/* 05 the fields, the coverage, the checklist, the battery (frames = where the picture moves) */}
-      <Sfx at={867} n="h:panel" v={0.12} len={9} />
-      <Sfx at={926} n="h:soft-impact" v={0.2} len={15} />
-      <Sfx at={954} n="newspaper-page-turn" v={0.13} len={30} />
-      <Sfx at={1070} n="newspaper-page-turn" v={0.12} len={30} />
-      {[997, 1050, 1061, 1078, 1094].map((a) => <Sfx key={a} at={a} n="marker-line-squeak" v={0.14} len={11} />)}
-      {[1132, 1138, 1144].map((a) => <Sfx key={a} at={a} n="h:tick-soft" v={0.1} len={4} />)}
-      {[1181, 1192, 1200].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.12} len={8} />)}
-      {[1214, 1228, 1239].map((a) => <Sfx key={a} at={a} n="error-negative-tap" v={0.09} len={10} />)}
-      <Sfx at={1251} n="h:panel" v={0.1} len={9} />
-      {[1271, 1280, 1290, 1298].map((a, i) => <Sfx key={a} at={a} n="h:drain" v={0.08 + i * 0.012} len={9} />)}
-      <Sfx at={1304} n="battery-low-double-beep" v={0.2} len={13} />
+      <Sfx at={859} n="h:panel" v={0.12} len={9} />
+      <Sfx at={920} n="h:soft-impact" v={0.2} len={15} />
+      <Sfx at={948} n="newspaper-page-turn" v={0.13} len={30} />
+      <Sfx at={1064} n="newspaper-page-turn" v={0.12} len={30} />
+      {[991, 1044, 1055, 1072, 1088].map((a) => <Sfx key={a} at={a} n="marker-line-squeak" v={0.14} len={11} />)}
+      {[1126, 1132, 1138].map((a) => <Sfx key={a} at={a} n="h:tick-soft" v={0.1} len={4} />)}
+      {[1175, 1186, 1194].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.12} len={8} />)}
+      {[1208, 1222, 1233].map((a) => <Sfx key={a} at={a} n="error-negative-tap" v={0.09} len={10} />)}
+      <Sfx at={1245} n="h:panel" v={0.1} len={9} />
+      {[1265, 1274, 1284, 1292].map((a, i) => <Sfx key={a} at={a} n="h:drain" v={0.08 + i * 0.012} len={9} />)}
+      <Sfx at={1298} n="battery-low-double-beep" v={0.2} len={13} />
 
       {/* 06 the loan: the lock falls, the counter, 922, this year */}
-      <Sfx at={1369} n="h:doc-slam" v={0.2} len={16} />
-      <Sfx at={1383} n="switch-click-quick" v={0.18} len={8} />
-      <Sfx at={1405} n="h:soft-impact" v={0.16} len={15} />
-      <Sfx at={1436} n="newspaper-page-turn" v={0.12} len={30} />
-      <Sfx at={1470} n="marker-line-squeak" v={0.14} len={11} />
-      <Ticks a={1464} n={15} gap={3} v={0.07} />
-      <Sfx at={1524} n="newspaper-page-turn" v={0.11} len={30} />
-      <Sfx at={1536} n="h:soft-impact" v={0.32} len={15} />
-      <Sfx at={1568} n="marker-line-squeak" v={0.13} len={11} />
-      <Sfx at={1578} n="newspaper-page-turn" v={0.1} len={30} />
-      <Sfx at={1619} n="h:panel" v={0.13} len={9} />
-      <Sfx at={1630} n="marker-line-squeak" v={0.14} len={11} />
+      <Sfx at={1363} n="h:doc-slam" v={0.2} len={16} />
+      <Sfx at={1377} n="switch-click-quick" v={0.18} len={8} />
+      <Sfx at={1399} n="h:soft-impact" v={0.16} len={15} />
+      <Sfx at={1429} n="newspaper-page-turn" v={0.12} len={30} />
+      <Sfx at={1464} n="marker-line-squeak" v={0.14} len={11} />
+      <Ticks a={1458} n={15} gap={3} v={0.07} />
+      <Sfx at={1518} n="newspaper-page-turn" v={0.11} len={30} />
+      <Sfx at={1530} n="h:soft-impact" v={0.32} len={15} />
+      <Sfx at={1562} n="marker-line-squeak" v={0.13} len={11} />
+      <Sfx at={1572} n="newspaper-page-turn" v={0.1} len={30} />
+      <Sfx at={1613} n="h:panel" v={0.13} len={9} />
+      <Sfx at={1624} n="marker-line-squeak" v={0.14} len={11} />
 
       {/* 07 the real app: taps, typing, then दफा ४क(२) */}
-      <Sfx at={1657} n="h:panel" v={0.09} len={9} />
-      {[1683, 1734, 1751, 1782].map((a) => <Sfx key={a} at={a} n="phone-tap-select" v={0.15} len={8} />)}
-      <Sfx at={1690} n="n:phone-typing" v={0.14} len={31} />
-      <Sfx at={1765} n="n:phone-typing" v={0.12} len={10} />
-      <Sfx at={1814} n="h:grow" v={0.1} len={14} />
-      {[1816, 1838, 1879, 1918].map((a) => <Sfx key={a} at={a} n="marker-line-squeak" v={0.14} len={11} />)}
-      {[1838, 1848, 1855].map((a) => <Sfx key={a + 0.5} at={a} n="s:pop" v={0.1} len={8} />)}
-      <Sfx at={1908} n="h:soft-impact" v={0.18} len={15} />
-      <Sfx at={1920} n="h:sparkle" v={0.12} len={12} />
+      <Sfx at={1651} n="h:panel" v={0.09} len={9} />
+      {[1677, 1728, 1745, 1776].map((a) => <Sfx key={a} at={a} n="phone-tap-select" v={0.15} len={8} />)}
+      <Sfx at={1684} n="n:phone-typing" v={0.14} len={31} />
+      <Sfx at={1759} n="n:phone-typing" v={0.12} len={10} />
+      <Sfx at={1808} n="h:grow" v={0.1} len={14} />
+      {[1810, 1832, 1873, 1912].map((a) => <Sfx key={a} at={a} n="marker-line-squeak" v={0.14} len={11} />)}
+      {[1832, 1842, 1849].map((a) => <Sfx key={a + 0.5} at={a} n="s:pop" v={0.1} len={8} />)}
+      <Sfx at={1902} n="h:soft-impact" v={0.18} len={15} />
+      <Sfx at={1914} n="h:sparkle" v={0.12} len={12} />
 
       {/* 08 the centre: three cards, two empty pages, two panels */}
-      <Sfx at={1970} n="h:panel" v={0.1} len={9} />
-      {[2068, 2093, 2117].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.12} len={8} />)}
-      {[2076, 2105, 2138].map((a) => <Sfx key={a} at={a} n="h:coin" v={0.07} len={10} />)}
-      <Sfx at={2174} n="laptop-typing-steady" v={0.12} len={17} />
-      <Sfx at={2193} n="s:click" v={0.14} len={6} />
-      <Sfx at={2240} n="data-scanner-blips" v={0.06} len={31} />
-      <Sfx at={2260} n="h:soft-impact" v={0.18} len={15} />
-      <Sfx at={2295} n="s:click" v={0.14} len={6} />
-      <Sfx at={2317} n="data-scanner-blips" v={0.06} len={31} />
-      <Sfx at={2327} n="h:soft-impact" v={0.18} len={15} />
-      <Ticks a={2385} n={10} gap={3} v={0.07} />
-      <Sfx at={2423} n="h:coin" v={0.08} len={10} />
-      <Sfx at={2437} n="h:panel" v={0.1} len={9} />
-      <Sfx at={2467} n="h:soft-impact" v={0.24} len={15} />
+      <Sfx at={1960} n="h:panel" v={0.1} len={9} />
+      {[2053, 2073, 2099].map((a) => <Sfx key={a} at={a} n="s:pop" v={0.12} len={8} />)}
+      {[2061, 2090, 2123].map((a) => <Sfx key={a} at={a} n="h:coin" v={0.07} len={10} />)}
+      <Sfx at={2159} n="laptop-typing-steady" v={0.12} len={17} />
+      <Sfx at={2178} n="s:click" v={0.14} len={6} />
+      <Sfx at={2225} n="data-scanner-blips" v={0.06} len={31} />
+      <Sfx at={2245} n="h:soft-impact" v={0.18} len={15} />
+      <Sfx at={2278} n="s:click" v={0.14} len={6} />
+      <Sfx at={2302} n="data-scanner-blips" v={0.06} len={31} />
+      <Sfx at={2312} n="h:soft-impact" v={0.18} len={15} />
+      <Ticks a={2360} n={10} gap={3} v={0.07} />
+      <Sfx at={2398} n="h:coin" v={0.08} len={10} />
+      <Sfx at={2405} n="h:panel" v={0.1} len={9} />
+      <Sfx at={2446} n="h:soft-impact" v={0.24} len={15} />
 
       {/* 10 the laptop shuts, the suitcase rolls, the door, the terminal */}
       <Sfx at={lv.shutEnd - 3} n="h:laptop-close" v={0.34} len={9} />

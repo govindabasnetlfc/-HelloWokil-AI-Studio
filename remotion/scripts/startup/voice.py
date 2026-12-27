@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Startup reel voice edit. take-a = the full Viraj take (one generation, no splices of different takes).
 v2 (the owner: v1 was too fast and clipped, wants more feel): the take keeps its own speed and its breaths;
-only over-long pauses are trimmed, and the emotional paragraphs run a little slower (SLOW), all with the pitch kept.
+only over-long pauses are trimmed, and two paragraphs the take read slower are brought to the pace of the rest (PACE), with the pitch kept.
 python3 scripts/startup/voice.py [tempo] -> take-final/audio.wav + words.json + src/reels/startup/words.json"""
 import json, subprocess, os, sys, re
 import numpy as np
@@ -10,15 +10,15 @@ OUT = P + "take-final"
 b = subprocess.run(["ffmpeg", "-v", "error", "-i", P + "take-a/audio.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 x = np.frombuffer(b, np.float32).copy()
 # words: drop the [direction] tags, mark paragraph starts from the locked script
-raw = json.load(open(P + "take-a/words-raw.json"))["words"]; W, tag = [], False
+raw = json.load(open(P + "take-a/words-raw.json"))["words"]; W, tag, after = [], False, False
 for w in raw:
     t = w["text"].strip()
     if w.get("type") not in (None, "word") or not t: continue
     if t.startswith("["): tag = True
     if tag:
-        if t.endswith("]"): tag = False
+        if t.endswith("]"): tag = False; after = True
         continue
-    W.append({"w": t, "s": w["start"], "e": w["end"], "p": False})
+    W.append({"w": t, "s": w["start"], "e": w["end"], "p": False, "tag": len(W) > 0 and after}); after = False
 def silences(x, thr=-38, mind=0.1, h=240):
     n = len(x) // h; q = 10 * np.log10((x[: n * h].reshape(n, h) ** 2).mean(1) + 1e-12) < thr
     d = np.flatnonzero(np.diff(np.concatenate([[0], q.astype(int), [0]])))
@@ -29,6 +29,15 @@ for i in range(1, len(W)):
     for s, e in S:
         if W[i - 1]["s"] + 0.05 < (s + e) / 2 < W[i]["e"] - 0.05 and s < W[i]["s"] < e: W[i]["s"] = e - 0.01
         if W[i - 1]["s"] + 0.05 < s < W[i - 1]["e"] and abs(W[i]["s"] - e) < 0.25: W[i - 1]["e"] = s + 0.02
+# the transcript hides the pause inside the tag: a word after a tag or a full stop really starts where that pause ends (up to 0.3 s
+# earlier). Without this, a cut "between" the two words lands inside the second one ("Trai…ning").
+for i in range(1, len(W)):
+    if not (W[i].get("tag") or W[i - 1]["w"][-1] in "।?!,”"): continue
+    q = [(s, e) for s, e in S if W[i - 1]["s"] + 0.05 < s and W[i - 1]["e"] - 0.35 < e <= W[i]["s"] + 0.02]
+    if q: s, e = q[-1]; W[i]["s"] = e - 0.01; W[i - 1]["e"] = min(W[i - 1]["e"], s + 0.02)
+# three joins the rule above can't see, read off the waveform: the pause (from, to) before this word, and the start of the word before it
+for w, (s0, e0, ps) in {"अरे,": (17.57, 17.835, 17.45), "त्रिभुवन": (65.91, 66.13, 65.72), "जवाफ": (118.52, 118.835, 118.40)}.items():
+    i = next(i for i, v in enumerate(W) if v["w"].startswith(w)); W[i]["s"] = e0; W[i - 1]["e"] = s0; W[i - 1]["s"] = min(W[i - 1]["s"], ps); W[i - 2]["e"] = min(W[i - 2]["e"], W[i - 1]["s"])
 # display words (locked spelling) and paragraphs
 lock = open(P + "script-locked.txt", encoding="utf8").read()
 paras = [p.split() for p in re.split(r"\n\s*\n", lock.strip())]
@@ -48,9 +57,9 @@ for w, first in flat:
     else: miss.append((w, W[k]["w"] if k < len(W) else None)); k += 1
 if miss or k != len(W): print("MISMATCH", miss[:12], k, len(W), len(flat))
 PARA, SENT, COMMA, INNER = 0.42, 0.32, 0.2, 0.15
-AFTER = {"चाहिँदैन।": 0.42, "चाहिन्छ।": 0.45, "आएको!": 0.55, "पाइँदैन।": 0.5, "र?": 0.5, "खै?": 0.6, "पनि।": 0.55, "छन्।": 0.55, "हुँदैन?”": 0.85, "होला?": 0.5, "सुनियो।": 0.5, "सोधोस्,": 0.3, "छ?”": 0.55, "आओस्,": 0.6, "काम।”": 0.7}
-BREATH = {"जवाफ": 0.75, "अरे,": 0.3, "देशमै": 0.8}  # the shortest pause before these paragraphs (0.42 s elsewhere)
-SLOW = {"अरे,": 0.97, "आज": 0.94, "अनि": 0.95, "देशमै": 0.97, "यस्तो": 0.96, "जवाफ": 0.93, "तपाईंसँग": 0.97}  # by the first word of the paragraph
+AFTER = {"आएको!": 0.45, "पाइँदैन।": 0.45, "खै?": 0.45, "पनि।": 0.45, "हुँदैन?”": 0.5, "सोधोस्,": 0.24, "छ?”": 0.42, "आओस्,": 0.34, "काम।”": 0.5}
+BREATH = {"अरे,": 0.26, "देशमै": 0.5}  # the shortest pause before these paragraphs (0.42 s elsewhere)
+PACE = {"यस्तो": 1.06, "जवाफ": 1.06}  # by the first word of the paragraph: these two were read slower than the rest of the take; now one flow (v2 slowed the whole ending 3-7% and the owner heard it drag)
 pos, M, parts, t = 0.0, [], [], 0.0
 a0 = max(0, S[0][1] - 0.02) if S[0][0] < 0.02 else 0.0; pos = a0
 end = min(len(x) / SR, W[-1]["e"] + 0.06)
@@ -77,9 +86,12 @@ T0 = [{"w": w["w"], "s": m(w["s"]), "e": m(w["e"]), "p": bool(w["p"])} for w in 
 # paragraphs, cut in the middle of the pauses between them, each at its own tempo
 P0 = [i for i, w in enumerate(T0) if w["p"]]; P0[0] = 0
 cuts = [0.0] + [(T0[i - 1]["e"] + T0[i]["s"]) / 2 for i in P0[1:]] + [len(y) / SR]
+for i, u in zip(P0[1:], cuts[1:]):
+    lv = 10 * np.log10((y[int((u - 0.01) * SR): int((u + 0.01) * SR)] ** 2).mean() + 1e-12)
+    if lv > -50: raise SystemExit(f"the cut before {T0[i]['w']} is inside speech ({lv:.0f} dB)")
 out, chunks, t, FADE = [], [], 0.0, []
 for k, i in enumerate(P0):
-    v = SLOW.get(T0[i]["w"], 1.0) * TEMPO; c = y[int(cuts[k] * SR): int(cuts[k + 1] * SR)].astype(np.float32); n = int(len(c) / v)
+    v = PACE.get(T0[i]["w"], 1.0) * TEMPO; c = y[int(cuts[k] * SR): int(cuts[k + 1] * SR)].astype(np.float32); n = int(len(c) / v)
     if abs(v - 1) > 1e-3:
         r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"rubberband=tempo={v}:pitchq=quality:transients=smooth:formant=preserved:window=short", "-f", "f32le", "-"], input=c.tobytes(), capture_output=True, check=True).stdout
         c = np.frombuffer(r, np.float32).copy()[:n]; c = np.pad(c, (0, n - len(c)))
