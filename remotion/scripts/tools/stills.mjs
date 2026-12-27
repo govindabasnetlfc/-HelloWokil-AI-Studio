@@ -1,5 +1,6 @@
 // Render a few stills of one composition for a quick visual check (run from remotion/).
 //   node scripts/tools/stills.mjs <CompositionId> <outDir> <frame,frame,...> [scale=0.5] [propsJSON]
+//   ENTRY=src/reels/<reel>/entry-a.tsx node … Part <outDir> <frames>  -> a work-in-progress entry with only some scenes
 // Files are named fNNNN.png so scripts/tools/sheet.py can make a contact sheet from them.
 import path from "node:path";
 import fs from "node:fs";
@@ -18,7 +19,7 @@ const dir = fs.readdirSync(pw).find((d) => /^chromium_headless_shell-\d+$/.test(
 const browserExecutable = path.join(pw, dir, "chrome-headless-shell-linux64", "chrome-headless-shell");
 fs.mkdirSync(outDir, { recursive: true });
 // public/ is large: link it instead of copying it into every temporary bundle, and remove the bundle at the end.
-const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), symlinkPublicDir: true });
+const serveUrl = await bundle({ entryPoint: path.resolve(process.env.ENTRY ?? "src/index.ts"), symlinkPublicDir: true });
 process.on("exit", () => fs.rmSync(serveUrl, { recursive: true, force: true }));
 const composition = await selectComposition({ serveUrl, id, inputProps, browserExecutable });
 console.log("duration", composition.durationInFrames);

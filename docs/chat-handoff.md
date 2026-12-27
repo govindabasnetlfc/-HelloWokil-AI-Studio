@@ -91,6 +91,15 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 - When lines are added to an approved take: same voice, speed, stability, style and seed; join only at paragraph pauses and match tone and level (`scripts/holidays/voice.py`).
 - Wikimedia's servers refused downloads that day (429 and a robot-policy message). Don't work around it; use the other free libraries or ask the user for clips.
 
+## Startup reel (27 Dec 2026): what to reuse
+
+- `remotion/src/reels/startup/Founder.tsx`: a young entrepreneur in an amber hoodie (the 4G film's rig with its own colours). `Folk.tsx`: a bank officer, an investor in a blazer and an officer. `Props.tsx`: the idea bulb, a fictional लालपुर्जा, a browser window, a phone frame, speech bubbles and kinetic type.
+- Work in parallel without breaking each other: give each builder its own entry file and run `ENTRY=src/reels/<reel>/entry-a.tsx node scripts/tools/stills.mjs Part <dir> <frames>`. Remove the entry files at the end.
+- `at("phrase")` finds the first match in the whole script. For words that occur earlier too, use `atFrom(phrase, minFrame)` in `timing.ts`.
+- The app's कानून page was redesigned: use `scripts/startup/record-app.cjs`. Type the Act's name without the year.
+- The ElevenLabs connector has no speed setting. `scripts/startup/voice.py 1.09` shortens long pauses and sets the pace with the pitch kept; the owner's brief asked for 1.05–1.09×.
+- News pages need their style hosts allowed (jcss-cdn.kathmandupost.com, jcss-cdn.ekantipur.com), or they load without their design.
+
 ## Status of each reel (all waiting for the user's review; none published)
 
 See "Current work" in `CLAUDE.md` for the full list. The latest is the Bir pharmacy reel v3: `exports/bir-pharmacy-reel.mp4` (64.5 s, −14.2 LUFS, upload re-encode done). Its notes, sources and caption are in `exports/bir-pharmacy-post.md`.

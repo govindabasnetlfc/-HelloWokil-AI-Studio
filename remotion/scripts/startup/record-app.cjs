@@ -1,0 +1,48 @@
+// Real capture in the signed-in HelloWokil app (new कानून page, Dec 2026): search "औद्योगिक व्यवसाय ऐन",
+// open the Act, "यस ऐनभित्र खोज" -> "४क", then bring दफा ४क(२) to a readable height and measure the words.
+// Goes straight to /laws (never opens the ☰ menu, never logs out). node scripts/startup/record-app.cjs <outDir>
+const fs = require("fs"), path = require("path");
+const { openApp, APP } = require("../hellowokil-app.cjs");
+const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+const ACT = "औद्योगिक व्यवसाय ऐन", SEC = "४क";
+const PH = ["स्टार्टअप उद्यमलाई प्रवर्द्धन गर्न", "उद्यम सम्बर्द्धन केन्द्र", "सञ्चालन गर्न सक्नेछ", "नेपाल सरकार, प्रदेश सरकार वा स्थानीय तह"];
+const gr = (s) => [...new Intl.Segmenter("ne", { granularity: "grapheme" }).segment(s)].map((x) => x.segment);
+(async () => {
+  const { browser, page } = await openApp({ deviceScaleFactor: 3 }); const log = [];
+  const shot = async (f, x = {}) => { await page.screenshot({ path: path.join(out, f) }); log.push({ f, y: await page.evaluate(() => scrollY), url: page.url().replace(APP, ""), ...x }); };
+  const box = (l) => l.boundingBox({ timeout: 1500 }).catch(() => null);
+  const lines = (p) => page.evaluate((p) => {
+    const nodes = []; let all = ""; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) { nodes.push({ n, at: all.length }); all += n.data; }
+    const res = []; let i = -1;
+    while ((i = all.indexOf(p, i + 1)) >= 0) {
+      const loc = (k) => { for (let j = nodes.length - 1; j >= 0; j--) if (nodes[j].at <= k) return [nodes[j].n, k - nodes[j].at]; };
+      const r = document.createRange(); r.setStart(...loc(i)); const e = loc(i + p.length - 1); r.setEnd(e[0], e[1] + 1); const L = [];
+      for (const b of r.getClientRects()) { if (b.width < 1) continue; const q = L[L.length - 1]; if (q && Math.abs(q.y - b.y) < 6) { q.w = Math.max(q.x + q.w, b.x + b.width) - q.x; continue; } L.push({ x: b.x, y: b.y, w: b.width, h: b.height }); }
+      res.push(L);
+    } return res; }, p);
+  const calm = () => page.waitForFunction(() => !document.body.innerText.includes("नेटवर्क ढिलो"), null, { timeout: 12000 }).catch(() => console.log("slow-network note still there"));
+  try {
+    await page.goto(`${APP}/laws`, { waitUntil: "domcontentloaded", timeout: 30000 });
+    const q = page.getByPlaceholder("अपराध २४").first(); await q.waitFor({ timeout: 15000 }); await page.waitForFunction(() => document.body.innerText.includes("लगानी तथा") || document.body.innerText.includes("नयाँ कानून र संशोधन"), null, { timeout: 12000 }).catch(() => {}); await calm(); await page.waitForTimeout(500);
+    await shot("00-laws.png", { box: await box(q) }); await q.tap(); await page.waitForTimeout(250);
+    const g = gr(ACT); let done = 0;
+    for (let s = 1; s <= 8; s++) { const c = Math.round((g.length * s) / 8); await page.keyboard.type(g.slice(done, c).join(""), { delay: 15 }); done = c; await page.waitForTimeout(60); await shot(`02-type-${s}.png`, { text: g.slice(0, c).join("") }); }
+    const hit = page.locator("[role=option]", { hasText: "७१ दफा" }).first(); await hit.waitFor({ timeout: 15000 }); await calm(); await page.waitForTimeout(400);
+    await shot("03-suggest.png", { hit: await box(hit) }); fs.writeFileSync(path.join(out, "03.txt"), await page.evaluate(() => document.body.innerText.slice(0, 1200)));
+    await hit.tap(); await page.waitForURL(/laws\/.+/, { timeout: 15000 }); await page.waitForTimeout(1800); await calm();
+    const inp = page.locator("#kr-rq"); await inp.waitFor({ timeout: 8000 }); await shot("04-act.png", { inp: await box(inp) }); log.push({ inp: await box(inp), ph: await inp.getAttribute("placeholder").catch(() => null) });
+    await inp.tap({ timeout: 6000 }); await page.waitForTimeout(500); await shot("05-open-search.png");
+    let i = 0; for (const ch of [...SEC]) { await page.keyboard.type(ch); await page.waitForTimeout(450); await shot(`06-sec-${++i}.png`); }
+    await page.waitForTimeout(1500); await shot("07-sec-suggest.png", { opts: await page.evaluate(() => [...document.querySelectorAll("[role=option],[role=listbox] button")].map((e) => { const r = e.getBoundingClientRect(); return [e.innerText.slice(0, 80), r.x, r.y, r.width, r.height]; })) });
+    await page.keyboard.press("Enter"); await page.waitForTimeout(2500); await shot("08-enter.png");
+    for (const p of PH) log.push({ p, L: await lines(p) });
+    const L = (await lines(PH[1]))[0];
+    if (L) { const tot = L[0].y - 420, n = Math.max(1, Math.ceil(Math.abs(tot) / 110)); await page.mouse.move(195, 600);
+      for (let k = 0; k < Math.min(n, 30); k++) { await page.mouse.wheel(0, tot / n); await page.waitForTimeout(70); await shot(`09-scroll-${String(k + 1).padStart(2, "0")}.png`); }
+      await page.waitForTimeout(1200); await shot("10-section.png"); for (const p of PH) log.push({ after: p, L: await lines(p) }); }
+    else console.log("section text not on the page");
+    fs.writeFileSync(path.join(out, "page.txt"), await page.evaluate(() => document.body.innerText));
+  } catch (e) { console.log("ERROR", e.message.slice(0, 300)); await shot("99-error.png"); }
+  fs.writeFileSync(path.join(out, "capture.json"), JSON.stringify(log, null, 1)); await browser.close(); console.log(log.length, "steps");
+})();

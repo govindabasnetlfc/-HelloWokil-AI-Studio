@@ -38,6 +38,7 @@ import { LoadsheddingCompositions } from "./reels/loadshedding/Compositions";
 import { IntroductionCompositions } from "./intro/Compositions";
 import { Internet4GCompositions } from "./reels/internet-4g/Compositions";
 import { HolidaysCompositions } from "./reels/holidays/Compositions";
+import { StartupCompositions } from "./reels/startup/Compositions";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -216,6 +217,7 @@ export const RemotionRoot: React.FC = () => {
       <LoadsheddingCompositions />
       <Internet4GCompositions />
       <HolidaysCompositions />
+      <StartupCompositions />
       <IntroductionCompositions />
     </>
   );
