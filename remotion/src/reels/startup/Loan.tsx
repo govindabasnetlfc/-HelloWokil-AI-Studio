@@ -57,11 +57,12 @@ export const Loan: React.FC = () => {
   const out1 = tar - 5, o1 = 1 - ramp(f, out1, out1 + 9, ease.in);
   const n = Math.round(N * interpolate(f, [das - 6, das + 6, haj, dsc + 6, ave + 2], [0, 0.12, 0.45, 0.93, 1], clamp));
   const sel = ramp(f, n922 - 1, n922 + 9), out2 = yas - 6, o2 = 1 - ramp(f, out2, out2 + 10, ease.in);
+  const lift = f >= n922 ? Math.exp(-(f - n922) / 7) * Math.cos((f - n922) * 0.28) : 0; // the 922 jump out of the crowd
   const kp = ramp(f, tar - 2, tar + 11, ease.snap), ek = ramp(f, n922 - 9, n922 + 3, ease.snap), gk = ramp(f, yas - 5, yas + 8, ease.snap);
   const pz = ramp(f, st - 2, st + 10, ease.snap);
   const scan = interpolate(f, [jan, rin + 10], [0, 1], clamp);
   return (
-    <Stage tone="blue" cy={36} grid>
+    <Stage world="vault">
       {/* A: घरजग्गा धितो चाहिँदैन */}
       {f < tar + 6 && (
         <AbsoluteFill style={{ opacity: o1, transform: `scale(${1 + 0.12 * (1 - o1)})` }}>
@@ -94,15 +95,21 @@ export const Loan: React.FC = () => {
               </Browser>
             </div>
           )}
-          <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          {/* the crowd of applications: seen from low down while it fills, then it stands up to be compared */}
+          <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible", transformOrigin: `540px ${GY + 78 * P}px`, transform: `perspective(1100px) rotateX(${42 * (1 - ramp(f, n922 - 11, n922 + 3, ease.inOut))}deg) rotateZ(${-5 * (1 - ramp(f, das, n922 + 1, ease.inOut))}deg) scale(${1 + 0.16 * (1 - ramp(f, n922 - 11, n922 + 3, ease.inOut))})` }}>
             <defs>
               {([["b", "#5b9dff"], ["g", "#71809f"], ["y", "#FFD447"]] as const).map(([k, c]) => <pattern key={k} id={`dt-${k}`} width={P} height={P} patternUnits="userSpaceOnUse"><circle cx={P / 2} cy={P / 2} r={2.75} fill={c} /></pattern>)}
             </defs>
             <g transform={`translate(${GX} ${GY})`}>
               <Dots n={n} cols={COLS} fill="url(#dt-b)" o={1 - sel} />
               <Dots n={n} cols={COLS} fill="url(#dt-g)" o={0.42 * sel} />
-              {sel > 0 && <Dots n={OK} cols={31} fill="url(#dt-y)" o={sel} glow />}
-              {sel > 0 && <rect x={-6} y={-6} width={31 * P + 12} height={30 * P + 12} rx={10} fill="none" stroke={L.yellow} strokeWidth={4} opacity={sel} />}
+              {sel > 0 && (
+                <g transform={`translate(0 ${-70 * lift}) scale(${1 + 0.42 * lift})`}>
+                  <rect x={8} y={12 + 60 * lift} width={31 * P} height={30 * P} rx={10} fill="#000" opacity={0.5 * lift} />
+                  <Dots n={OK} cols={31} fill="url(#dt-y)" o={sel} glow />
+                  <rect x={-6} y={-6} width={31 * P + 12} height={30 * P + 12} rx={10} fill="none" stroke={L.yellow} strokeWidth={4} opacity={sel} />
+                </g>
+              )}
               {sel > 0 && scan < 1 && <rect x={-6 + scan * COLS * P} y={-10} width={4} height={78 * P + 20} fill="#fff" opacity={0.3} />}
             </g>
           </svg>

@@ -90,7 +90,7 @@ export const Loop: React.FC = () => {
   };
 
   return (
-    <Stage tone="red" cx={50} cy={46} amount={0.5 + 1.1 * heat} grid>
+    <Stage world="tunnel" amount={0.5 + 1.1 * heat}>
       <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.1) * shake}px, ${Math.cos(f * 1.7) * shake}px) scale(${zoom})`, transformOrigin: "540px 890px" }}>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           <defs>

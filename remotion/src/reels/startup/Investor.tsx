@@ -22,7 +22,7 @@ const Slide: React.FC<{ f: number; id: string }> = ({ f, id }) => (
     <rect x={26} y={66} width={92} height={7} rx={3} fill={L.red} />
     <g transform="translate(112 164)"><Bulb id={`${id}-b`} on={1} size={84} f={f} /></g>
     <g transform="translate(210 98)">
-      {[0.34, 0.5, 0.46, 0.7, 1].map((h, i) => <rect key={i} x={i * 38} y={150 - 140 * h * ramp(f, 318 + i * 5, 336 + i * 5)} width={26} height={140 * h * ramp(f, 318 + i * 5, 336 + i * 5)} rx={4} fill={i === 4 ? L.yellow : "#5b9bff"} />)}
+      {[0.34, 0.5, 0.46, 0.7, 1].map((h, i) => <rect key={i} x={i * 38} y={150 - 140 * h * ramp(f, scenes().investor + 14 + i * 5, scenes().investor + 32 + i * 5)} width={26} height={140 * h * ramp(f, scenes().investor + 14 + i * 5, scenes().investor + 32 + i * 5)} rx={4} fill={i === 4 ? L.yellow : "#5b9bff"} />)}
       <path d="M -8 152 H 196" stroke="#a9cdff" strokeWidth={3} opacity={0.6} />
     </g>
   </g>

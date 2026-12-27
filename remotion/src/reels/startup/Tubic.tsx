@@ -36,7 +36,7 @@ export const Tubic: React.FC = () => {
   const tr = wordAt("Training", a), th = wordAt("हुन्छ", tr), wo = wordAt("Workshop", a), wh = wordAt("हुन्छ", wo), ce = wordAt("Certificate", a), ba = wordAt("बाँडिन्छ", ce);
   const p = ramp(f, a - 5, a + 9, ease.snap), up = ramp(f, tr - 9, tr + 3, ease.inOut); // the header strip starts mid-frame, then makes room for the proofs
   return (
-    <Stage tone="blue" cy={34} grid>
+    <Stage world="blueprint">
       <Kinetic size={104} style={{ top: 560 - 306 * up, transform: `scale(${1 - 0.24 * up})` }} words={[{ t: "त्रिभुवन", at: tri }, { t: "विश्वविद्यालय", at: vis, c: L.yellow }]} />
       <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 320 - 366 * up}px)` }}>
         <Browser url="tubic.tu.edu.np" w={980} h={252} style={{ left: 50, top: 730 }}>
@@ -90,7 +90,7 @@ export const Site: React.FC = () => {
   const page = f >= suc + 9 ? "success-stories" : f >= inc - 4 ? "incubated-startups" : "";
   const Z: R = [22, 524, 900, 560], ALL: R = [0, 0, 2000, 1244];
   return (
-    <Stage tone="grey" cy={34} grid>
+    <Stage world="void">
       <Kinetic size={84} style={{ top: 252 }} words={[{ t: "Official", at: off }, { t: "Website", at: web }, { t: "हेरौँ त।", at: her, c: L.yellow }]} />
       <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 300}px)` }}>
         <Browser url={`${typed}${caret}${page && `/pages/${page}-…`}`} w={980} h={610} style={{ left: 50, top: 372 }}>
@@ -136,7 +136,7 @@ export const Versus: React.FC = () => {
   const mid = 310 * (1 - ramp(f, bu - 14, bu - 2, ease.inOut)); // alone it sits mid-frame, then makes room
   const sweep = interpolate(f, [bu + 10, khai + 4], [0, 1], clamp);
   return (
-    <Stage tone="blue" cy={24} grid>
+    <Stage world="split">
       <div style={{ position: "absolute", left: 50, top: 256, width: 980, height: 636, borderRadius: 42, background: "linear-gradient(180deg,#0f3a3a,#0a2036)", border: `3px solid ${L.green}`, boxShadow: "0 40px 100px -36px #000", opacity: Math.min(1, pT * 1.5) * (1 - 0.3 * ramp(f, bu, bu + 10)), transform: `translate(${(1 - pT) * -700}px, ${mid}px)` }}>
         <div style={{ position: "absolute", left: 40, top: 22, display: "flex", alignItems: "center", gap: 18 }}><span style={{ fontFamily: F.en, fontWeight: 800, fontSize: 84, letterSpacing: -2, color: "#fff" }}>TRAINING</span>{f >= bhy && <Tick at={bhy} f={f} s={72} />}</div>
         <div style={{ position: "absolute", left: 40, right: 40, top: 138, display: "flex", alignItems: "baseline", gap: 18, opacity: ramp(f, kat, kat + 6), whiteSpace: "nowrap" }}>

@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { F, clamp, ease, ramp, rand } from "../traffic-jam/theme";
 import { L } from "./kit";
+import { Word } from "./type";
 
 // Shared props of the startup reel: the idea bulb, the fictional लालपुर्जा, frames for real captures, stage light.
 
@@ -61,8 +62,56 @@ export const Lalpurja: React.FC<{ w?: number; id: string; note?: boolean; style?
 );
 
 // Dark stage with a coloured spotlight, a soft floor and drifting dust: the ground of the illustrated scenes.
-export const Stage: React.FC<{ tone?: "red" | "blue" | "green" | "gold" | "grey"; cx?: number; cy?: number; amount?: number; children?: React.ReactNode; grid?: boolean }> = ({ tone = "blue", cx = 50, cy = 42, amount = 1, grid = false, children }) => {
+// Five different places for the middle of the reel, all moving, so no two chapters look alike.
+export type World = "vault" | "court" | "blueprint" | "void" | "split" | "tunnel";
+const Floor: React.FC<{ f: number; c: string; top?: number; v?: number }> = ({ f, c, top = 1120, v = 5 }) => (
+  <div style={{ position: "absolute", left: -900, right: -900, top, height: 1500, transformOrigin: "50% 0", transform: "perspective(900px) rotateX(66deg)", backgroundImage: `linear-gradient(${c} 3px, transparent 3px), linear-gradient(90deg, ${c} 3px, transparent 3px)`, backgroundSize: "150px 150px", backgroundPosition: `0 ${(f * v) % 150}px`, maskImage: "linear-gradient(180deg, transparent, #000 45%)", WebkitMaskImage: "linear-gradient(180deg, transparent, #000 45%)" }} />
+);
+export const Backdrop: React.FC<{ world: World; f: number; heat?: number }> = ({ world, f, heat = 1 }) => {
+  if (world === "vault") return (
+    <AbsoluteFill style={{ background: "radial-gradient(1000px 900px at 50% 34%, #0f6a55 0%, #084338 45%, #03201c 100%)" }}>
+      {[-34, -12, 11, 33].map((r, i) => <div key={i} style={{ position: "absolute", left: 420, top: -500, width: 240, height: 2300, transformOrigin: "50% 0", transform: `rotate(${r + 5 * Math.sin(f / 46 + i * 1.7)}deg)`, background: "linear-gradient(180deg, rgba(255,214,110,.26), rgba(255,214,110,0) 78%)" }} />)}
+      <Floor f={f} c="rgba(255,212,100,.32)" />
+    </AbsoluteFill>
+  );
+  if (world === "court") return (
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #3b1030 0%, #26103d 45%, #0d0820 100%)" }}>
+      {[0, 1, 2, 3, 4].map((i) => <div key={i} style={{ position: "absolute", left: -90 + i * 265 + Math.sin(f / 70) * 22 * (i - 2), top: 210, width: 120, height: 1500, background: "repeating-linear-gradient(90deg, rgba(255,222,190,.17) 0 12px, rgba(255,222,190,.05) 12px 24px)", borderTop: "30px solid rgba(255,222,190,.2)", borderBottom: "30px solid rgba(255,222,190,.2)" }} />)}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1130, textAlign: "center", fontFamily: F.dev, fontWeight: 800, fontSize: 640, lineHeight: 1, color: "transparent", WebkitTextStroke: "4px rgba(255,212,120,.17)", transform: `translateX(${Math.sin(f / 50) * 50}px)` }}>४क</div>
+      <AbsoluteFill style={{ background: "radial-gradient(900px 1000px at 50% 44%, rgba(255,120,150,.2), transparent 70%)" }} />
+    </AbsoluteFill>
+  );
+  if (world === "blueprint") return (
+    <AbsoluteFill style={{ background: "linear-gradient(160deg, #1463d8 0%, #0c46a8 50%, #072c74 100%)" }}>
+      <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.13) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.13) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)", backgroundSize: "180px 180px, 180px 180px, 36px 36px, 36px 36px", backgroundPosition: `${-f * 0.9}px ${f * 0.5}px` }} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }} fill="none" stroke="#dcebff" strokeWidth={3} opacity={0.34}>
+        <g transform={`translate(930 1500) rotate(${f * 0.5})`}><circle r={250} strokeDasharray="26 18" /><circle r={170} /><path d="M -290 0 H 290 M 0 -290 V 290" /></g>
+        <g transform={`translate(110 330) rotate(${-f * 0.4})`}><circle r={190} strokeDasharray="14 14" /><path d="M -120 -120 H 120 V 120 H -120 Z" /></g>
+      </svg>
+    </AbsoluteFill>
+  );
+  if (world === "void") return (
+    <AbsoluteFill style={{ background: "#050507" }}>
+      <div style={{ position: "absolute", left: 540 - 900 + Math.sin(f / 34) * 120, top: -260, width: 1800, height: 2000, clipPath: "polygon(47% 0, 53% 0, 92% 100%, 8% 100%)", background: "linear-gradient(180deg, rgba(255,244,214,.36), rgba(255,244,214,.04) 80%)" }} />
+      <Floor f={0} c="rgba(255,255,255,.1)" top={1240} />
+    </AbsoluteFill>
+  );
+  if (world === "split") { const x = 540 + 60 * Math.sin(f / 30); return (
+    <AbsoluteFill style={{ background: "#0b3f35" }}>
+      <AbsoluteFill style={{ background: "repeating-linear-gradient(115deg, rgba(47,224,160,.13) 0 60px, transparent 60px 150px)", backgroundPosition: `${f * 1.4}px 0` }} />
+      <AbsoluteFill style={{ clipPath: `polygon(0 ${1130 + (x - 540)}px, 1080px ${900 - (x - 540)}px, 1080px 1920px, 0 1920px)`, background: "linear-gradient(180deg, #5a2408, #2a1005)" }}><AbsoluteFill style={{ background: "repeating-linear-gradient(-65deg, rgba(255,190,70,.12) 0 60px, transparent 60px 150px)" }} /></AbsoluteFill>
+    </AbsoluteFill>
+  ); }
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(900px 1000px at 50% 46%, rgba(${120 + 90 * Math.min(1, heat / 1.6)},14,40,1) 0%, #3a0716 48%, #12030a 100%)` }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{Array.from({ length: 9 }).map((_, i) => { const t = ((i + (f * (0.012 + 0.012 * heat))) % 9) / 9, r = 60 + t * t * 1500; return <ellipse key={i} cx={540} cy={880} rx={r * 0.8} ry={r} fill="none" stroke="#ff5468" strokeWidth={2 + 9 * t} opacity={0.42 * Math.sin(Math.PI * Math.min(1, t * 1.15))} transform={`rotate(${f * 0.35 + i * 9} 540 880)`} />; })}</svg>
+    </AbsoluteFill>
+  );
+};
+
+export const Stage: React.FC<{ tone?: "red" | "blue" | "green" | "gold" | "grey"; cx?: number; cy?: number; amount?: number; children?: React.ReactNode; grid?: boolean; world?: World }> = ({ tone = "blue", cx = 50, cy = 42, amount = 1, grid = false, world, children }) => {
   const f = useCurrentFrame();
+  if (world) return <AbsoluteFill>{children}</AbsoluteFill>; // its Backdrop is drawn by the Shot, behind the turning camera
   const col = { red: "180,24,44", blue: "49,110,220", green: "24,150,110", gold: "214,150,40", grey: "110,124,150" }[tone];
   return (
     <AbsoluteFill style={{ background: `radial-gradient(1100px 1200px at ${cx}% ${cy}%, rgba(${col},${0.42 * amount}), rgba(${col},0) 70%), linear-gradient(180deg, #0a1a36 0%, #071127 55%, #040916 100%)`, overflow: "hidden" }}>
@@ -104,8 +153,8 @@ export const Kinetic: React.FC<{ words: { t: string; at: number; c?: string; s?:
   return (
     <div style={{ position: "absolute", left: 40, right: 40, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", columnGap: size * gap, opacity: o, ...style }}>
       {words.map((w, i) => {
-        const p = ramp(f, w.at, w.at + 7, ease.snap), en = /^[\x00-\x7F\s]+$/.test(w.t);
-        return <span key={i} style={{ fontFamily: en ? F.en : F.dev, fontWeight: 800, fontSize: w.s ?? size, lineHeight: 1.12, color: w.c ?? "#fff", whiteSpace: "pre", display: "inline-block", opacity: Math.min(1, p * 1.6), transform: `translateY(${(1 - p) * 46}px) scale(${1.25 - 0.25 * p})`, textShadow: "0 6px 26px rgba(0,0,0,.65), 0 2px 4px rgba(0,0,0,.5)" }}>{w.t}</span>;
+        const en = /^[\x00-\x7F\s]+$/.test(w.t);
+        return f < w.at ? <span key={i} style={{ fontFamily: en ? F.en : F.dev, fontWeight: 800, fontSize: w.s ?? size, lineHeight: 1.12, whiteSpace: "pre", opacity: 0 }}>{w.t}</span> : <Word key={i} i={i} at={w.at} base={{ fontFamily: en ? F.en : F.dev, fontWeight: 800, fontSize: w.s ?? size, lineHeight: 1.12, color: w.c ?? "#fff", whiteSpace: "pre", display: "inline-block", textShadow: "0 6px 26px rgba(0,0,0,.65), 0 2px 4px rgba(0,0,0,.5)" }}>{w.t}</Word>;
       })}
     </div>
   );

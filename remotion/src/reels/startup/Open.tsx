@@ -136,6 +136,20 @@ export const NightDesk: React.FC<{ f: number; warm: number; id: string; draw?: n
 const Pencil: React.FC = () => <g transform="translate(3 38) rotate(-24)"><rect x={-4.4} y={-62} width={8.8} height={104} rx={2} fill="#ffb52e" /><rect x={-4.4} y={-66} width={8.8} height={11} rx={3} fill="#ef6a6a" /><path d="M -4.4 42 L 0 58 L 4.4 42 Z" fill="#f3d9b1" /><path d="M -1.6 52 L 0 58 L 1.6 52 Z" fill="#222" /></g>;
 
 // ---------- the scene ----------
+// The blow cracks the lens: white splinters run out from the paper, hold a moment, fade.
+const LensCrack: React.FC<{ k: number; x: number; y: number }> = ({ k, x, y }) => {
+  if (k < 0 || k > 30) return null;
+  const g = Math.min(1, (k + 1) / 4), o = k < 16 ? 1 : 1 - (k - 16) / 14;
+  const ray = (i: number) => { const a = (i / 13) * Math.PI * 2 + rand(i * 3.3) * 0.34, n = 5, L0 = 520 + rand(i * 7.1) * 900; return Array.from({ length: n + 1 }, (_, j) => { const r = 90 + (L0 * g * j) / n, d = a + (rand(i * 11 + j) - 0.5) * 0.17; return [x + Math.cos(d) * r, y + Math.sin(d) * r * 1.15]; }); };
+  const R = Array.from({ length: 13 }, (_, i) => ray(i));
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: o, mixBlendMode: "screen" }} fill="none" stroke="#eef5ff" strokeLinejoin="round">
+      {R.map((r, i) => <path key={i} d={"M " + r.map((v) => v.map((q) => q.toFixed(0)).join(" ")).join(" L ")} strokeWidth={4.5 - (i % 3)} opacity={0.85} />)}
+      {[1, 2, 3].map((j) => R.map((r, i) => { const q = R[(i + 1) % 13]; return rand(i * 5 + j * 17) > 0.34 ? <path key={`${j}-${i}`} d={`M ${r[j][0]} ${r[j][1]} L ${q[j][0]} ${q[j][1]}`} strokeWidth={2.4} opacity={0.6 * g} /> : null; }))}
+    </svg>
+  );
+};
+
 export const Open: React.FC = () => {
   const f = useCurrentFrame(), c = openCues();
   // the idea: bright, stutters on "चाहिँदैन", dead
@@ -231,6 +245,7 @@ export const Open: React.FC = () => {
       <Kinetic words={[{ t: "STARTUP", at: c.startup }, { t: "खोल्न", at: c.kholna }]} size={136} out={c.slam - 7} style={{ top: 238 }} />
       <Kinetic words={[{ t: "IDEA", at: c.idea, c: f >= c.dark ? "#8b98b6" : L.yellow }, { t: "चाहिँदैन?", at: c.off }]} size={152} out={c.slam - 7} style={{ top: 384 }} />
       <BigNeed at={c.slam} jagga={c.jagga} need={c.need} />
+      <LensCrack k={hit} x={770} y={960} />
     </AbsoluteFill>
   );
 };

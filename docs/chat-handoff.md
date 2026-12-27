@@ -98,7 +98,8 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 - Long reels: `node scripts/tools/render-parts.mjs <Id> <dir> 0-344,345-1105,…` renders in parts, and `… <dir> audio` the whole sound. A late fix then needs only its own frames again; join them with ffmpeg `trim` + `concat`.
 - `at("phrase")` finds the first match in the whole script. For words that occur earlier too, use `atFrom(phrase, minFrame)` in `timing.ts`.
 - The app's कानून page was redesigned: use `scripts/startup/record-app.cjs`. Type the Act's name without the year.
-- The ElevenLabs connector has no speed setting. `scripts/startup/voice.py 1.09` shortens long pauses and sets the pace with the pitch kept; the owner's brief asked for 1.05–1.09×.
+- Don't speed a take up or cut its pauses to a tenth of a second, even when the brief asks for 1.05–1.09×: the owner heard v1 as too fast and clipped. `scripts/startup/voice.py` (v2) keeps the take's own speed, leaves 0.3–0.5 s after sentences, adds a short silence where two paragraphs run together, and slows the emotional paragraphs 3–7%.
+- The owner also dislikes animations that all feel alike. `shot.tsx` has fourteen scene changes (dive, cube, iris, portal, tear, slats, flip, roll, dots, crack, crt, door, diag, burst) and camera pushes on key words; `type.tsx` has eight ways for big words to arrive, set per scene; `Props.tsx` `Backdrop` has six moving places. Reuse them, one of each per reel. The cut list is `plan()` in `StartupReel.tsx`.
 - News pages need their style hosts allowed (jcss-cdn.kathmandupost.com, jcss-cdn.ekantipur.com), or they load without their design.
 
 ## Status of each reel (all waiting for the user's review; none published)

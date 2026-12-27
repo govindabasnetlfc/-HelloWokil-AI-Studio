@@ -47,7 +47,7 @@ export const Law: React.FC = () => {
     return <div key={t} style={{ width: 300, textAlign: "center", padding: "10px 0 14px", borderRadius: 26, background: "#fff", color: L.ink, fontFamily: F.dev, fontWeight: 800, fontSize: 66, lineHeight: 1.2, opacity: Math.min(1, p * 1.6), transform: `translateY(${(1 - p) * 44}px) scale(${0.8 + 0.2 * p})`, boxShadow: "0 22px 50px -18px rgba(0,0,0,.75), inset 0 -7px 0 #3185FF" }}>{t}</div>;
   };
   return (
-    <Stage tone="blue" cy={44} grid>
+    <Stage world="court">
       {/* title */}
       <div style={{ position: "absolute", left: 48, top: 98, opacity: ramp(f, aud - 2, aud + 7), transform: `translateX(${(1 - ramp(f, aud - 2, aud + 9)) * -60}px)` }}>
         <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 56, lineHeight: 1.2, color: "#fff", whiteSpace: "nowrap" }}>औद्योगिक व्यवसाय ऐन, २०७६</div>

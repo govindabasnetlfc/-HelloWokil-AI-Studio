@@ -288,3 +288,11 @@ q = S(0.4); x = np.zeros(len(q))
 for k, m in enumerate([84, 88, 91, 96]): i = int(k * 0.045 * SR); r = q[: len(q) - i]; x[i:] += np.sin(2 * np.pi * hz(m) * r) * np.exp(-r * 13)
 fx("sparkle", x, 4)
 print("bed", round(TOTAL, 2), "s")
+
+# v2: the lens cracks in the hook, and the picture splits before the solution: thirty tiny glass pings, no noise
+L = int(0.55 * SR); y = np.zeros(L); tt = np.arange(L) / SR
+for i in range(34):
+    a = 0.0 if i < 5 else float(rng.uniform(0, 0.24) ** 1.15); f = float(rng.uniform(2100, 7600)); d = float(rng.uniform(30, 95)); k = tt >= a
+    y[k] += np.sin(2 * np.pi * f * (tt[k] - a)) * np.exp(-(tt[k] - a) * d) * rng.uniform(0.25, 1) * np.exp(-a * 5)
+y[: int(0.012 * SR)] += np.sin(2 * np.pi * 900 * tt[: int(0.012 * SR)]) * 0.8
+write(f"{pub}/sfx/startup/glass-crack.wav", y / np.abs(y).max() * 0.7, 0.4)

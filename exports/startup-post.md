@@ -1,10 +1,10 @@
-# "Startup खोल्न बुबाको जग्गा चाहिन्छ?" reel (v1)
+# "Startup खोल्न बुबाको जग्गा चाहिन्छ?" reel (v2)
 
 Review draft, 27 Dec 2026. **Not published; waiting for your approval.**
 
 | | |
 |---|---|
-| Video | `exports/HelloWokil-Startup-Lalpurja-Final.mp4` (1080×1920, 30 fps, H.264, 112.1 s) |
+| Video | `exports/HelloWokil-Startup-Lalpurja-Final.mp4` (1080×1920, 30 fps, H.264, 133.7 s) |
 | Thumbnail | `exports/HelloWokil-Startup-Lalpurja-thumbnail.png` (composition `StartupThumb`) |
 | Voiceover only | `exports/HelloWokil-Startup-Lalpurja-voiceover.mp3` |
 | Subtitles | `exports/HelloWokil-Startup-Lalpurja-Final.srt` |
@@ -12,9 +12,16 @@ Review draft, 27 Dec 2026. **Not published; waiting for your approval.**
 | Assets | `remotion/public/footage/startup/`, `remotion/public/narration/startup/`, `remotion/public/reels/startup/`, `remotion/public/sfx/startup/` |
 | Footage and source list | `exports/startup-footage-log.md` |
 
-**Voice:** Viraj (eleven_v4), one full take, your locked script word for word (`remotion/public/narration/startup/script-locked.txt`). An independent transcription matched the script. The take was made at normal speed (the connector has no speed setting), then set to 1.09× with the pitch kept, as your brief asks (1.05–1.09×), and long pauses were shortened. 1,178 credits.
+**What changed in v2** (your feedback on v1: the voice was too fast and clipped, and the animations all felt the same):
 
-**Length:** 107.9 s of voice plus a 3.4 s end card. Your target was 90–105 s "or the natural voice length"; nothing was cut from the script.
+- Voice: the same Viraj take, no new credits. My 1.09× speed-up and the cut pauses are gone; it now runs at its own pace with breaths between sentences, and the emotional parts (the airport, "देशमै केही गर", "यस्तो वातावरण…", "जवाफ आओस्") are 3–7% slower. The words are unchanged.
+- Scene changes: each one has its own move (the camera dives through the लालपुर्जा, the bank turns like a cube, the investor's face closes in a circle, the loop opens onto the fields, the fields tear like newspaper, blinds, a page flip, a drum, halftone dots, a gold sweep, the picture cracks open into the solution, a screen switching off, the door opening into the airport, a burst out of "मेरो काम।").
+- Big words arrive in eight different ways, one per scene, instead of one.
+- The loan, law, TUBIC, website and "खै?" parts have their own places (green vault, court, blueprint, dark stage, split) with a slow 3D camera. The 10,244 dots stand up in space and the 922 jump out. The लालपुर्जा hit cracks the screen.
+
+**Voice:** Viraj (eleven_v4), one full take, your locked script word for word (`remotion/public/narration/startup/script-locked.txt`). An independent transcription matched the script. It runs at its own natural speed with its own pauses (only over-long ones trimmed; `remotion/scripts/startup/voice.py`).
+
+**Length:** 129.5 s of voice at its natural pace plus a 3.4 s end card, 133.7 s in all. Your target was 90–105 s "or the natural voice length"; nothing was cut from the script.
 
 ## Caption (draft)
 
@@ -57,24 +64,24 @@ Hashtags: #HelloWokil #StartupNepal #नेपालीStartup #Entrepreneur #�
 | Time | Scene | What you see |
 |---|---|---|
 | 0:00 | 01 Hook | The founder at a night desk with a glowing idea; the bulb dies on "Idea चाहिँदैन" and a red लालपुर्जा slams down (fictional, stamped "नमुना") |
-| 0:03 | 02 Bank | The proposal crosses the counter, "धितो के छ?", then BUSINESS DATA, SALES and VALUATION ("काल्पनिक उदाहरण") |
-| 0:11 | 03 Investor | "Idea त राम्रो छ…", "पहिला काम गरेर देखाउनुस्।", then the push-in: "काम गर्न पैसा चाहियो!" |
-| 0:18 | 04 Loop | पैसा छैन → Product → Result → Investment → फेरि पैसा छैन, with "सुरु चाहिँ कहाँबाट गर्ने?" |
-| 0:23 | 05 Agriculture | Nepali fields (Pexels), Gorkhapatra and Nepal Press coverage, the empty checklist, the MOTIVATION battery |
-| 0:37 | 06 Startup loan | The lock falls off, 10,244 dots with 922 lit, "करिब ९% ले", then this year's 13,142 |
-| 0:47 | 07 HelloWokil app | A real recording: कानून → search → दफा ४क → उपदफा (२), key words marked |
-| 0:56 | 08 TUBIC | Training, workshop and certificate from its own pages; the two empty pages; "सार्वजनिक विवरण खै?" |
-| 1:10 | 09 Solution | One continuous walk from red to green, labelled "सम्भावित समाधान" |
-| 1:23 | 10 Airport | He leaves the notebook and takes the suitcase; "नेपालमै केही गरे हुँदैन?" |
-| 1:32 | 11 Speech and answer | The echoing speech, real Nepalis at work, the same bank counter, "मेरो काम।" |
-| 1:43 | 12 Comment | "मेरो पनि एउटा Idea छ…" and four choices |
-| 1:49 | End card | Features, 7 DAYS FREE TRIAL, BOOK A FREE DEMO, hellowokil.com |
+| 0:04 | 02 Bank | The proposal crosses the counter, "धितो के छ?", then BUSINESS DATA, SALES and VALUATION ("काल्पनिक उदाहरण") |
+| 0:14 | 03 Investor | "Idea त राम्रो छ…", "पहिला काम गरेर देखाउनुस्।", then the push-in: "काम गर्न पैसा चाहियो!" |
+| 0:22 | 04 Loop | पैसा छैन → Product → Result → Investment → फेरि पैसा छैन, with "सुरु चाहिँ कहाँबाट गर्ने?" |
+| 0:28 | 05 Agriculture | Nepali fields (Pexels), Gorkhapatra and Nepal Press coverage, the empty checklist, the MOTIVATION battery |
+| 0:44 | 06 Startup loan | The lock falls off, 10,244 dots with 922 lit, "करिब ९% ले", then this year's 13,142 |
+| 0:56 | 07 HelloWokil app | A real recording: कानून → search → दफा ४क → उपदफा (२), key words marked |
+| 1:06 | 08 TUBIC | Training, workshop and certificate from its own pages; the two empty pages; "सार्वजनिक विवरण खै?" |
+| 1:23 | 09 Solution | One continuous walk from red to green, labelled "सम्भावित समाधान" |
+| 1:38 | 10 Airport | He leaves the notebook and takes the suitcase; "नेपालमै केही गरे हुँदैन?" |
+| 1:49 | 11 Speech and answer | The echoing speech, real Nepalis at work, the same bank counter, "मेरो काम।" |
+| 2:04 | 12 Comment | "मेरो पनि एउटा Idea छ…" and four choices |
+| 2:10 | End card | Features, 7 DAYS FREE TRIAL, BOOK A FREE DEMO, hellowokil.com |
 
 ## Checks done
 
-- 1080×1920, 30 fps, H.264 (yuv420p, TV range), AAC 48 kHz, 3,363 frames, 112.1 s, 79 MB.
-- No black frames, no frozen picture over 1.2 s and no silent gap over 0.3 s in the finished file.
-- Sound: −13.8 LUFS, peak −2.1 dB. The voice in the finished mix sits on the approved timing (0 ms difference at 5, 40, 80 and 104 s) and is about 20 dB above music and effects.
-- The voice was transcribed and compared with the locked script: every word matches.
+- 1080×1920, 30 fps, H.264 (yuv420p, TV range), AAC 48 kHz, 4,012 frames, 133.7 s.
+- Checked in the finished file: black frames, frozen picture and silent gaps (results in the delivery message).
+- Sound: −13.8 LUFS, peak −2.1 dB. The voice in the mix sits on its timing (2 ms at 5, 40, 80 and 120 s) and is about 19 dB (median) above music and effects.
+- The take is the one that was transcribed and compared with the locked script (every word matches); v2 only changed its speed and pauses, and all 320 words are still there in order.
 - Stills of every scene and every join were looked at for Nepali text, overlaps, hands and the logo. I cannot listen the way a person does, so please play it once with sound on a phone.
 - The law text, the loan numbers and the TUBIC pages were compared with their sources (table above).

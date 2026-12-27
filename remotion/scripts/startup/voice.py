@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Startup reel voice edit. take-a = the full Viraj take (one generation, no splices of different takes).
-Long pauses are shortened, then the whole take gets one pitch-preserving tempo (the owner asked for 1.05-1.09x).
+v2 (the owner: v1 was too fast and clipped, wants more feel): the take keeps its own speed and its breaths;
+only over-long pauses are trimmed, and the emotional paragraphs run a little slower (SLOW), all with the pitch kept.
 python3 scripts/startup/voice.py [tempo] -> take-final/audio.wav + words.json + src/reels/startup/words.json"""
 import json, subprocess, os, sys, re
 import numpy as np
-SR = 48000; P = "public/narration/startup/"; TEMPO = float(sys.argv[1]) if len(sys.argv) > 1 else 1.07
+SR = 48000; P = "public/narration/startup/"; TEMPO = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
 OUT = P + "take-final"
 b = subprocess.run(["ffmpeg", "-v", "error", "-i", P + "take-a/audio.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 x = np.frombuffer(b, np.float32).copy()
@@ -46,8 +47,10 @@ for w, first in flat:
     if k < len(W) and norm(W[k]["w"]) == norm(w): W[k]["p"] = first; W[k]["w"] = w; k += 1
     else: miss.append((w, W[k]["w"] if k < len(W) else None)); k += 1
 if miss or k != len(W): print("MISMATCH", miss[:12], k, len(W), len(flat))
-PARA, SENT, COMMA, INNER = 0.17, 0.14, 0.10, 0.09
-AFTER = {"खै?": 0.26, "पनि।": 0.24, "हुँदैन?”": 0.42, "होला?": 0.24, "सोधोस्,": 0.16, "छ?”": 0.3, "आओस्,": 0.42, "काम।”": 0.4}
+PARA, SENT, COMMA, INNER = 0.42, 0.32, 0.2, 0.15
+AFTER = {"चाहिँदैन।": 0.42, "चाहिन्छ।": 0.45, "आएको!": 0.55, "पाइँदैन।": 0.5, "र?": 0.5, "खै?": 0.6, "पनि।": 0.55, "छन्।": 0.55, "हुँदैन?”": 0.85, "होला?": 0.5, "सुनियो।": 0.5, "सोधोस्,": 0.3, "छ?”": 0.55, "आओस्,": 0.6, "काम।”": 0.7}
+BREATH = {"जवाफ": 0.75, "अरे,": 0.3, "देशमै": 0.8}  # the shortest pause before these paragraphs (0.42 s elsewhere)
+SLOW = {"अरे,": 0.97, "आज": 0.94, "अनि": 0.95, "देशमै": 0.97, "यस्तो": 0.96, "जवाफ": 0.93, "तपाईंसँग": 0.97}  # by the first word of the paragraph
 pos, M, parts, t = 0.0, [], [], 0.0
 a0 = max(0, S[0][1] - 0.02) if S[0][0] < 0.02 else 0.0; pos = a0
 end = min(len(x) / SR, W[-1]["e"] + 0.06)
@@ -70,12 +73,36 @@ def m(u):
         if u <= q: return o + max(0, u - p)
     return M[-1][2] + M[-1][1] - M[-1][0]
 y = np.concatenate(parts)
-out = [{"w": w["w"], "s": round(m(w["s"]) / TEMPO, 3), "e": round(m(w["e"]) / TEMPO, 3), "p": bool(w["p"])} for w in W]
+T0 = [{"w": w["w"], "s": m(w["s"]), "e": m(w["e"]), "p": bool(w["p"])} for w in W]
+# paragraphs, cut in the middle of the pauses between them, each at its own tempo
+P0 = [i for i, w in enumerate(T0) if w["p"]]; P0[0] = 0
+cuts = [0.0] + [(T0[i - 1]["e"] + T0[i]["s"]) / 2 for i in P0[1:]] + [len(y) / SR]
+out, chunks, t, FADE = [], [], 0.0, []
+for k, i in enumerate(P0):
+    v = SLOW.get(T0[i]["w"], 1.0) * TEMPO; c = y[int(cuts[k] * SR): int(cuts[k + 1] * SR)].astype(np.float32); n = int(len(c) / v)
+    if abs(v - 1) > 1e-3:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"rubberband=tempo={v}:pitchq=quality:transients=smooth:formant=preserved:window=short", "-f", "f32le", "-"], input=c.tobytes(), capture_output=True, check=True).stdout
+        c = np.frombuffer(r, np.float32).copy()[:n]; c = np.pad(c, (0, n - len(c)))
+    c = c.copy()
+    if FADE: k0 = FADE.pop(); c[:k0] *= np.linspace(0, 1, k0, dtype=np.float32)
+    for w in T0[i: P0[k + 1] if k + 1 < len(P0) else len(T0)]:
+        out.append({"w": w["w"], "s": round(t + (w["s"] - cuts[k]) / v, 3), "e": round(t + (w["e"] - cuts[k]) / v, 3), "p": w["p"]})
+    chunks.append(c); t += len(c) / SR
+    # a breath where two paragraphs run into each other: a short silence (the music bed plays under it)
+    if k + 1 < len(P0):
+        h = 240; e = 10 * np.log10((np.concatenate([c[-SR:], y[int(cuts[k + 1] * SR): int(cuts[k + 1] * SR) + SR]])[: 400 * h].reshape(-1, h) ** 2).mean(1) + 1e-12) < -38
+        a = b = len(c[-SR:]) // h
+        while a > 0 and e[a - 1]: a -= 1
+        while b < len(e) and e[b]: b += 1
+        gap, want = (b - a) * h / SR, BREATH.get(T0[P0[k + 1]]["w"], 0.42)
+        if gap < want:
+            n1 = int(0.035 * SR); n2 = int(0.006 * SR); c[-n1:] *= np.linspace(1, 0, n1, dtype=np.float32) ** 1.5; FADE.append(n2)  # let the last sound die away, never chop it
+            z = np.zeros(int((want - gap) * SR), np.float32); chunks.append(z); t += len(z) / SR; print("breath before", T0[P0[k + 1]]["w"], round(gap, 2), "->", want)
+y = np.concatenate(chunks)
 os.makedirs(OUT, exist_ok=True); tmp = OUT + "/raw.f32"; y.astype(np.float32).tofile(tmp)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", tmp, "-af",
-    (f"rubberband=tempo={TEMPO}:pitchq=quality:transients=smooth:formant=preserved:window=short," if TEMPO != 1 else "") +
-    "highpass=f=70,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=1.8,acompressor=threshold=-24dB:ratio=2.4:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-2:LRA=7:linear=true,aresample=48000",
+    "highpass=f=70,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=1.8,acompressor=threshold=-20dB:ratio=1.7:attack=12:release=160:makeup=1.5,loudnorm=I=-16:TP=-2:LRA=11:linear=true,aresample=48000",
     "-c:a", "pcm_s16le", OUT + "/audio.wav"], check=True); os.remove(tmp)
 for f in [OUT + "/words.json", "src/reels/startup/words.json"]:
     json.dump({"source": "take-a", "tempo": TEMPO, "words": out}, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=0)
-print("cut", round(len(x) / SR - len(y) / SR, 2), "s; final", round(len(y) / SR / TEMPO, 2), "s;", len(out), "words; last ends", out[-1]["e"])
+print("cut", round(len(x) / SR - len(y) / SR, 2), "s; final", round(len(y) / SR, 2), "s;", len(out), "words; last ends", out[-1]["e"])
