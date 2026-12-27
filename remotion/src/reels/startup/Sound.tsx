@@ -51,7 +51,7 @@ export const Sound: React.FC = () => {
       <Sfx at={ag.box} n="h:soft-impact" v={0.26} len={15} />
       {ag.slips.map((a) => <Sfx key={a} at={a} n="h:tick-soft" v={0.11} len={4} />)}
       <Sfx at={ag.dash} n="h:panel" v={0.12} len={9} />
-      <Sfx at={ag.hit} n="h:answer-hit" v={0.44} len={45} />
+      <Sfx at={ag.hit} n="h:answer-hit" v={0.24} len={45} />
 
       {/* 03 the investor: two bubbles, the floor goes on "अरे", then the hardest word */}
       <Sfx at={336} n="laptop-typing-steady" v={0.07} len={24} />

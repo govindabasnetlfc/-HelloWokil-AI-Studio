@@ -95,6 +95,7 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 
 - `remotion/src/reels/startup/Founder.tsx`: a young entrepreneur in an amber hoodie (the 4G film's rig with its own colours). `Folk.tsx`: a bank officer, an investor in a blazer and an officer. `Props.tsx`: the idea bulb, a fictional लालपुर्जा, a browser window, a phone frame, speech bubbles and kinetic type.
 - Work in parallel without breaking each other: give each builder its own entry file and run `ENTRY=src/reels/<reel>/entry-a.tsx node scripts/tools/stills.mjs Part <dir> <frames>`. Remove the entry files at the end.
+- Long reels: `node scripts/tools/render-parts.mjs <Id> <dir> 0-344,345-1105,…` renders in parts, and `… <dir> audio` the whole sound. A late fix then needs only its own frames again; join them with ffmpeg `trim` + `concat`.
 - `at("phrase")` finds the first match in the whole script. For words that occur earlier too, use `atFrom(phrase, minFrame)` in `timing.ts`.
 - The app's कानून page was redesigned: use `scripts/startup/record-app.cjs`. Type the Act's name without the year.
 - The ElevenLabs connector has no speed setting. `scripts/startup/voice.py 1.09` shortens long pauses and sets the pace with the pitch kept; the owner's brief asked for 1.05–1.09×.

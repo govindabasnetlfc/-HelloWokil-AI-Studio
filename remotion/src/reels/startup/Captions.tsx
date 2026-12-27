@@ -10,6 +10,7 @@ type Page = { words: Word[]; s: number; e: number };
 
 const MAX_CHARS = 38;
 const isEnd = (w: string) => /([।?!—]|\.\.\.|…)[”"]?$/.test(w);
+const JOINED = /^(को|मा|मै|ले|लाई|४क)$/; // belongs to the word before it, so never first on a page
 const isPause = (w: string) => /,$/.test(w);
 
 export const buildPages = (words: Word[] = WORDS): Page[] => {
@@ -34,7 +35,7 @@ export const buildPages = (words: Word[] = WORDS): Page[] => {
     let acc = 0;
     for (let i = 1; i < ws.length; i++) {
       acc += ws[i - 1].w.length + 1;
-      const score = Math.abs(acc - total / 2) - (isPause(ws[i - 1].w) ? 8 : 0) - (/^[“"]/.test(ws[i].w) ? 30 : 0);
+      const score = Math.abs(acc - total / 2) - (isPause(ws[i - 1].w) ? 8 : 0) - (/^[“"]/.test(ws[i].w) ? 30 : 0) + (JOINED.test(ws[i].w) || ws[i - 1].w === "दफा" ? 30 : 0);
       if (score < bestScore) {
         bestScore = score;
         best = i;
