@@ -82,7 +82,8 @@ export const Tutorial6: React.FC<Props> = ({ video, ending }) => {
       <Captions lines={lines} hide={hideCaption} />
       <LogoBadge top={30} right={30} />
       {items.map((it, k) => {
-        const a = seg(it.id).audio;
+        // the full video stays without narration for now (owner, 28 Dec): only 01–09 are voiced
+        const a = video === "full" ? undefined : seg(it.id).audio;
         return a ? (
           <Sequence key={`a${k}`} from={it.from} durationInFrames={Math.round((a.to - a.from) * FPS) + 4} layout="none">
             <Audio src={staticFile(a.file)} trimBefore={Math.round(a.from * FPS)} />

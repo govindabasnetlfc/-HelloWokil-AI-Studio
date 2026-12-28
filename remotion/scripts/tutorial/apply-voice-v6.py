@@ -6,6 +6,8 @@
 #        for n in 1 2 3 4 5; do node remotion/scripts/tools/stt-words.mjs \
 #          remotion/public/narration/tutorial6/take-$n.mp3 remotion/public/narration/tutorial6/take-$n.stt.json; done
 #   3. python3 remotion/scripts/tutorial/apply-voice-v6.py
+#      (TAKES=takes-feature.json voices only the nine feature videos; pieces it leaves out keep
+#      their estimated timing and no audio)
 #
 # Each take holds several pieces (exports/tutorial-v6-tts/takes.json). The script words (display
 # forms, as in display.json) are lined up with Scribe's words, so every piece gets its own slice
@@ -16,14 +18,29 @@ import difflib, json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parents[3]
 tts = root / "exports/tutorial-v6-tts"
 disp = json.loads((tts / "display.json").read_text())
-takes = json.loads((tts / "takes.json").read_text())
 import os
+takes = json.loads((tts / os.environ.get("TAKES", "takes.json")).read_text())
 ndir = pathlib.Path(os.environ.get("NDIR", root / "remotion/public/narration/tutorial6"))
 
 SAID = {"app.hellowokil.com": "एप डट हेलोवकिल डट कम", "HelloWokil": "हेलोवकिल", "ने.का.प.": "नेकाप", "२००": "दुई सय", "२०": "बीस",
         "वि.सं.": "विक्रम संवत", "ई.सं.": "इस्वी संवत", "५": "पाँच", "/": "", "+": "प्लस", "रोपनी-आना": "रोपनी आना",
         "बिघा-कट्ठा": "बिघा कट्ठा", "दुई-तीन": "दुई तीन", "धेरै-धेरै": "धेरै धेरै", "के-के": "के के"}
 norm = lambda s: re.sub(r"[।?!,.:;\"“”‘’()\-–—]", "", s).strip().lower()
+# loose letters for alignment: no spaces or marks, common spelling variants folded together
+FOLD = str.maketrans({"ं": "ँ", "ी": "ि", "ू": "ु", "ई": "इ", "ऊ": "उ", "ष": "स", "श": "स", "ण": "न", "व": "ब", "ॅ": None, "़": None, "्": None})
+def loose(t):
+    t = re.sub(r"[\s।?!,.:;\"“”‘’()\-–—/+]", "", t.lower()).translate(FOLD)
+    return list(t)
+
+import subprocess
+def silences(path):
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "silencedetect=noise=-38dB:d=0.1", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    return list(zip(st, en))
+def duration(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout)
 
 def display_words(text):
     # same reading of quotes as make-v6-timing.py: words inside "…" are button names (ui)
@@ -50,35 +67,43 @@ for take, pieces in takes.items():
     if not mp3.exists() or not stt.exists():
         sys.exit(f"missing {mp3.name} or {stt.name}")
     sw = [w for w in json.loads(stt.read_text())["words"] if w.get("type") == "word"]
-    stt_tok = [norm(w["text"]) for w in sw]
-    # said tokens of the whole take, each pointing back to (piece, display word)
-    words, said, back = {}, [], []
+    # Character-level alignment: Scribe joins words ("सिकाउँछु।चाहिँदा"), writes English in
+    # Devanagari ("क्लिक") and varies spellings, so whole-word matching misses a lot. Both sides
+    # are reduced to a loose letter string; every heard letter carries a time inside its word.
+    H, Ht = [], []
+    for w in sw:
+        cs = loose(w["text"])
+        for k, ch in enumerate(cs):
+            H.append(ch)
+            Ht.append((w["start"] + (w["end"] - w["start"]) * k / len(cs), w["start"] + (w["end"] - w["start"]) * (k + 1) / len(cs)))
+    words, said, back, S, span = {}, [], [], [], []
     for pid in pieces:
         words[pid] = display_words(disp[pid])
         for k, w in enumerate(words[pid]):
             core = re.sub(r"[।?!,:;]+$", "", w["w"])
             for tok in (SAID.get(core, core).split() or [""]):
-                said.append(norm(tok))
+                cs = loose(tok)
+                said.append(tok)
                 back.append((pid, k))
-    times = [None] * len(said)
-    sm = difflib.SequenceMatcher(None, said, stt_tok, autojunk=False)
-    for op, a0, a1, b0, b1 in sm.get_opcodes():
-        if op == "equal":
-            for i in range(a1 - a0):
-                times[a0 + i] = (sw[b0 + i]["start"], sw[b0 + i]["end"])
-        elif op == "replace":
-            s, e = sw[b0]["start"], sw[b1 - 1]["end"]
-            n = a1 - a0
-            for i in range(n):
-                times[a0 + i] = (s + (e - s) * i / n, s + (e - s) * (i + 1) / n)
-    # tokens Scribe did not hear: between their neighbours
+                span.append((len(S), len(S) + len(cs)))
+                S.extend(cs)
+    hit = [None] * len(S)
+    sm = difflib.SequenceMatcher(None, S, H, autojunk=False)
+    for a0, b0, n in sm.get_matching_blocks():
+        for i in range(n):
+            hit[a0 + i] = Ht[b0 + i]
+    times = []
+    for s0, s1 in span:
+        hs = [hit[i] for i in range(s0, s1) if hit[i]]
+        times.append((hs[0][0], hs[-1][1]) if hs else None)
+    # tokens with no heard letters: between their neighbours
     for i, t in enumerate(times):
         if t is None:
             prev = next((times[j] for j in range(i - 1, -1, -1) if times[j]), (0, 0))
             nxt = next((times[j] for j in range(i + 1, len(times)) if times[j]), (prev[1] + 0.3, prev[1] + 0.3))
             times[i] = (prev[1], max(prev[1], nxt[0]))
-    match = sum(b.size for b in sm.get_matching_blocks()) / max(1, len(said))
-    print(f"{take}: {len(said)} script tokens, {len(stt_tok)} heard, {match:.0%} matched")
+    match = sum(1 for h in hit if h) / max(1, len(S))
+    print(f"{take}: {len(said)} script tokens, {len(sw)} heard words, {match:.0%} of letters matched")
     # display word times, then each piece's slice of the take
     span = {}
     for i, (pid, k) in enumerate(back):
@@ -90,17 +115,40 @@ for take, pieces in takes.items():
     for pid in pieces:
         ws = words[pid]
         bounds.append((pid, ws[0]["s"], ws[-1]["e"]))
+    # cut points: the middle of the real pause between two pieces (ffmpeg silencedetect), so no
+    # piece starts with the tail of the one before or loses its first syllable
+    sil = silences(mp3)
+    total = duration(mp3)
+    cuts = [0.0]
+    for n in range(len(bounds) - 1):
+        guess = (bounds[n][2] + bounds[n + 1][1]) / 2
+        near = [x for x in sil if x[1] > guess - 0.8 and x[0] < guess + 0.8 and x[1] - x[0] >= 0.12]
+        if near:
+            a0, a1 = min(near, key=lambda x: abs((x[0] + x[1]) / 2 - guess))
+            cuts.append((a0 + a1) / 2)
+        else:
+            cuts.append(guess)
+    cuts.append(total)
     for n, (pid, s, e) in enumerate(bounds):
-        prev_end = bounds[n - 1][2] if n else 0
-        next_start = bounds[n + 1][1] if n + 1 < len(bounds) else e + 1.0
-        a = max(prev_end + 0.02, s - 0.15, 0)
-        z = min(next_start - 0.02, e + 0.3)
-        ws = [{k2: v for k2, v in dict(w, s=round(w["s"] - a, 3), e=round(w["e"] - a, 3)).items()} for w in words[pid]]
-        script["segments"][pid] = {"dur": round(z - a + 0.15, 3), "words": ws, "audio": {"file": f"narration/tutorial6/{take}.mp3", "from": round(a, 3), "to": round(z, 3)}}
+        a, z = cuts[n], cuts[n + 1]
+        if n == 0:
+            a = max(0.0, s - 0.25)
+        if n == len(bounds) - 1:
+            z = min(total, e + 0.45)
+        ws = [dict(w, s=round(max(0.0, w["s"] - a), 3), e=round(max(0.0, w["e"] - a), 3)) for w in words[pid]]
+        script["segments"][pid] = {"dur": round(z - a + 0.1, 3), "words": ws, "audio": {"file": f"narration/tutorial6/{take}.mp3", "from": round(a, 3), "to": round(z, 3)}}
 
+out = pathlib.Path(os.environ.get("OUT", root / "remotion/src/reels/tutorial6/script.json"))
 missing = [k for k in disp if k not in script["segments"]]
 if missing:
-    sys.exit(f"pieces with no voice: {missing}")
-out = pathlib.Path(os.environ.get("OUT", root / "remotion/src/reels/tutorial6/script.json"))
+    # pieces this set of takes does not voice (the full video's overview, bridges and ending):
+    # keep their estimated timing from the earlier script.json, with no audio
+    old = json.loads(out.read_text())["segments"] if out.exists() else {}
+    lost = [k for k in missing if k not in old]
+    if lost:
+        sys.exit(f"pieces with no voice and no earlier timing: {lost}")
+    for k in missing:
+        script["segments"][k] = {kk: vv for kk, vv in old[k].items() if kk != "audio"}
+    print(f"kept estimated timing (no voice) for {len(missing)} pieces: {', '.join(missing)}")
 out.write_text(json.dumps(script, ensure_ascii=False) + "\n")
 print(f"wrote {out}: {len(script['segments'])} pieces with real timings")

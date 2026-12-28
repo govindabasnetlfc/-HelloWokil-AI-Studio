@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Renders the v6 tutorial videos (full + 01–09) into exports/tutorial-v6/.
 #   bash remotion/scripts/tools/render-tutorial6.sh [ids…]      (default: 07 01 02 03 04 05 06 08 09 Full)
-# Each: H.264 1080p, AAC, faststart. Until the owner's voice is in script.json the files are
-# drafts without narration (sound effects and the shared logo ending only), named *-no-voice.
+# Each: H.264 1080p, AAC. Until a voice is in script.json the files are drafts without narration
+# (sound effects and the shared logo ending only), named *-no-voice. With the voice (01–09 only;
+# the full video stays silent for now), each file is mastered: loudness -14 LUFS, true peak
+# -1.5 dB, TV-range yuv420p BT.709 for phones and YouTube, faststart.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 BIN=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
@@ -21,7 +23,16 @@ print(m.group(1))
 PY
 )
   echo "== Tut6-$id → $name$SUF.mp4 ($(date +%H:%M:%S))"
-  npx remotion render "Tut6-$id" "$OUT/$name$SUF.mp4" --codec=h264 --crf=24 --audio-codec=aac --audio-bitrate=192k --browser-executable="$BIN" --concurrency=4 --log=error
-  ls -la "$OUT/$name$SUF.mp4"
+  if [ -z "$SUF" ] && [ "$id" != "Full" ]; then
+    npx remotion render "Tut6-$id" "$OUT/.raw-$name.mp4" --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=320k --browser-executable="$BIN" --concurrency=4 --log=error
+    ffmpeg -hide_banner -loglevel error -y -i "$OUT/.raw-$name.mp4" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 \
+      -vf "scale=in_range=full:out_range=tv,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+      -c:v libx264 -preset medium -crf 23 -tune animation -c:a aac -b:a 192k -movflags +faststart "$OUT/$name.mp4"
+    rm -f "$OUT/.raw-$name.mp4"
+    ls -la "$OUT/$name.mp4"
+  else
+    npx remotion render "Tut6-$id" "$OUT/$name$SUF.mp4" --codec=h264 --crf=24 --audio-codec=aac --audio-bitrate=192k --browser-executable="$BIN" --concurrency=4 --log=error
+    ls -la "$OUT/$name$SUF.mp4"
+  fi
 done
 echo "all done $(date +%H:%M:%S)"
