@@ -235,8 +235,8 @@ const laws = (P: Phr): Scene => {
       b(P.at("नीति AI लाई सोध्नुहोस् बाट"), act, { ring: { x: 1356, y: 76, w: 168, h: 38 }, cam: { x: 1000, y: 40, w: 600, h: 300 }, step: "नीति AI लाई सोध्नुहोस्" }),
       b(P.at("मुख्य page मा नयाँ"), acts, { ring: { x: 250, y: 486, w: 1180, h: 382 }, step: "नयाँ कानून र संशोधन" }),
       b(P.at("अनि खण्डअनुसार सबै"), S("t_deep", "laws-sections"), { step: "खण्डअनुसार सबै ऐन" }),
-      b(P.at("मा राजपत्रका सूचना"), S("t_deep", "rajpatra"), { step: "राजपत्र" }),
-      b(P.at("फाराम मा अदालतअनुसार"), S("t_deep", "court-notices"), { step: "अदालत सूचना र फाराम" }),
+      b(P.at("राजपत्र मा राजपत्रका"), S("t_deep", "rajpatra"), { step: "राजपत्र" }),
+      b(P.at("अनि अदालत सूचना र फाराम"), S("t_deep", "court-notices"), { step: "अदालत सूचना र फाराम" }),
     ],
   };
 };
@@ -322,7 +322,7 @@ const cases = (P: Phr): Scene => {
       b(P.at("मुद्दा खोल्दा अर्को"), S("t_cases", "case-top"), { cam: { x: 80, y: 60, w: 900, h: 400 }, step: "अर्को तारेख, कति दिन बाँकी" }),
       b(P.at("मिति / म्याद मा click"), S("t_cases", "date-before"), { click: true, ring: true, step: "मिति / म्याद" }),
       b(P.at("मिति / म्याद मा click") + 40, S("t_cases", "date-open")),
-      b(P.at("म्याद गणना गर्नुहोस् ले"), S("t_cases", "case-top"), { step: "म्याद गणना गर्नुहोस्" }),
+      b(P.at("म्याद गणना गर्नुहोस् ले"), S("t_cases", "case-top"), { ring: { x: 156, y: 600, w: 170, h: 38 }, cam: { x: 80, y: 440, w: 900, h: 400 }, step: "म्याद गणना गर्नुहोस्" }),
       b(P.at("कागजात अपलोड ले"), S("t_cases", "case-top"), { step: "कागजात अपलोड" }),
       b(sendAt, S("t_cases", "send-before"), { click: true, ring: true, step: "सेवाग्राहीलाई पठाउनुहोस्" }),
       b(sendAt + 40, S("t_cases", "send-open")),
@@ -403,10 +403,10 @@ const company = (P: Phr): Scene => {
       b(P.at("कति तयार भयो मा"), f10, { ring: { x: 1193, y: 339, w: 322, h: 275 }, step: "कति तयार भयो" }),
       b(P.at("अर्को खाली ठाउँ भर्नुहोस् ले"), f10, { ring: { x: 1212, y: 415, w: 286, h: 52 }, step: "अर्को खाली ठाउँ भर्नुहोस्" }),
       b(P.at("दोस्रो step मा"), S("t_company", "step2"), { step: "२. संस्थापक" }),
-      b(P.at("जारी शेयर बराबर"), S("t_company", "step2"), { step: "जारी शेयर बराबर बाँड्नुहोस्" }),
+      b(P.at("जारी शेयर बराबर"), S("t_company", "step2"), { ring: { x: 966, y: 434, w: 172, h: 32 }, cam: { x: 600, y: 250, w: 900, h: 400 }, step: "जारी शेयर बराबर बाँड्नुहोस्" }),
       b(P.at("सञ्चालक र पदावधि"), S("t_company", "step2-scroll-2"), { step: "सञ्चालक · अधिवक्ता / नोटरी" }),
       b(P.at("तेस्रो step मा"), S("t_company", "step3"), { step: "३. कागजात" }),
-      b(P.at("अनि Word मा डाउनलोड"), S("t_company", "step3"), { step: "Word · PDF · मस्यौदामा" }),
+      b(P.at("अनि Word मा डाउनलोड"), S("t_company", "step3"), { ring: { x: 754, y: 630, w: 420, h: 54 }, cam: { x: 520, y: 460, w: 900, h: 400 }, step: "Word · PDF · मस्यौदामा" }),
     ],
   };
 };
@@ -430,7 +430,8 @@ const tools = (P: Phr): Scene => {
       b(P.at("कागजात, र भाषा"), grid2, { ring: { x: 136, y: 322, w: 940, h: 236 }, step: "कागजात" }),
       b(P.at("र भाषा, चारवटा"), grid2, { ring: { x: 136, y: 582, w: 940, h: 236 }, step: "भाषा" }),
       b(P.at("माथिको box मा byaj"), grid, { ring: { x: 140, y: 98, w: 722, h: 56 }, cam: { x: 100, y: 60, w: 900, h: 220 }, step: "byaj लेखेर खोज" }),
-      b(P.at("अदालती शुल्क मा click"), S("tools", "court-fee"), { step: "अदालती शुल्क" }),
+      b(P.at("अदालती शुल्क मा click"), grid, { click: { x: 142, y: 250, w: 456, h: 190 }, ring: { x: 140, y: 248, w: 460, h: 194 }, step: "अदालती शुल्क" }),
+      b(P.at("अदालती शुल्क मा click") + 34, S("tools", "court-fee")),
       b(P.at("फिराद, पुनरावेदन, पुनरावलोकन"), S("tools", "court-fee"), { ring: { x: 210, y: 262, w: 640, h: 104 }, cam: FEE, step: "फिराद · पुनरावेदन · पुनरावलोकन · निवेदन" }),
       ...run(fee, P.at("अनि दाबी रकम"), P.at("वा slider तान्नुस्") - 4, { ring: true, cam: FEE, step: "दाबी रकम" }),
       b(P.at("वा slider तान्नुस्"), S("t_deep", "fee-5l-before"), { click: true, ring: true, step: "रकम वा slider" }),

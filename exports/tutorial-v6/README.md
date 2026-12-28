@@ -2,13 +2,14 @@
 
 Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पूरै राख्न भन्नुभएको, १२,६७२ character)।
 
-**अहिलेको अवस्था (२८ डिसेम्बर):** ०१–०९ मा अब आवाज छ। पूरा video मा अझै आवाज छैन (तपाईंको भनाइ अनुसार)।
+**अहिलेको अवस्था (२८ डिसेम्बर, आवाज v3):** ०१–०९ मा अब आवाज छ। पूरा video मा अझै आवाज छैन (तपाईंको भनाइ अनुसार)।
 
 - **आवाज:** Ameya – Energetic, Indian Social Media (eleven_v4, एक-एक take)। Govinda को ElevenLabs connector account बाट generate गरेको हो। Script v6 कै शब्द छन्। आवाज १०% छिटो बनाइएको छ, स्वर (pitch) उस्तै छ।
 - **नाम (तपाईंको feedback पछि, v3):** "HelloWokil" अब एकै सासमा, Hello र Wokil बीच रोकाइ नगरी भनिन्छ। आवाजको text मा नाम उच्चारण-चिन्ह (IPA) मा लेखिएको छ। "हेलो वकिल" दुई शब्दमा लेख्दा बीचमा रोकाइ आउँथ्यो, जोडेर लेख्दा "HelloKill" सुनिन्थ्यो। अहिले नामभित्र "क" को स्वाभाविक ०.०६ सेकेन्ड मात्र छ।
 - **नेपाल कानून पत्रिका:** "नेकाप" होइन, पूरा "नेपाल कानून पत्रिका" भनिन्छ (नजिर video मा ३ ठाउँ)। Caption मा पनि त्यही लेखिएको छ।
 - **Sync:** Scribe का शब्द-समय अक्षर-अक्षर मिलाइएका छन् (९२–१००%), र हरेक भाग वाक्यबीचको खास रोकाइमा काटिएको छ। Click, ring, zoom र caption बोलेकै बेला आउँछन्।
-- **Master:** -14 LUFS, true peak -1.5 dB, TV-range BT.709 (phone र YouTube का लागि)।
+- **Click र ring (v3 मा थपिएको):** "म्याद गणना गर्नुहोस्", "जारी शेयर बराबर बाँड्नुहोस्" र "Word मा डाउनलोड" मा ring थपियो। "अदालती शुल्क" card मा click देखिन्छ, अनि मात्र page खुल्छ। राजपत्र र अदालत सूचना page बोलेकै शब्दमा आउँछन्। तुलना card मा पनि "नेपाल कानून पत्रिका website" लेखिएको छ।
+- **Master:** -14 LUFS (९ वटै -14.2 देखि -14.6), true peak -1.3 देखि -1.8 dB, TV-range BT.709 (phone र YouTube का लागि)।
 - `voice-check-clips.mp3`: नाम आउने ८ ठाउँ (स्वागत, ३ वटा "आज … सिकौँ", URL, कानून, मुद्दा, कम्पनी) र "नेपाल कानून पत्रिका" का ३ ठाउँ, ४१ सेकेन्डमा, सुनेर जाँच्न।
 - YouTube को title, description र chapter: `youtube.md`।
 - पूरा video को copy GitHub मा अट्न अलि बढी compress गरिएको छ (1080p, ६१ MB)।
@@ -17,15 +18,15 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 | Video | फाइल | लम्बाइ (मिनेट:सेकेन्ड) | के छ |
 | --- | --- | --- | --- |
 | पूरा (आवाज बिना) | `HelloWokil-Tutorial-Full-no-voice.mp4` | १५:०३ | स्वागत, "HelloWokil भित्र के-के छ" परिचय, १० भाग, टिप्स, WhatsApp, logo ending |
-| ०१ | `HelloWokil-Tutorial-01-Login-Aaja.mp4` | २:१६ | Login, Free Trial, आज page, Ctrl K, १०३ अदालतको पेशी सूची |
-| ०२ | `HelloWokil-Tutorial-02-Najir.mp4` | २:४३ | नेपाल कानून पत्रिका सँग तुलना, English अक्षरमा खोज, क्रम, filter, preview, तुलना, बुलेटिन, नजिर सञ्जाल |
-| ०३ | `HelloWokil-Tutorial-03-Niti-AI.mp4` | १:५२ | प्रश्न, source card, shortcut, कागजातको सार, तुलना, अनुवाद |
-| ०४ | `HelloWokil-Tutorial-04-Kanun.mp4` | २:१३ | कानून आयोगसँग तुलना, "अपराध २००", बुकमार्क, "थप" menu, संविधान, मूल PDF, राजपत्र |
-| ०५ | `HelloWokil-Tutorial-05-Masyauda.mp4` | २:११ | तीन तरिका, १५४ ढाँचा, मेरा मस्यौदा |
-| ०६ | `HelloWokil-Tutorial-06-Mudda-Peshi.mp4` | २:१२ | अदालतको website सँग तुलना, पक्षको नामबाट खोज, मिति/म्याद, Viber/WhatsApp/SMS, filter, पात्रो |
-| ०७ | `HelloWokil-Tutorial-07-Notes.mp4` | १:२० | नयाँ नोट, बोलेर लेख्ने, AI सार, पिन, खोज |
-| ०८ | `HelloWokil-Tutorial-08-Company.mp4` | २:१३ | प्रबन्धपत्रबारे तुलना, AI ले फाराम भर्ने, तीन step, Word |
-| ०९ | `HelloWokil-Tutorial-09-Upakaran.mp4` | २:०३ | शुल्क, ब्याज, जग्गा, म्याद, मिति, चेकलिस्ट, स्क्यान, टाइपिङ, शब्दकोश |
+| ०१ | `HelloWokil-Tutorial-01-Login-Aaja.mp4` | २:२३ | Login, Free Trial, आज page, Ctrl K, १०३ अदालतको पेशी सूची |
+| ०२ | `HelloWokil-Tutorial-02-Najir.mp4` | २:४८ | नेपाल कानून पत्रिका सँग तुलना, English अक्षरमा खोज, क्रम, filter, preview, तुलना, बुलेटिन, नजिर सञ्जाल |
+| ०३ | `HelloWokil-Tutorial-03-Niti-AI.mp4` | १:५३ | प्रश्न, source card, shortcut, कागजातको सार, तुलना, अनुवाद |
+| ०४ | `HelloWokil-Tutorial-04-Kanun.mp4` | २:१५ | कानून आयोगसँग तुलना, "अपराध २००", बुकमार्क, "थप" menu, संविधान, मूल PDF, राजपत्र |
+| ०५ | `HelloWokil-Tutorial-05-Masyauda.mp4` | २:१२ | तीन तरिका, १५४ ढाँचा, मेरा मस्यौदा |
+| ०६ | `HelloWokil-Tutorial-06-Mudda-Peshi.mp4` | २:१४ | अदालतको website सँग तुलना, पक्षको नामबाट खोज, मिति/म्याद, Viber/WhatsApp/SMS, filter, पात्रो |
+| ०७ | `HelloWokil-Tutorial-07-Notes.mp4` | १:२१ | नयाँ नोट, बोलेर लेख्ने, AI सार, पिन, खोज |
+| ०८ | `HelloWokil-Tutorial-08-Company.mp4` | २:११ | प्रबन्धपत्रबारे तुलना, AI ले फाराम भर्ने, तीन step, Word |
+| ०९ | `HelloWokil-Tutorial-09-Upakaran.mp4` | २:०४ | शुल्क, ब्याज, जग्गा, म्याद, मिति, चेकलिस्ट, स्क्यान, टाइपिङ, शब्दकोश |
 
 ## Design
 
