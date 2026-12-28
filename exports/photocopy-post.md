@@ -1,10 +1,10 @@
-# "Digital Nepal कि Photocopy Nepal?" reel (v1.1)
+# "Digital Nepal कि Photocopy Nepal?" reel (v1.2)
 
 Review draft, 28 Dec 2026. **Not published; waiting for your approval.**
 
 | | |
 |---|---|
-| Video | `exports/HelloWokil-Photocopy-Nepal-Final.mp4` (1080×1920, 30 fps, H.264, 133.8 s) |
+| Video | `exports/HelloWokil-Photocopy-Nepal-Final.mp4` (1080×1920, 30 fps, H.264, 136.0 s) |
 | Thumbnail | `exports/HelloWokil-Photocopy-Nepal-thumbnail.png` (composition `PhotocopyThumb`) |
 | Voiceover only | `exports/HelloWokil-Photocopy-Nepal-voiceover.mp3` |
 | Subtitles | `exports/HelloWokil-Photocopy-Nepal-Final.srt` (the locked script, word for word) |
@@ -12,14 +12,20 @@ Review draft, 28 Dec 2026. **Not published; waiting for your approval.**
 | Assets | `remotion/public/footage/photocopy/`, `remotion/public/narration/photocopy/`, `remotion/public/reels/photocopy/`, `remotion/public/sfx/photocopy/` |
 | Footage, creators, licences | `exports/photocopy-footage-log.md` |
 
-**Voice:** Viraj (eleven_v4), your locked script word for word (`remotion/public/narration/photocopy/script-locked.txt`), at its natural pace. Not the Ram voice.
+**Voice:** Viraj (eleven_v4), your locked script word for word, with the day-two line changed in v1.2 (`remotion/public/narration/photocopy/script-locked.txt`), at its natural pace. Not the Ram voice.
+
+**v1.2 (your feedback on v1.1: the delivery part after 1:50 was too fast; "Server Down!" sounded excited):**
+- New line: "भोलिपल्ट सबै लिएर फेरि गयो, Server Down भन्छन्।" instead of "भोलिपल्ट सबै लिएर गयो, Server Down!". Same Viraj voice and settings, calm and tired (`take-c-day2`, 25 credits), put in at the pauses around it. He also looks tired, not startled.
+- 1:51–2:03 had eight screen changes; it now has four calm pictures: he speaks up, one slow scooter ride on the map, the file going from desk to desk, and the contact list. The parcel and the file sit on the same card in the same place, one with an answer and one with "???".
+- Small pauses were added after "सरकार,", "मिल्छ।" and "खोज्नुपर्ने?". Nothing was sped up.
+- Out: the 3D shop, "Packed", the two stock clips (parcel, paper stack) and the 0.6 s "File Tracker" flash.
 
 **v1.1 (your feedback on v1: 31–50 s was too fast and hard on the eyes; the HelloWokil part showed too much at its start):**
 - 0:31–0:46 had eleven screen changes; it now has four calm pictures: the leave message, day one at the counter, day two and the server, and one "हामी / सरकार" comparison that stays on screen while only its second line changes. The real queue follows on "अर्को दिन फेरि लाइन". Soft half-second melts, no shakes or flicker. The hard bright-to-dark cut at 0:59 is a melt too.
 - 0:46–0:59 is one window with the HelloWokil logo. It opens straight on the app's own text of दफा २५(५), then slides once to नियम १४(५). Only the yellow marker moves, on the words being spoken. The search and typing screens are gone.
 - The voice, the subtitles and every other scene are unchanged.
 
-**Length:** 129.3 s of voice, 1.1 s for the last smile, 3.3 s end card: 133.8 s. Your target was about 95–115 s "or more if natural narration needs it". Nothing was cut and nothing was sped up.
+**Length:** 131.5 s of voice, 1.1 s for the last smile, 3.3 s end card: 136.0 s. Your target was about 95–115 s "or more if natural narration needs it". Nothing was cut and nothing was sped up.
 
 **Characters:** drawn for this reel in Nepali dress: the same citizen in every scene (ढाका टोपी, इस्टकोट, ढाका झोला), the officer in दौरा–सुरुवाल with a coat, a woman in साडी, an elder in दौरा–सुरुवाल, a student with a ढाका shawl. Arms and hands are jointed, with limits, so they don't hang loose.
 

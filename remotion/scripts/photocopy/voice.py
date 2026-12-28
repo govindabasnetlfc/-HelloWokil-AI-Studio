@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Photocopy reel voice edit. take-b = one full Viraj take (eleven_v4, natural speed). Nothing is sped up or cut:
 only a little silence is added before the punchlines, and only where the take is already silent.
+take-c-day2 = the changed line "भोलिपल्ट सबै लिएर फेरि गयो, Server Down भन्छन्।" (same voice and settings, calm), put in at the pauses around it.
 python3 scripts/photocopy/voice.py -> take-final/audio.wav + words.json + src/reels/photocopy/words.json"""
 import json, subprocess, os, re
 import numpy as np
@@ -25,8 +26,28 @@ for i in range(1, len(W)):
     if not (W[i]["tag"] or W[i - 1]["w"][-1] in "।?!,”"): continue
     c = [(s, e) for s, e in S if W[i - 1]["s"] + 0.05 < s and W[i - 1]["e"] - 0.45 < e <= W[i]["s"] + 0.16]
     if c: s, e = max(c, key=lambda k: k[1] - k[0]); W[i]["s"] = e - 0.01; W[i - 1]["e"] = min(W[i - 1]["e"], s + 0.03); W[i]["gap"] = (s, e)
-# extra silence (s) before the punchlines
-ADD = [("सरकारी कार्यालयबाहिरको", 0.12), ("Server Down!", 0.2), ("अर्को दिन फेरि लाइन लाग्छ!", 0.32), ("“Photocopy किन", 0.12)]
+# the changed line: out with the old one, from the middle of the pause before it to the middle of the pause after it
+def idx(k): T = k.split(); return next(i for i in range(len(W)) if [v["w"] for v in W[i:i + len(T)]] == T)
+c = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", P + "take-c-day2/audio.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
+cw = json.load(open(P + "take-c-day2/words-raw.json")); cw = cw["words"] if isinstance(cw, dict) else cw
+cw = [{"w": w.get("text", w.get("w")).strip(), "s": w.get("start", w.get("s")), "e": w.get("end", w.get("e"))} for w in cw]
+qc = 10 * np.log10((c[: len(c) // h * h].reshape(-1, h) ** 2).mean(1) + 1e-12); loud = np.flatnonzero(qc > -45); c0, c1 = loud[0] * h / SR, (loud[-1] + 1) * h / SR
+k = next(i for i, w in enumerate(cw) if w["w"] == "Server"); mid = np.flatnonzero(qc[int(1.6 * SR / h): int(3.0 * SR / h)] < -45) + int(1.6 * SR / h)
+cw[0]["s"], cw[k - 1]["e"], cw[k]["s"], cw[-1]["e"] = c0, mid[0] * h / SR, (mid[-1] + 1) * h / SR, c1
+i0, i1 = idx("भोलिपल्ट सबै"), idx("अनि हामीले"); g0, g1 = W[i0]["gap"], W[i1]["gap"]; LEAD, TAIL = 0.40, 0.55 # the pauses around the line
+spk = lambda y, a, b: 10 * np.log10(np.mean([v for v in (y[int(a * SR): int(b * SR)][: int((b - a) * SR) // h * h].reshape(-1, h) ** 2).mean(1) if v > 1e-4]))
+gain = 10 ** ((spk(x, W[idx("Office बाट")]["s"], g0[0]) - spk(c, c0, c1)) / 20); print("line gain", round(20 * np.log10(gain), 2), "dB")
+n = int(0.02 * SR); seg = c[max(0, int((c0 - 0.03) * SR)): int((c1 + 0.06) * SR)] * gain; seg = seg.copy(); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n); off = min(c0, 0.03)
+fr = lambda v: round(v * 30) / 30 # changes are whole frames long, so the scenes around them only move
+u0, u1 = g0[0] + 0.06, g1[1] - 0.05; assert u0 < g0[1] and u1 > g1[0]
+L0 = LEAD - 0.06 - off + len(seg) / SR - (u1 - u0) - 0.2; TAIL = fr(L0 + TAIL - 0.11) - L0 + 0.11 # 0.2: the pause v1 had inside the old line
+new = np.concatenate([np.zeros(int((LEAD - 0.06 - off) * SR), np.float32), seg, np.zeros(round((TAIL - 0.11) * SR), np.float32)]).astype(np.float32); d = len(new) / SR - (u1 - u0); base = u0 + LEAD - 0.06 - c0
+mv = lambda w: {**w, "s": w["s"] + d, "e": w["e"] + d, **({"gap": (w["gap"][0] + d, w["gap"][1] + d)} if w.get("gap") else {})}
+W = W[:i0] + [{"w": w["w"], "s": w["s"] + base, "e": w["e"] + base, "tag": False} for w in cw] + [mv(w) for w in W[i1:]]
+x = np.concatenate([x[: int(u0 * SR)], new, x[int(u1 * SR):]]); q = 10 * np.log10((x[: len(x) // h * h].reshape(-1, h) ** 2).mean(1) + 1e-12)
+print("day-two line", round(c1 - c0, 2), "s; film is", round(d, 2), "s longer")
+# extra silence (s) before the punchlines, and room to breathe in the parcel and file part
+ADD = [("सरकारी कार्यालयबाहिरको", 0.12), ("अर्को दिन फेरि लाइन लाग्छ!", 0.32), ("दुई सय", 0.3), ("सरकारी कार्यालयमा बुझाएको", 1 / 3), ("Digital Nepal बनेको", 0.5), ("“Photocopy किन", 0.12)]
 cuts = []
 for k, sec in ADD:
     T = k.split(); i = next(i for i in range(len(W)) if [v["w"] for v in W[i:i + len(T)]] == T)
@@ -55,5 +76,5 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-
     "-c:a", "pcm_s16le", OUT + "/audio.wav"], check=True); os.remove(tmp)
 W = [{"w": w["w"], "s": round(w["s"], 3), "e": round(w["e"], 3), "p": w["p"]} for w in W]
 for f in [OUT + "/words.json", "src/reels/photocopy/words.json"]:
-    json.dump({"source": "take-b", "words": W}, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    json.dump({"source": "take-b, take-c-day2", "words": W}, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=0)
 print("start trimmed", round(a0, 2), "final", round(len(y) / SR, 2), "s,", len(W), "words, last ends", W[-1]["e"])

@@ -21,8 +21,6 @@ const LIST = (): Ins[] => [
   { a: S.india, b: S.india + 25, src: "india-flag-waving-vertical.mp4", how: "push", back: "iris", dark: 0.02 },
   { a: S.agenda, b: S.agenda + 25, src: "nepal-flag-waving-pokhara-vertical.mp4", how: "fade", back: "sheet", dark: 0.02 },
   { a: same + 2, b: same + 33, src: "programmer-over-shoulder-code-screen-vertical-not-nepal.mp4", how: "scan", back: "push", dark: 0.1, label: "प्रतिनिधिमूलक दृश्य (Stock)", half: 5 },
-  { a: atFrom("कहाँ", S.order) - 2, b: atFrom("भनेर", S.order) + 3, src: "hands-taping-parcel-box-vertical-not-nepal.mp4", how: "sheet", back: "push", from: 1.5, rate: 1.3, big: [[["Packed", atFrom("कहाँ", S.order) + 2, L.yellow]]], size: 210, half: 5 },
-  { a: S.file, b: S.file + 25, src: "hands-flipping-paper-stack-vertical-not-nepal.mp4", how: "fold", back: "push", from: 1, dark: 0 },
 ];
 // put each real shot into the cut list; the drawn scene it interrupts carries on where it was
 export const withReal = (cuts: Cut[]): Cut[] => {

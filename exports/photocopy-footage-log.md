@@ -92,7 +92,7 @@ All clips are in `remotion/public/footage/photocopy/`: 1080×1920, 30 fps, H.264
 | 07 India | `photocopy/india-flag-waving-vertical.mp4` | none needed |
 | 08 agenda | `photocopy/nepal-flag-waving-pokhara-vertical.mp4`, `loadshedding/stills/kathmandu-singha-durbar-western-gate-vertical-2026.jpg` (faint background) | Sufe, CC BY-SA 4.0: in the caption |
 | 09 think, build | `silicon-valley/kathmandu-aerial-rise-rooftops-swayambhu-hill.mp4`, `photocopy/programmer-over-shoulder-code-screen-…` | "प्रतिनिधिमूलक दृश्य (Stock)" |
-| 10 order, file | `loadshedding/stills/kathmandu-singha-durbar-gate-traffic-light-2017.jpg`, `photocopy/hands-taping-parcel-box-…`, `photocopy/hands-flipping-paper-stack-…` | Janak Bhatta, CC BY-SA 4.0 |
+| 10 order, file | `loadshedding/stills/kathmandu-singha-durbar-gate-traffic-light-2017.jpg` (since v1.2 the parcel and paper-stack clips are not in the film) | Janak Bhatta, CC BY-SA 4.0 |
 | 11 the day it works | `photocopy/kathmandu-junction-morning-sun-traffic-vertical.mp4` | none needed |
 
 The Wikimedia photocopier video was asked for once more on 28 Dec 2026 and answered 429 again, so it isn't used.

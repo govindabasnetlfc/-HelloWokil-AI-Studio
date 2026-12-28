@@ -17,7 +17,7 @@ export const np = (n: number | string) => String(n).replace(/\d/g, (d) => "०�
 export const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, ...style }}>{children}</svg>;
 export const Tx: React.FC<{ x: number; y: number; s: number; c?: string; w?: number; a?: "middle" | "start" | "end"; en?: boolean; children: React.ReactNode; o?: number }> = ({ x, y, s, c = L.ink, w = 800, a = "middle", en, children, o = 1 }) => <text x={x} y={y} fontSize={s} fill={c} fontWeight={w} textAnchor={a} fontFamily={en ? F.en : F.dev} opacity={o}>{children}</text>;
 const d1 = (p: string) => atFrom(p, S.day1 - 6), d2 = (p: string) => atFrom(p, S.day2 - 6);
-const T = { milayo: d1("मिलायो"), line: d1("लाइन"), balla: d1("बल्ल"), palo: d1("पालो"), euta: d1("एउटा"), doc: d1("Document"), pugena: d1("पुगेन"), gayo: d2("गयो"), down: d2("Down") };
+const T = { milayo: d1("मिलायो"), line: d1("लाइन"), balla: d1("बल्ल"), palo: d1("पालो"), euta: d1("एउटा"), doc: d1("Document"), pugena: d1("पुगेन"), gayo: d2("गयो"), server: d2("Server"), down: d2("Down") };
 const DAY1 = T.line - 11, DAY2 = S.day2 + 2; // where the pictures change
 
 // The day, top left, in the same place on both days: the page turns once.
@@ -96,14 +96,14 @@ const DayOne: React.FC = () => {
 
 // ---------- 3. day two, one picture: he comes back with everything, and the screen goes down ----------
 const ServerDown: React.FC = () => {
-  const f = useCurrentFrame(), a = DAY2, put = T.gayo - 4, near = ramp(f, a - 8, put, ease.inOut), dn = ramp(f, T.down, T.down + 5), s = 1.35 + 0.7 * near, y = 1092 + 288 * near, st = (f - a) * 0.082;
+  const f = useCurrentFrame(), a = DAY2, put = T.gayo - 4, near = ramp(f, a - 8, put, ease.inOut), dn = ramp(f, T.server, T.server + 10), s = 1.35 + 0.7 * near, y = 1092 + 288 * near, st = (f - a) * 0.082;
   const mv = 1 - ramp(f, put - 8, put), step = Math.abs(Math.sin(st * Math.PI)) * 8 * mv, sway = Math.sin(st * Math.PI) * 2.2 * mv;
   const pose = track(f, [
     [0, ps({ turn: 0.12, tilt: sway, lean: sway * 0.5, hy: -step, n: { x: -10 + sway * 6, y: 206, b: -1, h: "rest" }, f: { x: -26, y: 146, b: 1, h: "grip", a: 60 } })],
     [put - 6, ps({ turn: 0.1, lean: 2, nod: -2, n: { x: -46, y: 184, b: -1, h: "rest", a: -10 }, f: { x: 46, y: 184, b: 1, h: "rest", a: 10 } }), 14],
-    [T.down + 2, ps({ turn: 0.2, lean: -4, nod: -5, hy: -2, n: { x: -34, y: 168, b: -1, h: "rest", a: -14 }, f: { x: 112, y: 118, b: -1, h: "open", a: -100 } }), 14],
+    [T.down + 6, ps({ turn: 0.14, lean: -1, nod: 9, tilt: 4, hy: 6, n: { x: -40, y: 186, b: -1, h: "rest", a: -8 }, f: { x: 42, y: 186, b: 1, h: "rest", a: 8 } }), 22],
   ] as [number, Pose, number?][], mixPose);
-  const face = track(f, [[0, FACE.smile], [T.down, FACE.shock, 6], [T.down + 14, FACE.annoyed, 10]] as [number, typeof FACE.look, number?][], mixFace);
+  const face = track(f, [[0, FACE.hope], [T.down - 6, FACE.look, 8], [T.down + 8, FACE.tired, 14]] as [number, typeof FACE.look, number?][], mixFace);
   return (
     <AbsoluteFill style={{ background: L.cream }}>
       <Svg>
@@ -138,5 +138,5 @@ export const daysFx = (): Fx[] => [
   ...[0, 2, 4].map((i) => ({ f: Math.round(S.day1 + 1 + i * 4.2), s: "key", v: 0.4 })), { f: T.milayo - 1, s: "upload", v: 0.6 }, { f: T.milayo + 9, s: "pop", v: 0.5 },
   { f: T.balla + 1, s: "token", v: 0.6 }, { f: T.balla + 20, s: "step", v: 0.5 }, { f: T.balla + 36, s: "step", v: 0.5 },
   { f: T.euta, s: "pop", v: 0.5 }, { f: T.euta + 16, s: "folder", v: 0.6 },
-  { f: S.day2 + 6, s: "flip", v: 0.7 }, { f: S.day2 + 18, s: "step", v: 0.45 }, { f: S.day2 + 30, s: "step", v: 0.45 }, { f: T.gayo - 2, s: "thud", v: 0.4 }, { f: T.gayo + 5, s: "confirm", v: 0.5 }, { f: T.down, s: "error", v: 0.85 },
+  { f: S.day2 + 6, s: "flip", v: 0.7 }, { f: S.day2 + 18, s: "step", v: 0.45 }, { f: S.day2 + 30, s: "step", v: 0.45 }, { f: T.gayo - 2, s: "thud", v: 0.4 }, { f: T.gayo + 5, s: "confirm", v: 0.5 }, { f: T.server, s: "error", v: 0.5 },
 ];
