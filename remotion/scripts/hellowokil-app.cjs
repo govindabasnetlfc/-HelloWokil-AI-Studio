@@ -29,6 +29,9 @@ async function openApp(contextOptions = {}) {
       localStorage.setItem("refresh_token", "proxy-injected");
     }
   });
+  // The app may try to renew or end the session with the placeholder refresh token. The proxy adds
+  // the real token to those calls, so a logout there would cancel it: block both.
+  await context.route(/\/auth\/(logout|refresh)(\?|$)/, (route) => route.fulfill({ status: 204, body: "" }));
   const page = await context.newPage();
   return { browser, context, page };
 }
