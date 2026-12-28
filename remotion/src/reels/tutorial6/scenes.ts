@@ -90,7 +90,7 @@ const najir = (P: Phr): Scene => {
     cards: [
       {
         from: P.at("नेपाल कानून पत्रिका को website"), to: P.end("सिधै काम लाग्छ") + 20, leftAt: P.at("नेपाल कानून पत्रिका को website"), rightAt: P.at("यहाँ English अक्षरमा"),
-        left: { title: "ने.का.प. website", rows: ["ठ्याक्कै मिल्ने नेपाली हिज्जे चाहिन्छ", "रोमन \"bahubibaha\" → ० नतिजा"] },
+        left: { title: "नेपाल कानून पत्रिका website", rows: ["ठ्याक्कै मिल्ने नेपाली हिज्जे चाहिन्छ", "रोमन \"bahubibaha\" → ० नतिजा"] },
         right: { title: "HelloWokil मा", rows: ["English अक्षरमा: jagga khichola", "बोलेर पनि खोजिन्छ", "Save · तुलना · मस्यौदामा सिधै"] },
         note: "nkp.gov.np मा २४ डिसेम्बर २०२६ मा जाँचिएको",
       },
