@@ -35,9 +35,9 @@ export const Encrypt: React.FC = () => {
       {/* part 1: the familiar example */}
       {f < chatOut + 14 && (
         <AbsoluteFill style={{ opacity: 1 - ramp(f, chatOut, chatOut + 14) }}>
-          <Chat f={f} a={wa - 8} />
+          <Chat f={f} a={S.enc + 12} />
           <div style={{ position: "absolute", left: 140, top: 380, width: 820 }}>
-            <div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 40, color: C.muted, opacity: ramp(f, wa - 20, wa - 6) }}>हजुरहरूले देख्नुभएकै होला</div>
+            <div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 40, color: C.muted, opacity: ramp(f, S.enc + 20, S.enc + 32) }}>हजुरहरूले देख्नुभएकै होला</div>
             <div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 92, color: C.ink, letterSpacing: -2, lineHeight: 1.05, marginTop: 12, opacity: ramp(f, at("End-to-End"), at("End-to-End") + 10), transform: `translateY(${(1 - ramp(f, at("End-to-End"), at("End-to-End") + 14, ease.back)) * 40}px)` }}>End-to-End<br /><span style={{ color: C.green }}>Encryption</span></div>
           </div>
           <Foot a={wa} style={{ left: 1080, top: 930, width: 460, textAlign: "center" }}>परिचित उदाहरणका लागि बनाइएको दृश्य</Foot>
