@@ -59,7 +59,7 @@ Hashtags: #HelloWokil #StartupNepal #नेपालीStartup #Entrepreneur #�
 
 1. **"विषादी":** I found no report of a pesticide shortage. The line is your script; the checklist is a graphic and no source is shown for it.
 2. **TUBIC, check again on the day you post:** the two pages may be filled in. The site also has a news item about two students' startup in Y Combinator, so the reel never says TUBIC helped nobody. "Training कतिले लिए, त्यो थाहा छ" is shown as one bootcamp's "करिब ३०".
-3. **Trial days:** the end card says "7 DAYS FREE TRIAL" as you asked. hellowokil.com says 10 free days. Please make them match.
+3. **Trial days:** the end card says "7 DAYS FREE TRIAL" as you asked. On 28 Dec 2026 hellowokil.com says 7 free days on its home and pricing pages (it said 10 on 22 Dec). You said 10 days the same day; please confirm which is right.
 4. **Airport:** no licensed clip of Tribhuvan airport was available. The waiting hall and the mountain airport are in Nepal; the dark outline of a traveller is not, so it is labelled "प्रतीकात्मक दृश्य".
 5. **News and TUBIC captures** are short quotations with the source named; permission was not asked.
 6. **Pronunciation:** please listen to "विषादी", "उभिइदिए", "दफा ४क" and "Valuation".

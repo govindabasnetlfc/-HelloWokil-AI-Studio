@@ -82,7 +82,7 @@ Hashtags: #HelloWokil #NepalTelecom #Ncell #MobileData #Loadshedding #ConsumerRi
 5. **No Ncell complaint number is shown**, because none could be verified. The screen says "Ncell को आधिकारिक Care".
 6. **HelloWokil scene:** the regulation is not in HelloWokil's library yet, so the real answer was made by attaching NTA's PDF to Niti AI. The screen says "NTA को PDF हालेर सोधिएको · समय छोट्याइएको". If you upload the PDF to HelloWokil, we can record the direct search instead.
 7. **News photos and captures** (TechPana, Khabarhub) are shown with their branding and dates; permission has not been asked.
-8. **"7 Days Free Trial"** on the last card is your change of 22 Dec 2026 (it was 14 days). hellowokil.com still says "Free for 10 days" (checked the same day), so please make the website and the video match before posting.
+8. **"7 Days Free Trial"** on the last card is your change of 22 Dec 2026 (it was 14 days). On 28 Dec 2026 hellowokil.com says 7 free days on its home and pricing pages (it said 10 on 22 Dec). You said 10 days the same day; please confirm which is right.
 9. **Length:** about 2 min 50 s. The slower pace and the longer opening added about 20 seconds to v1. If you want it shorter, the income part (1:17–1:29) or the suggestion part (2:13–2:31) can go first.
 10. **Listen for pronunciation:** "विनियम", "क्षतिपूर्ति", "प्राधिकरण", "चढ्नुपर्ने", "मिलाइदिनुस्", and in the opening "ह्या", "नचल्या", "कौसीमा".
 

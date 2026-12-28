@@ -70,6 +70,6 @@ Hashtags: #HelloWokil #DigitalNepal #Photocopy #सरकारीसेवा #
 5. **Queue clip:** the real Nepali queue is the social-media clip you gave me for the Silicon Valley reel. The creator's permission is still open. The thumbnail uses a blurred frame of it.
 6. **Words on screen that aren't in your script:** "गजबको!", "सरकारले बनाएको", "DAY 01 / DAY 02", "File पनि Track!", "पाउनुभएको भए Comment मा सुनाउनुस्", "कागज होइन, सेवा", "हामीले देखेको भोलि", and "प्रस्तावित समाधान" on the system we propose.
 7. **Passport (राहदानी)** is shown with the citizenship and national ID cards, as your brief asked, though the voice doesn't name it. All three are "नमुना".
-8. **7 Days Free Trial:** hellowokil.com says 10 free days. Make them match before posting.
+8. **7 Days Free Trial:** On 28 Dec 2026 hellowokil.com says 7 free days on its home and pricing pages (it said 10 on 22 Dec). You said 10 days the same day; please confirm which is right.
 9. **News captures** (Ratopati) and the social-media clip need permission before posting.
 10. **Pronunciation:** please listen to "सुशासन ऐनको दफा २५", "DigiLocker" and "प्रतिस्पर्धामार्फत".

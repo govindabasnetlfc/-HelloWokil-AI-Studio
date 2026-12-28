@@ -61,7 +61,7 @@ Hashtags: #HelloWokil #Nepal #PublicHoliday #सार्वजनिकबि�
 5. **The website scene** is a drawing labelled "व्यंग्यात्मक दृश्य". It copies no real office.
 6. **The online service and the shifts** are labelled "प्रस्तावित".
 7. **Festival clips:** I found licensed clips only for Buddhist, Newar, Kirat and hill communities. Dashain, Tihar, Holi, Chhath, Eid, Christmas and Lhosar are missing from the footage, because the free photo archive refused the downloads. The later "सबै समुदायको सम्मान" scene shows a temple, a stupa, a mosque, a church and a Kirat house at the same size. If you send clips, I will add them.
-8. **"7 Days Free Trial"** is on the last card, as in the 4G reel, but hellowokil.com showed 10 free days when last checked. Please make them match.
+8. **"7 Days Free Trial"** is on the last card, as in the 4G reel, like the website. On 28 Dec 2026 hellowokil.com says 7 free days on its home and pricing pages (it said 10 on 22 Dec). You said 10 days the same day; please confirm which is right.
 9. **News pages** (Gorkhapatra, Singha Darbar, World Population Review) appear as short highlighted captures with their names. Ask for permission if you will boost the post.
 10. Some generic clips (the woman closing a laptop, the reader, the mother with a kite) are not from Nepal and carry no place name. The schoolgirl under the umbrella is a licensed Nepali clip; she may be a minor, so she is kept small.
 
