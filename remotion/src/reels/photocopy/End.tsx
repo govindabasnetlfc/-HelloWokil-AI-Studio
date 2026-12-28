@@ -53,7 +53,7 @@ const Counter2: React.FC = () => {
       {f > ok && <div style={{ position: "absolute", left: 566, top: 1182, width: 460, transformOrigin: "40% -60%", transform: `scale(${boing(f, ok, 16)})`, borderRadius: 34, background: "rgba(255,255,255,.94)", boxShadow: "0 40px 90px -30px rgba(5,11,24,.6), inset 0 0 0 4px rgba(23,185,120,.55)", padding: "12px 26px 16px", boxSizing: "border-box" }}>{ROWS.map((r, i) => <div key={r} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: F.dev, fontWeight: 800, fontSize: 42, color: L.ink, height: 62, whiteSpace: "nowrap", opacity: ramp(f, ok + 3 + i * 5, ok + 9 + i * 5) }}>{r}<Tick a={ok + 5 + i * 5} s={46} /></div>)}<div style={{ fontFamily: F.dev, fontWeight: 700, fontSize: 26, color: "#5b6b88", marginTop: 4 }}>System मा पहिल्यै भएको विवरण</div></div>}
       {f > T.sys - 5 && <div style={{ position: "absolute", left: -40, right: -40, top: 276, height: 236, transform: `rotate(-2deg) scaleX(${ramp(f, T.sys - 5, T.sys + 3, ease.out)})`, transformOrigin: "0 50%", background: L.green, boxShadow: "0 34px 70px -26px rgba(5,60,40,.7)" }} />}
       <div style={{ position: "absolute", inset: 0, transform: "rotate(-2deg)" }}><Big rows={[[["System मै", T.sys - 2], ["छ त!", T.chha - 2, "#fff6c9"]]]} top={290} size={166} st="slam" /></div>
-      <Tag style={{ left: 54, top: 1560 }} size={26}>हामीले देखेको भोलि</Tag>
+      <Tag style={{ left: 54, top: 1516 }} size={26}>हामीले देखेको भोलि</Tag>
     </AbsoluteFill>
   );
 };

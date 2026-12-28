@@ -169,8 +169,8 @@ const ServerDown: React.FC = () => {
   const step = near < 0.98 ? Math.abs(Math.sin(st * Math.PI)) * 9 : 0, sway = near < 0.98 ? Math.sin(st * Math.PI) * 2.6 : 0;
   const pose = track(f, [
     [0, ps({ turn: 0.12, tilt: sway, lean: sway * 0.5, hy: -step, n: { x: -10 + sway * 6, y: 206, b: -1, h: "rest" }, f: { x: -26, y: 146, b: 1, h: "grip", a: 60 } })],
-    [a + 10, ps({ turn: 0.1, lean: 2, nod: -2, n: { x: -14, y: 176, b: 1, h: "open", a: -8 }, f: { x: 8, y: 176, b: -1, h: "open", a: 8 } }), 9],
-    [T.down + 1, ps({ turn: 0.2, lean: -5, nod: -7, hy: -4, n: { x: 6, y: 130, b: 1, h: "open", a: -150 }, f: { x: -6, y: 130, b: -1, h: "open", a: 150 } }), 6],
+    [a + 10, ps({ turn: 0.1, lean: 2, nod: -2, n: { x: -46, y: 184, b: -1, h: "rest", a: -10 }, f: { x: 46, y: 184, b: 1, h: "rest", a: 10 } }), 9],
+    [T.down + 1, ps({ turn: 0.2, lean: -5, nod: -7, hy: -4, n: { x: -34, y: 168, b: -1, h: "rest", a: -14 }, f: { x: 112, y: 118, b: -1, h: "open", a: -100 } }), 6],
     [T.down + 8, ps({ turn: 0.35, lean: 1, nod: 15, tilt: 4, n: { x: 62, y: 92, b: -1, h: "fist", a: -98 }, f: { x: 10, y: 190, b: -1, h: "rest" } }), 6],
     [T.down + 15, ps({ turn: 0.5, hturn: 0.95, lean: -3, nod: 0, n: { x: 26, y: 160, b: -1, h: "open", a: -40 }, f: { x: 14, y: 200, b: -1, h: "rest" } }), 6],
   ] as [number, Pose, number?][], mixPose);

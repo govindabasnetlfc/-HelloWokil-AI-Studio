@@ -74,7 +74,7 @@ const Sign: React.FC = () => {
   const glow = f < f0 && f % 13 < 2 && f > U.akhir ? 0.5 : 1;
   const ph = 10 + 20 * Math.sin(Math.min(1, t / 10) * 1.57);
   const letter = (c: string, i: number, extra = "") => <text key={i} x={xs[i]} y={base} fontFamily={F.en} fontWeight={800} fontSize={LETTER} fill="inherit" {...(extra ? { transform: extra } : {})}>{c}</text>;
-  const who = track(f, [[0, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 } })], [f0 + 4, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 }, nod: -12, lean: -3 }), 6], [U.online - 4, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 }, f: { x: 96, y: 70, b: -1, h: "open", a: -120 }, nod: 8, lean: 3 }), 10], [U.lagi - 2, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 }, f: { x: 104, y: 20, b: -1, h: "open", a: -150 }, tilt: -6, hturn: 0.25 }), 9]], mixPose);
+  const who = track(f, [[0, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 } })], [f0 + 4, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 }, nod: -12, lean: -3 }), 6], [U.online - 4, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 }, f: { x: 34, y: 74, b: -1, h: "open", a: -165 }, nod: 8, lean: 3 }), 10], [U.lagi - 2, ps({ n: { x: 40, y: 150, b: -1, h: "grip", a: -30 }, f: { x: 44, y: 30, b: -1, h: "open", a: -172 }, tilt: -6, hturn: 0.25 }), 9]], mixPose);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg,#0a1c3a 0%,#173869 60%,#2b4f82 78%)" }}>
       <Svg>

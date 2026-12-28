@@ -42,7 +42,7 @@ const Alert: React.FC<{ a: number; f: number; x: number; y: number; r: number; t
 };
 const Cobweb: React.FC<{ p: number }> = ({ p }) => <g stroke="rgba(255,255,255,.62)" strokeWidth={3} fill="none">{[0, 18, 38, 60, 80].map((d) => { const r = (d * Math.PI) / 180; return <path key={d} d={`M 0 0 L ${-Math.cos(r) * 330 * p} ${Math.sin(r) * 330 * p}`} />; })}{[90, 160, 230, 300].filter((r) => r < 330 * p).map((r) => <path key={r} d={[0, 18, 38, 60, 80].map((d, i) => { const q = (d * Math.PI) / 180, m = i ? ((([0, 18, 38, 60, 80][i - 1] + d) / 2) * Math.PI) / 180 : 0; return i ? `Q ${-Math.cos(m) * r * 0.86} ${Math.sin(m) * r * 0.86} ${-Math.cos(q) * r} ${Math.sin(q) * r}` : `M ${-r} 0`; }).join(" ")} />)}</g>;
 const TwoClocks: React.FC = () => {
-  const real = useCurrentFrame(), f = Math.min(real, T.ni), stop = ramp(real, T.ni - 1, T.ni + 4), up = ramp(f, T.sarle - 6, T.sarle + 9, ease.inOut), a = T.dhilo;
+  const real = useCurrentFrame(), f = Math.min(real, T.ni), stop = ramp(real, T.ni - 1, T.ni + 4), up = ramp(f, T.sarle - 6, T.sarle + 9, ease.inOut), a = T.dhilo, clr = 1 - ramp(real, T.dhilo2 - 5, T.dhilo2 + 1);
   const beat = Math.max(0, Math.sin((f - a) * 0.75)), day = 0.5 + 0.5 * Math.sin((f - T.sarle) * 0.42), age = ramp(f, T.sarle, T.ni, (t) => t), dots = Math.max(0, Math.floor((f - T.sarle) / 14)) % 4;
   return (
     <AbsoluteFill style={{ background: "#3a0510" }}>
@@ -59,7 +59,7 @@ const TwoClocks: React.FC = () => {
             {[["Fine", T.fine, 60, 420, L.yellow], ["Late Fee", T.lag, 510, 510, "#fff"]].map(([t, q, x, wd, c]) => { const k = (f - (q as number)) % 15, p = boing(f, q as number, 12) * (1 + (f - (q as number) > 14 ? 0.09 * Math.exp(-k / 3) : 0)); return p <= 0 ? null : <div key={t as string} style={{ position: "absolute", left: x as number, top: 530, width: wd as number, height: 214, borderRadius: 34, background: c as string, transform: `scale(${p}) rotate(${(x as number) < 100 ? -2.5 : 2}deg)`, color: L.ink, fontFamily: F.en, fontWeight: 800, fontSize: 104, letterSpacing: -4, display: "flex", alignItems: "center", justifyContent: "center", gap: 14, whiteSpace: "nowrap", boxShadow: "0 30px 60px -22px rgba(0,0,0,.6)" }}><span style={{ color: L.red }}>+</span>{t as string}</div>; })}
           </div>
           <Svg><Clock x={150} y={858} r={70} m={(f - a) * 34 + 300} /></Svg>
-          <div style={{ position: "absolute", left: 262, top: 806, fontFamily: F.dev, fontWeight: 800, fontSize: 66, color: "#fff", opacity: up, whiteSpace: "nowrap" }}>हामी ढिलो → Fine</div>
+          <div style={{ position: "absolute", left: 262, top: 806, fontFamily: F.dev, fontWeight: 800, fontSize: 66, color: "#fff", opacity: up * clr, whiteSpace: "nowrap" }}>हामी ढिलो → Fine</div>
         </AbsoluteFill>
         {/* the file's side: slow, day after day */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 960, height: 960, transform: `translateY(${(1 - up) * 980}px)`, overflow: "hidden", borderTop: "10px solid #fff", boxShadow: "0 -30px 60px rgba(0,0,0,.45)", background: "#8f8672" }}>
@@ -77,7 +77,7 @@ const TwoClocks: React.FC = () => {
             <rect width={1080} height={950} fill="#0b1430" opacity={0.42 * (1 - day)} />
           </svg>
           <div style={{ position: "absolute", left: 54, top: 34, padding: "4px 34px 12px", borderRadius: 24, background: "rgba(20,17,12,.74)", color: "#efe7d2", fontFamily: F.en, fontWeight: 800, fontSize: 88, letterSpacing: -3, whiteSpace: "nowrap" }}>PROCESSING<span style={{ display: "inline-block", width: 80 }}>{".".repeat(dots)}</span></div>
-          <div style={{ position: "absolute", left: 58, top: 192, fontFamily: F.dev, fontWeight: 800, fontSize: 66, color: "#fff", textShadow: "0 4px 16px rgba(20,14,6,.8)", whiteSpace: "nowrap" }}>सरकार ढिलो → <span style={{ color: L.yellow }}>?</span></div>
+          <div style={{ position: "absolute", left: 58, top: 192, fontFamily: F.dev, fontWeight: 800, fontSize: 66, color: "#fff", textShadow: "0 4px 16px rgba(20,14,6,.8)", opacity: clr, whiteSpace: "nowrap" }}>सरकार ढिलो → <span style={{ color: L.yellow }}>?</span></div>
         </div>
       </AbsoluteFill>
       <Big rows={[[["ढिलो", T.dhilo2], ["गरे", T.gare2]], [["नि?", T.ni, L.yellow]]]} top={742} size={[132, 300]} st="slam" lh={1.12} />
