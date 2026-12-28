@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { Clip, Dark, L } from "./kit";
 import { Big, Tag, type Cut } from "./Days";
 import type { How } from "./shot";
-import { S, at, atFrom } from "./timing";
+import { S, atFrom } from "./timing";
 
 // Short real shots cut into the drawn scenes. People and offices in them are never presented as Nepal: only hands, screens, machines
 // and flags, with a label where a viewer could think otherwise.
@@ -18,7 +18,6 @@ const Real: React.FC<Ins> = (x) => (
 );
 const same = atFrom("त्यही", S.think + 60); // "… त्यही System बनाउन सक्ने"
 const LIST = (): Ins[] => [
-  { a: at("Server Down!") - 5, b: at("Server Down!") + 16, src: "router-cables-blinking-lights-vertical-not-nepal.mp4", how: "cut", back: "cut", rate: 1.2, dark: 0.16, big: [[["SERVER", at("Server Down!") - 1]]], size: 232, top: 700 },
   { a: S.india, b: S.india + 25, src: "india-flag-waving-vertical.mp4", how: "push", back: "iris", dark: 0.02 },
   { a: S.agenda, b: S.agenda + 25, src: "nepal-flag-waving-pokhara-vertical.mp4", how: "fade", back: "sheet", dark: 0.02 },
   { a: same + 2, b: same + 33, src: "programmer-over-shoulder-code-screen-vertical-not-nepal.mp4", how: "scan", back: "push", dark: 0.1, label: "प्रतिनिधिमूलक दृश्य (Stock)", half: 5 },

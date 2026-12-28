@@ -86,8 +86,8 @@ All clips are in `remotion/public/footage/photocopy/`: 1080×1920, 30 fps, H.264
 | --- | --- | --- |
 | 01 hook | `photocopy/kathmandu-dharahara-junction-people-vertical.mp4`, `photocopy/kathmandu-old-street-people-motorbikes-vertical.mp4`, `photocopy/printer-page-coming-out-vertical-not-nepal.mp4` (labelled दृश्यात्मक प्रस्तुति) | none needed |
 | 03 online | `photocopy/hands-typing-keyboard-close-…`, `photocopy/hands-using-phone-close-…`, the printer clip, `silicon-valley/user/office-queue-nepal.mp4` | "सामाजिक सञ्जाल र Stock दृश्य · प्रतिनिधिमूलक" |
-| 04 two days | `emergency-response/kathmandu-aerial-rooftops-hills-morning.mp4`, `loadshedding/kathmandu-street-cycle-vendor-pedestrians-vertical.mp4`, the queue clip, `photocopy/router-cables-blinking-lights-…` | see those logs |
-| 05 tax | `loadshedding/kathmandu-market-street-shoppers-overhead-wires.mp4`, `loadshedding/stills/kathmandu-singha-durbar-pm-office-facade-2014.jpg` | Krish Dulal, CC BY-SA 3.0 |
+| 04 two days | `emergency-response/kathmandu-aerial-rooftops-hills-morning.mp4` (since v1.1 the cycle-vendor and router clips are not in the film) | see that log |
+| 05 tax | `loadshedding/kathmandu-market-street-shoppers-overhead-wires.mp4`, `loadshedding/stills/kathmandu-singha-durbar-pm-office-facade-2014.jpg`, then the queue clip ("अर्को दिन फेरि लाइन") | Krish Dulal, CC BY-SA 3.0; the queue clip is labelled "सामाजिक सञ्जालबाट · प्रतिनिधिमूलक दृश्य" |
 | 06 who | `photocopy/kathmandu-bus-stop-crowd-vertical.mp4` | none needed |
 | 07 India | `photocopy/india-flag-waving-vertical.mp4` | none needed |
 | 08 agenda | `photocopy/nepal-flag-waving-pokhara-vertical.mp4`, `loadshedding/stills/kathmandu-singha-durbar-western-gate-vertical-2026.jpg` (faint background) | Sufe, CC BY-SA 4.0: in the caption |

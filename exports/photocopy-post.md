@@ -1,4 +1,4 @@
-# "Digital Nepal कि Photocopy Nepal?" reel (v1)
+# "Digital Nepal कि Photocopy Nepal?" reel (v1.1)
 
 Review draft, 28 Dec 2026. **Not published; waiting for your approval.**
 
@@ -13,6 +13,11 @@ Review draft, 28 Dec 2026. **Not published; waiting for your approval.**
 | Footage, creators, licences | `exports/photocopy-footage-log.md` |
 
 **Voice:** Viraj (eleven_v4), your locked script word for word (`remotion/public/narration/photocopy/script-locked.txt`), at its natural pace. Not the Ram voice.
+
+**v1.1 (your feedback on v1: 31–50 s was too fast and hard on the eyes; the HelloWokil part showed too much at its start):**
+- 0:31–0:46 had eleven screen changes; it now has four calm pictures: the leave message, day one at the counter, day two and the server, and one "हामी / सरकार" comparison that stays on screen while only its second line changes. The real queue follows on "अर्को दिन फेरि लाइन". Soft half-second melts, no shakes or flicker. The hard bright-to-dark cut at 0:59 is a melt too.
+- 0:46–0:59 is one window with the HelloWokil logo. It opens straight on the app's own text of दफा २५(५), then slides once to नियम १४(५). Only the yellow marker moves, on the words being spoken. The search and typing screens are gone.
+- The voice, the subtitles and every other scene are unchanged.
 
 **Length:** 129.3 s of voice, 1.1 s for the last smile, 3.3 s end card: 133.8 s. Your target was about 95–115 s "or more if natural narration needs it". Nothing was cut and nothing was sped up.
 
@@ -36,8 +41,8 @@ Hashtags: #HelloWokil #DigitalNepal #Photocopy #सरकारीसेवा #
 | Claim in the script | Source | Checked |
 |---|---|---|
 | सुशासन ऐनको दफा २५ | सुशासन (व्यवस्थापन तथा सञ्चालन) ऐन, २०६४, दफा २५(५): "मनासिब कारण बिना … हानि नोक्सानी … क्षतिपूर्ति … तोकिए बमोजिम". Ministry of Law PDF (moljpa.gov.np) and the same text in the HelloWokil app | Yes, both read |
-| नियमावलीको नियम १४, पाँच हजार रुपैयाँसम्म | सुशासन (व्यवस्थापन तथा सञ्चालन) नियमावली, २०६५, नियम १४(५): after जाँचबुझ and looking at the वास्तविक हानि नोक्सानी, the committee **may** ("सक्नेछ") order the service again free or up to five thousand rupees. Ministry of Law PDF and the HelloWokil app | Yes. The on-screen pages are a real recording of the app |
-| "क्षतिपूर्ति लागू हुने सेवामा" | Only services listed with compensation in the office's नागरिक बडापत्र; the person has to apply under नियम १४(३) | Yes. The chips on screen say so |
+| नियमावलीको नियम १४, पाँच हजार रुपैयाँसम्म | सुशासन (व्यवस्थापन तथा सञ्चालन) नियमावली, २०६५, नियम १४(५): after जाँचबुझ and looking at the वास्तविक हानि नोक्सानी, the committee **may** ("सक्नेछ") order the service again free or up to five thousand rupees. Ministry of Law PDF and the HelloWokil app | Yes. The on-screen text is cropped from real screens of the app; the window with the logo around it is ours |
+| "क्षतिपूर्ति लागू हुने सेवामा" | Only services listed with compensation in the office's नागरिक बडापत्र; the person has to apply under नियम १४(३) | Yes. "नागरिक बडापत्र बमोजिम" is highlighted in the Act on that word |
 | Estonia | https://e-estonia.com/service/e-governance/ ("once-only" principle) | Yes, captured |
 | Singapore | https://www.developer.tech.gov.sg/products/categories/digital-identity/myinfo/overview (Myinfo pre-fills forms with consent) | Yes, captured |
 | India | https://www.passportindia.gov.in/AppOnlineProject/pdf/FetchDocumentsFromDigiLocker.pdf (no need to carry the originals of documents **already shared** through DigiLocker) | Yes, captured. A visit to the office is still needed |
@@ -52,7 +57,7 @@ Hashtags: #HelloWokil #DigitalNepal #Photocopy #सरकारीसेवा #
 3. **Progress of point 29:** there has been some work. Kantipur says it wasn't finished in time but mentions auto-fill for Transport and Passport; Technology Khabar reports auto-fill for transport through the Nagarik App. I found nothing newer than July 2026. The reel asks the question and shows no number. If the government has published something newer, tell me and I'll change the card.
 4. **Real footage is under your 75–80% target.** I had no licensed clip of a Nepali office, a Nepali photocopy shop, a Kathmandu delivery rider or Nepali developers, and nothing foreign is presented as Nepal. Your own phone clips of a copy shop and an office line would fit straight in.
 5. **Queue clip:** the real Nepali queue is the social-media clip you gave me for the Silicon Valley reel. The creator's permission is still open. The thumbnail uses a blurred frame of it.
-6. **Words on screen that aren't in your script:** "गजबको!", "सरकारले बनाएको", "एउटा कामको हिसाब", "लाइनको अन्त्य", "File पनि Track!", "पाउनुभएको भए Comment मा सुनाउनुस्", "कागज होइन, सेवा", "हामीले देखेको भोलि", and "प्रस्तावित समाधान" on the system we propose.
+6. **Words on screen that aren't in your script:** "गजबको!", "सरकारले बनाएको", "DAY 01 / DAY 02", "File पनि Track!", "पाउनुभएको भए Comment मा सुनाउनुस्", "कागज होइन, सेवा", "हामीले देखेको भोलि", and "प्रस्तावित समाधान" on the system we propose.
 7. **Passport (राहदानी)** is shown with the citizenship and national ID cards, as your brief asked, though the voice doesn't name it. All three are "नमुना".
 8. **7 Days Free Trial:** hellowokil.com says 10 free days. Make them match before posting.
 9. **News captures** (Ratopati) and the social-media clip need permission before posting.
