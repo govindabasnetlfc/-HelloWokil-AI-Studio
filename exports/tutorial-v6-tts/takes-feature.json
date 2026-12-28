@@ -1,0 +1,33 @@
+{
+ "take-f1": [
+  "greet",
+  "open-1",
+  "open-2",
+  "open-3",
+  "open-4",
+  "open-5",
+  "open-6",
+  "open-7",
+  "open-8",
+  "open-9",
+  "end-one"
+ ],
+ "take-2": [
+  "body-login",
+  "body-home",
+  "body-najir"
+ ],
+ "take-3": [
+  "body-niti",
+  "body-laws",
+  "body-draft"
+ ],
+ "take-4": [
+  "body-cases",
+  "body-notes",
+  "body-company"
+ ],
+ "take-5": [
+  "body-tools"
+ ]
+}
