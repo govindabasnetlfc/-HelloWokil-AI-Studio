@@ -5,10 +5,11 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 **अहिलेको अवस्था (२८ डिसेम्बर):** ०१–०९ मा अब आवाज छ। पूरा video मा अझै आवाज छैन (तपाईंको भनाइ अनुसार)।
 
 - **आवाज:** Ameya – Energetic, Indian Social Media (eleven_v4, एक-एक take)। Govinda को ElevenLabs connector account बाट generate गरेको हो। Script v6 कै शब्द छन्। आवाज १०% छिटो बनाइएको छ, स्वर (pitch) उस्तै छ।
-- **नाम:** "हेलो वकिल" दुई शब्दमा लेखेर generate गरियो। जोडेर लेख्दा Scribe ले "HelloKill" सुनेको थियो। दुई ठाउँमा Hello र वकिलबीचको सानो रोकाइ छोट्याइयो।
-- **Sync:** Scribe का शब्द-समय अक्षर-अक्षर मिलाइएका छन् (८३–९२%), र हरेक भाग वाक्यबीचको खास रोकाइमा काटिएको छ। Click, ring, zoom र caption बोलेकै बेला आउँछन्।
+- **नाम (तपाईंको feedback पछि, v3):** "HelloWokil" अब एकै सासमा, Hello र Wokil बीच रोकाइ नगरी भनिन्छ। आवाजको text मा नाम उच्चारण-चिन्ह (IPA) मा लेखिएको छ। "हेलो वकिल" दुई शब्दमा लेख्दा बीचमा रोकाइ आउँथ्यो, जोडेर लेख्दा "HelloKill" सुनिन्थ्यो। अहिले नामभित्र "क" को स्वाभाविक ०.०६ सेकेन्ड मात्र छ।
+- **नेपाल कानून पत्रिका:** "नेकाप" होइन, पूरा "नेपाल कानून पत्रिका" भनिन्छ (नजिर video मा ३ ठाउँ)। Caption मा पनि त्यही लेखिएको छ।
+- **Sync:** Scribe का शब्द-समय अक्षर-अक्षर मिलाइएका छन् (९२–१००%), र हरेक भाग वाक्यबीचको खास रोकाइमा काटिएको छ। Click, ring, zoom र caption बोलेकै बेला आउँछन्।
 - **Master:** -14 LUFS, true peak -1.5 dB, TV-range BT.709 (phone र YouTube का लागि)।
-- `voice-check-clips.mp3`: नाम, URL, नजिर र "जोडिन्छ" का ८ ठाउँ एकैठाउँ, सुनेर जाँच्न।
+- `voice-check-clips.mp3`: नाम आउने ८ ठाउँ (स्वागत, ३ वटा "आज … सिकौँ", URL, कानून, मुद्दा, कम्पनी) र "नेपाल कानून पत्रिका" का ३ ठाउँ, ४१ सेकेन्डमा, सुनेर जाँच्न।
 - YouTube को title, description र chapter: `youtube.md`।
 - पूरा video को copy GitHub मा अट्न अलि बढी compress गरिएको छ (1080p, ६१ MB)।
 - Publish नगर्नुहोला।
@@ -17,7 +18,7 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 | --- | --- | --- | --- |
 | पूरा (आवाज बिना) | `HelloWokil-Tutorial-Full-no-voice.mp4` | १५:०३ | स्वागत, "HelloWokil भित्र के-के छ" परिचय, १० भाग, टिप्स, WhatsApp, logo ending |
 | ०१ | `HelloWokil-Tutorial-01-Login-Aaja.mp4` | २:१६ | Login, Free Trial, आज page, Ctrl K, १०३ अदालतको पेशी सूची |
-| ०२ | `HelloWokil-Tutorial-02-Najir.mp4` | २:४३ | ने.का.प. सँग तुलना, English अक्षरमा खोज, क्रम, filter, preview, तुलना, बुलेटिन, नजिर सञ्जाल |
+| ०२ | `HelloWokil-Tutorial-02-Najir.mp4` | २:४३ | नेपाल कानून पत्रिका सँग तुलना, English अक्षरमा खोज, क्रम, filter, preview, तुलना, बुलेटिन, नजिर सञ्जाल |
 | ०३ | `HelloWokil-Tutorial-03-Niti-AI.mp4` | १:५२ | प्रश्न, source card, shortcut, कागजातको सार, तुलना, अनुवाद |
 | ०४ | `HelloWokil-Tutorial-04-Kanun.mp4` | २:१३ | कानून आयोगसँग तुलना, "अपराध २००", बुकमार्क, "थप" menu, संविधान, मूल PDF, राजपत्र |
 | ०५ | `HelloWokil-Tutorial-05-Masyauda.mp4` | २:११ | तीन तरिका, १५४ ढाँचा, मेरा मस्यौदा |
@@ -43,11 +44,11 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 ## आवाज फेरि बनाउनुपरे
 
 1. Text: `exports/tutorial-v6-tts/take-f1.txt` र `take-2.txt`–`take-5.txt` (कुन take मा कुन भाग: `takes-feature.json`)।
-2. mp3 लाई `remotion/public/narration/tutorial6/take-N.raw.mp3` मा राखेर `atempo=1.1` ले `take-N.mp3` बनाउने, Scribe ले `take-N.stt.json`।
-3. `TAKES=takes-feature.json python3 remotion/scripts/tutorial/apply-voice-v6.py`, अनि `bash remotion/scripts/tools/render-tutorial6.sh 01 02 … 09`।
+2. mp3 लाई `remotion/public/narration/tutorial6/take-N.raw.mp3` मा राखेर `atempo=1.1` ले `take-N.mp3` बनाउने, Scribe ले `take-N.stt.json` (ElevenLabs connector को transcription, credit नलाग्ने; समय ÷ 1.1)।
+3. `TAKES=takes-feature.json python3 remotion/scripts/tutorial/apply-voice-v6.py`, `python3 remotion/scripts/tutorial/make-chapters-v6.py` (YouTube chapter), अनि `bash remotion/scripts/tools/render-tutorial6.sh 01 02 … 09`।
 
 ## जाँच्नुपर्ने
 
 1. Script v6 मा ⚠ चिन्ह भएका दुई तुलना: अदालतको website र कम्पनी दर्ता।
 2. Account को नाम (Ronit Karki) app को watermark र case card मा देखिन सक्छ।
-3. YouTube को chapter timestamp र description आवाजपछि बनाउँछु, किनकि समय बदलिन्छ।
+3. Free Trial "दस दिन" (login page बाट लिइएको) अझै ठीक छ कि।

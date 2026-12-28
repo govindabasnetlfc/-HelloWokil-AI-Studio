@@ -89,7 +89,7 @@ const najir = (P: Phr): Scene => {
   return {
     cards: [
       {
-        from: P.at("ने.का.प. को website"), to: P.end("सिधै काम लाग्छ") + 20, leftAt: P.at("ने.का.प. को website"), rightAt: P.at("यहाँ English अक्षरमा"),
+        from: P.at("नेपाल कानून पत्रिका को website"), to: P.end("सिधै काम लाग्छ") + 20, leftAt: P.at("नेपाल कानून पत्रिका को website"), rightAt: P.at("यहाँ English अक्षरमा"),
         left: { title: "ने.का.प. website", rows: ["ठ्याक्कै मिल्ने नेपाली हिज्जे चाहिन्छ", "रोमन \"bahubibaha\" → ० नतिजा"] },
         right: { title: "HelloWokil मा", rows: ["English अक्षरमा: jagga khichola", "बोलेर पनि खोजिन्छ", "Save · तुलना · मस्यौदामा सिधै"] },
         note: "nkp.gov.np मा २४ डिसेम्बर २०२६ मा जाँचिएको",
@@ -105,7 +105,7 @@ const najir = (P: Phr): Scene => {
       b(P.at("हेडनोटमा मिलेका"), S("t_deep2", "count-before"), { click: true, ring: true, cam: { x: 80, y: 150, w: 760, h: 330 } }),
       b(P.at("हेडनोटमा मिलेका") + 40, S("t_deep2", "count-open"), { cam: { x: 80, y: 150, w: 760, h: 330 }, ring: { x: 320, y: 230, w: 330, h: 190 }, step: "हेडनोटमा मिलेका पहिले" }),
       b(P.at("खोजेका शब्द पहेँलो"), res, { cam: { x: 96, y: 240, w: 924, h: 195 }, ring: { x: 96, y: 240, w: 924, h: 195 } }),
-      b(P.at("ने.का.प. मा नछापिएका"), res, { cam: { x: 80, y: 150, w: 760, h: 300 }, ring: { x: 92, y: 192, w: 256, h: 30 }, step: "नछापिएका फैसला पनि" }),
+      b(P.at("नेपाल कानून पत्रिका मा नछापिएका"), res, { cam: { x: 80, y: 150, w: 760, h: 300 }, ring: { x: 92, y: 192, w: 256, h: 30 }, step: "नछापिएका फैसला पनि" }),
       b(P.at("सबैभन्दा मिल्दो पहिले मा click"), S("t_deep2", "sort-before"), { click: true, ring: true, step: "क्रम" }),
       b(P.at("सबैभन्दा मिल्दो पहिले मा click") + 36, S("t_deep2", "sort-open"), { cam: { x: 700, y: 170, w: 520, h: 290 }, ring: { x: 848, y: 235, w: 218, h: 190 } }),
       b(P.at("धेरै उद्धृत पहिले पनि"), S("t_deep2", "sort-cited-before"), { click: true, ring: true, cam: { x: 700, y: 170, w: 520, h: 290 }, step: "धेरै उद्धृत पहिले" }),

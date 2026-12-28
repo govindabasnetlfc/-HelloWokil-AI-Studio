@@ -22,7 +22,7 @@ import os
 takes = json.loads((tts / os.environ.get("TAKES", "takes.json")).read_text())
 ndir = pathlib.Path(os.environ.get("NDIR", root / "remotion/public/narration/tutorial6"))
 
-SAID = {"app.hellowokil.com": "एप डट हेलो वकिल डट कम", "HelloWokil": "हेलो वकिल", "ने.का.प.": "नेकाप", "२००": "दुई सय", "२०": "बीस",
+SAID = {"app.hellowokil.com": "एप डट हेलो वकिल डट कम", "HelloWokil": "हेलो वकिल", "ने.का.प.": "नेपाल कानून पत्रिका", "२००": "दुई सय", "२०": "बीस",
         "वि.सं.": "विक्रम संवत", "ई.सं.": "इस्वी संवत", "५": "पाँच", "/": "", "+": "प्लस", "रोपनी-आना": "रोपनी आना",
         "बिघा-कट्ठा": "बिघा कट्ठा", "दुई-तीन": "दुई तीन", "धेरै-धेरै": "धेरै धेरै", "के-के": "के के"}
 norm = lambda s: re.sub(r"[।?!,.:;\"“”‘’()\-–—]", "", s).strip().lower()
@@ -32,6 +32,11 @@ def loose(t):
     t = re.sub(r"[\s।?!,.:;\"“”‘’()\-–—/+]", "", t.lower()).translate(FOLD)
     return list(t)
 
+# English words Scribe writes in Devanagari, back to the Latin the display text uses (only
+# spellings that never appear in display.json, so forced-aligned takes are not touched)
+HEARD_EN = {k: v for k, v in {"ट्युटोरियल": "tutorial", "भिडियो": "video", "स्क्रिन": "screen", "स्टेप": "step",
+            "बाइ": "by", "पॉज": "pause", "पेज": "page", "फीचर": "feature", "फिचर": "feature", "मेसेज": "message",
+            "क्लिक": "click", "ट्र्याक": "track"}.items() if all(k not in t for t in disp.values())}
 import subprocess
 def silences(path):
     log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "silencedetect=noise=-38dB:d=0.1", "-f", "null", "-"],
@@ -72,7 +77,11 @@ for take, pieces in takes.items():
     # are reduced to a loose letter string; every heard letter carries a time inside its word.
     H, Ht = [], []
     for w in sw:
-        cs = loose(w["text"])
+        # the brand as written in the voice text (IPA) or as Scribe heard it, back to letters
+        t = re.sub(r"/hɛloʊwʌkɪl/|hellokal|hellokill", "हेलोवकिल", w["text"], flags=re.I)
+        for dev, lat in HEARD_EN.items():
+            t = t.replace(dev, lat)
+        cs = loose(t)
         for k, ch in enumerate(cs):
             H.append(ch)
             Ht.append((w["start"] + (w["end"] - w["start"]) * k / len(cs), w["start"] + (w["end"] - w["start"]) * (k + 1) / len(cs)))
