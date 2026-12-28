@@ -37,7 +37,7 @@ function filterJson(url, j) {
   if (/\/case-events\/due$/.test(p)) for (const k in j) if (Array.isArray(j[k])) j[k] = j[k].filter(keepCase);
   if (/\/drafts$/.test(p)) for (const k in j) if (Array.isArray(j[k])) j[k] = j[k].filter((d) => /गीता देवी/.test(JSON.stringify(d)));
   if (/drafting-sessions$/.test(p)) for (const k in j) if (Array.isArray(j[k])) j[k] = [];
-  if (/firm-security-policy$/.test(p)) { const walk = (o) => { for (const k in o) { if (k === "watermark_docs") o[k] = false; else if (o[k] && typeof o[k] === "object") walk(o[k]); } }; walk(j); }
+  if (/firm-security-policy$/.test(p) && !PRIVATE.keepWatermark) { const walk = (o) => { for (const k in o) { if (k === "watermark_docs") o[k] = false; else if (o[k] && typeof o[k] === "object") walk(o[k]); } }; walk(j); }
   if (/assistant\/conversations$/.test(p)) for (const k in j) { if (Array.isArray(j[k])) j[k] = []; if (k === "total") j[k] = 0; }
   if (/my-documents$|research-files\/documents$/.test(p) && j.items) j.items = [];
   return j;
