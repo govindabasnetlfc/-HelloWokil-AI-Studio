@@ -1,6 +1,6 @@
 # "Digital Nepal कि Photocopy Nepal?" reel (v1.3)
 
-Review draft, 28 Dec 2026. **Not published; waiting for your approval.**
+**Approved as final (v1.3) on 28 Dec 2026. Not published yet.** Before posting, please settle points 1, 5, 8 and 9 under "Please check".
 
 | | |
 |---|---|
