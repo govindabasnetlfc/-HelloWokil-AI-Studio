@@ -22,7 +22,7 @@ import os
 takes = json.loads((tts / os.environ.get("TAKES", "takes.json")).read_text())
 ndir = pathlib.Path(os.environ.get("NDIR", root / "remotion/public/narration/tutorial6"))
 
-SAID = {"app.hellowokil.com": "एप डट हेलोवकिल डट कम", "HelloWokil": "हेलोवकिल", "ने.का.प.": "नेकाप", "२००": "दुई सय", "२०": "बीस",
+SAID = {"app.hellowokil.com": "एप डट हेलो वकिल डट कम", "HelloWokil": "हेलो वकिल", "ने.का.प.": "नेकाप", "२००": "दुई सय", "२०": "बीस",
         "वि.सं.": "विक्रम संवत", "ई.सं.": "इस्वी संवत", "५": "पाँच", "/": "", "+": "प्लस", "रोपनी-आना": "रोपनी आना",
         "बिघा-कट्ठा": "बिघा कट्ठा", "दुई-तीन": "दुई तीन", "धेरै-धेरै": "धेरै धेरै", "के-के": "के के"}
 norm = lambda s: re.sub(r"[।?!,.:;\"“”‘’()\-–—]", "", s).strip().lower()
