@@ -1,0 +1,156 @@
+{
+ "note": "Boxes are [x,y,w,h] in PNG pixels; a list of lists = one box per line. Text copy of the cabinet document as published by Bizmandu (not a government host).",
+ "source": "https://bizmandu.com/wp-content/uploads/2026/03/१००-क्रियाकलापहरू-Final.pdf",
+ "pages": [
+  {
+   "image": "agenda-p1.png",
+   "size": [
+    1700,
+    2200
+   ],
+   "boxes": {
+    "title": [
+     [
+      252,
+      202,
+      1198,
+      50
+     ],
+     [
+      652,
+      267,
+      397,
+      44
+     ]
+    ],
+    "title_date": [
+     718,
+     202,
+     229,
+     43
+    ],
+    "title_ek_saya_karyasuchi": [
+     767,
+     267,
+     282,
+     44
+    ]
+   }
+  },
+  {
+   "image": "agenda-p29.png",
+   "size": [
+    2040,
+    2640
+   ],
+   "boxes": {
+    "point29_lines": [
+     [
+      304,
+      1029,
+      1498,
+      52
+     ],
+     [
+      388,
+      1107,
+      513,
+      53
+     ],
+     [
+      922,
+      1107,
+      880,
+      55
+     ],
+     [
+      388,
+      1174,
+      1409,
+      49
+     ],
+     [
+      388,
+      1252,
+      1413,
+      47
+     ],
+     [
+      388,
+      1324,
+      147,
+      42
+     ]
+    ],
+    "number_29": [
+     304,
+     1044,
+     63,
+     34
+    ],
+    "autofill": [
+     922,
+     1121,
+     140,
+     27
+    ],
+    "autofill_hune_vyavastha": [
+     922,
+     1107,
+     347,
+     55
+    ],
+    "60_dinbhitra": [
+     613,
+     1179,
+     199,
+     43
+    ],
+    "60_dinbhitra_garne": [
+     613,
+     1179,
+     292,
+     43
+    ],
+    "reuse_sentence": [
+     [
+      944,
+      1174,
+      853,
+      47
+     ],
+     [
+      388,
+      1252,
+      1413,
+      47
+     ],
+     [
+      388,
+      1324,
+      147,
+      42
+     ]
+    ],
+    "ek_patak_diepachhi": [
+     584,
+     1252,
+     312,
+     47
+    ],
+    "sohi_data_prayog_garne": [
+     1301,
+     1252,
+     337,
+     44
+    ],
+    "nam_thegana_punah_sodhnuko_satta": [
+     388,
+     1107,
+     513,
+     53
+    ]
+   }
+  }
+ ]
+}

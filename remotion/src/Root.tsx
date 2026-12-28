@@ -39,6 +39,7 @@ import { IntroductionCompositions } from "./intro/Compositions";
 import { Internet4GCompositions } from "./reels/internet-4g/Compositions";
 import { HolidaysCompositions } from "./reels/holidays/Compositions";
 import { StartupCompositions } from "./reels/startup/Compositions";
+import { PhotocopyCompositions } from "./reels/photocopy/Compositions";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -218,6 +219,7 @@ export const RemotionRoot: React.FC = () => {
       <Internet4GCompositions />
       <HolidaysCompositions />
       <StartupCompositions />
+      <PhotocopyCompositions />
       <IntroductionCompositions />
     </>
   );

@@ -19,7 +19,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.ENTRY ?? "src/index.ts"), symlinkPublicDir: true });
 process.on("exit", () => fs.rmSync(serveUrl, { recursive: true, force: true }));
 const composition = await selectComposition({ serveUrl, id, browserExecutable });
-const base = { serveUrl, composition, browserExecutable, concurrency: Number(conc), logLevel: "error" };
+// The decoder cache defaults to half the memory per process; four renders at once then run out of it.
+const base = { serveUrl, composition, browserExecutable, concurrency: Number(conc), logLevel: "error", offthreadVideoCacheSizeInBytes: 200 * 1024 * 1024 };
 if (list === "audio") {
   await renderMedia({ ...base, codec: "wav", outputLocation: path.join(outDir, "audio.wav") });
   console.log("ok audio");
