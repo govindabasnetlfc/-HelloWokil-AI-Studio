@@ -103,7 +103,7 @@ def madal(y, a, gain=0.3, hi=False):
     y[i0:i1] += (v + 0.25 * n * np.exp(-tt * 80)) * np.minimum(1, tt / 0.002) * gain
 
 c = {
-    "sab": at("सबैभन्दा बढी"), "sark": at("सरकारी कार्यालयबाहिरको"), "photo": at("Photocopy पसललाई"), "loop": at("नागरिकता सरकारले"), "ani": at("अनि त्यही सरकारलाई"), "kati": at("कति पटक"), "online": at("अझ Online"),
+    "sab": at("सबैभन्दा बढी"), "sark": at("सरकारी कार्यालयबाहिरको"), "photo": at("Photocopy पसललाई"), "loop": at("नागरिकता सरकारले"), "ani": at("अनि हरेक सरकारी"), "kati": at("थुप्रो बोकेर"), "online": at("अझ Online"),
     "akhir": at("आखिर"), "lain": at("लाइनमै"), "chahi": at("Online चाहिँ"), "day1": at("Office बाट"), "day2": at("भोलिपल्ट"), "fine": at("अनि हामीले"), "again": at("अर्को दिन"), "law": at("हुन त"), "paach": at("पाँच हजार"), "who": at("तर यस्तो"),
     "est": at("Estonia"), "agenda": at("हाम्रो सरकारले"), "tyas": at("त्यसको"), "think": at("अब एउटा"), "build": at("यस्तै काममा"), "wins": at("Startup ले"), "order": at("सरकार, दुई"), "file": at("सरकारी कार्यालयमा"), "dream": at("Digital Nepal बनेको"), "jun": at("जुन"),
     "q": at("“Photocopy किन"), "sys": at("System मै"),

@@ -14,6 +14,7 @@ Read this after `CLAUDE.md`. It carries over what the earlier chat learned and w
 - Reply in simple Nepali, one small step at a time. The user often writes Romanised Nepali ("bhayena ni…", "malai … chaiyo").
 - Keep the user's script word for word. Ask before changing a word.
 - Ask before using ElevenLabs credits: name the voice and the approximate cost first.
+- There are two ElevenLabs accounts: the API key (network secret, `scripts/tools/tts.mjs`; 7 credits left on 28 Dec 2026, resets 1 Jan 2027) and the connected ElevenLabs tools (MCP), a separate account with its own credits. Check both before saying the credits have run out. The connected one made the startup and photocopy takes.
 - Never publish anything. Deliver review drafts (video, voiceover, cover, caption, sources) and wait.
 - Flag every claim you cannot verify. Never invent UI, search results, case names or numbers.
 
@@ -97,7 +98,7 @@ Older reels also have `npm run narration -- <slug>` and `npm run render:reel -- 
 - `scripts/tools/render-parts.mjs` now caps the video decoder's cache. Without the cap, four renders at once ran out of memory. Use 80-frame parts dealt to four workers with concurrency 1, and render the sound alone (`entry-sound.tsx`).
 - `photocopy/Real.tsx`: `withReal()` cuts short real shots into drawn scenes without touching those scenes.
 - Pace (the owner, 28 Dec 2026): one picture per sentence, about 2–6 s each, with half-second melts. Don't change the screen on every word; let one element change inside the picture. Show the law as highlighted app text in a window with the HelloWokil logo (`photocopy/Law.tsx`), without the search and typing screens.
-- Changing one line of an approved take (`scripts/photocopy/voice.py`): make every added or removed length a whole number of frames. Scenes that only move in time can then reuse their rendered frames; render again only from the changed scene to the next transition.
+- Changing one line of an approved take (`scripts/photocopy/voice.py`): make every added or removed length a whole number of frames. Scenes that only move in time can then reuse their rendered frames; render again only from the changed scene to the next transition. Join at a calm frame that looks the same in both. Start `render-parts.mjs` processes a few seconds apart: two at the same moment can make one stop while bundling.
 - Wikimedia answers 429 quickly: one request, then wait ten minutes, and give up after the second refusal.
 - `remotion/src/reels/startup/Founder.tsx`: a young entrepreneur in an amber hoodie (the 4G film's rig with its own colours). `Folk.tsx`: a bank officer, an investor in a blazer and an officer. `Props.tsx`: the idea bulb, a fictional लालपुर्जा, a browser window, a phone frame, speech bubbles and kinetic type.
 - Work in parallel without breaking each other: give each builder its own entry file and run `ENTRY=src/reels/<reel>/entry-a.tsx node scripts/tools/stills.mjs Part <dir> <frames>`. Remove the entry files at the end.

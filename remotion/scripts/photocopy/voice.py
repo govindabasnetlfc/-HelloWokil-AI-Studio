@@ -2,6 +2,7 @@
 """Photocopy reel voice edit. take-b = one full Viraj take (eleven_v4, natural speed). Nothing is sped up or cut:
 only a little silence is added before the punchlines, and only where the take is already silent.
 take-c-day2 = the changed line "भोलिपल्ट सबै लिएर फेरि गयो, Server Down भन्छन्।" (same voice and settings, calm), put in at the pauses around it.
+take-d-loop = the changed citizenship paragraph ("…Photocopy को थुप्रो बोकेर जानुपर्छ…"), one take, put in the same way.
 python3 scripts/photocopy/voice.py -> take-final/audio.wav + words.json + src/reels/photocopy/words.json"""
 import json, subprocess, os, re
 import numpy as np
@@ -46,6 +47,18 @@ mv = lambda w: {**w, "s": w["s"] + d, "e": w["e"] + d, **({"gap": (w["gap"][0] +
 W = W[:i0] + [{"w": w["w"], "s": w["s"] + base, "e": w["e"] + base, "tag": False} for w in cw] + [mv(w) for w in W[i1:]]
 x = np.concatenate([x[: int(u0 * SR)], new, x[int(u1 * SR):]]); q = 10 * np.log10((x[: len(x) // h * h].reshape(-1, h) ** 2).mean(1) + 1e-12)
 print("day-two line", round(c1 - c0, 2), "s; film is", round(d, 2), "s longer")
+# the changed citizenship paragraph: both sentences from one take, so it keeps one flow
+c = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", P + "take-d-loop/audio.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
+cw = [{"w": w["text"], "s": w["start"], "e": w["end"]} for w in json.load(open(P + "take-d-loop/words-raw.json"))["words"]]; c0, c1 = cw[0]["s"], cw[-1]["e"]
+i0, i1 = idx("नागरिकता सरकारले"), idx("अझ Online"); g0, g1 = W[i0]["gap"], W[i1]["gap"]; LEAD, TAIL = 0.435, 0.45
+gain = 10 ** ((spk(x, W[i0]["s"], g1[0]) - spk(c, c0, c1)) / 20); print("paragraph gain", round(20 * np.log10(gain), 2), "dB")
+off = min(c0, 0.03); seg = (c[int((c0 - off) * SR): int((c1 + 0.05) * SR)] * gain).copy(); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n)
+u0, u1 = g0[0] + 0.06, g1[1] - 0.05; assert u0 < g0[1] and u1 > g1[0]
+L0 = LEAD - 0.06 - off + len(seg) / SR - (u1 - u0); TAIL = fr(L0 + TAIL - 0.10) - L0 + 0.10
+new = np.concatenate([np.zeros(int((LEAD - 0.06 - off) * SR), np.float32), seg, np.zeros(round((TAIL - 0.10) * SR), np.float32)]).astype(np.float32); d = len(new) / SR - (u1 - u0); base = u0 + LEAD - 0.06 - c0
+W = W[:i0] + [{"w": w["w"], "s": w["s"] + base, "e": w["e"] + base, "tag": False} for w in cw] + [mv(w) for w in W[i1:]]
+x = np.concatenate([x[: int(u0 * SR)], new, x[int(u1 * SR):]]); q = 10 * np.log10((x[: len(x) // h * h].reshape(-1, h) ** 2).mean(1) + 1e-12)
+print("citizenship paragraph", round(c1 - c0, 2), "s; film is", round(d * 30, 2), "frames longer")
 # extra silence (s) before the punchlines, and room to breathe in the parcel and file part
 ADD = [("सरकारी कार्यालयबाहिरको", 0.12), ("अर्को दिन फेरि लाइन लाग्छ!", 0.32), ("दुई सय", 0.3), ("सरकारी कार्यालयमा बुझाएको", 1 / 3), ("Digital Nepal बनेको", 0.5), ("“Photocopy किन", 0.12)]
 cuts = []
@@ -74,7 +87,7 @@ os.makedirs(OUT, exist_ok=True); tmp = OUT + "/raw.f32"; y.astype(np.float32).to
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", tmp, "-af",
     "highpass=f=70,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=1.8,acompressor=threshold=-20dB:ratio=1.7:attack=12:release=160:makeup=1.5,loudnorm=I=-16:TP=-2:LRA=11:linear=true,aresample=48000",
     "-c:a", "pcm_s16le", OUT + "/audio.wav"], check=True); os.remove(tmp)
-W = [{"w": w["w"], "s": round(w["s"], 3), "e": round(w["e"], 3), "p": w["p"]} for w in W]
+W = [{"w": w["w"], "s": round(w["s"] + 2e-4, 4), "e": round(w["e"] + 2e-4, 4), "p": w["p"]} for w in W]
 for f in [OUT + "/words.json", "src/reels/photocopy/words.json"]:
-    json.dump({"source": "take-b, take-c-day2", "words": W}, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    json.dump({"source": "take-b, take-c-day2, take-d-loop", "words": W}, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=0)
 print("start trimmed", round(a0, 2), "final", round(len(y) / SR, 2), "s,", len(W), "words, last ends", W[-1]["e"])

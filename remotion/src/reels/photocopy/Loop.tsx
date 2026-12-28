@@ -1,14 +1,14 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { F, GLASS, L, boing, ease, ramp, rand, type Fx } from "./kit";
-import { Big, Bubble, Svg, Tag, Tx, np, type Cut } from "./Days";
-import { FACE, Person, mixFace, mixPose as mixP, ps, track, walk } from "./Person";
+import { Big, Svg, Tag, Tx, np, type Cut } from "./Days";
+import { FACE, Person, mixFace, walk } from "./Person";
 import { CopyShop, GovBuilding, hipY } from "./Sets";
 import { S, atFrom } from "./timing";
 
-// Scene 02: the state makes the papers, then asks for copies of the same papers. A small planet of offices and copy shops that never ends.
-const w = (p: string) => atFrom(p, S.loop), T = { nag: w("नागरिकता"), n2: w("बनाइदिन्छ"), nid: w("राष्ट्रिय"), n3: atFrom("बनाइदिन्छ", w("राष्ट्रिय")), ani: w("अनि"), tyahi: w("त्यही"), ma: w("म को"), pra: w("प्रमाणित"), kati: w("कति"), photo: atFrom("Photocopy", w("कति")), bujh: w("बुझाउनुपर्ने") };
-const PASS = atFrom("सरकारले", w("राष्ट्रिय")) - 2, WALK = T.ani - 4, PLANET = T.pra - 12;
+// Scene 02: the state makes the papers, then every government job asks for a stack of copies of them. A small planet of offices and copy shops that never ends.
+const w = (p: string) => atFrom(p, S.loop), T = { nag: w("नागरिकता"), n2: w("बनाइदिन्छ"), nid: w("राष्ट्रिय"), n3: atFrom("बनाइदिन्छ", w("राष्ट्रिय")), ani: w("अनि"), harek: w("हरेक"), sark: w("सरकारी काममा"), tyasai: w("त्यसैको"), photo: w("Photocopy"), thupro: w("थुप्रो"), bokera: w("बोकेर"), dui: w("दुई–तीन"), puge: w("पुगेकै") };
+const PASS = atFrom("सरकारले", w("राष्ट्रिय")) - 2, WALK = T.ani - 4, PLANET = T.tyasai - 2;
 
 // three made-up documents: no real person, no number
 type D = { a: number; stamp: number; x: number; y: number; r: number; w: number; h: number; name: string; el: React.ReactNode };
@@ -35,18 +35,17 @@ const Card: React.FC<{ d: D; i: number }> = ({ d, i }) => {
 const City: React.FC<{ x?: number }> = ({ x = 0 }) => <g transform={`translate(${x} 0)`}>{Array.from({ length: 30 }).map((_, i) => { const W = 54 + rand(i * 1.7) * 46, h = 100 + rand(i * 2.9) * 240, X = -60 + i * 48; return <g key={i}><rect x={X} y={1500 - h} width={W} height={h} fill={["#16315c", "#1b3a6b", "#122a51"][i % 3]} />{Array.from({ length: Math.floor(h / 44) }).map((_, r) => <rect key={r} x={X + 12} y={1514 - h + r * 44} width={12} height={16} fill={rand(i * 9 + r) > 0.55 ? "#ffd98a" : "#26487f"} opacity={0.85} />)}</g>; })}</g>;
 const Made: React.FC = () => {
   const f = useCurrentFrame(), lit = [T.nag, T.nid, PASS].some((q) => f >= q - 4 && f < q + 8) ? 1 : 0;
-  const mv = f >= WALK, x = -140 + 560 * ramp(f, WALK, T.ma - 2, ease.out), stop = f >= T.ma - 4;
+  const mv = f >= WALK, x = -140 + 600 * ramp(f, WALK, PLANET + 12, ease.out);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg,#0c2145 0%,#1a3f78 55%,#4a6fa5 78%)" }}>
       <Svg><City /><rect y={1492} width={1080} height={428} fill="#23314e" /><rect y={1492} width={1080} height={14} fill="#46587d" />
-        <GovBuilding x={mv ? 540 + 170 * ramp(f, WALK, T.ma, ease.inOut) : 540} y={1500} s={1.12} lit={lit} />
-        {mv && <Person id="lp" f={f} x={x} y={hipY(1.22)} s={1.22} pose={stop ? track(f, [[0, ps({ n: { x: 58, y: 118, b: -1, h: "open", a: -84 } })], [T.ma, ps({ n: { x: 40, y: 60, b: -1, h: "open", a: -165 }, f: { x: 92, y: 96, b: -1, h: "open", a: -112 }, tilt: -5, lean: -2 }), 10]], mixP) : walk((f - WALK) / 9, { n: { x: 52, y: 128, b: -1, h: "grip", a: -84 } })} face={stop ? FACE.huh : FACE.look} propN={<DocFan />} />}
+        <GovBuilding x={mv ? 540 + 170 * ramp(f, WALK, PLANET, ease.inOut) : 540} y={1500} s={1.12} lit={lit} />
+        {mv && <Person id="lp" f={f} x={x} y={hipY(1.22)} s={1.22} pose={walk((f - WALK) / 9, { n: { x: 52, y: 128, b: -1, h: "grip", a: -84 } })} face={FACE.look} propN={<DocFan />} />}
       </Svg>
       {DOCS.map((d, i) => <Card key={i} d={d} i={i} />)}
       <Big rows={[[["नागरिकता", T.nag - 2, L.yellow]]]} top={250} size={132} out={T.nid - 6} st="swing" />
       <Big rows={[[["राष्ट्रिय परिचयपत्र", T.nid - 2, L.yellow]]]} top={250} size={112} out={WALK - 2} st="swing" />
-      <Big rows={[[["त्यही", T.tyahi - 2]], [["सरकारलाई…", T.tyahi + 6, L.yellow]]]} top={222} size={[126, 146]} st="swing" />
-      <Bubble a={T.ma - 1} text="म को हुँ?" size={92} style={{ left: 470, top: 610 }} />
+      <Big rows={[[["हरेक", T.harek - 2]], [["सरकारी काममा", T.sark - 2, L.yellow]]]} top={222} size={[126, 138]} st="swing" />
     </AbsoluteFill>
   );
 };
@@ -56,9 +55,9 @@ const DocFan: React.FC = () => <g transform="rotate(-10 0 20)">{[["#174a37", 14]
 const LABEL = ["सरकारी कार्यालय", "फोटोकपी पसल", "अर्को सरकारी कार्यालय", "फेरि Photocopy", "सरकारी कार्यालय", "फोटोकपी पसल"];
 const Pile: React.FC<{ n: number }> = ({ n }) => <g transform="translate(-6 24)">{Array.from({ length: n }).map((_, i) => <rect key={i} x={-46 + (rand(i * 3) - 0.5) * 12} y={-8 - i * 7.5} width={104} height={7} rx={2} fill={i % 3 ? "#fffdf6" : "#dfe5ee"} stroke="#b9c1cf" strokeWidth={0.8} transform={`rotate(${(rand(i * 7) - 0.5) * 5})`} />)}</g>;
 const Planet: React.FC = () => {
-  const f = useCurrentFrame(), a = PLANET, R = 560, cx = 540, cy = 1800, t = f - a, spin = -(t * 1.0 + 0.012 * t * t), n = Math.min(34, Math.floor(4 + Math.max(0, t) * 0.33)), step = 60;
+  const f = useCurrentFrame(), a = PLANET, R = 560, cx = 540, cy = 1800, t = f - a, spin = -(t * 1.0 + 0.005 * t * t), n = Math.min(36, Math.floor(4 + Math.max(0, t) * 0.33)), step = 60;
   const hits = [0, 1, 2, 3, 4].map((i) => i);
-  const cnt = Math.max(1, Math.floor(-spin / step) + 1), kick = boing(f, T.photo, 14);
+  const cnt = Math.max(1, Math.floor(-spin / step) + 1), kick = boing(f, f >= T.dui ? T.dui : T.thupro, 14);
   return (
     <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 62%,#2d62ad 0%,#12294f 46%,#070f22 100%)" }}>
       <Svg>
@@ -68,9 +67,10 @@ const Planet: React.FC = () => {
           {LABEL.map((_, i) => <g key={i} transform={`rotate(${i * step + 24} ${cx} ${cy})`}>{i % 2 ? <CopyShop x={cx} y={cy - R - 4} s={0.66} flash={(f + i * 5) % 14 < 7 ? 1 : 0.15} /> : <GovBuilding x={cx} y={cy - R - 4} s={0.5} />}</g>)}
           {Array.from({ length: 6 }).map((_, i) => <g key={i} transform={`rotate(${i * step + 54} ${cx} ${cy})`}><rect x={cx - 6} y={cy - R - 70} width={12} height={70} fill="#6b4a2c" /><circle cx={cx} cy={cy - R - 96} r={42} fill="#3f8a5c" /><circle cx={cx + 22} cy={cy - R - 76} r={28} fill="#4d9d6b" /></g>)}
         </g>
-        <Person id="pl" f={f} x={500} y={cy - R - 378 * 0.88 + 11} s={0.88} shadow={false} pose={walk(t / (8 - Math.min(2.6, t * 0.03)), { lean: 5, n: { x: 72, y: 104, b: -1, h: "open", a: -88 }, f: { x: 82, y: 104, b: -1, h: "open", a: -88 }, tilt: 3 }, 84)} face={mixFace(FACE.look, FACE.tired, ramp(f, T.kati, T.photo))} propN={<g transform="rotate(88) translate(14 -20)"><Pile n={n} /></g>} />
+        <Person id="pl" f={f} x={500} y={cy - R - 378 * 0.88 + 11} s={0.88} shadow={false} pose={walk(t / (8 - Math.min(2.6, t * 0.03)), { lean: 5, n: { x: 72, y: 104, b: -1, h: "open", a: -88 }, f: { x: 82, y: 104, b: -1, h: "open", a: -88 }, tilt: 3 }, 84)} face={mixFace(FACE.look, FACE.tired, ramp(f, T.bokera, T.dui))} propN={<g transform="rotate(88) translate(14 -20)"><Pile n={n} /></g>} />
       </Svg>
-      <Big rows={[[["कति पटक", T.kati - 2]], [["Photocopy?", T.photo - 2, L.yellow]]]} top={214} size={[142, 164]} st="echo" lh={1.06} />
+      <Big rows={[[["Photocopy को", T.photo - 2]], [["थुप्रो!", T.thupro - 2, L.yellow]]]} top={214} size={[132, 176]} out={T.dui - 6} st="echo" lh={1.06} />
+      <Big rows={[[["दुई–तीन वटाले त", T.dui - 2]], [["पुगेकै हुँदैन!", T.puge - 2, L.yellow]]]} top={214} size={[116, 152]} st="echo" lh={1.1} />
       <div style={{ position: "absolute", right: 62, top: 720, transform: `scale(${0.85 + 0.15 * kick}) rotate(5deg)`, background: L.ivory, borderRadius: 24, padding: "10px 30px 16px", fontFamily: F.dev, fontWeight: 800, fontSize: 60, color: L.ink, boxShadow: "0 24px 50px -20px rgba(0,0,0,.7)", opacity: ramp(f, PLANET + 8, PLANET + 14) }}>Copy <span style={{ color: L.red }}>× {np(cnt * 3)}</span></div>
       {hits.length > 0 && <Tag style={{ left: 62, top: 742 }} size={34} a={PLANET + 4} tone="light">{LABEL[Math.min(5, Math.max(0, Math.floor((-spin + 14) / step)))]}</Tag>}
     </AbsoluteFill>
@@ -78,10 +78,10 @@ const Planet: React.FC = () => {
 };
 export const loopShots = (): Cut[] => [
   { a: S.loop, how: "stack", type: "swing", punch: [T.nag, T.nid], half: 7, el: <Made /> },
-  { a: PLANET, how: "iris", at: [520, 1180], type: "echo", punch: [T.photo], el: <Planet /> },
+  { a: PLANET, how: "iris", at: [520, 1180], type: "echo", punch: [T.thupro, T.puge], el: <Planet /> },
 ];
 export const loopFx = (): Fx[] => [
   { f: T.nag - 2, s: "pop", v: 0.7 }, { f: T.n2, s: "stamp", v: 0.7 }, { f: T.nid - 2, s: "pop", v: 0.7 }, { f: T.n3 - 10, s: "stamp", v: 0.7 }, { f: PASS - 2, s: "pop", v: 0.6 }, { f: T.n3, s: "stamp", v: 0.7 }, { f: WALK + 2, s: "paper", v: 0.6 },
-  ...[0, 9, 18, 27].map((k) => ({ f: WALK + 4 + k, s: "step", v: 0.4 })), { f: T.ma, s: "pop", v: 0.7 },
-  { f: PLANET + 4, s: "copier", v: 0.55 }, { f: T.kati, s: "eject", v: 0.5 }, { f: T.photo, s: "copier", v: 0.7 }, { f: T.photo + 14, s: "eject", v: 0.5 }, { f: T.bujh, s: "folder", v: 0.6 },
+  ...[0, 9, 18, 27].map((k) => ({ f: WALK + 4 + k, s: "step", v: 0.4 })), 
+  { f: PLANET + 4, s: "copier", v: 0.55 }, { f: T.photo, s: "eject", v: 0.5 }, { f: T.thupro, s: "copier", v: 0.7 }, { f: T.bokera, s: "eject", v: 0.5 }, { f: T.dui, s: "folder", v: 0.6 }, { f: T.puge, s: "pop", v: 0.6 },
 ];
