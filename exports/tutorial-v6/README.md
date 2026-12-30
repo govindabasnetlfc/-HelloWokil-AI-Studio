@@ -10,7 +10,7 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 - **वकिलको भाषा (v7):** research (`reports/Tutorial आवाजको कानूनी शब्दावली.md`) अनुसार मुद्दाको तथ्य, दाबी, दाबीको बिगो, फैसला कसको पक्षमा भयो, गुज्रन नहुने म्याद, दायर, पेश, कम्पनी रजिष्ट्रारको कार्यालय भनिन्छ। धेरै ठाउँमा button को नाम पढ्नुको सट्टा "यो button मा click गर्नुस्" भनिन्छ, ring ले button देखाउँछ।
 - **Sync:** Scribe का शब्द-समय अक्षर-अक्षर मिलाइएका छन् (९७–१००%), र हरेक भाग वाक्यबीचको खास रोकाइमा काटिएको छ। Click, ring, zoom र caption बोलेकै बेला आउँछन्।
 - **Click र ring (v3 मा थपिएको):** "म्याद गणना गर्नुहोस्", "जारी शेयर बराबर बाँड्नुहोस्" र "Word मा डाउनलोड" मा ring थपियो। "अदालती शुल्क" card मा click देखिन्छ, अनि मात्र page खुल्छ। राजपत्र र अदालत सूचना page बोलेकै शब्दमा आउँछन्। तुलना card मा पनि "नेपाल कानून पत्रिका website" लेखिएको छ।
-- **Master:** -14 LUFS (९ वटै -14.2 देखि -14.6), true peak -1.3 देखि -1.8 dB, TV-range BT.709 (phone र YouTube का लागि)।
+- **Master:** -14 LUFS (९ वटै -14.2 देखि -14.5), true peak -1.6 देखि -1.9 dB, TV-range BT.709 (phone र YouTube का लागि)।
 - `voice-check-clips.mp3` (५० सेकेन्ड): नाम आउने ६ ठाउँ, "नेपाल कानून पत्रिका" २ ठाउँ, र नयाँ कानूनी शब्द (गुज्रन नहुने म्याद, फैसला कसको पक्षमा, मुद्दाको तथ्य, लेनदेनको फिरादपत्र, कम्पनी रजिष्ट्रार, दाबीको बिगो, चक्रीय ब्याज, विक्रम संवत्), सुनेर जाँच्न।
 - YouTube thumbnail: `thumbnails/` मा ९ वटा (1280×720, एउटै design, title, icon र असली app screen video अनुसार)।
 - YouTube को title, description र chapter: `youtube.md`।
@@ -20,15 +20,15 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 | Video | फाइल | लम्बाइ (मिनेट:सेकेन्ड) | के छ |
 | --- | --- | --- | --- |
 | पूरा (आवाज बिना) | `HelloWokil-Tutorial-Full-no-voice.mp4` | १५:०३ | स्वागत, "HelloWokil भित्र के-के छ" परिचय, १० भाग, टिप्स, WhatsApp, logo ending |
-| ०१ | `HelloWokil-Tutorial-01-Login-Aaja.mp4` | २:२३ | Login, Free Trial, आज page, Ctrl K, १०३ अदालतको पेशी सूची |
-| ०२ | `HelloWokil-Tutorial-02-Najir.mp4` | २:४८ | नेपाल कानून पत्रिका सँग तुलना, English अक्षरमा खोज, क्रम, filter, preview, तुलना, बुलेटिन, नजिर सञ्जाल |
-| ०३ | `HelloWokil-Tutorial-03-Niti-AI.mp4` | १:५३ | प्रश्न, source card, shortcut, कागजातको सार, तुलना, अनुवाद |
-| ०४ | `HelloWokil-Tutorial-04-Kanun.mp4` | २:१५ | कानून आयोगसँग तुलना, "अपराध २००", बुकमार्क, "थप" menu, संविधान, मूल PDF, राजपत्र |
-| ०५ | `HelloWokil-Tutorial-05-Masyauda.mp4` | २:१२ | तीन तरिका, २३६ ढाँचा, मेरा मस्यौदा |
-| ०६ | `HelloWokil-Tutorial-06-Mudda-Peshi.mp4` | २:१४ | अदालतको website सँग तुलना, पक्षको नामबाट खोज, मिति/म्याद, Viber/WhatsApp/SMS, filter, पात्रो |
-| ०७ | `HelloWokil-Tutorial-07-Notes.mp4` | १:२१ | नयाँ नोट, बोलेर लेख्ने, AI सार, पिन, खोज |
-| ०८ | `HelloWokil-Tutorial-08-Company.mp4` | २:११ | प्रबन्धपत्रबारे तुलना, AI ले फाराम भर्ने, तीन step, Word |
-| ०९ | `HelloWokil-Tutorial-09-Upakaran.mp4` | २:०४ | शुल्क, ब्याज, जग्गा, म्याद, मिति, चेकलिस्ट, स्क्यान, टाइपिङ, शब्दकोश |
+| ०१ | `HelloWokil-Tutorial-01-Login-Aaja.mp4` | २:२८ | Login, Free Trial, आज page, Ctrl K, १०३ अदालतको पेशी सूची |
+| ०२ | `HelloWokil-Tutorial-02-Najir.mp4` | ३:०४ | नेपाल कानून पत्रिका सँग तुलना, English अक्षरमा खोज, क्रम, filter, preview, तुलना, बुलेटिन, नजिर सञ्जाल |
+| ०३ | `HelloWokil-Tutorial-03-Niti-AI.mp4` | २:०६ | प्रश्न, source card, shortcut, कागजातको सार, तुलना, अनुवाद |
+| ०४ | `HelloWokil-Tutorial-04-Kanun.mp4` | २:२४ | कानून आयोगसँग तुलना, "अपराध २००", बुकमार्क, "थप" menu, संविधान, मूल PDF, राजपत्र |
+| ०५ | `HelloWokil-Tutorial-05-Masyauda.mp4` | २:१८ | तीन तरिका, २३६ ढाँचा, मेरा मस्यौदा |
+| ०६ | `HelloWokil-Tutorial-06-Mudda-Peshi.mp4` | २:२० | अदालतको website सँग तुलना, पक्षको नामबाट खोज, मिति/म्याद, Viber/WhatsApp/SMS, filter, पात्रो |
+| ०७ | `HelloWokil-Tutorial-07-Notes.mp4` | १:२४ | नयाँ नोट, बोलेर लेख्ने, AI सार, पिन, खोज |
+| ०८ | `HelloWokil-Tutorial-08-Company.mp4` | २:१९ | प्रबन्धपत्रबारे तुलना, AI ले फाराम भर्ने, तीन step, Word |
+| ०९ | `HelloWokil-Tutorial-09-Upakaran.mp4` | २:१२ | शुल्क, ब्याज, जग्गा, म्याद, मिति, चेकलिस्ट, स्क्यान, टाइपिङ, शब्दकोश |
 
 ## Design
 
