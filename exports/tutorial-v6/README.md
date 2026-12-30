@@ -22,7 +22,7 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 | ०२ | `HelloWokil-Tutorial-02-Najir.mp4` | २:४८ | नेपाल कानून पत्रिका सँग तुलना, English अक्षरमा खोज, क्रम, filter, preview, तुलना, बुलेटिन, नजिर सञ्जाल |
 | ०३ | `HelloWokil-Tutorial-03-Niti-AI.mp4` | १:५३ | प्रश्न, source card, shortcut, कागजातको सार, तुलना, अनुवाद |
 | ०४ | `HelloWokil-Tutorial-04-Kanun.mp4` | २:१५ | कानून आयोगसँग तुलना, "अपराध २००", बुकमार्क, "थप" menu, संविधान, मूल PDF, राजपत्र |
-| ०५ | `HelloWokil-Tutorial-05-Masyauda.mp4` | २:१२ | तीन तरिका, १५४ ढाँचा, मेरा मस्यौदा |
+| ०५ | `HelloWokil-Tutorial-05-Masyauda.mp4` | २:१२ | तीन तरिका, २३६ ढाँचा, मेरा मस्यौदा |
 | ०६ | `HelloWokil-Tutorial-06-Mudda-Peshi.mp4` | २:१४ | अदालतको website सँग तुलना, पक्षको नामबाट खोज, मिति/म्याद, Viber/WhatsApp/SMS, filter, पात्रो |
 | ०७ | `HelloWokil-Tutorial-07-Notes.mp4` | १:२१ | नयाँ नोट, बोलेर लेख्ने, AI सार, पिन, खोज |
 | ०८ | `HelloWokil-Tutorial-08-Company.mp4` | २:११ | प्रबन्धपत्रबारे तुलना, AI ले फाराम भर्ने, तीन step, Word |

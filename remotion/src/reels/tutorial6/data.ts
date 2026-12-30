@@ -25,7 +25,7 @@ export type IconName = BodyId;
 
 export const PARTS: Record<BodyId, { title: string; sub: string }> = {
   login: { title: "Login", sub: "app.hellowokil.com मा भित्र जाने" },
-  home: { title: "आज page", sub: "दिनभरिको desk" },
+  home: { title: "आज page", sub: "पेशी, तारेख र म्याद एकै page मा" },
   najir: { title: "नजिर खोज", sub: "आफ्नै शब्दमा फैसला" },
   niti: { title: "नीति AI", sub: "प्रश्न, उत्तर र कागजात" },
   laws: { title: "कानून", sub: "सिधै दफासम्म" },
@@ -41,7 +41,7 @@ export type Video = { title: string; file: string; bodies: BodyId[]; open?: stri
 export const VIDEOS: Record<VideoId, Video> = {
   full: { title: "पूरा tutorial", file: "HelloWokil-Tutorial-Full", bodies: [...BODIES] },
   "01": { title: "Login र आज page", file: "HelloWokil-Tutorial-01-Login-Aaja", bodies: ["login", "home"], open: "open-1", chips: ["Free Trial", "Ctrl + K खोज", "आजका पेशी र म्याद", "१०३ अदालतको पेशी सूची"] },
-  "02": { title: "नजिर खोज", file: "HelloWokil-Tutorial-02-Najir", bodies: ["najir"], open: "open-2", chips: ["English अक्षरमा खोज", "धेरै उद्धृत पहिले", "अङ्कसहित filter", "तुलना र research"] },
+  "02": { title: "नजिर खोज", file: "HelloWokil-Tutorial-02-Najir", bodies: ["najir"], open: "open-2", chips: ["English अक्षरमा खोज", "धेरै उद्धृत पहिले", "सङ्ख्यासहित filter", "तुलना र research"] },
   "03": { title: "नीति AI र कागजात", file: "HelloWokil-Tutorial-03-Niti-AI", bodies: ["niti"], open: "open-3", chips: ["दफा र नजिरसहित उत्तर", "कागजातको सार", "तुलना · अनुवाद", "मुद्दासँग जोडेर सोध्ने"] },
   "04": { title: "कानून", file: "HelloWokil-Tutorial-04-Kanun", bodies: ["laws"], open: "open-4", chips: ["अपराध २०० → सिधै दफा", "बुकमार्क · मेरा कानून", "अर्थ बदल्ने शब्द चिन्ह", "मूल PDF छेउमै"] },
   "05": { title: "मस्यौदा", file: "HelloWokil-Tutorial-05-Masyauda", bodies: ["draft"], open: "open-5", chips: ["नीति AI सँग", "प्रश्नको जवाफ दिँदै", "१५४ तयार ढाँचा", "मेरा मस्यौदा"] },
