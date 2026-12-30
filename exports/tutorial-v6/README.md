@@ -2,15 +2,17 @@
 
 Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पूरै राख्न भन्नुभएको, १२,६७२ character)।
 
-**अहिलेको अवस्था (२८ डिसेम्बर, आवाज v3):** ०१–०९ मा अब आवाज छ। पूरा video मा अझै आवाज छैन (तपाईंको भनाइ अनुसार)।
+**अहिलेको अवस्था (३० डिसेम्बर, आवाज v7):** ०१–०९ मा अब आवाज छ। पूरा video मा अझै आवाज छैन (तपाईंको भनाइ अनुसार)।
 
-- **आवाज:** Ameya – Energetic, Indian Social Media (eleven_v4, एक-एक take)। Govinda को ElevenLabs connector account बाट generate गरेको हो। Script v6 कै शब्द छन्। आवाज १०% छिटो बनाइएको छ, स्वर (pitch) उस्तै छ।
+- **आवाज:** Ameya – Energetic, Indian Social Media (eleven_v4, एक-एक take)। Govinda को ElevenLabs connector account बाट generate गरेको हो। Body (take 2–5) को text v7 हो: `exports/hellowokil-tutorial-script-v7-draft.md` (तपाईंले ३० डिसेम्बरमा approve गर्नुभएको)। स्वागत, "आज … सिकौँ" र अन्त्य v3 कै हुन्। आवाज १०% छिटो बनाइएको छ, स्वर (pitch) उस्तै छ।
 - **नाम (तपाईंको feedback पछि, v3):** "HelloWokil" अब एकै सासमा, Hello र Wokil बीच रोकाइ नगरी भनिन्छ। आवाजको text मा नाम उच्चारण-चिन्ह (IPA) मा लेखिएको छ। "हेलो वकिल" दुई शब्दमा लेख्दा बीचमा रोकाइ आउँथ्यो, जोडेर लेख्दा "HelloKill" सुनिन्थ्यो। अहिले नामभित्र "क" को स्वाभाविक ०.०६ सेकेन्ड मात्र छ।
 - **नेपाल कानून पत्रिका:** "नेकाप" होइन, पूरा "नेपाल कानून पत्रिका" भनिन्छ (नजिर video मा ३ ठाउँ)। Caption मा पनि त्यही लेखिएको छ।
-- **Sync:** Scribe का शब्द-समय अक्षर-अक्षर मिलाइएका छन् (९२–१००%), र हरेक भाग वाक्यबीचको खास रोकाइमा काटिएको छ। Click, ring, zoom र caption बोलेकै बेला आउँछन्।
+- **वकिलको भाषा (v7):** research (`reports/Tutorial आवाजको कानूनी शब्दावली.md`) अनुसार मुद्दाको तथ्य, दाबी, दाबीको बिगो, फैसला कसको पक्षमा भयो, गुज्रन नहुने म्याद, दायर, पेश, कम्पनी रजिष्ट्रारको कार्यालय भनिन्छ। धेरै ठाउँमा button को नाम पढ्नुको सट्टा "यो button मा click गर्नुस्" भनिन्छ, ring ले button देखाउँछ।
+- **Sync:** Scribe का शब्द-समय अक्षर-अक्षर मिलाइएका छन् (९७–१००%), र हरेक भाग वाक्यबीचको खास रोकाइमा काटिएको छ। Click, ring, zoom र caption बोलेकै बेला आउँछन्।
 - **Click र ring (v3 मा थपिएको):** "म्याद गणना गर्नुहोस्", "जारी शेयर बराबर बाँड्नुहोस्" र "Word मा डाउनलोड" मा ring थपियो। "अदालती शुल्क" card मा click देखिन्छ, अनि मात्र page खुल्छ। राजपत्र र अदालत सूचना page बोलेकै शब्दमा आउँछन्। तुलना card मा पनि "नेपाल कानून पत्रिका website" लेखिएको छ।
 - **Master:** -14 LUFS (९ वटै -14.2 देखि -14.6), true peak -1.3 देखि -1.8 dB, TV-range BT.709 (phone र YouTube का लागि)।
-- `voice-check-clips.mp3`: नाम आउने ८ ठाउँ (स्वागत, ३ वटा "आज … सिकौँ", URL, कानून, मुद्दा, कम्पनी) र "नेपाल कानून पत्रिका" का ३ ठाउँ, ४१ सेकेन्डमा, सुनेर जाँच्न।
+- `voice-check-clips.mp3` (५० सेकेन्ड): नाम आउने ६ ठाउँ, "नेपाल कानून पत्रिका" २ ठाउँ, र नयाँ कानूनी शब्द (गुज्रन नहुने म्याद, फैसला कसको पक्षमा, मुद्दाको तथ्य, लेनदेनको फिरादपत्र, कम्पनी रजिष्ट्रार, दाबीको बिगो, चक्रीय ब्याज, विक्रम संवत्), सुनेर जाँच्न।
+- YouTube thumbnail: `thumbnails/` मा ९ वटा (1280×720, एउटै design, title, icon र असली app screen video अनुसार)।
 - YouTube को title, description र chapter: `youtube.md`।
 - पूरा video को copy GitHub मा अट्न अलि बढी compress गरिएको छ (1080p, ६१ MB)।
 - Publish नगर्नुहोला।
@@ -44,7 +46,7 @@ Script: `exports/hellowokil-tutorial-script-v6.md` (तपाईंले पू
 
 ## आवाज फेरि बनाउनुपरे
 
-1. Text: `exports/tutorial-v6-tts/take-f1.txt` र `take-2.txt`–`take-5.txt` (कुन take मा कुन भाग: `takes-feature.json`)।
+1. Text: v7 draft बाट `python3 remotion/scripts/tutorial/make-tts-v7.py` ले `exports/tutorial-v6-tts/take-2.txt`–`take-5.txt` बनाउँछ; स्वागत `take-f1.txt` (कुन take मा कुन भाग: `takes-feature.json`)।
 2. mp3 लाई `remotion/public/narration/tutorial6/take-N.raw.mp3` मा राखेर `atempo=1.1` ले `take-N.mp3` बनाउने, Scribe ले `take-N.stt.json` (ElevenLabs connector को transcription, credit नलाग्ने; समय ÷ 1.1)।
 3. `TAKES=takes-feature.json python3 remotion/scripts/tutorial/apply-voice-v6.py`, `python3 remotion/scripts/tutorial/make-chapters-v6.py` (YouTube chapter), अनि `bash remotion/scripts/tools/render-tutorial6.sh 01 02 … 09`।
 
