@@ -15,7 +15,7 @@ Status: in production, 28 Dec 2026. Script: the owner's brief, narration kept wo
 | Watermark with viewer name and date | App case pages | Verified (app); real name and email replaced by demo values in footage |
 | Not used for AI training; up to 30 days retention by some services | hellowokil.com/en/security | Verified (public page) |
 | "Keep this case away from AI" | App case details: "यो मुद्दा AI लाई नदेखाउने" | Verified (app) |
-| Contabo (German company) data-centre infrastructure | Owner confirmed on 28 Dec 2026; site says only "servers in Europe" | Owner's word; not on the public site |
+| "विश्वभर प्रयोग हुने, सुरक्षित र भरपर्दो Data Center पूर्वाधार" (provider not named, at the owner's request in v2) | Owner confirmed the provider on 28 Dec 2026; site says "servers in Europe" | Owner's word; wording kept general, no "best" claim |
 | Cloudflare protection | Owner confirmed on 28 Dec 2026; not visible in public headers from here | Owner's word; not on the public site |
 | Kathmandu data infrastructure, local AI model | Owner's plan | Shown only as "विकासको क्रममा" (dotted lines) |
 
@@ -47,3 +47,9 @@ Not claimed: end-to-end encryption for HelloWokil, a named encryption standard, 
 थप: hellowokil.com/security
 
 #HelloWokil #LegalTech #NepalLaw #DataSecurity #AdvocateNepal #LawFirmNepal
+
+## v2 (30 Dec 2026), the owner's feedback on v1: "video ta thik xa"
+
+1. 2FA explained step by step. New narration after "…विकल्पहरू राखेका छौँ।" (owner approved): "Two-Factor Authentication खोलेपछि Password हालेर मात्र पुग्दैन। हजुरको फोनको Authenticator App मा केही सेकेन्डमै फेरिने ६ अङ्कको कोड पनि हाल्नुपर्छ। त्यसैले Password अरूले थाहा पाए पनि, हजुरको फोनबिना खाता खुल्दैन। र Passkey ले त Password नै नटाइपी, फोनको औँठाछाप, अनुहार वा PIN बाट सुरक्षित रूपमा Login गर्न मिल्छ।" On screen: sign-in card → the phone's Authenticator with a countdown ring and the code changing → the code typed → signed in; "अरू कोही" with only the password stopped at the code; passkey fingerprint scan with the real पासकी panel. Codes are sample codes.
+2. No provider name or country for the data centre: "हाल हामीले विश्वभर प्रयोग हुने, सुरक्षित र भरपर्दो Data Center पूर्वाधार प्रयोग गरिरहेका छौँ।"; on screen "Data Center · विश्वस्तरीय पूर्वाधार". Cloudflare kept.
+- Voice: the two paragraphs from "अब कसैले" to "…Cloudflare … छौँ।" re-voiced in the same voice and tag (take-b, 369 credits) and spliced at the pauses before and after (`public/narration/data-security/take-final/`, later recordings shifted by 23.43 s). Length now 2:42.

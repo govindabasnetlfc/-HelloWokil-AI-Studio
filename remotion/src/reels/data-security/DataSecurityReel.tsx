@@ -7,7 +7,7 @@ import { SCENES } from "./scenes";
 import { Sound } from "./Sound";
 import { S } from "./timing";
 
-export const NARRATION = "narration/data-security/take-a/audio.mp3";
+export const NARRATION = "narration/data-security/take-final/audio.wav";
 
 // "HelloWokil | हजुरहरूको डेटा कति सुरक्षित छ?" (landscape 1920×1080): one confidential paper travels through every
 // security layer. Each scene is placed on the narration's own clock and melts into the next.

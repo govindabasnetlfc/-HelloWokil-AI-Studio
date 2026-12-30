@@ -4,7 +4,7 @@ import { C, CaseDoc, Chip, Db, F, Foot, Link, Node, SectionTag, Server, Shield, 
 import { S, at } from "./timing";
 
 // 06 Where the data lives: a conceptual diagram only (not the real topology). The user's request passes the
-// Cloudflare checkpoint, reaches the HelloWokil app, which runs on Contabo's data-centre infrastructure, where the
+// Cloudflare checkpoint, reaches the HelloWokil app, which runs on world-class data-centre infrastructure, where the
 // paper is kept encrypted. A few unwanted requests (orange) stop at the checkpoint.
 const Rack: React.FC<{ f: number; x: number; y: number; a: number }> = ({ f, x, y, a }) => {
   const p = ramp(f, a, a + 16, ease.back);
@@ -36,21 +36,21 @@ export const Infra: React.FC = () => {
       <Link a={[X.cf + 74, Y]} b={[X.app - 70, Y]} at={now} color={C.navy} dots={3} />
       <Node x={X.app} y={Y} a={now} icon={<div style={{ fontFamily: F.en, fontWeight: 800, fontSize: 30, color: C.navy }}>HW</div>} label="HelloWokil" sub="Application" />
       <Link a={[X.app + 70, Y]} b={[X.ct - 70, Y]} at={ct - 6} color={C.navy} dots={3} />
-      <Node x={X.ct} y={Y} a={ct - 6} r={74} icon={<Server s={60} />} label="Contabo" sub="Cloud Infrastructure" on={ct + 30} />
+      <Node x={X.ct} y={Y} a={ct - 6} r={74} icon={<Server s={60} />} label="Data Center" sub="विश्वस्तरीय पूर्वाधार" on={ct + 30} />
       <Link a={[X.ct + 74, Y]} b={[X.st - 70, Y]} at={ct + 14} color={C.green} dots={3} />
       <Node x={X.st} y={Y} a={ct + 14} icon={<Db s={56} c={C.green} />} label="Encrypted Storage" sub="ताला लगाएर राखिएको" on={ct + 44} />
       {/* the paper travelling along */}
       {f >= now && f < ct + 60 && <div style={{ position: "absolute", left: docX - 34, top: Y - 160, opacity: Math.min(ramp(f, now, now + 8), 1 - ramp(f, ct + 44, ct + 60)), transform: `rotate(${Math.sin(f / 9) * 3}deg)` }}><CaseDoc w={68} stamp={false} enc={docT > 0.75 ? 1 : 0} /></div>}
-      {/* Contabo: the data-centre infrastructure (illustration) */}
+      {/* the data-centre infrastructure (illustration; no provider named, as the owner asked) */}
       <Rack f={f} x={X.ct - 160} y={600} a={ct + 4} />
-      <Chip a={at("जर्मन")} tone="ink" size={26} out={cf - 10} style={{ left: X.ct - 210, top: 840 }}>जर्मन कम्पनी Contabo · Data Center पूर्वाधार</Chip>
+      <Chip a={at("सुरक्षित", 3)} tone="ink" size={26} out={cf - 10} style={{ left: X.ct - 260, top: 840 }}>विश्वभर प्रयोग हुने · सुरक्षित र भरपर्दो Data Center</Chip>
       {/* Cloudflare: the entrance checkpoint */}
       {f >= cf - 10 && <AbsoluteFill style={{ opacity: ramp(f, cf - 10, cf + 6) }}>
         {[0, 1, 2, 3].map(bad)}
         <div style={{ position: "absolute", left: X.cf - 6, top: Y - 230, width: 12, height: 460, borderRadius: 6, background: `linear-gradient(${C.orange}00, ${C.orange}88, ${C.orange}00)`, opacity: 0.6 + 0.4 * Math.sin(f / 6) }} />
         <Chip a={at("आक्रमणबाट")} tone="orange" size={26} style={{ left: X.cf - 200, top: Y + 190 }}>अनचाहेको ट्राफिक यहीँ रोकिन्छ</Chip>
       </AbsoluteFill>}
-      <Foot a={q + 10} style={{ left: 110, top: 925, width: 1500 }}>प्रतीकात्मक चित्र मात्र; वास्तविक संरचना यस्तै हुनुपर्छ भन्ने होइन। सेवा: Contabo (data centre पूर्वाधार), Cloudflare (network सुरक्षा)।</Foot>
+      <Foot a={q + 10} style={{ left: 110, top: 925, width: 1500 }}>प्रतीकात्मक चित्र मात्र; वास्तविक संरचना यस्तै हुनुपर्छ भन्ने होइन। Network सुरक्षा: Cloudflare।</Foot>
     </Stage>
   );
 };

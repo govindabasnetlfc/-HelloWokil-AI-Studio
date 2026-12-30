@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { AppClip, Ban, C, CaseDoc, Check, Chip, Cloud, Doc, F, Foot, Laptop, Link, Node, Ring, SectionTag, Stage, ease, ramp } from "./kit";
-import { S, at } from "./timing";
+import { S, at, shiftSec, toFrame } from "./timing";
 
 // 07 AI privacy. "Is my paper used to train AI?" → "दिइँदैन।" Path A: with AI features on, the needed text goes to an
 // outside AI service and a draft comes back (not used for training; some services may keep text up to 30 days for
@@ -9,7 +9,7 @@ import { S, at } from "./timing";
 export const AIPrivacy: React.FC = () => {
   const f = useCurrentFrame();
   const q = S.q, no = S.no, A = S.pathA, B = S.pathB, cutAt = at("अलग") - 4;
-  const click = Math.round(105.83 * 30); // the switch click in the recording (ai.json)
+  const click = toFrame(shiftSec(105.83)); // the switch click in the recording (ai.json)
   const toPaths = ramp(f, A - 8, A + 10);
   const toB = ramp(f, B - 6, B + 14, ease.inOut);
   const stamp = ramp(f, no, no + 10, ease.back);

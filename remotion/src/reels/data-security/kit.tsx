@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Easing, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useDelayRender } from "remotion";
-import { FPS, toFrame } from "./timing";
+import { FPS, shiftSec, toFrame } from "./timing";
 
 // Data-security explainer (landscape 1920×1080): clean light stage, deep navy type, restrained green for "secure",
 // brass for the brand accent. Reusable pieces: connector lines with moving packets, nodes, the confidential document,
@@ -210,7 +210,7 @@ export const clipMeta = (n: string) => META[n];
 /** a real app recording, placed on the narration's clock (its first frame is at meta.from seconds); holds its last frame after */
 export const AppClip: React.FC<{ name: string; w: number; cursor?: boolean }> = ({ name, w, cursor = true }) => {
   const f = useCurrentFrame();
-  const m = META[name], a = toFrame(m.from), k = Math.max(0, Math.min(m.frames - 1, f - a)), s = w / m.width;
+  const m = META[name], a = toFrame(shiftSec(m.from)), k = Math.max(0, Math.min(m.frames - 1, f - a)), s = w / m.width;
   const [cx, cy] = m.cursor[Math.min(k, m.cursor.length - 1)] ?? [0, 0];
   const click = m.clicks.some((c) => k >= c && k < c + 8);
   const vid = <OffthreadVideo muted src={staticFile(`reels/data-security/desk/${name}.mp4`)} style={{ position: "absolute", left: 0, top: 0, width: w, height: m.height * s }} />;
