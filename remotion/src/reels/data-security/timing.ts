@@ -19,9 +19,9 @@ export const at = (phrase: string, nth = 1) => toFrame(find(phrase, nth, 0).s);
 export const endOf = (phrase: string, nth = 1) => toFrame(find(phrase, nth, 0).e);
 export const atFrom = (phrase: string, min: number) => toFrame(find(phrase, 1, min).s);
 export const VOICE_END = toFrame(WORDS[WORDS.length - 1].e);
-// the take was re-voiced from "अब कसैले" to "…Cloudflare … छौँ।" (take-b) and spliced in: recordings timed to the old
+// the take was re-voiced from "अब कसैले" to "…Cloudflare … छौँ।" (take-c) and spliced in: recordings timed to the old
 // take after that point move by this much
-export const SPLICE = { at: 92.2, by: 23.43 };
+export const SPLICE = { at: 92.2, by: 21.51 };
 export const shiftSec = (s: number) => (s >= SPLICE.at ? s + SPLICE.by : s);
 export const HOLD = 105; // the final frame holds 3.5 s after the last word
 export const S = {
@@ -47,12 +47,12 @@ export const S = {
   pk: at("Passkey जस्ता"),
   how: at("Two-Factor Authentication खोलेपछि"),
   code: at("Authenticator"),
-  roll: at("फेरिने"),
+  roll: at("फेरिरहने"),
   type: at("हाल्नुपर्छ"),
   other: at("त्यसैले Password"),
   noPhone: at("खुल्दैन"),
   pk2: at("Passkey ले"),
-  fp: at("औँठाछाप"),
+  fp: at("Fingerprint"),
   infra: at("अनि हजुरहरूको") - 6,
   contabo: at("विश्वभर"),
   cf: at("साथै बाह्य"),

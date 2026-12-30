@@ -8,7 +8,7 @@ import { S, at } from "./timing";
 //  b) the real 2FA + passkey panel
 //  c) how 2FA works: password → the phone's Authenticator shows a 6-digit code that changes every few seconds →
 //     the code is typed → signed in; someone else with only the password is stopped at the code
-//  d) passkey: no password, fingerprint / face / PIN on the phone → signed in
+//  d) passkey: no password typed, Fingerprint / Face Lock / PIN on the phone → signed in
 // Codes are made up; they are not working codes.
 const FONT_NUM = '"Manrope", sans-serif';
 const Field: React.FC<{ label: string; value: string; ok?: number; bad?: number; w?: number; a: number }> = ({ label, value, ok = Infinity, bad = Infinity, w = 420, a }) => {
@@ -51,7 +51,7 @@ const Authenticator: React.FC<{ a: number; roll: number }> = ({ a, roll }) => {
             <svg width={52} height={52} viewBox="0 0 52 52"><circle cx={26} cy={26} r={21} fill="none" stroke={C.bg2} strokeWidth={6} /><circle cx={26} cy={26} r={21} fill="none" stroke={left < 0.2 ? C.orange : C.blue} strokeWidth={6} strokeDasharray={132} strokeDashoffset={132 * (1 - left)} transform="rotate(-90 26 26)" strokeLinecap="round" /></svg>
           </div>
         </div>
-        <div style={{ margin: "0 26px", fontFamily: F.dev, fontWeight: 700, fontSize: 21, color: C.muted, lineHeight: 1.45 }}>कोड केही सेकेन्डमै फेरिन्छ।<br />पुरानो कोड फेरि चल्दैन।</div>
+        <div style={{ margin: "0 26px", fontFamily: F.dev, fontWeight: 700, fontSize: 21, color: C.muted, lineHeight: 1.45 }}>कोड केही सेकेन्डमै फेरिरहन्छ।<br />पुरानो कोड फेरि चल्दैन।</div>
         <div style={{ position: "absolute", left: 26, bottom: 26, fontFamily: F.dev, fontWeight: 600, fontSize: 16, color: C.grey }}>नमुना कोड · काम गर्ने कोड होइन</div>
       </div>
     </div>
@@ -61,7 +61,7 @@ const Authenticator: React.FC<{ a: number; roll: number }> = ({ a, roll }) => {
 const PasskeyPhone: React.FC<{ a: number; fp: number }> = ({ a, fp }) => {
   const f = useCurrentFrame(); const p = ramp(f, a, a + 16, ease.back);
   const scan = ramp(f, fp, fp + 34, ease.inOut), done = ramp(f, fp + 34, fp + 44, ease.back);
-  const opts: [string, number][] = [["औँठाछाप", fp], ["अनुहार", at("अनुहार")], ["PIN", at("PIN")]];
+  const opts: [string, number][] = [["Fingerprint", fp], ["Face Lock", at("Face")], ["PIN", at("PIN")]];
   return (
     <div style={{ width: 380, height: 700, borderRadius: 56, background: "#0d1322", padding: 14, boxShadow: "0 40px 80px -30px rgba(14,26,51,.6)", opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 80}px)` }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 44, background: "#f7f9fc", overflow: "hidden", position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -71,7 +71,7 @@ const PasskeyPhone: React.FC<{ a: number; fp: number }> = ({ a, fp }) => {
           {done > 0 ? <div style={{ transform: `scale(${done})` }}><Check s={110} c={C.green} /></div> : <Finger s={120} c={C.navy} />}
           {f >= fp && done <= 0 && <div style={{ position: "absolute", left: 0, right: 0, top: 10 + 150 * scan, height: 5, background: C.green, boxShadow: `0 0 18px ${C.green}` }} />}
         </div>
-        <div style={{ display: "flex", gap: 10, marginTop: 44 }}>{opts.map(([t, s]) => <div key={t} style={{ padding: "8px 16px", borderRadius: 999, background: f >= s ? C.navy : C.bg2, color: f >= s ? "#fff" : C.muted, fontFamily: /^[\x00-\x7F]+$/.test(t) ? F.en : F.dev, fontWeight: 700, fontSize: 21 }}>{t}</div>)}</div>
+        <div style={{ display: "flex", gap: 8, marginTop: 44 }}>{opts.map(([t, s]) => <div key={t} style={{ whiteSpace: "nowrap", padding: "8px 12px", borderRadius: 999, background: f >= s ? C.navy : C.bg2, color: f >= s ? "#fff" : C.muted, fontFamily: /^[\x00-\x7F]+$/.test(t) ? F.en : F.dev, fontWeight: 700, fontSize: 18 }}>{t}</div>)}</div>
         <div style={{ marginTop: 40, fontFamily: F.dev, fontWeight: 800, fontSize: 28, color: C.green, opacity: done }}>✓ सुरक्षित रूपमा साइन इन</div>
       </div>
     </div>
@@ -128,16 +128,16 @@ export const Auth: React.FC = () => {
         </div>
         {/* the steps, spoken, on the right until someone else tries */}
         <div style={{ position: "absolute", left: 1220, top: 250, width: 600, opacity: 1 - ramp(f, S.other - 8, S.other + 4) }}>
-          {([["१", "पहिलो तह: Password", at("Password", 2), C.ink], ["२", "दोस्रो तह: फोनको ६ अङ्कको कोड", S.code, C.blue], ["३", "कोड केही सेकेन्डमै फेरिन्छ", S.roll, C.brass], ["४", "दुवै मिलेपछि मात्र खाता खुल्छ", S.type + 20, C.green]] as [string, string, number, string][]).map(([n, t, a, c]) => <div key={n} style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 26, opacity: ramp(f, a, a + 10), transform: `translateX(${(1 - ramp(f, a, a + 14, ease.back)) * 40}px)` }}><div style={{ width: 56, height: 56, borderRadius: "50%", background: c, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.dev, fontWeight: 800, fontSize: 28 }}>{n}</div><div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 36, color: C.ink }}>{t}</div></div>)}
+          {([["१", "पहिलो तह: Password", at("Password", 2), C.ink], ["२", "दोस्रो तह: फोनको ६ अङ्कको कोड", S.code, C.blue], ["३", "कोड केही सेकेन्डमै फेरिरहन्छ", S.roll, C.brass], ["४", "दुवै मिलेपछि मात्र खाता खुल्छ", S.type + 20, C.green]] as [string, string, number, string][]).map(([n, t, a, c]) => <div key={n} style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 26, opacity: ramp(f, a, a + 10), transform: `translateX(${(1 - ramp(f, a, a + 14, ease.back)) * 40}px)` }}><div style={{ width: 56, height: 56, borderRadius: "50%", background: c, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.dev, fontWeight: 800, fontSize: 28 }}>{n}</div><div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 36, color: C.ink }}>{t}</div></div>)}
         </div>
         {f >= S.other && <div style={{ position: "absolute", left: 1150, top: 300, width: 4, height: 420, background: C.line, borderRadius: 2, opacity: ramp(f, S.other, S.other + 10) }} />}
       </AbsoluteFill>}
       {/* d: passkey */}
       {f >= S.pk2 - 8 && <AbsoluteFill style={{ opacity: toPk }}>
         <div style={{ position: "absolute", left: 130, top: 280, width: 660 }}>
-          <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 60, color: C.ink, lineHeight: 1.3 }}><span style={{ fontFamily: F.en, color: C.seal, textDecoration: "line-through", textDecorationThickness: 6 }}>Password</span> नै नटाइपी</div>
+          <div style={{ fontFamily: F.dev, fontWeight: 800, fontSize: 60, color: C.ink, lineHeight: 1.3 }}><span style={{ fontFamily: F.en, color: C.seal }}>Password</span> नै टाइप नगरी</div>
           <div style={{ marginTop: 30, display: "flex", flexDirection: "column", gap: 18 }}>
-            {([["औँठाछाप", S.fp, <Finger key="f" s={40} c={C.navy} />], ["अनुहार", at("अनुहार"), <User key="u" s={40} c={C.navy} />], ["PIN", at("PIN"), <Key key="k" s={40} c={C.navy} />]] as [string, number, React.ReactNode][]).map(([t, a, icon]) => <div key={t} style={{ display: "flex", alignItems: "center", gap: 20, opacity: ramp(f, a, a + 10), transform: `translateX(${(1 - ramp(f, a, a + 14, ease.back)) * -40}px)` }}><div style={{ width: 80, height: 80, borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px -14px rgba(14,26,51,.4)", display: "flex", alignItems: "center", justifyContent: "center" }}>{icon}</div><div style={{ fontFamily: /^[\x00-\x7F]+$/.test(t) ? F.en : F.dev, fontWeight: 800, fontSize: 46, color: C.ink }}>{t}</div></div>)}
+            {([["Fingerprint", S.fp, <Finger key="f" s={40} c={C.navy} />], ["Face Lock", at("Face"), <User key="u" s={40} c={C.navy} />], ["PIN", at("PIN"), <Key key="k" s={40} c={C.navy} />]] as [string, number, React.ReactNode][]).map(([t, a, icon]) => <div key={t} style={{ display: "flex", alignItems: "center", gap: 20, opacity: ramp(f, a, a + 10), transform: `translateX(${(1 - ramp(f, a, a + 14, ease.back)) * -40}px)` }}><div style={{ width: 80, height: 80, borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px -14px rgba(14,26,51,.4)", display: "flex", alignItems: "center", justifyContent: "center" }}>{icon}</div><div style={{ fontFamily: /^[\x00-\x7F]+$/.test(t) ? F.en : F.dev, fontWeight: 800, fontSize: 46, color: C.ink }}>{t}</div></div>)}
           </div>
           <Foot a={at("Login")} style={{ left: 0, top: 470, width: 640, lineHeight: 1.45 }}>पासकी अनुमान गर्न वा नक्कली पानाले चोर्न मिल्दैन। (HelloWokil सेटिङ → पासकी)</Foot>
         </div>
