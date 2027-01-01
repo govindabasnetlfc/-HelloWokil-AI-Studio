@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zoteva AI – Happy New Year 2027</title>
+<style>
+@font-face{font-family:Manrope;font-weight:600;src:url(../../remotion/public/fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:800;src:url(../../remotion/public/fonts/manrope-latin-800-normal.woff2)}
+:root{--navy:#1b1a6b;--blue:#1458f5;--sky:#38bdf8;--gold:#f6b413;--line:#e3e6f6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:2000px}
+body{position:relative;overflow:hidden;font-family:Manrope,Inter,sans-serif;color:var(--navy);
+  background:#fff;
+  background-image:linear-gradient(var(--line) 3px,transparent 3px),linear-gradient(90deg,var(--line) 3px,transparent 3px);
+  background-size:100px 100px;background-position:0 12px,12px 0}
+.abs{position:absolute}
+.topbar{left:0;top:0;width:100%;height:48px;background:var(--navy)}
+.logo{right:66px;top:84px;width:128px}
+.c{left:0;width:100%;text-align:center}
+.happy{top:186px;font-size:132px;font-weight:800;letter-spacing:-3px;line-height:1}
+.ny{top:318px;font-size:214px;font-weight:800;letter-spacing:-7px;line-height:1;color:var(--blue)}
+.pill{top:618px;left:320px;width:960px;height:84px;border-radius:42px;background:var(--navy);color:#fff;
+  font-size:50px;font-weight:800;line-height:84px;text-align:center;letter-spacing:.5px}
+.msg{top:732px;font-size:45px;font-weight:600;line-height:62px;padding:0 150px}
+.wm{top:1688px;font-size:108px;font-weight:800;letter-spacing:4px;color:#b9bdd0;opacity:.75}
+.wm b{color:#a9c4fb;font-weight:800}
+.foot{left:0;bottom:0;width:100%;height:136px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 64px;font-size:40px;font-weight:800}
+.foot span{display:flex;align-items:center;gap:18px}
+.foot svg{width:48px;height:48px}
+svg.layer{left:0;top:0;width:1600px;height:2000px}
+</style>
+</head>
+<body>
+<div class="abs topbar"></div>
+
+<svg class="abs layer" id="art" viewBox="0 0 1600 2000" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="num" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1a6b"/><stop offset=".55" stop-color="#1746d6"/><stop offset="1" stop-color="#2f8bff"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1458f5"/><stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1b1a6b" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <!-- string of lights, top left (a trace with nodes) -->
+  <g id="garland"></g>
+
+  <!-- spark ticks beside "New Year" -->
+  <g stroke="#f6b413" stroke-width="13" stroke-linecap="round">
+    <path d="M318 372 l-30 -34 M296 430 h-46 M318 488 l-30 30"/>
+    <path d="M1282 372 l30 -34 M1304 430 h46 M1282 488 l30 30"/>
+  </g>
+  <!-- underline swoosh -->
+  <g fill="none" stroke="#f6b413" stroke-linecap="round">
+    <path d="M520 566 C 720 548, 900 548, 1090 560" stroke-width="13"/>
+    <path d="M620 590 C 760 580, 880 580, 1010 588" stroke-width="8"/>
+  </g>
+  <!-- pill side lines -->
+  <g stroke="#1458f5" stroke-width="5" fill="#1458f5">
+    <path d="M204 660 H320 M1280 660 H1396"/>
+    <circle cx="200" cy="660" r="10"/><circle cx="1400" cy="660" r="10"/>
+  </g>
+
+  <!-- node fireworks -->
+  <g id="bursts"></g>
+
+  <!-- traces from the chip -->
+  <g id="traces" transform="translate(-8,0)" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+
+  <!-- 2 0 2 7 -->
+  <g filter="url(#soft)">
+    <g font-family="Manrope" font-weight="800" font-size="470" fill="url(#num)" letter-spacing="-10">
+      <text x="244" y="1500" id="d1">2</text>
+      <text x="870" y="1500" id="d3">2</text>
+      <text x="1120" y="1500" id="d4">7</text>
+    </g>
+    <!-- the zero is a processor -->
+    <g id="zero">
+      <rect x="584" y="1176" width="236" height="320" rx="76" fill="none" stroke="url(#num)" stroke-width="62"/>
+    </g>
+  </g>
+  <g id="core" transform="translate(-8,0)">
+    <g stroke="#1458f5" stroke-width="7" stroke-linecap="round">
+      <path d="M684 1278 v-16 M710 1278 v-16 M736 1278 v-16 M684 1394 v16 M710 1394 v16 M736 1394 v16 M658 1310 h-14 M658 1336 h-14 M658 1362 h-14 M762 1310 h14 M762 1336 h14 M762 1362 h14"/>
+    </g>
+    <rect x="658" y="1284" width="104" height="104" rx="22" fill="url(#chip)"/>
+    <text x="710" y="1353" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="50" fill="#fff">AI</text>
+  </g>
+
+  <!-- bottom line with icons -->
+  <g fill="none" stroke="#b9bdd0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <path d="M128 1760 v66 M128 1852 h130 M262 1852 c70 0 60 -100 130 -100 M392 1752 c110 0 70 100 200 100 H1010 c130 0 110 -100 220 -100 M1356 1852 c60 0 60 -70 120 -70 M1522 1750 v-22"/>
+    <circle cx="128" cy="1852" r="10" fill="#fff"/><circle cx="262" cy="1852" r="10" fill="#fff"/><circle cx="828" cy="1852" r="10" fill="#fff"/><circle cx="1356" cy="1852" r="10" fill="#fff"/><circle cx="1522" cy="1720" r="9" fill="#fff"/>
+    <!-- document -->
+    <path d="M96 1664 h48 l22 22 v74 h-70 z M144 1664 v22 h22 M110 1706 h42 M110 1724 h42 M110 1742 h28" fill="#fff"/>
+    <!-- search -->
+    <rect x="296" y="1660" width="92" height="88" rx="18" fill="#fff"/><circle cx="336" cy="1698" r="17"/><path d="M349 1712 l16 16"/>
+    <!-- chip -->
+    <rect x="1262" y="1690" width="68" height="68" rx="10" fill="#fff"/><path d="M1276 1690 v-14 M1296 1690 v-14 M1316 1690 v-14 M1276 1758 v14 M1296 1758 v14 M1316 1758 v14 M1262 1706 h-14 M1262 1724 h-14 M1262 1742 h-14 M1330 1706 h14 M1330 1724 h14 M1330 1742 h14"/>
+    <!-- chat -->
+    <path d="M1480 1760 h88 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-56 l-22 20 v-20 h-10 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14 z" fill="#fff"/>
+  </g>
+  <text x="1296" y="1736" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="30" fill="#b9bdd0">AI</text>
+  <circle cx="1506" cy="1796" r="7" fill="#b9bdd0"/><circle cx="1542" cy="1796" r="7" fill="#b9bdd0"/>
+</svg>
+
+<img class="abs logo" src="zoteva-logo.png" alt="Zoteva AI">
+<div class="abs c happy">Happy</div>
+<div class="abs c ny">New Year</div>
+<div class="abs pill">Wishes from the Zoteva Team</div>
+<div class="abs c msg">May 2027 bring bold ideas, smarter solutions<br>and new beginnings to you and your team.<br>Wishing you a happy and prosperous New Year.</div>
+<div class="abs c wm">ZOTEVA <b>AI</b></div>
+
+<div class="abs foot">
+  <span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#fff"/><rect x="11" y="15" width="26" height="18" rx="3" fill="none" stroke="#1b1a6b" stroke-width="3"/><path d="M12 17 l12 9 l12 -9" fill="none" stroke="#1b1a6b" stroke-width="3" stroke-linejoin="round"/></svg>info@zoteva.com</span>
+  <span><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><circle cx="24" cy="24" r="20"/><ellipse cx="24" cy="24" rx="9" ry="20"/><path d="M4 24 h40 M8 13 h32 M8 35 h32"/></svg>zoteva.com</span>
+  <span><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"><path d="M24 44 C 12 30, 8 24, 8 18 a16 16 0 0 1 32 0 c0 6 -4 12 -16 26 z"/><circle cx="24" cy="18" r="6"/></svg>Kathmandu, Nepal</span>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+let seed = 2027; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// Fireworks drawn as bursts of traces and nodes.
+const bursts = document.getElementById("bursts");
+function burst(cx, cy, r, n, cols, w = 7) {
+  const g = el("g", { "stroke-linecap": "round", fill: "none" }, bursts);
+  const off = rnd() * Math.PI;
+  for (let i = 0; i < n; i++) {
+    const a = off + (i / n) * Math.PI * 2;
+    const long = i % 2 === 0;
+    const r0 = r * 0.26, r1 = r * (long ? 0.92 : 0.62);
+    const c = cols[i % cols.length];
+    const x0 = cx + Math.cos(a) * r0, y0 = cy + Math.sin(a) * r0, x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1;
+    el("path", { d: `M${x0} ${y0} L${x1} ${y1}`, stroke: c, "stroke-width": w }, g);
+    if (long) el("circle", { cx: cx + Math.cos(a) * (r1 + w * 2.1), cy: cy + Math.sin(a) * (r1 + w * 2.1), r: w * 1.25, fill: "#fff", stroke: c, "stroke-width": w * 0.7 }, g);
+    else el("circle", { cx: cx + Math.cos(a) * (r1 + w * 1.9), cy: cy + Math.sin(a) * (r1 + w * 1.9), r: w * 0.8, fill: c }, g);
+  }
+  el("circle", { cx, cy, r: r * 0.1, fill: cols[0] }, g);
+}
+const B = ["#1458f5", "#38bdf8", "#1b1a6b"], G = ["#f6b413", "#ffcf4a", "#f6b413"], M = ["#1458f5", "#f6b413", "#38bdf8", "#1b1a6b"];
+burst(178, 1090, 128, 16, M);
+burst(1452, 1074, 118, 18, B);
+burst(1392, 1560, 96, 14, G, 6);
+burst(150, 1556, 84, 14, B, 6);
+burst(96, 1330, 52, 10, G, 5);
+burst(1520, 1318, 56, 10, M, 5);
+
+// small plus sparkles
+[[330, 960, 16], [1250, 940, 14], [1090, 1030, 12], [1470, 1440, 12], [120, 1470, 11]].forEach(([x, y, s], i) => {
+  el("path", { d: `M${x - s} ${y} H${x + s} M${x} ${y - s} V${y + s}`, stroke: i % 2 ? "#f6b413" : "#38bdf8", "stroke-width": 6, "stroke-linecap": "round" }, bursts);
+});
+
+// Traces running out of the processor "0".
+const tr = document.getElementById("traces");
+const trace = (d, c, end) => { el("path", { d, stroke: c, "stroke-width": 7 }, tr); el("circle", { cx: end[0], cy: end[1], r: 11, fill: "#fff", stroke: c, "stroke-width": 7 }, tr); };
+trace("M670 1140 V1096 L620 1046 H560", "#1458f5", [549, 1046]);
+trace("M710 1140 V1072", "#f6b413", [710, 1061]);
+trace("M750 1140 V1106 L806 1050 H930", "#38bdf8", [941, 1050]);
+trace("M670 1532 V1574 L626 1618 H470", "#38bdf8", [459, 1618]);
+trace("M710 1532 V1620", "#1458f5", [710, 1631]);
+trace("M750 1532 V1568 L798 1616 H1120", "#f6b413", [1131, 1616]);
+
+// String of lights, top left.
+const ga = document.getElementById("garland");
+el("path", { d: "M-10 168 C 120 176, 250 120, 352 50", stroke: "#1b1a6b", "stroke-width": 6, fill: "none" }, ga);
+[[34, 170], [104, 162], [172, 144], [238, 116], [298, 82]].forEach(([x, y], i) => {
+  const c = ["#f6b413", "#1458f5", "#f6b413", "#38bdf8", "#f6b413"][i], L = 34 + (i % 2) * 10;
+  el("path", { d: `M${x} ${y} v${L}`, stroke: "#1b1a6b", "stroke-width": 5 }, ga);
+  el("circle", { cx: x, cy: y + L + 20, r: 30, fill: c, opacity: .18 }, ga);
+  el("circle", { cx: x, cy: y + L + 20, r: 19, fill: c }, ga);
+  el("circle", { cx: x - 6, cy: y + L + 13, r: 5, fill: "#fff", opacity: .85 }, ga);
+});
+</script>
+</body>
+</html>
