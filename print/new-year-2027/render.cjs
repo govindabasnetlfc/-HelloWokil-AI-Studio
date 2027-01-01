@@ -1,6 +1,6 @@
 // Renders a New Year post to PNG (run from this folder).
 //   node render.cjs zoteva 1600 2000 ../../exports/new-year-2027/Zoteva-AI-New-Year-2027
-//   node render.cjs hellowokil 2000 2000 ../../exports/new-year-2027/HelloWokil-New-Year-2027
+//   node render.cjs hellowokil 1600 2000 ../../exports/new-year-2027/HelloWokil-New-Year-2027
 const path = require("path");
 const { chromium } = require("playwright");
 const [name, w, h, out] = process.argv.slice(2);

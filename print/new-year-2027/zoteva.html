@@ -126,35 +126,19 @@ const NS = "http://www.w3.org/2000/svg";
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
 let seed = 2027; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-// Fireworks drawn as bursts of traces and nodes.
+// Two clean fireworks: plain rays with a dot on the long ones.
 const bursts = document.getElementById("bursts");
-function burst(cx, cy, r, n, cols, w = 7) {
+function burst(cx, cy, r, n, main, accent, w) {
   const g = el("g", { "stroke-linecap": "round", fill: "none" }, bursts);
-  const off = rnd() * Math.PI;
   for (let i = 0; i < n; i++) {
-    const a = off + (i / n) * Math.PI * 2;
-    const long = i % 2 === 0;
-    const r0 = r * 0.26, r1 = r * (long ? 0.92 : 0.62);
-    const c = cols[i % cols.length];
-    const x0 = cx + Math.cos(a) * r0, y0 = cy + Math.sin(a) * r0, x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1;
-    el("path", { d: `M${x0} ${y0} L${x1} ${y1}`, stroke: c, "stroke-width": w }, g);
-    if (long) el("circle", { cx: cx + Math.cos(a) * (r1 + w * 2.1), cy: cy + Math.sin(a) * (r1 + w * 2.1), r: w * 1.25, fill: "#fff", stroke: c, "stroke-width": w * 0.7 }, g);
-    else el("circle", { cx: cx + Math.cos(a) * (r1 + w * 1.9), cy: cy + Math.sin(a) * (r1 + w * 1.9), r: w * 0.8, fill: c }, g);
+    const a = -Math.PI / 2 + (i / n) * Math.PI * 2, long = i % 2 === 0;
+    const r0 = r * (long ? 0.34 : 0.46), r1 = r * (long ? 0.86 : 0.66);
+    el("path", { d: `M${cx + Math.cos(a) * r0} ${cy + Math.sin(a) * r0} L${cx + Math.cos(a) * r1} ${cy + Math.sin(a) * r1}`, stroke: long ? main : accent, "stroke-width": w }, g);
+    if (long) el("circle", { cx: cx + Math.cos(a) * r, cy: cy + Math.sin(a) * r, r: w * 0.85, fill: accent }, g);
   }
-  el("circle", { cx, cy, r: r * 0.1, fill: cols[0] }, g);
 }
-const B = ["#1458f5", "#38bdf8", "#1b1a6b"], G = ["#f6b413", "#ffcf4a", "#f6b413"], M = ["#1458f5", "#f6b413", "#38bdf8", "#1b1a6b"];
-burst(178, 1090, 128, 16, M);
-burst(1452, 1074, 118, 18, B);
-burst(1392, 1560, 96, 14, G, 6);
-burst(150, 1556, 84, 14, B, 6);
-burst(96, 1330, 52, 10, G, 5);
-burst(1520, 1318, 56, 10, M, 5);
-
-// small plus sparkles
-[[330, 960, 16], [1250, 940, 14], [1090, 1030, 12], [1470, 1440, 12], [120, 1470, 11]].forEach(([x, y, s], i) => {
-  el("path", { d: `M${x - s} ${y} H${x + s} M${x} ${y - s} V${y + s}`, stroke: i % 2 ? "#f6b413" : "#38bdf8", "stroke-width": 6, "stroke-linecap": "round" }, bursts);
-});
+burst(172, 1070, 116, 16, "#1458f5", "#f6b413", 8);
+burst(1416, 1556, 104, 16, "#f6b413", "#1458f5", 7);
 
 // Traces running out of the processor "0".
 const tr = document.getElementById("traces");
@@ -166,16 +150,6 @@ trace("M670 1532 V1574 L626 1618 H470", "#38bdf8", [459, 1618]);
 trace("M710 1532 V1620", "#1458f5", [710, 1631]);
 trace("M750 1532 V1568 L798 1616 H1120", "#f6b413", [1131, 1616]);
 
-// String of lights, top left.
-const ga = document.getElementById("garland");
-el("path", { d: "M-10 168 C 120 176, 250 120, 352 50", stroke: "#1b1a6b", "stroke-width": 6, fill: "none" }, ga);
-[[34, 170], [104, 162], [172, 144], [238, 116], [298, 82]].forEach(([x, y], i) => {
-  const c = ["#f6b413", "#1458f5", "#f6b413", "#38bdf8", "#f6b413"][i], L = 34 + (i % 2) * 10;
-  el("path", { d: `M${x} ${y} v${L}`, stroke: "#1b1a6b", "stroke-width": 5 }, ga);
-  el("circle", { cx: x, cy: y + L + 20, r: 30, fill: c, opacity: .18 }, ga);
-  el("circle", { cx: x, cy: y + L + 20, r: 19, fill: c }, ga);
-  el("circle", { cx: x - 6, cy: y + L + 13, r: 5, fill: "#fff", opacity: .85 }, ga);
-});
 </script>
 </body>
 </html>
