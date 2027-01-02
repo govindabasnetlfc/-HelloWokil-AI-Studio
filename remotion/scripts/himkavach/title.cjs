@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');const [,,img,out,F]=process.argv;const b=f=>fs.readFileSync(f).toString('base64');
+(async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1920}});
+await p.setContent(`<style>@font-face{font-family:M;src:url(data:font/woff2;base64,${b(F+'/mukta-devanagari-800-normal.woff2')});font-weight:800}@font-face{font-family:M;src:url(data:font/woff2;base64,${b(F+'/mukta-devanagari-500-normal.woff2')});font-weight:500}body{margin:0;position:relative;font-family:M}img{display:block;width:1080px}div{position:absolute;left:0;right:0;text-align:center}</style><img src="data:image/png;base64,${b(img)}"><div style="top:70px;font-weight:800;font-size:128px;line-height:1.15;color:#f0e6cf;text-shadow:0 4px 30px #000a">हिमकवच</div>`);
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:out});await br.close()})()
